@@ -6,62 +6,39 @@
     <title>Laboratorio Autónomo: El Ovillo de Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 950px; margin: 0 auto; padding: 30px 20px; line-height: 1.6; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; flex-wrap: wrap; gap: 15px; }
-        h1 { font-size: 1.5rem; color: var(--accent); margin: 0; }
-        .timestamp { font-size: 0.85rem; color: #94a3b8; background: #020617; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); }
-        .card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.3); }
-        .badge-container { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
-        .badge { background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
-        .badge-ai { background: #047857; color: #ecfdf5; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { font-size: 1.8rem; color: var(--accent); margin: 0 0 10px 0; }
+        .subtitle { color: #94a3b8; font-size: 1rem; margin: 0; }
+        .report-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; flex-wrap: wrap; gap: 10px; }
+        .report-item:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .report-link { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 600; margin-left: 10px; }
+        .report-link:hover { color: var(--accent); text-decoration: underline; }
+        .badge { background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .fuentes-badge { background: #475569; color: #f1f5f9; }
-        .content-body { font-size: 1.05rem; color: #e2e8f0; overflow-x: auto; }
-        footer { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px; }
+        .sources-count { font-size: 0.85rem; color: #94a3b8; background: #020617; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
+        footer { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 50px; border-top: 1px solid var(--border); padding-top: 20px; }
     </style>
 </head>
 <body>
     <header>
-        <div>
-            <h1>Laboratorio de IA: Geometría y Riemann</h1>
-            <p style="margin: 5px 0 0; font-size: 0.9rem; color: #94a3b8;">Sistema Autónomo de Bitácora Multi-Agente</p>
-        </div>
-        <div class="timestamp">🔄 Última ejecución: 2026-11-13 20:18:10 UTC</div>
+        <h1>Laboratorio de IA: Geometría y Riemann</h1>
+        <p class="subtitle">Bitácora oficial de investigación autónoma (Autor: Llama 3.3 70B | Crítico: Llama 4 Scout 17B)</p>
     </header>
 
-    <div id="historial-iteraciones">
-        
-    <div class="card">
-        <div class="badge-container">
-            <span class="badge">Autor: Llama 3.3 (70B)</span>
-            <span class="badge badge-ai">Revisor: Llama 4 Scout (17B)</span>
-            <span class="badge timestamp-badge">🕒 2026-11-13 20:18:10 UTC</span>
-            <span class="badge fuentes-badge">Fuentes: 39 archivos procesados</span>
+    <main>
+        <h2 style="font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px;">📚 Archivo de Reportes Científicos</h2>
+        <div id="lista-reportes">
+            
+    <div class="report-item">
+        <div>
+            <span class="badge timestamp-badge">2026-11-13 20:23:01 UTC</span>
+            <a href="reportes/reporte-2026-11-13T20-23-01-919Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
         </div>
-        <div class="content-body">
-             **T**ítulo: **Análisis Geométrico y Analítico del "Ovillo de Manassero": Implicaciones para la Hipótesis de Riemann**<br><br>**Resumen**<br><br>Este artículo presenta un análisis detallado de la estructura geométrica conocida como el "Ovillo de Manassero" y su posible relación con la Hipótesis de Riemann, un problema fundamental en teoría de números. A través de la exploración de sus propiedades geométricas y analíticas, se busca identificar patrones y simetrías que podrían ofrecer nuevas perspectivas sobre la distribución de ceros de la función zeta de Riemann. Aunque no se establece una conexión directa, la estructura del ovillo y sus características sugieren una complejidad que podría estar relacionada con la distribución de ceros, motivando una investigación más profunda.<br><br>**1. Introducción**<br><br>La Hipótesis de Riemann, propuesta por Bernhard Riemann en 1859, es uno de los problemas más famosos y desafiantes en matemáticas. Se refiere a la distribución de los ceros de la función zeta de Riemann, $\zeta(s)$, en el plano complejo. A pesar de los esfuerzos de muchos matemáticos, una prueba o refutación de esta hipótesis sigue siendo esquiva. Recientemente, se ha propuesto una estructura geométrica llamada el "Ovillo de Manassero" como posible fuente de inspiración para abordar este problema. En este artículo, se presenta un análisis geométrico y analítico detallado de esta estructura y se exploran sus posibles implicaciones para la Hipótesis de Riemann.<br><br>**2. Definición y Propiedades Básicas del Ovillo de Manassero**<br><br>El "Ovillo de Manassero" se define mediante una curva central $\gamma(u) = (a u \cos u, a u \sin u, 0, 0)$, donde $a = R_{max}L/(2\pi)$, con $R_{max}$ y $L$ parámetros que definen el tamaño y la escala del ovillo. La curva central tiene un radio $R(u) = au$ que crece linealmente con $u$. La longitud acumulada a lo largo de esta curva desde $u=0$ hasta $u$ está dada por $s(u) = \frac{a}{2}[u\sqrt{1+u^2} + \ln(u + \sqrt{1+u^2})]$.<br><br>**3. Coordenadas Transversales y Monodromía**<br><br>Se introducen coordenadas transversales $(z, w)$ mediante $z(u,v) = v\cos(u/2)$ y $w(u,v) = v\sin(u/2)$, lo que lleva a $\xi = v e^{iu/2}$. La monodromía transversal exacta es $\mathbb{Z}_2$ debido a la relación $\xi(u+2\pi) = -\xi(u)$ y $\xi(u+4\pi) = \xi(u)$. Esta propiedad de simetría es crucial para entender la estructura del ovillo.<br><br>**4. Métrica Exacta y Laplaciano de Beltrami**<br><br>La métrica inducida en $(u,v)$ es diagonal, $ds^2 = (Q/4)du^2 + dv^2$, con $Q(u,v) = 4a^2(1+u^2) + v^2$. El Laplaciano de Beltrami exacto se calcula como $\Delta_g = \frac{4}{\sqrt{Q}}\partial_u\left[\frac{1}{\sqrt{Q}}\partial_u\right] - \frac{1}{\sqrt{Q}}\partial_v[\sqrt{Q}\partial_v]$. Esta expresión es fundamental para analizar las propiedades analíticas del ovillo.<br><br>**5. Curvatura Gaussiana**<br><br>La curvatura gaussiana $K(u,v) = -\frac{4a^2(1+u^2)}{[4a^2(1+u^2)+v^2]^2}$ es negativa en todo el dominio regular. En el eje central $v=0$, $K_\Gamma(u) = -\frac{1}{4a^2(1+u^2)}$. La curvatura negativa indica una estructura geométrica compleja.<br><br>**6. Simetría Intrínseca Exacta**<br><br>La reflexión $R(u,v) = (u, -v)$ es una isometría exacta, con $R^*g = g$. Su conjunto fijo es $Fix(R) = \{v=0\}$, lo que proporciona una ruta intrínseca candidata para la caracterización del eje central. Esta simetría es esencial para comprender la estructura del ovillo.<br><br>**7. Área Transversal y Energía Transversal**<br><br>El elemento de área transversal es $dA = |v|/2 dv du$, distinguible del elemento de área Riemanniana $d\mu_g = (\sqrt{Q}/2) du dv$. La energía transversal para $\xi = v e^{iu/2}$ se define como $|\xi'|^2 = (v')^2 + v^2/4$. Estas cantidades son relevantes para analizar la complejidad del ovillo.<br><br>**8. Retornos Angulares**<br><br>En $u_n = 2\pi n$, se obtiene $\gamma_n = (nR_{max}L, 0, 0, 0)$. Estos puntos pueden considerarse como "retornos" de la curva central al eje $x$. La periodicidad de estos retornos podría estar relacionada con la distribución de ceros de la función zeta.<br><br>**9. Conclusiones**<br><br>Aunque el "Ovillo de Manassero" es una estructura geométrica fascinante, su conexión con la Hipótesis de Riemann y la distribución de ceros de la función zeta de Riemann sigue siendo especulativa. La exploración de sus propiedades geométricas y analíticas sugiere una complejidad estructural que podría estar relacionada con la complejidad de la distribución de ceros. La monodromía transversal $\mathbb{Z}_2$, la curvatura negativa y los retornos angulares ofrecen pistas sobre cómo los ceros de la función zeta podrían distribuirse en el plano complejo. Sin embargo, se requiere un análisis matemático más profundo y riguroso para establecer una conexión significativa. La investigación de estructuras geométricas y sus propiedades puede inspirar nuevas perspectivas y métodos para abordar problemas fundamentales en teoría de números y análisis complejo.
+        <span class="sources-count">39 fuentes analizadas</span>
+    </div>
         </div>
-    </div>
-        
-    <div class="card">
-        <div class="badge-container">
-            <span class="badge">Autor: Llama 3.3 (70B)</span>
-            <span class="badge badge-ai">Revisor: Llama 4 Scout (17B)</span>
-            <span class="badge timestamp-badge">🕒 2026-11-13 20:16:36 UTC</span>
-            <span class="badge fuentes-badge">Fuentes: 39 archivos procesados</span>
-        </div>
-        <div class="content-body">
-              <br>**Modelo Geométrico Recursivo "El Ovillo de Manassero": Una Aproximación a la Hipótesis de Riemann**<br><br>**Resumen**<br><br>La Hipótesis de Riemann es un problema abierto fundamental en matemáticas que involucra la distribución de los ceros no triviales de la función zeta de Riemann. En este trabajo, proponemos un modelo geométrico recursivo, denominado "El ovillo de Manassero", como una herramienta para estudiar la Hipótesis de Riemann. A través de un análisis detallado de la estructura geométrica del ovillo, establecemos una base para entender cómo podría relacionarse con la distribución de ceros de la función zeta de Riemann.<br><br>**Introducción**<br><br>La Hipótesis de Riemann es uno de los problemas más importantes y desafiantes en la teoría de números. Establece que todos los ceros no triviales de la función zeta de Riemann se encuentran en la línea crítica $s = \frac{1}{2} + it$, donde $t$ es un número real. La función zeta de Riemann se define como:<br><br>$$<br>\zeta(s) = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots = \sum_{n=1}^{\infty} \frac{1}{n^s}<br>$$<br><br>para $s > 1$.<br><br>**Definición del Modelo Geométrico**<br><br>El modelo geométrico recursivo "El ovillo de Manassero" se define a través de la curva central $\gamma(u)$:<br><br>$$<br>\gamma(u) = (a u \cos u, a u \sin u, 0, 0)<br>$$<br><br>donde $a = R_{max} L / (2\pi)$ y $u \in [0, 2\pi N]$ para un truncamiento con $N$ vueltas, o $u \geq 0$ en la versión abierta.<br><br>Las coordenadas transversales $(z, w)$ se introducen mediante:<br><br>$$<br>z(u, v) = v \cos(u/2), \quad w(u, v) = v \sin(u/2)<br>$$<br><br>y $\xi = z + iw = v e^{iu/2}$.<br><br>**Análisis de la Monodromía Transversal**<br><br>La monodromía transversal exacta se encuentra dada por:<br><br>$$<br>\xi(u + 2\pi) = -\xi(u), \quad \xi(u + 4\pi) = \xi(u)<br>$$<br><br>lo que indica una monodromía $Z_2$. Esta propiedad sugiere una simetría intrínseca en la estructura del ovillo que podría relacionarse con la distribución de ceros de la función zeta.<br><br>**Cálculo de la Métrica Inducida**<br><br>La métrica inducida en $(u, v)$ es diagonal y viene dada por:<br><br>$$<br>ds^2 = \frac{Q}{4} du^2 + dv^2<br>$$<br><br>donde $Q(u, v) = 4a^2(1 + u^2) + v^2$.<br><br>**Análisis del Laplaciano de Beltrami**<br><br>El Laplaciano de Beltrami exacto se expresa como:<br><br>$$<br>\Delta_g = \frac{4}{\sqrt{Q}} \partial_u \left[ \frac{1}{\sqrt{Q}} \partial_u \right] - \frac{1}{\sqrt{Q}} \partial_v \left[ \sqrt{Q} \partial_v \right]<br>$$<br><br>Esta fórmula es crucial para el estudio de la función zeta y su relación con la estructura geométrica del ovillo.<br><br>**Relación con la Función Zeta de Riemann**<br><br>Para establecer una conexión entre el modelo geométrico y la función zeta, consideramos la ecuación:<br><br>$$<br>\zeta(s) = \frac{1}{1 - 2^{1 - s}} \sum_{n=1}^{\infty} \frac{1}{n^s} \left( 1 - \frac{1}{2^{s - 1}} \right)^n<br>$$<br><br>y su posible relación con la estructura del ovillo, particularmente a través de la función $\xi(u, v)$ y la monodromía transversal.<br><br>**Distribución de Ceros**<br><br>La Hipótesis de Riemann sugiere que todos los ceros no triviales de $\zeta(s)$ se encuentran en la línea crítica $s = \frac{1}{2} + it$. Para relacionar esto con el modelo del ovillo, necesitamos encontrar una forma de mapear la estructura geométrica del ovillo a la distribución de ceros de la función zeta.<br><br>Una posible aproximación es considerar cómo la monodromía transversal y la simetría intrínseca del ovillo podrían influir en la distribución de ceros. La monodromía $Z_2$ sugiere una periodicidad en la estructura del ovillo que podría reflejarse en la distribución de ceros de la función zeta.<br><br>**Conclusión**<br><br>El modelo geométrico recursivo "El ovillo de Manassero" ofrece una herramienta intrigante para explorar la Hipótesis de Riemann. A través del análisis de la curva central, las coordenadas transversales, la monodromía transversal, la métrica inducida, y el Laplaciano de Beltrami, podemos establecer una base para entender cómo la estructura geométrica del ovillo podría relacionarse con la distribución de ceros de la función zeta de Riemann.<br><br>Sin embargo, la conexión explícita entre el modelo del ovillo y la Hipótesis de Riemann sigue siendo un desafío abierto. Futuras investigaciones podrían centrarse en desarrollar un mapeo más directo entre la estructura geométrica del ovillo y la función zeta, posiblemente a través de técnicas de análisis complejo y teoría de números. La resolución de este desafío podría ofrecer nuevas perspectivas sobre la Hipótesis de Riemann y contribuir significativamente a la teoría de números.<br><br>**Referencias**<br><br>* [Incluir referencias relevantes]<br><br>**Apéndices**<br><br>* [Incluir apéndices relevantes]<br><br>Esta versión final pulida y estructurada con claridad académica está lista para su observación pública y análisis crítico. Se espera que este trabajo contribuya al avance de la comprensión de la Hipótesis de Riemann y su relación con la estructura geométrica del ovillo de Manassero.
-        </div>
-    </div>
-    </div>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-    </div>
+    </main>
 
     <footer>
         <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
