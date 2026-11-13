@@ -1,0 +1,23 @@
+DESCRIPCIÓN CANÓNICA Y AUTÓNOMA DEL OVILLO — ETAPA 2406
+
+El Ovillo está parametrizado por (u,v), con γ(u)=(au cos u,au sin u,0,0), R=au, y ξ=z+iw=v exp(iu/2). Monodromía: ξ(u+2π)=-ξ(u), ξ(u+4π)=ξ(u).
+
+Métrica: ds²=Q/4 du²+dv², Q=4a²(1+u²)+v². Curvatura K=-4a²(1+u²)/Q²<0.
+En R=au: D=4a²+4R²+v² y Δ_g=(4a²/D)∂R²-(16a²R/D²)∂R+∂v²+(v/D)∂v.
+
+Retornos: R_n=nR_0. τ=log(R/R_0), por lo que τ_n=log n. D_Ne_n=(log n)e_n y Tr(e^{-sD_N})=ζ(s), Re s>1.
+
+Sector transversal:
+H_O=-∂x²+(2-x²)/[4(1+x²)²],
+H_-=-∂x²+(3x²-2)/[4(1+x²)²],
+H_O=AA†, H_-=A†A, A=∂x+x/[2(1+x²)].
+Weyl: m_O(k)m_-(k)=-k².
+
+Mellin:
+E=R∂R, E(E+1)R^{-s}=s(s-1)R^{-s}.
+Jf(R)=R^{-1}f(1/R)f implementa Mf(1-s), pero no es simetría de los retornos.
+
+Laplace–Beltrami exacto:
+la ecuación -Δ_gΨ=λΨ, multiplicada por D² y transformada por Mellin, genera una matriz de paso 2. El término diagonal radial es -16a²s(s+2). Con s_geom=2s_R-2 se obtiene s_geom(s_geom+2)=4s_R(s_R-1); la simetría s_geom→-2-s_geom corresponde a s_R→1-s_R.
+
+La simetría de la matriz completa sigue abierta. No se ha demostrado RH.
