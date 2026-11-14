@@ -3,34 +3,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorio Autónomo: El Ovillo de Manassero & Riemann</title>
+    <title>Laboratorio Autónomo: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
         body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
         header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
         h1 { font-size: 1.8rem; color: var(--accent); margin: 0 0 10px 0; }
-        .subtitle { color: #94a3b8; font-size: 1rem; margin: 0; }
         .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
         .badge-container { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
-        .badge-ai { background: #047857; color: #ecfdf5; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .sources-count { font-size: 0.85rem; color: #94a3b8; background: #020617; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
-        .report-summary { font-size: 1.1rem; font-weight: 600; color: var(--accent); cursor: pointer; outline: none; }
-        .report-summary:hover { text-decoration: underline; }
+        .report-summary { font-size: 1.1rem; font-weight: 600; color: var(--accent); cursor: pointer; }
         .content-body { font-size: 1.05rem; color: #e2e8f0; overflow-x: auto; }
-        footer { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 50px; border-top: 1px solid var(--border); padding-top: 20px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Laboratorio de IA: Geometría y Riemann</h1>
-        <p class="subtitle">Bitácora oficial de investigación autónoma (Repositorio Privado Integrado)</p>
+        <h1>Laboratorio de IA: Manassero & Riemann</h1>
     </header>
-
     <main>
-        <h2 style="font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px;">📚 Archivo de Reportes Científicos</h2>
         <div id="lista-reportes">
+            
+    <div class="report-card">
+        <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-14 13:46:01 UTC</span>
+            <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Desarrollo formal: Geometría de Manassero & Riemann</summary>
+            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+                <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">1. Espacio de Hilbert Formado sobre la Variedad del Ovillo</h3><br><br>Sea la variedad riemanniana 2-dimensional con borde o infinitamente extendida $\mathcal{M} = \{ (u,v) \in \mathbb{R}_{\ge 0} \times (-\epsilon, \epsilon) \}$, parametrizada por las coordenadas $(u,v)$. La métrica riemanniana $g$ está dada en componentes por la matriz diagonal:<br><br>$$g(u,v) = \begin{pmatrix} \frac{Q(u,v)}{4} & 0 \\ 0 & 1 \end{pmatrix}, \quad Q(u,v) = 4a^2(1+u^2) + v^2$$<br><br>El elemento de volumen intrínseco asociado a $g$ es la medida diferencial:<br><br>$$d\mu_g(u,v) = \sqrt{\det g} \, du \, dv = \frac{\sqrt{Q(u,v)}}{2} \, du \, dv$$<br><br>Se define el espacio de Hilbert ponderado $\mathcal{H} = L^2(\mathcal{M}, d\mu_g)$ como el espacio de funciones medibles en el sentido de Lebesgue $\psi : \mathcal{M} \to \mathbb{C}$ tales que la norma es finita:<br><br>$$\|\psi\|_{\mathcal{H}}^2 = \int_{\mathcal{M}} |\psi(u,v)|^2 d\mu_g(u,v) = \frac{1}{2} \int_0^\infty \int_{-\epsilon}^\epsilon |\psi(u,v)|^2 \sqrt{4a^2(1+u^2) + v^2} \, dv \, du < \infty$$<br><br>El producto escalar interno sobre $\mathcal{H}$ se define como:<br><br>$$\langle \phi, \psi \rangle_{\mathcal{H}} = \frac{1}{2} \int_0^\infty \int_{-\epsilon}^\epsilon \phi(u,v) \overline{\psi(u,v)} \sqrt{4a^2(1+u^2) + v^2} \, dv \, du$$<br><br>La isometría discreta $R: \mathcal{M} \to \mathcal{M}$ definida por $R(u,v) = (u,-v)$ induce un operador unitario $U_R : \mathcal{H} \to \mathcal{H}$ dado por $(U_R \psi)(u,v) = \psi(u,-v)$. Como $U_R^2 = I$, se establece la descomposición ortogonal en autospacios par e impar:<br><br>$$\mathcal{H} = \mathcal{H}_+ \oplus \mathcal{H}_-$$<br><br>$$\mathcal{H}_+ = \{ \psi \in \mathcal{H} \mid \psi(u,-v) = \psi(u,v) \}, \quad \mathcal{H}_- = \{ \psi \in \mathcal{H} \mid \psi(u,-v) = -\psi(u,v) \}$$<br><br>---<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">2. Operador de Laplace-Beltrami y Autoadjunción</h3><br><br>El operador diferencial de Laplace-Beltrami $\Delta_g$ actuando sobre funciones $C^\infty_c(\mathcal{M})$ se formula rigurosamente mediante el invariante de tensor métrico $\Delta_g \phi = \frac{1}{\sqrt{\det g}} \partial_i \left( \sqrt{\det g} \, g^{ij} \partial_j \phi \right)$:<br><br>$$\Delta_g = \frac{4}{\sqrt{Q(u,v)}} \frac{\partial}{\partial u} \left( \frac{1}{\sqrt{Q(u,v)}} \frac{\partial}{\partial u} \right) + \frac{1}{\sqrt{Q(u,v)}} \frac{\partial}{\partial v} \left( \sqrt{Q(u,v)} \frac{\partial}{\partial v} \right)$$<br><br>Desarrollando las derivadas parciales de forma explícita:<br><br>$$\Delta_g = \frac{4}{Q(u,v)} \frac{\partial^2}{\partial u^2} - \frac{16 a^2 u}{Q(u,v)^2} \frac{\partial}{\partial u} + \frac{\partial^2}{\partial v^2} + \frac{v}{Q(u,v)} \frac{\partial}{\partial v}$$<br><br>Se define el hamiltoniano geométrico simétrico $H_0 = -\Delta_g$ sobre el dominio denso $\mathcal{D}(H_0) = C^\infty_c(\text{Int}(\mathcal{M}))$.<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;"># Teorema (Simetría e Integración por Partes)</h3><br>Para cualquier par $\phi, \psi \in C^\infty_c(\text{Int}(\mathcal{M}))$:<br><br>$$\langle H_0 \phi, \psi \rangle_{\mathcal{H}} = \int_{\mathcal{M}} g^{ij} (\partial_i \phi) (\overline{\partial_j \psi}) \, d\mu_g = \langle \phi, H_0 \psi \rangle_{\mathcal{H}}$$<br><br><em>Demostración:</em><br>$$\begin{aligned}<br>\langle -\Delta_g \phi, \psi \rangle_{\mathcal{H}} &= -\int_{\mathcal{M}} \left[ \frac{1}{\sqrt{\det g}} \partial_i (\sqrt{\det
+            </div>
+        </details>
+    </div>
             
     <div class="report-card">
         <div class="badge-container">
@@ -169,5 +174,9 @@
     <footer>
         <p>Infraestructura Cloudflare Workers • Proyecto de Investigación Independiente</p>
     </footer>
+</body>
+</html>
+        </div>
+    </main>
 </body>
 </html>
