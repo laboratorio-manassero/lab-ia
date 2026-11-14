@@ -6,192 +6,35 @@
     <title>Laboratorio Autónomo: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1100px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
         header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
-        h1 { font-size: 1.8rem; color: var(--accent); margin: 0 0 10px 0; }
-        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
-        .badge-container { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
-        .badge { background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+        h1 { font-size: 2rem; color: var(--accent); margin: 0 0 10px 0; }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; }
+        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
+        .badge-container { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+        .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .report-summary { font-size: 1.1rem; font-weight: 600; color: var(--accent); cursor: pointer; }
-        .content-body { font-size: 1.05rem; color: #e2e8f0; overflow-x: auto; }
+        .file-badge { background: #047857; color: #ecfdf5; }
+        .report-summary { font-size: 1.25rem; font-weight: 600; color: var(--accent); cursor: pointer; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .content-body { font-size: 1.1rem; color: #e2e8f0; margin-top: 25px; line-height: 1.8; }
+        footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Laboratorio de IA: Manassero & Riemann</h1>
+        <h1>Laboratorio Autónomo: Manassero & Riemann</h1>
+        <p class="subtitle">Bitácora de Investigación Formal (Almacenamiento en Markdown)</p>
     </header>
     <main>
         <div id="lista-reportes">
-            
-    <div class="report-card">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-14 13:46:17 UTC</span>
-            <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
-        </div>
-        <details open>
-            <summary class="report-summary">Desarrollo formal: Geometría de Manassero & Riemann</summary>
-            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-                <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">1. Marco Variedacional y Métrica Riemanniana Exacta</h3><br><br>Sea $M = \{(u,v) \in \mathbb{R}_+ \times \mathbb{R}\}$ una variedad diferencial bidimensional orientable parametrizada por las coordenadas $(u,v)$. La geometría del Ovillo viene determinada por el tensor métrico $g \in \Gamma(T^<em>M \otimes T^</em>M)$ expresado en matriz diagonal:<br><br>$$g_{ij}(u,v) = \begin{pmatrix} \frac{Q(u,v)}{4} & 0 \\ 0 & 1 \end{pmatrix}, \quad Q(u,v) = 4a^2(1+u^2) + v^2, \quad a > 0$$<br><br>El determinante del tensor métrico y la correspondiente forma de volumen riemanniana $d\mu_g \in \Omega^2(M)$ son:<br><br>$$\det(g) = \frac{Q(u,v)}{4} \implies \sqrt{\det g} = \frac{\sqrt{Q(u,v)}}{2}$$<br><br>$$d\mu_g = \frac{\sqrt{4a^2(1+u^2) + v^2}}{2} \, du \wedge dv$$<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;"># Proposición 1.1 (Curvatura Gaussiana Estricta)</h3><br><em>La variedad $(M,g)$ posee curvatura Gaussiana $K(u,v)$ estrictamente negativa en todo punto del dominio regular.</em><br><br><strong style="color: #f8fafc;">Demostración:</strong><br>Utilizando la expresión general para métricas diagonales $ds^2 = E du^2 + G dv^2$ con $E = Q/4$ y $G = 1$:<br><br>$$K(u,v) = -\frac{1}{2\sqrt{EG}} \left[ \frac{\partial}{\partial u}\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\left(\frac{E_v}{\sqrt{EG}}\right) \right]$$<br><br>Dado que $G_u = 0$ y $E_v = \frac{\partial}{\partial v}\left(\frac{Q}{4}\right) = \frac{v}{2}$:<br><br>$$K(u,v) = -\frac{1}{\sqrt{Q}} \frac{\partial}{\partial v}\left( \frac{v/2}{\sqrt{Q}/2} \right) = -\frac{1}{\sqrt{Q}} \frac{\partial}{\partial v}\left( v Q^{-
-            </div>
-        </details>
-    </div>
-            
-    <div class="report-card">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-14 13:46:01 UTC</span>
-            <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
-        </div>
-        <details open>
-            <summary class="report-summary">Desarrollo formal: Geometría de Manassero & Riemann</summary>
-            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-                <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">1. Espacio de Hilbert Formado sobre la Variedad del Ovillo</h3><br><br>Sea la variedad riemanniana 2-dimensional con borde o infinitamente extendida $\mathcal{M} = \{ (u,v) \in \mathbb{R}_{\ge 0} \times (-\epsilon, \epsilon) \}$, parametrizada por las coordenadas $(u,v)$. La métrica riemanniana $g$ está dada en componentes por la matriz diagonal:<br><br>$$g(u,v) = \begin{pmatrix} \frac{Q(u,v)}{4} & 0 \\ 0 & 1 \end{pmatrix}, \quad Q(u,v) = 4a^2(1+u^2) + v^2$$<br><br>El elemento de volumen intrínseco asociado a $g$ es la medida diferencial:<br><br>$$d\mu_g(u,v) = \sqrt{\det g} \, du \, dv = \frac{\sqrt{Q(u,v)}}{2} \, du \, dv$$<br><br>Se define el espacio de Hilbert ponderado $\mathcal{H} = L^2(\mathcal{M}, d\mu_g)$ como el espacio de funciones medibles en el sentido de Lebesgue $\psi : \mathcal{M} \to \mathbb{C}$ tales que la norma es finita:<br><br>$$\|\psi\|_{\mathcal{H}}^2 = \int_{\mathcal{M}} |\psi(u,v)|^2 d\mu_g(u,v) = \frac{1}{2} \int_0^\infty \int_{-\epsilon}^\epsilon |\psi(u,v)|^2 \sqrt{4a^2(1+u^2) + v^2} \, dv \, du < \infty$$<br><br>El producto escalar interno sobre $\mathcal{H}$ se define como:<br><br>$$\langle \phi, \psi \rangle_{\mathcal{H}} = \frac{1}{2} \int_0^\infty \int_{-\epsilon}^\epsilon \phi(u,v) \overline{\psi(u,v)} \sqrt{4a^2(1+u^2) + v^2} \, dv \, du$$<br><br>La isometría discreta $R: \mathcal{M} \to \mathcal{M}$ definida por $R(u,v) = (u,-v)$ induce un operador unitario $U_R : \mathcal{H} \to \mathcal{H}$ dado por $(U_R \psi)(u,v) = \psi(u,-v)$. Como $U_R^2 = I$, se establece la descomposición ortogonal en autospacios par e impar:<br><br>$$\mathcal{H} = \mathcal{H}_+ \oplus \mathcal{H}_-$$<br><br>$$\mathcal{H}_+ = \{ \psi \in \mathcal{H} \mid \psi(u,-v) = \psi(u,v) \}, \quad \mathcal{H}_- = \{ \psi \in \mathcal{H} \mid \psi(u,-v) = -\psi(u,v) \}$$<br><br>---<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">2. Operador de Laplace-Beltrami y Autoadjunción</h3><br><br>El operador diferencial de Laplace-Beltrami $\Delta_g$ actuando sobre funciones $C^\infty_c(\mathcal{M})$ se formula rigurosamente mediante el invariante de tensor métrico $\Delta_g \phi = \frac{1}{\sqrt{\det g}} \partial_i \left( \sqrt{\det g} \, g^{ij} \partial_j \phi \right)$:<br><br>$$\Delta_g = \frac{4}{\sqrt{Q(u,v)}} \frac{\partial}{\partial u} \left( \frac{1}{\sqrt{Q(u,v)}} \frac{\partial}{\partial u} \right) + \frac{1}{\sqrt{Q(u,v)}} \frac{\partial}{\partial v} \left( \sqrt{Q(u,v)} \frac{\partial}{\partial v} \right)$$<br><br>Desarrollando las derivadas parciales de forma explícita:<br><br>$$\Delta_g = \frac{4}{Q(u,v)} \frac{\partial^2}{\partial u^2} - \frac{16 a^2 u}{Q(u,v)^2} \frac{\partial}{\partial u} + \frac{\partial^2}{\partial v^2} + \frac{v}{Q(u,v)} \frac{\partial}{\partial v}$$<br><br>Se define el hamiltoniano geométrico simétrico $H_0 = -\Delta_g$ sobre el dominio denso $\mathcal{D}(H_0) = C^\infty_c(\text{Int}(\mathcal{M}))$.<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;"># Teorema (Simetría e Integración por Partes)</h3><br>Para cualquier par $\phi, \psi \in C^\infty_c(\text{Int}(\mathcal{M}))$:<br><br>$$\langle H_0 \phi, \psi \rangle_{\mathcal{H}} = \int_{\mathcal{M}} g^{ij} (\partial_i \phi) (\overline{\partial_j \psi}) \, d\mu_g = \langle \phi, H_0 \psi \rangle_{\mathcal{H}}$$<br><br><em>Demostración:</em><br>$$\begin{aligned}<br>\langle -\Delta_g \phi, \psi \rangle_{\mathcal{H}} &= -\int_{\mathcal{M}} \left[ \frac{1}{\sqrt{\det g}} \partial_i (\sqrt{\det
-            </div>
-        </details>
-    </div>
-            
-    <div class="report-card">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-14 13:34:01 UTC</span>
-            <span class="badge">Autor: Llave #1 (gemini-3.5-flash)</span>
-            <span class="badge badge-ai">Revisor: Llave #1 (gemini-3.5-flash)</span>
-            <span class="sources-count">39 fuentes analizadas</span>
-        </div>
-        <details>
-            <summary class="report-summary">Ver Avance Analítico: Geometría del Ovillo & Riemann</summary>
-            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-                /mathematical physicist? Yes.<br>    *   Did I validate logical consistency? Yes, by establishing criteria and highlighting the need for functional analytic rigor.<br>    *   Did I draft a polished, structured version? Yes,
-            </div>
-        </details>
-    </div>
-            
-    <div class="report-card">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-14 13:33:28 UTC</span>
-            <span class="badge">Autor: Llave #1 (gemini-3.5-flash)</span>
-            <span class="badge badge-ai">Revisor: Llave #2 (gemini-3.5-flash)</span>
-            <span class="sources-count">39 fuentes analizadas</span>
-        </div>
-        <details>
-            <summary class="report-summary">Ver Avance Analítico: Geometría del Ovillo & Riemann</summary>
-            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
-                ### Dictamen Crítico del Revisor (Físico Matemático)<br><br>**Evaluación de la propuesta:**<br>El fragmento proporcionado plantea la descomposición de un espacio de Hilbert $\mathcal{H}$ en modos
-            </div>
-        </details>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-14 13:29:22 UTC</span>
-            <a href="reportes/reporte-2026-11-14T13-29-22-366Z.html" class="report-link">Avance Analítico (Invertido): Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-14 13:22:14 UTC</span>
-            <a href="reportes/reporte-2026-11-14T13-22-14-039Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-13 20:32:34 UTC</span>
-            <a href="reportes/reporte-2026-11-13T20-32-34-688Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-13 20:30:08 UTC</span>
-            <a href="reportes/reporte-2026-11-13T20-30-08-106Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-13 20:25:09 UTC</span>
-            <a href="reportes/reporte-2026-11-13T20-25-09-809Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-            
-    <div class="report-item">
-        <div>
-            <span class="badge timestamp-badge">2026-11-13 20:23:01 UTC</span>
-            <a href="reportes/reporte-2026-11-13T20-23-01-919Z.html" class="report-link">Avance Analítico: Geometría del Ovillo & Riemann</a>
-        </div>
-        <span class="sources-count">39 fuentes analizadas</span>
-    </div>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
+            <!-- Los nuevos reportes generados por el Worker se insertarán automáticamente aquí -->
         </div>
     </main>
     <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
+        <p>Infraestructura Cloudflare Workers • Repositorio Privado • Archivos sincronizados en Markdown (.md)</p>
     </footer>
 </body>
 </html>
-        </div>
-    </main>
-    <footer>
-        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-
-    <footer>
-        <p>Infraestructura Cloudflare Workers • Proyecto de Investigación Independiente</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-</body>
 </html>
         </div>
     </main>
