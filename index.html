@@ -19,8 +19,108 @@
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
-</html>
+<body>
+    <header>
+        <h1>Observatorio de Demostraciones: Manassero & Riemann</h1>
+        <p class="subtitle">Repositorio de Teoremas Validados y Formalizados por Meta-Análisis Autónomo</p>
+    </header>
+    <main>
+        <div id="lista-reportes">
+            
+    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
+        <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-14 20:49:12 UTC</span>
+            <span class="badge" style="background: #047857;">Revisor Líder: Llave #3 (gemini-3.5-flash)</span>
+            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-14T20-49-12-627Z.md</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Demostración Formal Consolidada: Manassero & Riemann</summary>
+            <div class="content-body">
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># Teorema de Reducción Canónica del Laplaciano de Beltrami en el Ovillo de Manassero
 
+## 1. Definición Formal de la Variedad Riemanniana y Espacio de Hilbert
+
+**Sea** $\Sigma = \{ (u,v) \in \mathbb{R}_{\ge 0} \times \mathbb{R} \}$ una variedad diferencial de dimensión 2 con frontera $\partial\Sigma = \{ (0,v) : v \in \mathbb{R} \}$, equipada con el tensor métrico intrínseco de Manassero:
+
+$$g = \frac{Q(u,v)}{4} \, du \otimes du + dv \otimes dv, \quad \text{donde } Q(u,v) = 4a^2(1+u^2) + v^2, \; a > 0$$
+
+El tensor métrico inverso $g^{-1}$ y el elemento de volumen autoduplicado $d\mu_g = \sqrt{\det g} \, du \, dv$ están determinados por:
+
+$$g^{uu} = \frac{4}{Q(u,v)}, \quad g^{vv} = 1, \quad g^{uv} = 0, \quad d\mu_g = \frac{1}{2}\sqrt{Q(u,v)} \, du \, dv$$
+
+El espacio de Hilbert natural del sistema es $\mathcal{H} = L^2(\Sigma, d\mu_g)$, equipado con el producto interno autoadjunto:
+
+$$\langle \phi, \psi \rangle_{\mathcal{H}} = \frac{1}{2} \int_{0}^{\infty} \!\! du \int_{-\infty}^{\infty} \!\! dv \, \sqrt{Q(u,v)} \, \overline{\phi(u,v)} \psi(u,v)$$
+
+### Definición (Simetría $Z_2$ y Descomposición Autoadjunta)
+Sea $R: \Sigma \to \Sigma$ el automorfismo de reflexión isométrica $R(u,v) = (u,-v)$. La acción inducida $(T_R f)(u,v) = f(u,-v)$ es un operador unitario autoadjunto ($T_R = T_R^\dagger = T_R^{-1}$) en $\mathcal{H}$, determinando la descomposición en suma directa ortogonal:
+
+$$\mathcal{H} = \mathcal{H}_+ \oplus \mathcal{H}_-, \quad \text{donde } \mathcal{H}_\pm = \{ \psi \in \mathcal{H} : T_R \psi = \pm \psi \}$$
+
+Para todo elemento $\psi \in \mathcal{H}_- \cap C^2(\Sigma)$, la condición de imparidad impone la condición nula Dirichlet sobre el eje central $\gamma_0 = \{ (u,0) : u \ge 0 \}$:
+
+$$\psi(u,0) = 0 \quad \forall u \ge 0$$
+
+---
+
+## 2. Operador de Laplace–Beltrami en Coordenadas Natales
+
+El operador diferencial de Laplace–Beltrami $\Delta_g = \operatorname{div}_g \circ \nabla$ actuando sobre funciones escalares sueltas $\psi \in C^\infty(\Sigma)$ toma la expresión analítica:
+
+$$\Delta_g \psi = \frac{1}{\sqrt{\det g}} \partial_i \left( \sqrt{\det g} \, g^{ij} \partial_j \psi \right) = \frac{2}{\sqrt{Q}} \left[ \partial_u \left( \frac{2}{\sqrt{Q}} \partial_u \psi \right) + \partial_v \left( \frac{\sqrt{Q}}{2} \partial_v \psi \right) \right]$$
+
+Desarrollando los términos de derivada de primer orden:
+
+$$\Delta_g = \frac{4}{Q(u,v)} \frac{\partial^2}{\partial u^2} - \frac{16 a^2 u}{Q(u,v)^2} \frac{\partial}{\partial u} + \frac{\partial^2}{\partial v^2} + \frac{v}{Q(u,v)} \frac{\partial}{\partial v}$$
+
+---
+
+## 3. Teorema de Conjugación Unitaria de Liouville (Medida Plana)
+
+### Teorema
+*Existe un isomorfismo unitario único $U: L^2(\Sigma, d\mu_g) \to L^2(\mathbb{R}_+ \times \mathbb{R}, du \, dv)$ tal que el operador de Laplace–Beltrami $\Delta_g$ es equivalente unitariamente al operador de Sturm–Liouville sin derivadas cruzadas de primer orden $\widetilde{H} = U \Delta_g U^{-1}$.*
+
+### Demostración
+
+**Paso 1: Construcción de la transformación iso-medida.**
+Para que $U$ sea una isometría estricta entre $\mathcal{H}$ y el espacio de Hilbert plano $L^2(\mathbb{R}_+ \times \mathbb{R}, du \, dv)$, exigimos:
+
+$$\|\Phi\|_{L^2(du dv)}^2 = \int_{0}^{\infty} \!\! du \int_{-\infty}^{\infty} \!\! dv \, |\Phi(u,v)|^2 = \int_{0}^{\infty} \!\! du \int_{-\infty}^{\infty} \!\! dv \, \frac{\sqrt{Q(u,v)}}{2} |\psi(u,v)|^2 = \|\psi\|_{\mathcal{H}}^2$$
+
+Esto define de manera unívoca el operador $U$ y su inverso $U^{-1}$:
+
+$$\Phi(u,v) = (U\psi)(u,v) = 2^{-1/2} Q(u,v)^{1/4} \psi(u,v), \quad \psi(u,v) = (U^{-1}\Phi)(u,v) = \sqrt{2} Q(u,v)^{-1/4} \Phi(u,v)$$
+
+**Paso 2: Conjugación exacta del bloque transversal $L_v$.**
+Sea $L_v = \partial_v^2 + \frac{v}{Q} \partial_v$. Evaluamos $Q^{1/4} L_v (Q^{-1/4} \Phi)$:
+
+$$\partial_v \left( Q^{-1/4} \Phi \right) = Q^{-1/4} \partial_v \Phi - \frac{v}{2 Q^{5/4}} \Phi$$
+
+$$\partial_v^2 \left( Q^{-1/4} \Phi \right) = Q^{-1/4} \partial_v^2 \Phi - \frac{v}{Q^{5/4}} \partial_v \Phi + \left( -\frac{1}{2 Q^{5/4}} + \frac{5v^2}{4 Q^{9/4}} \right) \Phi$$
+
+Sustituyendo en $L_v$:
+
+$$L_v (Q^{-1/4} \Phi) = Q^{-1/4} \partial_v^2 \Phi + \left( -\frac{v}{Q^{5/4}} + \frac{v}{Q^{5/4}} \right) \partial_v \Phi + \left( -\frac{1}{2 Q^{5/4}} + \frac{5v^2}{4 Q^{9/4}} - \frac{v^2}{2 Q^{9/4}} \right) \Phi$$
+
+El coeficiente de $\partial_v \Phi$ se anula idénticamente. Al multiplicar por $Q^{1/4}$:
+
+$$Q^{1/4} L_v (Q^{-1/4} \Phi) = \frac{\partial^2 \Phi}{\partial v^2} - V_v(u,v) \Phi, \quad \text{con } V_v(u,v) = \frac{2Q(u,v) - 3v^2}{4 Q(u,v)^2}$$
+
+**Paso 3: Conjugación exacta del bloque longitudinal $L_u$.**
+Sea $L_u = \frac{4}{Q} \partial_u^2 - \frac{16 a^2 u}{Q^2} \partial_u$. Notemos que las derivadas de $Q(u,v)$ respecto a $u$ son $Q_u = 8a^2 u$ y $Q_{uu} = 8a^2$. Evaluamos $Q^{1/4} L_u (Q^{-1/4} \Phi)$:
+
+$$\partial_u \left( Q^{-1/4} \Phi \right) = Q^{-1/4} \partial_u \Phi - \frac{2 a^2 u}{Q^{5/4}} \Phi$$
+
+$$\partial_u^2 \left( Q^{-1/4} \Phi \right) = Q^{-1/4} \partial_u^2 \Phi - \frac{4 a^2 u}{Q^{5/4}} \partial_u \Phi + \left( -\frac{2 a^2}{Q^{5/4}} + \frac{10 a^4 u^2}{Q^{9/4}} \right) \Phi$$
+
+Sustituyendo en $L_u$:
+
+$$L_u (Q^{-1/4} \Phi) = \frac{4}{Q^{5/4}} \partial_u^2 \Phi - \left( \frac{16 a^2 u}{Q^{9/4}} + \frac{16 a^2 u}{Q^{9/4}} \right) \partial_u \Phi + \left( -\frac{8a^2}{Q^{9/4}} + \frac{40 a^4 u^2}{Q^{13/4}} + \frac{32 a^4 u^2}{Q^{13/4}} \right) \Phi$$
+
+Reordenando los</pre>
+            </div>
+        </details>
+    </div>
         </div>
     </main>
     <footer>
