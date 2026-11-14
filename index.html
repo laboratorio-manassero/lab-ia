@@ -26,6 +26,19 @@
             
     <div class="report-card">
         <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-14 13:46:17 UTC</span>
+            <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Desarrollo formal: Geometría de Manassero & Riemann</summary>
+            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+                <h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;">1. Marco Variedacional y Métrica Riemanniana Exacta</h3><br><br>Sea $M = \{(u,v) \in \mathbb{R}_+ \times \mathbb{R}\}$ una variedad diferencial bidimensional orientable parametrizada por las coordenadas $(u,v)$. La geometría del Ovillo viene determinada por el tensor métrico $g \in \Gamma(T^<em>M \otimes T^</em>M)$ expresado en matriz diagonal:<br><br>$$g_{ij}(u,v) = \begin{pmatrix} \frac{Q(u,v)}{4} & 0 \\ 0 & 1 \end{pmatrix}, \quad Q(u,v) = 4a^2(1+u^2) + v^2, \quad a > 0$$<br><br>El determinante del tensor métrico y la correspondiente forma de volumen riemanniana $d\mu_g \in \Omega^2(M)$ son:<br><br>$$\det(g) = \frac{Q(u,v)}{4} \implies \sqrt{\det g} = \frac{\sqrt{Q(u,v)}}{2}$$<br><br>$$d\mu_g = \frac{\sqrt{4a^2(1+u^2) + v^2}}{2} \, du \wedge dv$$<br><br><h3 style="color: #38bdf8; margin-top: 15px; margin-bottom: 10px;"># Proposición 1.1 (Curvatura Gaussiana Estricta)</h3><br><em>La variedad $(M,g)$ posee curvatura Gaussiana $K(u,v)$ estrictamente negativa en todo punto del dominio regular.</em><br><br><strong style="color: #f8fafc;">Demostración:</strong><br>Utilizando la expresión general para métricas diagonales $ds^2 = E du^2 + G dv^2$ con $E = Q/4$ y $G = 1$:<br><br>$$K(u,v) = -\frac{1}{2\sqrt{EG}} \left[ \frac{\partial}{\partial u}\left(\frac{G_u}{\sqrt{EG}}\right) + \frac{\partial}{\partial v}\left(\frac{E_v}{\sqrt{EG}}\right) \right]$$<br><br>Dado que $G_u = 0$ y $E_v = \frac{\partial}{\partial v}\left(\frac{Q}{4}\right) = \frac{v}{2}$:<br><br>$$K(u,v) = -\frac{1}{\sqrt{Q}} \frac{\partial}{\partial v}\left( \frac{v/2}{\sqrt{Q}/2} \right) = -\frac{1}{\sqrt{Q}} \frac{\partial}{\partial v}\left( v Q^{-
+            </div>
+        </details>
+    </div>
+            
+    <div class="report-card">
+        <div class="badge-container">
             <span class="badge timestamp-badge">🕒 2026-11-14 13:46:01 UTC</span>
             <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
         </div>
@@ -174,6 +187,10 @@
     <footer>
         <p>Infraestructura Cloudflare Workers • Proyecto de Investigación Independiente</p>
     </footer>
+</body>
+</html>
+        </div>
+    </main>
 </body>
 </html>
         </div>
