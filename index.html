@@ -3,122 +3,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observatorio de Demostraciones: Manassero & Riemann</title>
+    <title>Manuscrito Maestro: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1100px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
-        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
-        h1 { font-size: 2rem; color: var(--accent); margin: 0 0 10px 0; }
-        .subtitle { color: #94a3b8; font-size: 1.1rem; }
-        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
-        .badge-container { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1200px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        h1 { font-size: 2.2rem; color: var(--accent); margin: 0 0 5px 0; }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; margin: 0; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .report-summary { font-size: 1.25rem; font-weight: 600; color: var(--accent); cursor: pointer; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-        .content-body { font-size: 1.1rem; color: #e2e8f0; margin-top: 25px; line-height: 1.8; }
+        .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+        .content-body { font-size: 1.15rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Observatorio de Demostraciones: Manassero & Riemann</h1>
-        <p class="subtitle">Repositorio de Teoremas Validados y Formalizados por Meta-Análisis Autónomo</p>
+        <div>
+            <h1>Manuscrito Maestro: Manassero & Riemann</h1>
+            <p class="subtitle">Tratado Continuo Consolidado por Inteligencia Artificial Autónoma</p>
+        </div>
+        <div>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-14 14:54:35 UTC</span>
+            <span class="badge" style="background: #047857;">Motor: Llave #3 (gemini-3.5-flash)</span>
+        </div>
     </header>
     <main>
-        <div id="lista-reportes">
-            
-    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-14 14:54:16 UTC</span>
-            <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
-            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-14T14-54-16-801Z.md</span>
-        </div>
-        <details open>
-            <summary class="report-summary">Demostración Formal Consolidada: Manassero & Riemann</summary>
+        <div class="master-card">
             <div class="content-body">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># ESTRUCTURA GEOMÉTRICO-ESPECTRAL Y ESTABLECIMIENTO FORMAL DEL OPERADOR DEL OVILLO DE MANASSERO
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># MANUSCRITO MAESTRO DEFINITIVO: MODELO GEOMÉTRICO DEL OVILLO DE MANASSERO Y SU ESTRUCTURA OPERATORIAL CONVERGENTE HACIA LA HIPÓTESIS DE RIEMANN
 
 ---
 
-### 1. Marco Geométrico Riguroso y Variedad Riemaniana
+## CAPÍTULO I: MARCO GEOMÉTRICO Y ESTRUCTURA MÉTRICA DE LA VARIEDAD $\mathcal{M}$
 
-#### Definición 1.1 (Variedad y Métrica del Ovillo).
-Sea $\mathcal{M} = (0, \infty) \times \mathbb{R}$ la variedad diferenciable bidimensional equipada con el sistema de coordenadas globales $(u,v)$. Se define la métrica riemanniana $g \in \Gamma(T^*\mathcal{M} \otimes T^*\mathcal{M})$ como el tensor simétrico ortogonal:
+### 1.1 Definición de la Variedad y Tensor Métrico de Manassero
+
+Sea $\mathcal{M} = \mathbb{R}_{\ge 0} \times \mathbb{R} = \{(u,v) \in \mathbb{R}^2 \mid u \ge 0, v \in \mathbb{R}\}$ una variedad diferenciable bidimensional, orientable, con frontera suave $\partial\mathcal{M} = \{0\} \times \mathbb{R}$. La variedad está equipada con el sistema de coordenadas globales $(u,v)$.
+
+#### Definición 1.1 (Función de Deformación a Escala).
+Definimos la función de deformación a escala $Q: \mathcal{M} \to \mathbb{R}^+$ mediante la forma cuadrática modificada:
+
+$$Q(u,v) = 4a^2(1+u^2) + v^2, \quad \text{donde } a = \frac{R_{\max} L}{2\pi} > 0$$
+
+con $R_{\max}, L \in \mathbb{R}^+$ parámetros característicos de la geometría compactificada.
+
+#### Definición 1.2 (Tensor Métrico de Manassero).
+El tensor métrico riemanniano $g \in \Gamma(T^*\mathcal{M} \otimes T^*\mathcal{M})$ se define en el cuadro de coordenadas $(u,v)$ como la estructura diagonal:
 
 $$g = g_{uu}(u,v) \, du \otimes du + g_{vv}(u,v) \, dv \otimes dv = \frac{Q(u,v)}{4} \, du^2 + dv^2$$
 
-donde $Q: \mathcal{M} \to \mathbb{R}^+$ es la función de escala suave definida por:
-
-$$Q(u,v) = 4a^2(1+u^2) + v^2, \quad \text{con constante de escala } a = \frac{R_{\max} L}{2\pi} > 0$$
-
-En notación matricial sobre la base canónica $\{\partial_u, \partial_v\}$, el tensor métrico y su inverso $g^{-1}$ toman la forma:
+En representación matricial covariante y contravariante:
 
 $$[g_{ij}] = \begin{pmatrix} \frac{Q(u,v)}{4} & 0 \\ 0 & 1 \end{pmatrix}, \quad [g^{ij}] = \begin{pmatrix} \frac{4}{Q(u,v)} & 0 \\ 0 & 1 \end{pmatrix}$$
 
-#### Proposición 1.1 (Volumen Riemaniano y Curvatura Gaussiana).
-1. El determinante del tensor métrico es $g = \det(g_{ij}) = \frac{Q(u,v)}{4}$. La forma de volumen Riemanniana canónica $d\mu_g \in \Omega^2(\mathcal{M})$ viene dada por la medida autodual:
-   $$d\mu_g = \sqrt{g} \, du \wedge dv = \frac{\sqrt{Q(u,v)}}{2} \, du \, dv$$
+---
 
-2. La curvatura gaussiana $K(u,v)$ de la variedad $(\mathcal{M}, g)$ es estrictamente negativa en todo punto de $\mathcal{M}$:
-   $$K(u,v) = -\frac{4a^2(1+u^2)}{Q(u,v)^2} < 0, \quad \forall (u,v) \in \mathcal{M}$$
+### 1.2 Invariantes Geométricos Locales y Conexión de Levi-Civita
 
-*Demostración.* Para una métrica en forma diagonal $g = E(u,v) du^2 + G(u,v) dv^2$ con $E(u,v) = \frac{Q(u,v)}{4}$ y $G(u,v) = 1$, la curvatura de Gauss se simplifica a:
-$$K = -\frac{1}{2\sqrt{EG}} \left[ \frac{\partial}{\partial v}\left(\frac{\partial_v E}{\sqrt{EG}}\right) + \frac{\partial}{\partial u}\left(\frac{\partial_u G}{\sqrt{EG}}\right) \right] = -\frac{1}{\sqrt{Q}} \frac{\partial}{\partial v}\left( \frac{\partial_v(Q/4)}{\sqrt{Q}/2} \right)$$
-Calculando la derivada parcial respecto a $v$:
-$$\frac{\partial}{\partial v}\left(\frac{2v}{2\sqrt{Q}}\right) = \frac{\partial}{\partial v}\left( \frac{v}{\sqrt{Q}} \right) = \frac{\sqrt{Q} - v \cdot \frac{v}{\sqrt{Q}}}{Q} = \frac{Q - v^2}{Q^{3/2}} = \frac{4a^2(1+u^2)}{Q(u,v)^{3/2}}$$
-Sustituyendo en la expresión para $K$:
-$$K(u,v) = -\frac{1}{\sqrt{Q}} \left( \frac{4a^2(1+u^2)}{Q^{3/2}} \right) = -\frac{4a^2(1+u^2)}{Q(u,v)^2}$$
-Como $a > 0$ y $1+u^2 \ge 1$, el numerador es estrictamente positivo y $Q(u,v)^2 > 0$, lo que implica $K(u,v) < 0$ para todo $(u,v) \in \mathcal{M}$. $\blacksquare$
+#### Proposición 1.1 (Elemento de Volumen y Determinante Métrico).
+El determinante del tensor métrico es $\det(g) = \frac{Q(u,v)}{4}$. La 2-forma de volumen riemanniana canónica $d\mu_g$ sobre $\mathcal{M}$ viene dada por:
+
+$$d\mu_g = \sqrt{\det(g)} \, du \wedge dv = \frac{\sqrt{Q(u,v)}}{2} \, du \wedge dv$$
+
+#### Proposición 1.2 (Símbolos de Christoffel).
+La conexión de Levi-Civita $\nabla$ asociada a $(\mathcal{M}, g)$ admite como únicos símbolos de Christoffel no nulos los siguientes:
+
+$$\Gamma_{uu}^u = \frac{4a^2 u}{Q(u,v)}, \quad \Gamma_{uu}^v = -\frac{v}{4}, \quad \Gamma_{uv}^u = \Gamma_{vu}^u = \frac{v}{Q(u,v)}$$
+
+*Demostración.* Recordando la expresión $\Gamma_{ij}^k = \frac{1}{2} g^{kl} \left( \partial_i g_{jl} + \partial_j g_{il} - \partial_l g_{ij} \right)$:
+1. Para $\Gamma_{uu}^u$: $\frac{1}{2} g^{uu} \partial_u g_{uu} = \frac{1}{2} \left(\frac{4}{Q}\right) \partial_u \left(\frac{Q}{4}\right) = \frac{1}{2 Q} (8a^2 u) = \frac{4a^2 u}{Q(u,v)}$.
+2. Para $\Gamma_{uu}^v$: $-\frac{1}{2} g^{vv} \partial_v g_{uu} = -\frac{1}{2} (1) \partial_v \left(\frac{Q}{4}\right) = -\frac{v}{4}$.
+3. Para $\Gamma_{uv}^u$: $\frac{1}{2} g^{uu} \partial_v g_{uu} = \frac{1}{2} \left(\frac{4}{Q}\right) \left(\frac{2v}{4}\right) = \frac{v}{Q(u,v)}$.
+Los demás componentes se anulan idénticamente. $\blacksquare$
 
 ---
 
-### 2. Espacio de Hilbert Espectral y Simetrías de Involución
+### 1.3 Curvatura Gaussiana Estrictamente Negativa
 
-#### Definición 2.1 (Espacio de Hilbert de los Estados del Ovillo).
-Definimos el espacio de Hilbert complejo $\mathcal{H} = L^2(\mathcal{M}, d\mu_g)$ como el espacio de clases de equivalencia de funciones medibles $\psi: \mathcal{M} \to \mathbb{C}$ integrables al cuadrado respecto a la medida $d\mu_g$:
+#### Teorema 1.1 (Curvatura Gaussiana de la Variedad).
+La curvatura gaussiana $K(u,v)$ de la variedad riemanniana $(\mathcal{M}, g)$ es estrictamente negativa en todo punto $(u,v) \in \mathcal{M}$ y viene dada por:
 
-$$\mathcal{H} = \left\{ \psi: \mathcal{M} \to \mathbb{C} \ \middle|\ \|\psi\|_{\mathcal{H}}^2 = \int_0^\infty \int_{-\infty}^\infty |\psi(u,v)|^2 \frac{\sqrt{4a^2(1+u^2)+v^2}}{2} \, dv \, du < \infty \right\}$$
+$$K(u,v) = -\frac{4a^2(1+u^2)}{Q(u,v)^2} < 0, \quad \forall (u,v) \in \mathcal{M}$$
 
-dotado del producto escalar hermitiano:
+*Demostración.* Para una métrica riemanniana diagonal $ds^2 = E(u,v) du^2 + G(u,v) dv^2$ con $E(u,v) = \frac{Q(u,v)}{4}$ y $G(u,v) = 1$, aplicando la fórmula de Brioschi/Gauss:
 
-$$\langle \phi, \psi \rangle_{\mathcal{H}} = \frac{1}{2} \int_0^\infty \int_{-\infty}^\infty \phi(u,v) \overline{\psi(u,v)} \sqrt{Q(u,v)} \, dv \, du$$
+$$K = -\frac{1}{2\sqrt{EG}} \left[ \frac{\partial}{\partial v}\left(\frac{\partial_v E}{\sqrt{EG}}\right) + \frac{\partial}{\partial u}\left(\frac{\partial_u G}{\sqrt{EG}}\right) \right]$$
 
-#### Definición 2.2 (Isometría de Reflexión Par e Involución).
-Sea $\mathcal{R}: \mathcal{M} \to \mathcal{M}$ la isometría dada por $\mathcal{R}(u,v) = (u, -v)$. Se define el operador de paridad $T_{\mathcal{R}}: \mathcal{H} \to \mathcal{H}$ mediante $(T_{\mathcal{R}} \psi)(u,v) = \psi(u, -v)$.
+Dado que $G = 1$, se tiene $\partial_u G = 0$. Evaluando las derivadas:
 
-Dado que $\mathcal{R}^* d\mu_g = d\mu_g$, el operador $T_{\mathcal{R}}$ es unitario y autoadjunto ($T_{\mathcal{R}} = T_{\mathcal{R}}^* = T_{\mathcal{R}}^{-1}$), induciendo una descomposición ortogonal canónica e invariante:
+$$\partial_v E = \frac{\partial}{\partial v}\left(\frac{Q}{4}\right) = \frac{v}{2}, \quad \sqrt{EG} = \frac{\sqrt{Q}}{2}$$
+
+$$\frac{\partial_v E}{\sqrt{EG}} = \frac{v/2}{\sqrt{Q}/2} = \frac{v}{\sqrt{Q(u,v)}}$$
+
+Derivando con respecto a $v$:
+
+$$\frac{\partial}{\partial v}\left(\frac{v}{\sqrt{Q}}\right) = \frac{\sqrt{Q} - v \frac{2v}{2\sqrt{Q}}}{Q} = \frac{Q - v^2}{Q^{3/2}} = \frac{4a^2(1+u^2)}{Q(u,v)^{3/2}}$$
+
+Sustituyendo en la expresión de $K$:
+
+$$K(u,v) = -\frac{1}{\sqrt{Q}} \left[ \frac{4a^2(1+u^2)}{Q^{3/2}} \right] = -\frac{4a^2(1+u^2)}{Q(u,v)^2}$$
+
+Como $a > 0$ y $(1+u^2) \ge 1$ para todo $u \in [0, \infty)$, el numerador satisface $4a^2(1+u^2) > 0$. Al ser $Q(u,v)^2 > 0$, concluimos que $K(u,v) < 0$ globalmente sobre $\mathcal{M}$. $\blacksquare$
+
+---
+
+### 1.4 Isometría de Reflexión e Invariante Central
+
+#### Teorema 1.2 (Isometría Discreta).
+La aplicación de reflexión transversal $\mathcal{R}: \mathcal{M} \to \mathcal{M}$ definida por $\mathcal{R}(u,v) = (u, -v)$ es una isometría lisa e involutiva ($\mathcal{R}^2 = \operatorname{id}_{\mathcal{M}}$) de la variedad $(\mathcal{M}, g)$.
+
+*Demostración.* El pull-back de la métrica bajo $\mathcal{R}$ satisface:
+
+$$\mathcal{R}^* g = \frac{Q(u, -v)}{4} du^2 + d(-v)^2 = \frac{Q(u,v)}{4} du^2 + dv^2 = g$$
+
+dado que $Q(u,-v) = 4a^2(1+u^2) + (-v)^2 = Q(u,v)$. Por lo tanto, $\mathcal{R}$ preserva la métrica. $\blacksquare$
+
+El conjunto de puntos fijos de la involución es la subvariedad frontera-central $\operatorname{Fix}(\mathcal{R}) = \{(u,v) \in \mathcal{M} : v = 0\} \cong \mathbb{R}_{\ge 0}$.
+
+---
+
+## CAPÍTULO II: ESTRUCTURA OPERATORIAL Y ESPACIO DE HILBERT CANÓNICO
+
+### 2.1 Formulación del Espacio de Hilbert $\mathcal{H} = L^2(\mathcal{M}, d\mu_g)$
+
+#### Definición 2.1 (Espacio de Hilbert del Ovillo).
+Definimos el espacio de Hilbert complejo $\mathcal{H} = L^2(\mathcal{M}, d\mu_g)$ como el espacio de clases de equivalencia de funciones mensurables $f: \mathcal{M} \to \mathbb{C}$ integrables al cuadrado respecto a la medida $d\mu_g$:
+
+$$\mathcal{H} = \left\{ f: \mathcal{M} \to \mathbb{C} \ \middle|\ \int_{\mathcal{M}} |f(u,v)|^2 \, d\mu_g < \infty \right\}$$
+
+dotado del producto interno escalar:
+
+$$\langle f, h \rangle_{\mathcal{H}} = \frac{1}{2} \int_{0}^{\infty} du \int_{-\infty}^{\infty} dv \, f(u,v) \overline{h(u,v)} \sqrt{Q(u,v)}$$
+
+---
+
+### 2.2 Descomposición Chiral en Subespacios de Paridad
+
+#### Definición 2.2 (Operador de Involución Paridad).
+El operador de representación funcional $T_{\mathcal{R}}: \mathcal{H} \to \mathcal{H}$ inducido por la isometría $\mathcal{R}$ actúa según $(T_{\mathcal{R}} f)(u,v) = f(u,-v)$.
+
+#### Proposición 2.1 (Propiedades del Operador $T_{\mathcal{R}}$).
+El operador $T_{\mathcal{R}}$ es autoadjunto y unitario sobre $\mathcal{H}$, cumpliendo $T_{\mathcal{R}}^* = T_{\mathcal{R}}$ y $T_{\mathcal{R}}^2 = I$. Sus autovalores son $\lambda = \pm 1$.
+
+#### Teorema 2.1 (Descomposición Ortogonal).
+El espacio de Hilbert $\mathcal{H}$ admite la descomposición en suma directa de subespacios propios ortogonales de paridad:
 
 $$\mathcal{H} = \mathcal{H}^+ \oplus \mathcal{H}^-$$
 
-donde:
-$$\mathcal{H}^\pm = \{ \psi \in \mathcal{H} \mid T_{\mathcal{R}} \psi = \pm \psi \} = \{ \psi \in \mathcal{H} \mid \psi(u, -v) = \pm \psi(u, v) \}$$
+donde $\mathcal{H}^\pm = \{ f \in \mathcal{H} \mid T_{\mathcal{R}} f = \pm f \}$, con proyectores ortogonales $P_\pm = \frac{1}{2}(I \pm T_{\mathcal{R}})$.
 
 ---
 
-### 3. Operador Laplace-Beltrami y Estructura Diferencial
+### 2.3 Operador de Laplace-Beltrami $\Delta_g$
 
-#### Teorema 3.1 (Forma Canonica Expandida de $\Delta_g$).
-El operador diferencial de Laplace-Beltrami $\Delta_g = \operatorname{div} \circ \nabla$ actuando sobre el subespacio $C_c^\infty(\mathcal{M}) \subset \mathcal{H}$ adopta la expresión analítica exacta:
+#### Teorema 2.2 (Forma Analítica del Laplaciano).
+El operador intrínseco de Laplace-Beltrami $\Delta_g = \operatorname{div} \circ \nabla$ actuando sobre el espacio de funciones suaves de soporte compacto $C_c^\infty(\operatorname{int}\mathcal{M})$ admite la representación diferencial:
 
 $$\Delta_g = \frac{4}{Q(u,v)} \frac{\partial^2}{\partial u^2} - \frac{16 a^2 u}{Q(u,v)^2} \frac{\partial}{\partial u} + \frac{\partial^2}{\partial v^2} + \frac{v}{Q(u,v)} \frac{\partial}{\partial v}$$
 
-*Demostración.* Aplicando la definición del operador de Laplace-Beltrami en coordenadas locales:
-$$\Delta_g f = \frac{1}{\sqrt{g}} \partial_i \left( \sqrt{g} g^{ij} \partial_j f \right)$$
+*Demostración.* Aplicando la fórmula explícita en coordenadas para el operador de Laplace-Beltrami:
 
-Desplegando las componentes ortogonales con $\sqrt{g} = \frac{\sqrt{Q}}{2}$, $g^{uu} = \frac{4}{Q}$, $g^{vv} = 1$:
-$$\Delta_g f = \frac{2}{\sqrt{Q}} \left[ \partial_u \left( \frac{\sqrt{Q}}{2} \cdot \frac{4}{Q} \partial_u f \right) + \partial_v \left( \frac{\sqrt{Q}}{2} \cdot 1 \cdot \partial_v f \right) \right] = \frac{4}{\sqrt{Q}} \partial_u \left( \frac{1}{\sqrt{Q}} \partial_u f \right) + \frac{1}{\sqrt{Q}} \partial_v \left( \sqrt{Q} \partial_v f \right)$$
+$$\Delta_g f = \frac{1}{\sqrt{\det(g)}} \partial_i \left( \sqrt{\det(g)} g^{ij} \partial_j f \right)$$
 
-Calculando las derivadas de los coeficientes:
-1. Para el término en $u$:
-   $$\partial_u \left( \frac{1}{\sqrt{Q}} \partial_u f \right) = \frac{1}{\sqrt{Q}} \frac{\partial^2 f}{\partial u^2} + \partial_u\left(Q^{-1/2}\right) \frac{\partial f}{\partial u} = \frac{1}{\sqrt{Q}} \frac{\partial^2 f}{\partial u^2} - \frac{4a^2 u}{Q^{3/2}} \frac{\partial f}{\partial u}$$
-   Multiplicando por</pre>
+Sustituyendo $\sqrt{\det(g)} = \frac{\sqrt{Q}}{2}$ y la diagonal de $g^{ij}$:
+
+$$\Delta_g f = \frac{2}{\sqrt{Q}} \left[ \frac{\partial}{\partial u} \left( \frac{\sqrt{Q}}{2} \cdot \frac{4}{Q} \frac{\partial f}{\partial u} \right) + \frac{\partial}{\partial v} \left( \frac{\sqrt{Q}}{2} \cdot 1 \cdot \frac{\partial f}{\partial v} \right) \right]$$
+
+$$\Delta_g f = \frac{4}{\sqrt{Q}} \frac{\partial}{\partial u} \left( Q^{-1/2} \frac{\partial f}{\partial u} \right) + \frac{1}{\sqrt{Q}} \frac{\partial}{\partial v} \left( \sqrt{Q} \frac{\partial f}{\partial v} \right)$$
+
+Desarrollando las derivadas del producto mediante $\partial_u (Q^{-1/2}) = -\frac{1}{2} Q^{-3/2} (8a^2 u) = -\frac{4a^2 u}{Q^{3/2}}$ y $\partial_v (\sqrt{Q}) = \frac{v}{\sqrt{Q}}$:
+
+$$\frac{4}{\sqrt{Q}} \left[ Q^{-1/2} \frac{\partial^2 f}{\partial u^2} - \frac{4a^2 u}{Q^{3/2}} \frac{\partial f}{\partial u} \right] = \frac{4}{Q} \frac{\partial^2 f}{\partial u^2} - \frac{16a^2 u}{Q^2} \frac{\partial f}{\partial u}$$
+
+$$\frac{1}{\sqrt{Q}} \left[ \sqrt{Q} \frac{\partial^2 f}{\partial v^2} + \frac{v}{\sqrt{Q}} \frac{\partial f}{\partial v} \right] = \frac{\partial^2 f}{\partial v^2} + \frac{v}{Q} \frac{\partial f}{\partial v}$$
+
+Sumando ambas contribuciones se obtiene la forma final de $\Delta_g$. $\blacksquare$
+
+---
+
+## CAPÍTULO III: ISOMORFISMO UNITARIO DE LIOUVILLE Y DINÁMICA EFECTIVA DE SCHRÖDINGER
+
+### 3.1 Transformación de Liouville a la Medida Plana
+
+Para analizar la estructura espectral de $H_g \equiv -\Delta</pre>
             </div>
-        </details>
-    </div>
         </div>
     </main>
     <footer>
-        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
+        <p>Compilador Maestro Diario (Cada 24 hs) • Repositorio Privado • Archivo Único: manuscrito-maestro-riemann.md</p>
     </footer>
 </body>
 </html>
