@@ -10,7 +10,7 @@
         header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
         h1 { font-size: 1.8rem; color: var(--accent); margin: 0 0 10px 0; }
         .subtitle { color: #94a3b8; font-size: 1rem; margin: 0; }
-        .report-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; flex-wrap: wrap; gap: 10px; }
+        .report-item { background: %{card-bg}; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; flex-wrap: wrap; gap: 10px; }
         .report-item:hover { transform: translateY(-2px); border-color: var(--accent); }
         .report-link { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 600; margin-left: 10px; }
         .report-link:hover { color: var(--accent); text-decoration: underline; }
@@ -28,6 +28,14 @@
     <main>
         <h2 style="font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px;">📚 Archivo de Reportes Científicos</h2>
         <div id="lista-reportes">
+            
+    <div class="report-item">
+        <div>
+            <span class="badge timestamp-badge">2026-11-14 13:29:22 UTC</span>
+            <a href="reportes/reporte-2026-11-14T13-29-22-366Z.html" class="report-link">Avance Analítico (Invertido): Geometría del Ovillo & Riemann</a>
+        </div>
+        <span class="sources-count">39 fuentes analizadas</span>
+    </div>
             
     <div class="report-item">
         <div>
@@ -95,6 +103,13 @@
         </div>
     </main>
 
+    <footer>
+        <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
+    </footer>
+</body>
+</html>
+        </div>
+    </main>
     <footer>
         <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
     </footer>
