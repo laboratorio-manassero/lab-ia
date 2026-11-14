@@ -27,6 +27,30 @@
     </header>
     <main>
         <div id="lista-reportes">
+            
+    <div class="report-card">
+        <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-14 13:51:32 UTC</span>
+            <span class="badge">Motor: Llave #1 (gemini-3.5-flash)</span>
+            <span class="badge file-badge">📄 Archivo: reportes/avance-2026-11-14T13-51-32-589Z.md</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Avance Analítico Formal (Markdown)</summary>
+            <div class="content-body">
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">### 1. Definición Formal de la Variedad Geométrica y Tensor Métrico
+
+Sea $\mathcal{M} = \mathbb{R}^+ \times \mathbb{R}$ una variedad diferenciable de dimensión 2 orientable con sistema de coordenadas globales $(u,v)$, donde $u \in [0, \infty)$ representa la coordenada angular/longitudinal no truncada y $v \in \mathbb{R}$ es la coordenada transversal.
+
+**Definición 1.1.** *Sea $a > 0$ un parámetro de escala constante. Se define la función escalar de deformación métrica $Q: \mathcal{M} \to \mathbb{R}^+$ mediante:*
+$$Q(u,v) = 4a^2(1+u^2) + v^2$$
+
+Dado que $a > 0$, se cumple $Q(u,v) \ge 4a^2 > 0$ para todo $(u,v) \in \mathcal{M}$, garantizando que $Q$ sea estrictamente positiva y suave ($C^\infty(\mathcal{M})$).
+
+**Definición 1.2.** *La métrica riemanniana $g$ sobre $\mathcal{M}$ está dada en componentes por la matriz covariante $g_{ij}$ en el sistema de coordenadas $(u,v) = (x^1, x^2)$:*
+$$g_{ij}(u,v) = \begin{pmatrix} g_{uu} & g_{uv} \\ g_{vu} & g_{vv} \end{pmatrix} = \begin{pmatrix} \frac{Q(u,v)}{4} & 0</pre>
+            </div>
+        </details>
+    </div>
             <!-- Los nuevos reportes generados por el Worker se insertarán automáticamente aquí -->
         </div>
     </main>
@@ -38,5 +62,13 @@
 </html>
         </div>
     </main>
+</body>
+</html>
+
+        </div>
+    </main>
+    <footer>
+        <p>Infraestructura Cloudflare Workers • Repositorio Privado • Archivos sincronizados en Markdown (.md)</p>
+    </footer>
 </body>
 </html>
