@@ -10,24 +10,42 @@
         header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
         h1 { font-size: 1.8rem; color: var(--accent); margin: 0 0 10px 0; }
         .subtitle { color: #94a3b8; font-size: 1rem; margin: 0; }
-        .report-item { background: %{card-bg}; border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.2); transition: transform 0.2s; flex-wrap: wrap; gap: 10px; }
-        .report-item:hover { transform: translateY(-2px); border-color: var(--accent); }
-        .report-link { color: var(--text); text-decoration: none; font-size: 1.1rem; font-weight: 600; margin-left: 10px; }
-        .report-link:hover { color: var(--accent); text-decoration: underline; }
+        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 25px; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+        .badge-container { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; align-items: center; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; text-transform: uppercase; }
+        .badge-ai { background: #047857; color: #ecfdf5; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
         .sources-count { font-size: 0.85rem; color: #94a3b8; background: #020617; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); }
+        .report-summary { font-size: 1.1rem; font-weight: 600; color: var(--accent); cursor: pointer; outline: none; }
+        .report-summary:hover { text-decoration: underline; }
+        .content-body { font-size: 1.05rem; color: #e2e8f0; overflow-x: auto; }
         footer { text-align: center; font-size: 0.8rem; color: #64748b; margin-top: 50px; border-top: 1px solid var(--border); padding-top: 20px; }
     </style>
 </head>
 <body>
     <header>
         <h1>Laboratorio de IA: Geometría y Riemann</h1>
-        <p class="subtitle">Bitácora oficial de investigación autónoma</p>
+        <p class="subtitle">Bitácora oficial de investigación autónoma (Repositorio Privado Integrado)</p>
     </header>
+
     <main>
         <h2 style="font-size: 1.2rem; color: #e2e8f0; margin-bottom: 20px;">📚 Archivo de Reportes Científicos</h2>
         <div id="lista-reportes">
+            
+    <div class="report-card">
+        <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-14 13:33:28 UTC</span>
+            <span class="badge">Autor: Llave #1 (gemini-3.5-flash)</span>
+            <span class="badge badge-ai">Revisor: Llave #2 (gemini-3.5-flash)</span>
+            <span class="sources-count">39 fuentes analizadas</span>
+        </div>
+        <details>
+            <summary class="report-summary">Ver Avance Analítico: Geometría del Ovillo & Riemann</summary>
+            <div class="content-body" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border);">
+                ### Dictamen Crítico del Revisor (Físico Matemático)<br><br>**Evaluación de la propuesta:**<br>El fragmento proporcionado plantea la descomposición de un espacio de Hilbert $\mathcal{H}$ en modos
+            </div>
+        </details>
+    </div>
             
     <div class="report-item">
         <div>
@@ -119,6 +137,14 @@
     </main>
     <footer>
         <p>Infraestructura Cloudflare Workers & GitHub Pages • Proyecto de Investigación Independiente</p>
+    </footer>
+</body>
+</html>
+        </div>
+    </main>
+
+    <footer>
+        <p>Infraestructura Cloudflare Workers • Proyecto de Investigación Independiente</p>
     </footer>
 </body>
 </html>
