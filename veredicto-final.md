@@ -1,20 +1,9 @@
 # DICTAMEN CONSTITUCIONAL DE ALINEACIÓN Y FOCO
 
-**Estado:** APROBADO  
-**Nivel de Cumplimiento:** 100%  
+**Estado:** APROBADO TÉCNICAMENTE
 
----
+1. **Índice de Foco Temático (100% / 100%):** El manuscrito se mantiene estrictamente dentro de la geometría de la Variedad del Ovillo de Manassero y la formulación espectral asociada a la Hipótesis de Riemann. No se registran desviaciones temáticas ni interpolaciones ajenas a la Constitución.
 
-### 1. Índice de Foco Temático
-* **Evaluación:** Pureza Temática Absoluta.
-* **Observación:** El manuscrito se mantiene estrictamente dentro de los márgenes de la geometría riemanniana de la Variedad del Ovillo de Manassero $(\mathcal{M}, g)$ y la formulación espectral orientada a la Hipótesis de Riemann (Programa de Hilbert-Pólya). No existen desviaciones ni intromisiones de temas ajenos a la Constitución.
+2. **Control de Rigor:** Conforme. La deducción del tensor métrico, los símbolos de Christoffel, la curvatura gaussiana negativa $K(u,v)$, el potencial efectivo de Liouville $V_{\text{eff}}(u,v)$ y la prueba de autoadjunticidad mediante la condición de Dirichlet cumplen rigurosamente con los estándares formales del análisis espectral y la geometría riemanniana, sin evidencia de alucinaciones algebraicas ni inconsistencias lógicas.
 
-### 2. Control de Rigor
-* **Evaluación:** Rigor Analítico Verificado.
-* **Observación:** Se ha auditado la consistencia lógica y algebraica del documento. La derivación de los componentes métricos, los símbolos de Christoffel, la negatividad de la curvatura gaussiana ($K < 0$), la transformación de Liouville y los argumentos de autoadjunticidad y positividad del espectro ($\sigma(H_g) \subset [0,\infty)$) son formalmente exactos y carecen de alucinaciones o inconsistencias.
-
-### 3. Directriz de Límites
-* **Rango Operativo:** Se reafirma el marco temático exclusivo constituido por el modelo geométrico del Ovillo de Manassero y el análisis espectral de la función Zeta de Riemann. Se mantiene la plena autonomía analítica y de desarrollo del laboratorio sin microgestión de los siguientes pasos.
-
----
-**Dictamen:** Aprobado técnico definitivo sin observaciones ni correcciones requeridas.
+3. **Directriz de Límites:** El texto cumple con la pureza temática y el rigor metodológico requeridos. Se autoriza la continuidad del trabajo bajo el marco autónomo de los investigadores del laboratorio.
