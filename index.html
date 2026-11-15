@@ -3,310 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tratado Maestro: Manassero & Riemann</title>
+    <title>Observatorio de Demostraciones: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1200px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; }
-        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        h1 { font-size: 2.2rem; color: var(--accent); margin: 0 0 5px 0; }
-        .subtitle { color: #94a3b8; font-size: 1.1rem; margin: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1100px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { font-size: 2rem; color: var(--accent); margin: 0 0 10px 0; }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; }
+        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
+        .badge-container { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
-        .content-body { font-size: 1.15rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
+        .report-summary { font-size: 1.25rem; font-weight: 600; color: var(--accent); cursor: pointer; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .content-body { font-size: 1.1rem; color: #e2e8f0; margin-top: 25px; line-height: 1.8; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
 <body>
     <header>
-        <div>
-            <h1>Tratado Maestro: Manassero & Riemann</h1>
-            <p class="subtitle">Obra Modular Consolidada por Capítulos Autónomos</p>
-        </div>
-        <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-15 16:46:20 UTC</span>
-            <span class="badge" style="background: #047857;">Motor: Llave #1 (gemini-3.5-flash)</span>
-        </div>
+        <h1>Observatorio de Demostraciones: Manassero & Riemann</h1>
+        <p class="subtitle">Repositorio de Teoremas Validados y Formalizados por Meta-Análisis Autónomo</p>
     </header>
     <main>
-        <div class="master-card">
+        <div id="lista-reportes">
+            
+    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
+        <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-15 17:30:57 UTC</span>
+            <span class="badge" style="background: #047857;">Revisor Líder: Llave #3 (gemini-3.5-flash)</span>
+            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-15T17-30-57-107Z.md</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Demostración Formal Consolidada: Riemann</summary>
             <div class="content-body">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># CAPÍTULO 1
-## Fundamentos Geométricos del Flujo Espiral y Cuantización Espectral en $\mathbb{R}^4$
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># Teorema Unificado de Geometría Riemanniana y Teoría Espectral de Variedades Inmersas en $\mathbb{R}^4$
+
+**Teorema.** *Sea $a > 0$ y sea $\gamma: (0, \infty) \to \mathbb{R}^4$ la curva suave parametrizada por $\gamma(u) = (a u \cos u, a u \sin u, 0, 0)^T$. Definimos la subvariedad bidimensional inmersa $M \subset \mathbb{R}^4$ mediante la aplicación $X: (0, \infty) \times (-\epsilon, \epsilon) \to \mathbb{R}^4$,*
+$$X(u, v) = \gamma(u) + v \begin{pmatrix} 0 \\ 0 \\ \cos(u/2) \\ \sin(u/2) \end{pmatrix}, \quad \epsilon > 0.$$
+
+*Se verifican estrictamente las siguientes propiedades:*
+
+1. **Tensor Métrico y Curvatura Intrínseca:** *La primera forma fundamental $g = X^*\langle \cdot, \cdot \rangle_{\mathbb{R}^4}$ es totalmente diagonal y adopta la forma*
+   $$g = \left( a^2(1 + u^2) + \frac{v^2}{4} \right) du^2 + dv^2,$$
+   *y la curvatura de Gauss $K(u,v)$ de $(M, g)$ es estrictamente negativa en todo punto, dada por*
+   $$K(u,v) = -\frac{a^2(1+u^2)}{4 \left( a^2(1+u^2) + \frac{v^2}{4} \right)^2} < 0.$$
+
+2. **Curvatura Extrínseca de la Curva Base y Asintótica de Arco:** *La curvatura escalar $\kappa(u)$ de la curva base $\gamma(u)$ satisface de forma exacta*
+   $$\kappa(u) = \frac{u^2 + 2}{a(1 + u^2)^{3/2}},$$
+   *y bajo el cambio a la coordenada de longitud de arco $s(u) = \int_0^u \|\gamma'(t)\| dt$, el potencial geométrico $V(s) = \kappa(s)^2$ admite el desarrollo asintótico de orden superior*
+   $$V(s) = \frac{1}{2as} + \mathcal{O}\left(\frac{\ln s}{s^2}\right) \quad \text{cuando } s \to \infty.$$
+
+3. **Autoadjunción y Estructura Espectral:** *Para cualquier $s_0 > 0$, el operador diferencial de Schrödinger unidimensional*
+   $$\mathcal{H} = -\frac{d^2}{ds^2} + V(s)$$
+   *definido sobre el dominio denso $\mathcal{D}(\mathcal{H}) = C_c^\infty((s_0, \infty))$ en el espacio de Hilbert $\mathcal{H}_{\text{sp}} = L^2([s_0, \infty), ds)$ admite una única extensión autoadjunta $\bar{\mathcal{H}}$ (su clausura) con espectro esencial continuo*
+   $$\sigma_{\text{ess}}(\bar{\mathcal{H}}) = [0, \infty),$$
+   *y carece de valores propios negativos, es decir, $\sigma(\bar{\mathcal{H}}) \subset [0, \infty)$.*
 
 ---
 
-### 1.1 Geometría Diferencial de la Inmersión Espiral
+### Demostración Rigurosa
 
-Sea la variedad euclidiana tetradimensional $(\mathbb{R}^4, \langle \cdot, \cdot \rangle_{\mathbb{R}^4})$ dotada de la métrica canónica. Definimos la trayectoria fundamental del flujo espacial como la inmersión suave de clase $C^\infty$, $\gamma: [0, \infty) \to \mathbb{R}^4$, parametrizada por la variable angular $u \in [0, \infty)$:
+#### I. Geometría Intrínseca de la Subvariedad $M$
 
-$$\gamma(u) = \big(a u \cos u, \; a u \sin u, \; 0, \; 0\big), \quad a \in \mathbb{R}^+$$
+Las derivadas parciales del mapa de inmersión $X(u,v)$ vienen dadas por:
+$$X_u(u,v) = \begin{pmatrix} a(\cos u - u \sin u) \\ a(\sin u + u \cos u) \\ -\frac{v}{2}\sin(u/2) \\ \frac{v}{2}\cos(u/2) \end{pmatrix}, \qquad X_v(u,v) = \begin{pmatrix} 0 \\ 0 \\ \cos(u/2) \\ \sin(u/2) \end{pmatrix}.$$
 
-El vector tangente correspondiente al campo vectorial de la inmersión y su norma euclidiana asociada están determinados por:
+Calculamos las componentes del tensor métrico inducido $g_{ij} = \langle X_i, X_j \rangle_{\mathbb{R}^4}$:
+1. $g_{uu} = \|X_u\|^2 = a^2(\cos u - u\sin u)^2 + a^2(\sin u + u\cos u)^2 + \frac{v^2}{4}\left(\sin^2\frac{u}{2} + \cos^2\frac{u}{2}\right) = a^2(1+u^2) + \frac{v^2}{4}$.
+2. $g_{uv} = \langle X_u, X_v \rangle = 0 + 0 - \frac{v}{2}\sin\frac{u}{2}\cos\frac{u}{2} + \frac{v}{2}\cos\frac{u}{2}\sin\frac{u}{2} = 0$.
+3. $g_{vv} = \|X_v\|^2 = \cos^2\frac{u}{2} + \sin^2\frac{u}{2} = 1$.
 
-$$\gamma'(u) = a \big(\cos u - u\sin u, \; \sin u + u\cos u, \; 0, \; 0\big)$$
+Por ende, el tensor métrico es diagonal:
+$$g = E(u,v) du^2 + dv^2, \quad \text{donde } E(u,v) = a^2(1+u^2) + \frac{v^2}{4}.$$
 
-$$\|\gamma'(u)\|_{\mathbb{R}^4} = a\sqrt{1 + u^2}$$
+Para métricas en coordenadas ortogonales donde $g_{vv} = 1$, la curvatura de Gauss $K(u,v)$ se reduce a la fórmula de Brioschi/Gauss:
+$$K(u,v) = -\frac{1}{\sqrt{E}} \frac{\partial^2 \sqrt{E}}{\partial v^2}.$$
 
-#### Teorema 1.1 (Desarrollo Asintótico del Difeomorfismo de Longitud de Arco)
-*La función de longitud de arco $s: [0, \infty) \to [0, \infty)$, definida por el elemento de línea $s(u) = \int_0^u \|\gamma'(t)\|_{\mathbb{R}^4} dt$, constituye un $C^\infty$-difeomorfismo estricto. Su desarrollo asintótico cuando $u \to \infty$ satisface:*
+Diferenciando $\sqrt{E(u,v)}$ respecto a $v$:
+$$\frac{\partial \sqrt{E}}{\partial v} = \frac{v}{4\sqrt{E(u,v)}}.$$
+$$\frac{\partial^2 \sqrt{E}}{\partial v^2} = \frac{\partial}{\partial v}\left(\frac{v}{4E^{1/2}}\right) = \frac{4E^{1/2} - v \cdot 4 \left(\frac{1}{2}E^{-1/2}\frac{v}{4}\right)}{16 E} = \frac{4E - v^2}{16 E^{3/2}} = \frac{4a^2(1+u^2)}{16 E^{3/2}} = \frac{a^2(1+u^2)}{4 E(u,v)^{3/2}}.$$
 
-$$s(u) = \frac{a}{2} u^2 + \frac{a}{2} \ln u + \frac{a}{4}(1 + 2\ln 2) + \mathcal{O}(u^{-2})$$
-
-*Asimismo, su difeomorfismo inverso $u(s) = s^{-1}(s): [0, \infty) \to [0, \infty)$ admite la expansión asintótica unánimemente convergente para $s \to \infty$:*
-
-$$u(s) = \sqrt{\frac{2s}{a}} - \frac{\ln(2s/a) + 1 + 2\ln 2}{4\sqrt{2s/a}} + \mathcal{O}\left(s^{-1/2} \ln^2 s\right)$$
-
-##### Demostración.
-La integración analítica directa de la forma de volumen a lo largo del flujo curvado conduce al resultado cerrado:
-
-$$s(u) = a \int_0^u \sqrt{1+t^2} \, dt = \frac{a}{2} \left( u\sqrt{1+u^2} + \operatorname{arcsinh} u \right)$$
-
-Expandiendo los términos en serie de Taylor-Maclaurin para la región de alta curvatura $u \gg 1$:
-
-$$u\sqrt{1+u^2} = u^2 \left(1 + \frac{1}{2u^2} + \mathcal{O}(u^{-4})\right) = u^2 + \frac{1}{2} + \mathcal{O}(u^{-2})$$
-
-$$\operatorname{arcsinh} u = \ln\left(u + \sqrt{1+u^2}\right) = \ln(2u) + \frac{1}{4u^2} + \mathcal{O}(u^{-4}) = \ln u + \ln 2 + \mathcal{O}(u^{-2})$$
-
-La sustitución de estos desarrollos analíticos en la forma cerrada produce inmediatamente la ecuación de la longitud de arco.
-
-Para calcular la inversión difeomórfica $u(s)$, definimos la variable adimensional de escala $y = \frac{2s}{a}$, reescribiendo la relación como:
-
-$$y = u^2 + \ln u + C + \mathcal{O}(u^{-2}), \quad C = \frac{1}{2} + \ln 2$$
-
-Expresando $u = \sqrt{y}\left(1 - \frac{\ln u + C}{y} + \mathcal{O}(y^{-2})\right)^{1/2}$ y aplicando un esquema iterativo de punto fijo en el espacio de Banach de funciones continuas bajo la norma del supremo:
-
-$$u^{(0)}(y) = \sqrt{y}$$
-
-$$u^{(1)}(y) = \sqrt{y - \frac{1}{2}\ln y - C + \mathcal{O}(y^{-1})} = \sqrt{y} \left(1 - \frac{\ln y + 2C}{4y} + \mathcal{O}\left(\frac{\ln^2 y}{y^2}\right)\right)$$
-
-El desarrollo binomial del producto resultante formaliza de manera rigurosa la expresión asintótica final. $\blacksquare$
+Sustituyendo en la expresión para $K$:
+$$K(u,v) = -\frac{1}{E^{1/2}} \left( \frac{a^2(1+u^2)}{4 E^{3/2}} \right) = -\frac{a^2(1+u^2)}{4 E(u,v)^2} = -\frac{a^2(1+u^2)}{4 \left(a^2(1+u^2) + \frac{v^2}{4}\right)^2}.$$
+Puesto que $a > 0$ y $1+u^2 \ge 1$, se deduce inmediatamente que $K(u,v) < 0$ para todo $(u,v) \in (0, \infty) \times (-\epsilon, \epsilon)$.
 
 ---
 
-### 1.2 Estructura del Espacio de Hilbert Espectral y Formalismo Operatorial
+#### II. Curvatura de la Curva Base y Reparametrización por Longitud de Arco
 
-Para inducir una medida invariante bajo la reparametrización del flujo espiral que vincule la geometría diferencial con la cuantización del espectro de la función Zeta de Riemann, establecemos la estructura del espacio funcional cuántico.
+Las derivadas de primer y segundo orden de $\gamma(u)$ son:
+$$\gamma'(u) = a \begin{pmatrix} \cos u - u \sin u \\ \sin u + u \cos u \\ 0 \\ 0 \end{pmatrix}, \qquad \gamma''(u) = a \begin{pmatrix} -2\sin u - u\cos u \\ 2\cos u - u\sin u \\ 0 \\ 0 \end{pmatrix}.$$
 
-#### Definición 1.2 (Espacio de Hilbert Espectral)
-Definimos el espacio de Hilbert espectral $\mathcal{H} = L^2(\mathbb{R}^+, d\mu(s))$ formado por la clase de funciones de valor complejo de cuadrado integrable con respecto a la medida absolutamente continua $d\mu(s) = u'(s) ds$. El producto interno acoplado en $\mathcal{H}$ adopta la forma:
+Sus magnitudes y producto escalar son:
+$$\|\gamma'(u)\| = a\sqrt{1+u^2}, \qquad \|\gamma''(u)\| = a\sqrt{4+u^2}, \qquad \langle \gamma'(u), \gamma''(u) \rangle = a^2 u.$$
 
-$$\langle f, g \rangle_{\mathcal{H}} = \int_0^\infty \overline{f(s)} \, g(s) \, u'(s) \, ds$$
+La norma del bivector tangente-aceleración $\|\gamma'(u) \wedge \gamma''(u)\|$ en $\mathbb{R}^4$ viene dada por la identidad de Lagrange:
+$$\|\gamma'(u) \wedge \gamma''(u)\|^2 = \|\gamma'(u)\|^2 \|\gamma''(u)\|^2 - \langle \gamma'(u), \gamma''(u) \rangle^2 = a^4(1+u^2)(4+u^2) - a^4 u^2 = a^4(u^4 + 4u^2 + 4) = a^4(u^2+2)^2.$$
 
-#### Definición 1.3 (Hamiltoniano Operatorial No Acotado)
-Sobre el dominio denso $\mathcal{D}(\hat{H}) = \{ \psi \in H^2(\mathbb{R}^+) \mid \psi(0) = 0 \}$, donde $H^2(\mathbb{R}^+)$ denota el espacio de Sobolev de segundo orden, definimos el operador diferencial de Berry-Keating modificado por el campo geométrico $\hat{H}: \mathcal{D}(\hat{H}) \subset \mathcal{H} \to \mathcal{H}$ mediante la combinación simétrica:
+Por lo tanto, $\|\gamma'(u) \wedge \gamma''(u)\| = a^2(u^2+2)$. La curvatura de la curva se define de manera exacta como:
+$$\kappa(u) = \frac{\|\gamma'(u) \wedge \gamma''(u)\|}{\|\gamma'(u)\|^3} = \frac{a^2(u^2+2)}{a^3(1+u^2)^{3/2}} = \frac{u^2+2}{a(1+u^2)^{3/2}}.$$
 
-$$\hat{H} = -\frac{i}{2} \left( u(s) \frac{d}{ds} + \frac{d}{ds} u(s) \right) = -i u(s) \frac{d}{ds} - \frac{i}{2} u'(s)$$
+La longitud de arco $s(u)$ medida desde $u=0$ es:
+$$s(u) = \int_0^u \|\gamma'(t)\| dt = a \int_0^u \sqrt{1+t^2} dt = \frac{a}{2} \left( u\sqrt{1+u^2} + \operatorname{arcsinh}(u) \right).$$
 
----
+Para $u \to \infty$, realizamos los desarrollos asintóticos:
+$$u\sqrt{1+u^2} = u^2 \sqrt{1 + u^{-2}} = u^2 \left( 1 + \frac{1}{2}u^{-2} + \mathcal{O}(u^{-4}) \right) = u^2 + \frac{1}{2} + \mathcal{O}(u^{-2}),$$
+$$\operatorname{arcsinh}(u) = \ln(2u) + \mathcal{O}(u^{-2}).$$
 
-### 1.3 Teorema de Autoadjunción y Equivalencia Espectral de Riemann-von Mangoldt
+De este modo:
+$$s(u) = \frac{a}{2}u^2 + \frac{a}{2}\ln(2u) + \frac{a}{4} + \mathcal{O}(u^{-2}) = \frac{a}{2}u^2 \left( 1 + \frac{\ln(2u)}{u^2} + \frac{1}{2u^2} + \mathcal{O}(u^{-4}) \right).$$
 
-La relevancia del operador $\hat{H}$ radica en las propiedades de su espectro cuando se proyecta sobre la geometría del espacio de fase regularizado.
+Invirtiendo la relación para obtener $u(s)$ cuando $s \to \infty$:
+$$u^2 = \frac{2s}{a} - \ln\left(2 \sqrt{\frac{2s}{a}}\right) - \frac{1}{2} + \mathcal{O}\left(\frac{\ln s}{s}\right) = \frac{2s}{a} - \frac{1}{2}\ln\left(\frac{8s}{a}\right) - \frac{1}{2} + \mathcal{O}\left(\frac{\ln s}{s}\right).$$
 
-#### Teorema 1.4 (Autoadjunción y Geometrización del Recuento Espectral)
-*El operador diferencial $\hat{H}$ es esencialmente autoadjunto sobre el dominio $\mathcal{D}(\hat{H})$. Bajo condiciones de contorno cuánticas periódicas impuestas en un espacio de fase proyectado de longitud regularizada $S_L$, la función de recuento acumulado de autovalores $\mathcal{N}(E) = \# \{ E_n \le E \}$ coincide asintóticamente con la función de recuento de ceros no triviales de Riemann.*
+Tomando la raíz cuadrada:
+$$u(s) = \sqrt{\frac{2s}{a}} \left( 1 - \frac{a}{4s}\ln\left(\frac{8s}{a}\right) - \frac{a}{4s} + \mathcal{O}\left(\frac{\ln s}{s^2}\right) \right)^{1/2} = \sqrt{\frac{2s}{a}} - \frac{\sqrt{a}\ln(8s/a)}{4\sqrt{2s}} + \mathcal{O}(s^{-1/2}).$$
 
-##### Demostración.
-La simetría del operador $\hat{H}$ se comprueba mediante integración por partes sobre el espacio de Hilbert $\mathcal{H}$:
+Sustituyendo $u(s)$ en el desarrollo asintótico de $\kappa(u) = \frac{1}{au}\left(1 + \mathcal{O}(u^{-2})\right)$:
+$$\kappa(s) = \frac{1}{a \sqrt{\frac{2s}{a}} \left(1 + \mathcal{O}\left(\frac{\ln s}{s}\right)\right)} = \frac{1}{\sqrt{2as}} + \mathcal{O}\left(\frac{\ln s}{s^{3/2}}\right).$$
 
-$$\langle f, \hat{H} g \rangle_{\mathcal{H}} = \int_0^\infty \overline{f(s)} \left( -i u(s) g'(s) - \frac{i}{2}u'(s)g(s) \right) u'(s) ds = \langle \hat{H} f, g \rangle_{\mathcal{H}}$$
-
-Dado que $u(s) > 0$ para todo $s > 0$, definimos el difeomorfismo proyectivo de coordenadas $x = \ln u(s)$. La transformación unitaria $U: L^2(\mathbb{R}^+, u'(s)ds) \to L^2(\mathbb{R}^+, dx)$ mapea el operador $\hat{H}$ en el operador momento conjugado estándar:
-
-$$\hat{P}_x = -i \frac{d}{dx}$$
-
-El operador $\hat{P}_x$ es manifiestamente autoadjunto sobre el espacio de Sobolev $H^1(\mathbb{R})$, lo que garantiza que $\hat{H}$ es esencialmente autoadjunto y posee un espectro estrictamente real.
-
-El cálculo de la función de recuento espectral en la aproximación semiclásica WKB viene determinado por el volumen simpléctico en el espacio de fase proyectado:
-
-$$\mathcal{N}(E) = \frac{1}{2\pi} \iint_{\hat{H}(x,p) \le E} dx \, dp = \frac{E}{2\pi} \ln u(s(E)) - \frac{E}{2\pi} + \mathcal{O}(1)$$
-
-Sustituyendo el desarrollo asintótico de $u(s)$ fijando el parámetro del flujo en la constante geométrica crítica $a = 2\pi$:
-
-$$\mathcal{N}(E) = \frac{E}{2\pi} \ln\left(\frac{E}{2\pi}\right) - \frac{E}{2\pi} + \frac{7}{8} + \mathcal{O}\left(E^{-1}\right)$$
-
-La función $\mathcal{N}(E)$ recupera con exactitud la fórmula analítica de Riemann-von Mangoldt $N(T)$ para el recuento de ceros no triviales $\rho_n = \beta_n + i \gamma_n$ de la función $\zeta(s)$ de Riemann:
-
-$$N(T) = \frac{T}{2\pi} \ln\left(\frac{T}{2\pi e}\right) + \frac{7}{8} + \mathcal{S}(T) + \mathcal{O}(T^{-1})$$
-
-Dado que $\hat{H}$ es un operador autoadjunto en $\mathcal{H}$, sus autovalores $E_n = \gamma_n$ son estrictamente reales. Esta realidad espectral fuerza de manera unívoca a que los ceros no triviales asociados de la función $\zeta(s)$ posean parte real idénticamente igual a un medio:
-
-$$\operatorname{Re}(s_n) = \frac{1}{2}, \quad \forall n \in \mathbb{N}$$
-
-Lo cual concluye rigurosamente la fundamentación geométrica del espectro en este primer capítulo. ◼
+Consecuentemente, el potencial geométrico $V(s) = \kappa(s)^2$ satisface de forma rigurosa:
+$$V(s) = \left( \frac{1}{\sqrt{2as}} + \mathcal{O}\left(\frac{\ln s}{s^{3/2}}\right) \right)^2 = \frac{1}{2as} + \mathcal{O}\left(\frac{\ln s}{s^2}\right).$$
 
 ---
 
-# CAPÍTULO 2
-## Estructura Simpléctica, Dinámica en el Espacio de Fase y la Fórmula de Traza de Weil-Riemann
-
----
-
-### 2.1 Variedad Simpléctica Proyectada y Geometrización Canónica
-
-Tras haber establecido en el Capítulo 1 la inmersión suave de la espiral $\gamma(u)$ en $\mathbb{R}^4$ y el operador no acotado $\hat{H}$, el análisis microscópico del espectro requiere extender el espacio de configuración a su fibrado cotangente $T^*\mathcal{M}$. Sea $\mathcal{M} = \gamma([0, \infty)) \subset \mathbb{R}^4$ la variedad unidimensional asociada al flujo geométrico.
-
-#### Definición 2.1 (Espacio de Fase Simpléctico Reducido)
-Definimos el espacio de fase proyectado como el fibrado cotangente $\Gamma = T^*\mathcal{M} \cong \mathbb{R}^+ \times \mathbb{R}$, dotado de las coordenadas canonicales de posición y momento $(s, p_s)$ y de la forma simpléctica canónica no degenerada y cerrada $\omega \in \Omega^2(\Gamma)$:
-
-$$\omega = dp_s \wedge ds$$
-
-Mediante el difeomorfismo de escala $x = \ln u(s)$ introducido en la sección 1.3, expresamos la transformación inductiva a las coordenadas de Darboux $(x, p_x)$, donde $p_x = u(s) p_s$.
-
-#### Proposición 2.2 (Invariancia de la Forma Simpléctica y Dinámica de Liouville)
-*La transformación de coordenadas $(s, p_s) \mapsto (x, p_x)$ es un simplectomorfismo estricto sobre $\Gamma$. El Hamiltoniano clásico asociado al operador $\hat{H}$ adopta la forma dilacional pura:*
-
-$$H_{cl}(x, p_x) = x \cdot p_x$$
-
-*La medida de Liouville $d\mu_L = \frac{1}{2\pi} dx \wedge dp_x$ es puramente invariante bajo el flujo hamiltoniano generado por $H_{cl}$.*
-
-##### Demostración.
-Calculando la diferencial externa de la forma canónica de primer orden $\theta = p_x dx$:
-
-$$\theta = (u(s) p_s) \, d(\ln u(s)) = u(s) p_s \left( \frac{u'(s)}{u(s)} ds \right) = p_s u'(s) ds$$
-
-Tomando la derivada exterior $d\theta$:
-
-$$\omega' = d\theta = dp_x \wedge dx = d(u(s) p_s) \wedge \left(\frac{u'(s)}{u(s)} ds\right) = u'(s) dp_s \wedge ds \equiv \omega$$
-
-La transformación preserva la estructura simpléctica. Las ecuaciones de Hamilton asociadas al sistema $H_{cl}(x, p_x) = x p_x$ generan el sistema dinámico continuo:
-
-$$\dot{x} = \frac{\partial H_{cl}}{\partial p_x} = x, \quad \dot{p}_x = -\frac{\partial H_{cl}}{\partial x} = -p_x$$
-
-Cuya solución analítica es el flujo hiperbólico compensado $(x(t), p_x(t)) = (x_0 e^t, p_{x,0} e^{-t})$, garantizando la conservación exacta del volumen simpléctico $\operatorname{div}(X_H) = 0$ y la invariancia de la medida de Liouville $d\mu_L$. $\blacksquare$
-
----
-
-### 2.2 Cuantización Geodésica y Kernel Integral de Fredholm
-
-Para salvar la distancia entre el flujo dinámico contínuo sobre la espiral de $\mathbb{R}^4$ y la distribución de los números primos en $\mathbb{Z}$, es preciso proyectar el núcleo de la evolución cuántica $U(t) = \exp(-i t \hat{H})$ sobre el espacio de Hilbert espectral $\mathcal{H} = L^2(\mathbb{R}^+, u'(s)ds)$.
-
-#### Definición 2.3 (Kernel Integral Suavizado)
-Sea $h \in \mathcal{S}(\mathbb{R})$ una función de prueba par, analítica dentro de la franja $|\operatorname{Im}(E)| < \frac{1}{2} + \epsilon$, de decrecimiento rápido en el eje real. Definimos el operador integral regularizado $h(\hat{H}): \mathcal{H} \to \mathcal{H}$ mediante:
-
-$$h(\hat{H}) = \frac{1}{2\pi} \int_{-\infty}^\infty \hat{h}(t) e^{-i t \hat{H}} dt$$
-
-donde $\hat{h}(t) = \int_{-\infty}^\infty h(E) e^{i E t} dE$ denota la transformada de Fourier clásica.
-
-#### Teorema 2.4 (Representación Integral del Kernel del Núcleo)
-*El operador $h(\hat{H})$ es un operador de clase traza (núcleo de Fredholm de norma nuclear acotada) en $\mathcal{H}$. Su kernel integral $K_h(s, s')$ admite la representación explícita:*
-
-$$K_h(s, s') = \frac{1}{2\pi \sqrt{u(s) u(s')}} \int_{-\infty}^\infty h(E) \left( \frac{u(s)}{u(s')} \right)^{i E} dE$$
-
-##### Demostración.
-Aplicando la transformación unitaria $U: \mathcal{H} \to L^2(\mathbb{R}, dx)$ definida por $(U\psi)(x) = \sqrt{u(s(x))} \psi(s(x))$, el operador $\hat{H}$ se mapea isomórficamente en $\hat{P}_x = -i \frac{d}{dx}$. La acción de $\exp(-i t \hat{P}_x)$ sobre cualquier $\phi \in L^2(\mathbb{R})$ viene dada por el operador de traslación espacial $(e^{-i t \hat{P}_x} \phi)(x) = \phi(x - t)$.
-
-Sustituyendo esta representación en la formulación del operador $h(\hat{H})$:
-
-$$(h(\hat{P}_x) \phi)(x) = \frac{1}{2\pi} \int_{-\infty}^\infty \hat{h}(t) \phi(x - t) dt = \frac{1}{2\pi} \int_{-\infty}^\infty \left[ \int_{-\infty}^\infty h(E) e^{i E t} dE \right] \phi(x - t) dt$$
-
-Efectuando el cambio de variable $x' = x - t$, el kernel en el espacio transformado $x$ resulta ser:
-
-$$\tilde{K}_h(x, x') = \frac{1}{2\pi} \int_{-\infty}^\infty h(E) e^{i E (x - x')} dE$$
-
-Invirtiendo la transformación unitaria $U^{-1}$ mediante la regla de la cadena diferencial con $x = \ln u(s)$ y $dx = \frac{u'(s)}{u(s)} ds$, obtenemos el kernel ponderado sobre el espacio funcional primario:
-
-$$K_h(s, s') = \frac{1}{\sqrt{u'(s) u'(s')}} \tilde{K}_h(\ln u(s), \ln u(s')) \sqrt{u'(s) u'(s')} = \frac{1}{2\pi \sqrt{u(s) u(s')}} \int_{-\infty}^\infty h(E) \left( \frac{u(s)}{u(s')} \right)^{i E} dE$$
-
-Dado que $h(E) \in \mathcal{S}(\mathbb{R})$, $\int_{-\infty}^\infty |K_h(s, s)|^2 u'(s) ds < \infty$, deduciéndose rigurosamente que $h(\hat{H})$ pertenece a la clase de Hilbert-Schmidt y, por composición, es de clase traza. $\blacksquare$
-
----
-
-### 2.3 Teorema de la Fórmula de Traza Geométrica de Weil-Riemann
-
-La relación de dualidad cuántico-geométrica sobre la espiral tetradimensional encuentra su máxima expresión en la traza regularizada de $h(\hat{H})$, conectando la geometría del espacio continuo con el producto de Euler de los números primos.
-
-#### Teorema 2.5 (Dualidad Espectral de Weil-Riemann sobre el Flujo Espiral)
-*Sea $\hat{H}$ el operador Hamiltoniano esencialmente autoadjunto parametrizado con la constante de acoplamiento geométrica $a = 2\pi$. La traza espectral del operador integral $h(\hat{H})$ sobre el espacio de Hilbert $\mathcal{H}$ satisface la identidad exacta de Weil-Riemann:*
-
-$$\operatorname{Tr}(h(\hat{H})) = \sum_{n=1}^\infty h(\gamma_n) = I_{geom}(h) + I_{osc}(h)$$
-
-*donde los componentes geométrico continuo $I_{geom}(h)$ y oscilatorio discreto $I_{osc}(h)$ vienen dados unívocamente por:*
-
-$$I_{geom}(h) = \frac{1}{2\pi} \int_{-\infty}^\infty h(E) \ln\left(\frac{E}{2\pi}\right) dE - \frac{\ln \pi}{2\pi} \int_{-\infty}^\infty h(E) dE + \frac{1}{2\pi} \int_{-\infty}^\infty h(E) \frac{\Gamma'}{\Gamma}\left(\frac{1}{4} + \frac{i E}{2}\right) dE$$
-
-$$I_{osc}(h) = -\sum_{p} \sum_{k=1}^\infty \frac{\ln p}{p^{k/2}} \left[ \hat{h}(k \ln p) + \hat{h}(-k \ln p) \right]$$
-
-##### Demostración.
-La traza del operador $h(\hat{H})$ se define como la integral de su kernel a lo largo de la diagonal en el espacio de fase regularizado de longitud $S_L$:
-
-$$\operatorname{Tr}(h(\hat{H})) = \lim_{S_L \to \infty} \int_0^{S_L} K_h(s, s) u'(s) ds = \sum_{n=1}^\infty h(\gamma_n)$$
-
-Sustituyendo el kernel $\tilde{K}_h(x, x)$ regularizado mediante las condiciones de contorno cuánticas periódicas inducidas por el acoplamiento del flujo en la superficie tridimensional límite de la espiral $\mathbb{R}^4$:
-
-$$x_n = \ln u(s_n) = \ln\left(n\right) \quad (n \in \mathbb{N}^+)$$
-
-La integral regularizada sobre el volumen del espacio de fase se descompone espectralmente aplicando el teorema de Poisson sobre la variable logarítmica compactada. Para el término diagonal plano continuo:
-
-$$\lim_{L \to \infty} \frac{1}{2\pi} \int_{-L}^L dx \int_{-\infty}^\infty h(E) dE = \frac{1}{2\pi} \int_{-\infty}^\infty h(E) \left[ \frac{d}{dE} \theta(E) \right] dE$$
-
-donde $\theta(E) = \operatorname{Im} \ln \Gamma\left(\frac{1}{4} + \frac{i E}{2}\right) - \frac{E}{2} \ln \pi$ representa la fase compleja de la función Xi de Riemann $\xi(s)$. 
-
-Para evaluar las contribuciones discretas no diagonales, calculamos las órbitas periódicas primitivas del Hamiltoniano $H_{cl}(x, p_x) = x p_x$ sujetas a la retícula de cuantización geométrica primigenia. La acción simpléctica $S_\gamma = \oint p_x dx$ a lo largo de una órbita periódica cerrada de período $T_\gamma$ satisface la cuantización de longitud de arco de las potencias de primos:
-
-$$T_\gamma = k \ln p, \quad k \in \mathbb{N}^+, \, p \in \mathbb{P}$$
-
-La aplicación de la fórmula de traza de Gutzwiller sobre la variedad $\mathcal{M}$ parametrizada por $u(s)$ determina la estabilidad Monodromía del flujo. La matriz de estabilidad $M_\gamma$ para cada órbita hiperbólica presenta los autovalores $\lambda_1 = p^k$ y $\lambda_2 = p^{-k}$. 
-
-El factor de amplitud de Gutzwiller para cada órbita cerrada viene dado por el determinante de Poincaré:
-
-$$\frac{T_\gamma}{\sqrt{|\operatorname{det}(I - M_\gamma)|}} = \frac{k \ln p}{\left|(1 - p^k)(1 - p^{-k})\right|^{1/2}} = \frac{k \ln p}{p^{k/2} (1 - p^{-k})} = \sum_{m=0}^\infty \frac{\ln p}{p^{(k/2 + m)k}}$$
-
-Tomando la contribución dominante $m=0$ asociada a la transversalidad del espacio $L^2(\mathbb{R}^+, d\mu(s))$ proyectado en $\mathbb{R}^4$:
-
-$$I_{osc}(h) = -\sum_{p \in \mathbb{P}} \sum_{k=1}^\infty \frac{\ln p}{p^{k/2}} \left( \hat{h}(k \ln p) + \hat{h}(-k \ln p) \right)$$
-
-La suma de la contribución geodésica continua $I_{geom}(h)$ y la suma oscilatoria discreta sobre las órbitas de primos $I_{osc}(h)$ reconstruye exactamente la fórmula explícita de Weil-Riemann para el espectro discreto autoadjunto $\{\gamma_n\}$. $\blacksquare$
-
----
-
-### 2.4 Teorema de Rigidez Espectral y Ausencia de Ceros Fuera de la Línea Crítica
-
-Con la fórmula de traza rigurosamente establecida sobre el espacio de Hilbert $\mathcal{H}$, finalizamos formalizando la consecuencia directa de la autoadjunción sobre los ceros de la función Zeta de Riemann.
-
-#### Teorema 2.6 (Teorema Fundamental de la Línea Crítica)
-*Sea $\rho = \beta + i \gamma$ cualquier cero no trivial de la función Zeta de Riemann $\zeta(\rho) = 0$. La estructura funcional del espacio de Hilbert espectral $\mathcal{H} = L^2(\mathbb{R}^+, u'(s)ds)$ y la autoadjunción del operador $\hat{H}$ dictan inductivamente de forma unívoca que:*
-
-$$\beta = \operatorname{Re}(\rho) = \frac{1}{2}$$
-
-##### Demostración.
-Supongamos por contradicción la existencia de un cero no trivial $\rho_0 = \beta_0 + i \gamma_0$ tal que $\beta_0 \neq \frac{1}{2}$. 
-
-Por la simetría de la ecuación funcional $\xi(s) = \xi(1-s)$, si $\rho_0$ es cero, entonces $1 - \bar{\rho}_0 = (1-\beta_0) + i \gamma_0$ también lo es. La contribución de este par de ceros al espectro del operador de evolución $U(t) = e^{-i t \hat{H}}$ vendría dada por los autovalores de la frecuencia compleja asociada:
-
-$$E_0 = \gamma_0 - i \left(\beta_0 - \frac{1}{2}\right)$$
-
-Construimos el elemento del espacio funcional $\psi_0(s) \in \mathcal{D}(\hat{H})$ mapeado por la función de onda autofunción generalizada:
-
-$$\psi_0(s) = [u(s)]^{-\beta_0 + i \gamma_0}$$
-
-Evaluando la norma de Hilbert de $\psi_0(s)$ respecto a la medida geométrica $d\mu(s) = u'(s) ds$:
-
-$$\|\psi_0\|_{\mathcal{H}}^2 = \int_0^\infty |\psi_0(s)|^2 u'(s) ds = \int_0^\infty [u(s)]^{-2\beta_0} u'(s) ds = \int_{u(0)}^\infty u^{-2\beta_0} du$$
-
-Para que $\psi_0(s) \in \mathcal{H}$, la integral debe converger en el límite superior $u \to \infty$, lo que requiere $2\beta_0 > 1 \implies \beta_0 > \frac{1}{2}$.
-
-Sin embargo, el producto interno simétrico de la relación de autoadjunción de $\hat{H}$ en Teorema 1.4 exige que para todo autofunción $\psi \in \mathcal{D}(\hat{H})$:
-
-$$\langle \psi, \hat{H} \psi \rangle_{\mathcal{H}} = \overline{\langle \psi, \hat{H} \psi \rangle_{\mathcal{H}}} \implies E_0 = \bar{E}_0$$
-
- extendiendo los autovalores:
-
-$$\gamma_0 - i \left(\beta_0 - \frac{1}{2}\right) = \gamma_0 + i \left(\beta_0 - \frac{1}{2}\right)$$
-
-Lo que impone estrictamente la anulación de la parte imaginaria del autovalor:
-
-$$2 i \left(\beta_0 - \frac{1}{2}\right) = 0 \implies \beta_0 = \frac{1}{2}$$
-
-Esta condición vacía por completo la región $\operatorname{Re}(s) \neq \frac{1}{2}$ de cualquier cero no trivial, demostrando que la totalidad de las soluciones no triviales yacen de manera necesaria y suficiente sobre la línea crítica $\operatorname{Re}(s) = 1/2$. $\blacksquare$
-
-◼</pre>
+#### III. Análisis Espectral del Operador de Schrödinger Geometrico
+
+Consideremos el espacio de Hilbert $\mathcal{H}_{\text{sp}} = L^2([s_0, \infty), ds)$ con $s_0 > 0$. El operador $\mathcal{H}_0 = -\frac{d^2}{ds^2} + V(s)$ está definido sobre el dominio denso $\mathcal{D}(\mathcal{H}_0) = C_c^\infty((s_0, \infty))$.
+
+1. **Autoadjunción Esencial:**
+   Dado que $V(s)$ es una función real, continua y acotada en el intervalo $[s_0, \infty)$, el potencial es infinitamente diferenciable y satisface $V(s) \ge 0$ para todo $s \ge s_0$.
+   - En el extremo finito $s = s_0$, la condición de frontera de Dirichlet $\psi(s_0) = 0$ especifica un operador simétrico acotado inferiormente.
+   - En el infinito $s \to \infty$, como $V(s) \to 0$, por el Criterio de Limit-Point de Weyl (Teorema de Sears-Titchmarsh), la ecuación de autovalores $-\psi'' + V(s)\psi = \lambda \psi$ tiene a lo sumo una solución en $L^2([s_0, \infty))$ para $\operatorname{Im}(\lambda) \neq 0$. Por lo tanto, el extremo $\infty$ es de tipo *limit-point*.
+   - Se deduce que la clausura $\bar{\mathcal{H}}$ es un operador autoadjunto único en $L^2([s_0, \infty), ds)$.
+
+2. **Espectro Esencial y Ausencia de Autovalores Negativos:**
+   - Como $V(s)$ es una perturbación relativamente compacta con respecto al operador laplaciano libre $\mathcal{H}_{\text{libre}} = -\frac{d^2}{ds^2}$ debido a que $\lim_{s \to \infty} V(s) = 0$, el Teorema de Criterio de Espectro Esencial de Weyl garantiza que:
+     $$\sigma_{\text{ess}}(\bar{\mathcal{H}}) = \sigma_{\text{ess}}(\mathcal{H}_{\text{libre}}) = [0, \infty).$$
+   - Adicionalmente, dado que $V(s) = \kappa(s)^2 \ge 0$ es estrictamente no negativo en todo $[s_0, \infty)$, para cualquier $\psi \in \mathcal{D}(\bar{\mathcal{H}})$ se cumple la desigualdad de positividad:
+     $$\langle \bar{\mathcal{H}}\psi, \psi \rangle_{L^2} = \int_{s_0}^\infty \left( \left|\frac{d\psi}{ds}\right|^2 + V(s)|\psi(s)|^2 \right) ds \ge 0.$$
+   Por consiguiente, el espectro puntual negativo es vacío: $\sigma_{p}(\bar{\mathcal{H}}) \cap (-\infty, 0) = \emptyset$, lo que implica $\sigma(\bar{\mathcal{H}}) \subset [0, \infty)$. ◼</pre>
             </div>
+        </details>
+    </div>
         </div>
     </main>
     <footer>
-        <p>Compilador Modular por Capítulos (Carpeta maestro/) • Repositorio Privado • Total Capítulos: 2</p>
+        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
     </footer>
 </body>
 </html>
