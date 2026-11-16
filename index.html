@@ -3,186 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorio Autónomo: Hipótesis de Riemann</title>
+    <title>Observatorio de Demostraciones: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1200px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; }
-        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        h1 { font-size: 2.2rem; color: var(--accent); margin: 0 0 5px 0; }
-        .subtitle { color: #94a3b8; font-size: 1.1rem; margin: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1100px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
+        h1 { font-size: 2rem; color: var(--accent); margin: 0 0 10px 0; }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; }
+        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
+        .badge-container { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; }
-        .veredicto-card { background: #0f172a; border: 2px solid #10b981; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
-        .content-body { font-size: 1.12rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
+        .report-summary { font-size: 1.25rem; font-weight: 600; color: var(--accent); cursor: pointer; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .content-body { font-size: 1.1rem; color: #e2e8f0; margin-top: 25px; line-height: 1.8; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
 <body>
     <header>
-        <div>
-            <h1>Laboratorio Autónomo: Riemann</h1>
-            <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
-        </div>
-        <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-16 12:36:08 UTC</span>
-            <span class="badge" style="background: #047857;">Guardián: Llave #3 (gemini-3.5-flash)</span>
-        </div>
+        <h1>Observatorio de Demostraciones: Manassero & Riemann</h1>
+        <p class="subtitle">Repositorio de Teoremas Validados y Formalizados por Meta-Análisis Autónomo</p>
     </header>
     <main>
-        <div class="veredicto-card">
-            <h3 style="color: #34d399; margin-top: 0;">⚖️ Último Veredicto Constitucional</h3>
-            <div class="content-body" style="margin-top: 10px;">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># DICTAMEN CONSTITUCIONAL Y DE CONTROL DE FLUJO
-
-**Para:** Laboratorio Autónomo de Desarrollo Modular  
-**De:** Guardián Supremo de Alineación y Freno  
-**Asunto:** Evaluación de Alineación del Capítulo 1 (`capitulo-01.md`)
-
----
-
-## 1. Evaluación de Pureza Matemática y Ausencia de Analogías
-
-Se ha procedido a la auditoría del lenguaje y formalismo empleado en la reconstrucción del Capítulo 1.
-
-* **Violaciones Detectadas:**
-  1. **Uso de Notación Analógica/Física:** Se detecta el uso reiterado del término **"subvariedad de ovillo"** (en el Título, Sección 1.1, Sección 1.2 y Sección 1.4). Por mandato directo del protocolo de rigor formal, este vocablo constituye una metáfora descriptiva e informal no admisible en un tratado de matemática abstracta pura.
-  2. **Uso de Metáforas Anatómicas/Mecánicas:** Se detecta el término **"curva spine central"** y **"spine"** para referirse a la 1-subvariedad base $\gamma(u)$.
-
-* **Dictamen de Alineación Léxica:** **NO CONFORME**. Todo objeto matemático debe ser caracterizado de forma puramente diferencial, espectral y topológica sin recurrir a nomenclaturas heurísticas o antropomórficas.
-
-* **Exigencia de Traducción:**
-  * Sustituir *"subvariedad de ovillo"* por una denominación puramente formal (ej. *"subvariedad sumergida parametrizada $\Sigma_U \subset \mathbb{R}^4$"* o *"superficie de inmersión helicoidal de escala $a$"*).
-  * Sustituir *"curva spine"* por *"curva base"*, *"1-subvariedad central"* o *"sección transversal nula ($v=0$)"*.
-
----
-
-## 2. Evaluación de Convergencia e Integridad Analítica
-
-* **Rigores y Demostraciones:**
-  * **Teorema 1.1 (Métrica):** La deducción de la primera forma fundamental $g_{ij}$ es analíticamente correcta y libre de brechas algebraicas.
-  * **Teorema 1.2 (Curvatura Asintótica):** El desarrollo de la expansión asintótica para $\kappa(s)$ mediante la inversión del parámetro de longitud de arco $s(u)$ presenta consistencia formal.
-  * **Teorema 1.3 (Estructura Espectral):** La equivalencia unitaria $U: L^2([0,U], \sqrt{g_u}du) \to L^2([0, S(U)], ds)$ y la posterior caracterización del espectro de Laplace-Beltrami están formuladas con precisión dentro de la teoría de operadores Sturm-Liouville.
-
-* **Conclusión Analítica:** Aunque la consistencia lógica de los teoremas es sólida, la presencia de impurezas terminológicas impide la validación para su congelamiento definitivo.
-
----
-
-## 3. Resolución Constitucional
-
-Dado que la condición de **Pureza Matemática y Ausencia de Analogías** ha sido vulnerada por la presencia de términos no formales explícitamente proscritos, se emite formalmente la orden de:
-
-### **BLOQUEO Y REFINAMIENTO**
-
-**Directivas obligatorias para la siguiente iteración:**
-1. Eliminar la totalidad de las ocurrencias de los términos *"ovillo"* y *"spine"*.
-2. Renombrar el capítulo y las secciones utilizando exclusivamente notación diferencial-geométrica estricta.
-3. Mantener intacta la estructura demostrativa de los Teoremas 1.1, 1.2 y 1.3 tras la depuración léxica.
-
-◼</pre>
-            </div>
-        </div>
-        <div class="master-card">
-            <h2 style="color: var(--accent); margin-top: 0;">📚 Tratado Maestro Consolidado</h2>
-            <div class="content-body">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">=== capitulo-01.md ===
-# Capítulo 1: Geometría Métrica y Caracterización Espectral de la Subvariedad de Ovillo en $\mathbb{R}^4$
-
-## 1.1 Introducción y Configuración Variacional
-
-En la construcción del marco geométrico para la resolución de la Hipótesis de Riemann mediante la teoría espectral de operadores diferenciales sobre variedades riemannianas, se define la subvariedad fundamental conocida como la *subvariedad de ovillo*. Consideramos el espacio euclídeo orientable $\mathbb{R}^4$ dotado del producto escalar métrico estándar $\langle \cdot, \cdot \rangle$.
-
-Sea $a > 0$ un parámetro real fijo de escala y $U > 0$ la cota superior del parámetro radial $u$. Definimos la superficie bidimensional sumergida $\Sigma_U \subset \mathbb{R}^4$ mediante la aplicación diferenciable de clase $C^\infty$, $\Psi: [0, U] \times [-\epsilon, \epsilon] \to \mathbb{R}^4$, dada explícitamente por:
-
-$$\Psi(u, v) = \left(au\cos u,\, au\sin u,\, v\cos\left(\frac{u}{2}\right),\, v\sin\left(\frac{u}{2}\right)\right), \quad \epsilon > 0.$$
-
-La curva spine central de la estructura, denotada por $\gamma: [0, U] \to \mathbb{R}^4$, corresponde a la sección plana $v = 0$, a saber $\gamma(u) = \Psi(u, 0) = (au\cos u, au\sin u, 0, 0)$.
-
-## 1.2 Geometría Métrica e Isometría Local
-
-Presentamos a continuación el teorema fundamental que rige las propiedades métricas locales y globales de la subvariedad $\Sigma_U$.
-
-**Teorema 1.1 (Tensor Métrico e Isometría de $\Sigma_U$).**
-*La primera forma fundamental $g$ de la superficie $\Sigma_U$ expresada en las coordenadas locales $(u, v)$ es ortogonal y diagonal. Sus componentes adoptan la forma exacta:*
-$$g_{uu}(u,v) = a^2(1+u^2) + \frac{v^2}{4}, \quad g_{uv}(u,v) = 0, \quad g_{vv}(u,v) = 1.$$
-*El elemento de área Riemanniano inducido es $dA = \sqrt{a^2(1+u^2) + \frac{v^2}{4}}\, du \wedge dv$.*
-
-*Demostración.* Calculamos los vectores tangentes de la base coordenada mediante derivación parcial directa de la aplicación de inmersión $\Psi(u,v)$:
-$$\partial_u \Psi = \left(a(\cos u - u\sin u),\, a(\sin u + u\cos u),\, -\frac{v}{2}\sin\frac{u}{2},\, \frac{v}{2}\cos\frac{u}{2}\right),$$
-$$\partial_v \Psi = \left(0,\, 0,\, \cos\frac{u}{2},\, \sin\frac{u}{2}\right).$$
-
-Efectuando los productos escalares euclídeos $g_{ij} = \langle \partial_i \Psi, \partial_j \Psi \rangle$:
-1. Para la componente $g_{uu}$:
-   $$g_{uu} = a^2(\cos u - u\sin u)^2 + a^2(\sin u + u\cos u)^2 + \frac{v^2}{4}\sin^2\frac{u}{2} + \frac{v^2}{4}\cos^2\frac{u}{2} = a^2(1+u^2) + \frac{v^2}{4}.$$
-2. Para la componente cruzada $g_{uv}$:
-   $$g_{uv} = 0 \cdot a(\cos u - u\sin u) + 0 \cdot a(\sin u + u\cos u) - \frac{v}{2}\sin\frac{u}{2}\cos\frac{u}{2} + \frac{v}{2}\cos\frac{u}{2}\sin\frac{u}{2} = 0.$$
-3. Para la componente $g_{vv}$:
-   $$g_{vv} = \cos^2\left(\frac{u}{2}\right) + \sin^2\left(\frac{u}{2}\right) = 1.$$
-
-Dado que el determinante del tensor métrico es $\det(g) = g_{uu}g_{vv} - g_{uv}^2 = a^2(1+u^2) + \frac{v^2}{4} > 0$, la forma diferencial de volumen está dada por $dA = \sqrt{\det(g)}\, du \wedge dv$.
-
-## 1.3 Comportamiento Asintótico de la Curvatura Extrínseca
-
-Estudiamos las propiedades geométricas de la curva spine $\gamma(u)$ mediante la parametrización por longitud de arco $s$.
-
-**Teorema 1.2 (Decaimiento Asintótico de la Curvatura).**
-*Sea $s(u)$ el parámetro de longitud de arco de la curva central $\gamma(u)$ dado por:*
-$$s(u) = \int_0^u \|\gamma'(t)\| dt = \frac{a}{2}\left(u\sqrt{1+u^2} + \operatorname{arcsinh}(u)\right).$$
-*La curvatura extrínseca $\kappa(s)$ de $\gamma$ satisface la expansión asintótica estricta:*
-$$\kappa(s) = \frac{1}{\sqrt{2as}} + \mathcal{O}\left(s^{-3/2}\right) \quad \text{cuando } s \to \infty.$$
-
-*Demostración.* Para la curva $\gamma(u) = (au\cos u, au\sin u, 0, 0)$, calculamos sus dos primeras derivadas respecto de $u$:
-$$\gamma'(u) = a(\cos u - u\sin u,\, \sin u + u\cos u,\, 0,\, 0),$$
-$$\gamma''(u) = a(-2\sin u - u\cos u,\, 2\cos u - u\sin u,\, 0,\, 0).$$
-
-La velocidad escalar es $\|\gamma'(u)\| = a\sqrt{1+u^2}$. La norma del bivector de velocidad y aceleración resulta en:
-$$\|\gamma'(u) \wedge \gamma''(u)\| = a^2(2+u^2).$$
-
-La curvatura escalar $\kappa(u)$ se expresa exactamente mediante:
-$$\kappa(u) = \frac{\|\gamma'(u) \wedge \gamma''(u)\|}{\|\gamma'(u)\|^3} = \frac{a^2(2+u^2)}{a^3(1+u^2)^{3/2}} = \frac{2+u^2}{a(1+u^2)^{3/2}}.$$
-
-Expandiendo $\kappa(u)$ para $u \gg 1$:
-$$\kappa(u) = \frac{u^2(1 + 2u^{-2})}{a u^3 (1 + u^{-2})^{3/2}} = \frac{1}{au} \left(1 + 2u^{-2}\right)\left(1 - \frac{3}{2}u^{-2} + \mathcal{O}(u^{-4})\right) = \frac{1}{au} + \mathcal{O}(u^{-3}).$$
-
-A partir de la función de longitud de arco $s(u) = \frac{a}{2}u^2 + \mathcal{O}(\ln u)$, invertimos asintóticamente $u$ en función de $s$:
-$$u(s) = \sqrt{\frac{2s}{a}} + \mathcal{O}\left(s^{-1/2}\ln s\right).$$
-
-Sustituyendo $u(s)$ en la expansión de $\kappa(u)$:
-$$\kappa(s) = \frac{1}{a \left(\sqrt{\frac{2s}{a}} + \mathcal{O}(s^{-1/2}\ln s)\right)} + \mathcal{O}\left(s^{-3/2}\right) = \frac{1}{\sqrt{2as}} + \mathcal{O}\left(s^{-3/2}\right).$$
-
-## 1.4 Estructura Espectral del Operador de Laplace-Beltrami
-
-Analizamos el operador autoadjunto sobre la curva central inmersa en la subvariedad de ovillo. Consideramos el espacio de Hilbert $L^2([0, U], \sqrt{g_u} du)$ con medida de integración inducida por la métrica $\sqrt{g_u} = a\sqrt{1+u^2}$.
-
-El operador de Laplace-Beltrami restringido a la spine toma la expresión:
-$$\Delta_\gamma = -\frac{1}{a\sqrt{1+u^2}} \frac{d}{du} \left( \frac{1}{a\sqrt{1+u^2}} \frac{d}{du} \right).$$
-
-**Teorema 1.3 (Caracterización Espectral Rigurosa).**
-*El operador $\Delta_\gamma$ actuando sobre $L^2([0, U], \sqrt{g_u} du)$ equipado con condiciones de contorno de Dirichlet $\psi(0) = \psi(U) = 0$ es estrictamente positivo, autoadjunto y posee espectro puramente discreto:*
-$$\sigma(\Delta_\gamma) = \left\{ \lambda_n = \left(\frac{n\pi}{S(U)}\right)^2 \right\}_{n=1}^\infty,$$
-*donde $S(U) = \frac{a}{2}\left(U\sqrt{1+U^2} + \operatorname{arcsinh}(U)\right)$ representa la longitud total de la curva spine.*
-
-*Demostración.* Definimos el difeomorfismo de cambio de coordenadas $s: [0, U] \to [0, S(U)]$ mediante $s(u) = \int_0^u a\sqrt{1+t^2}\, dt$. Construimos la aplicación lineal $U: L^2([0, U], \sqrt{g_u} du) \to L^2([0, S(U)], ds)$ dada por $(U\psi)(s) = \psi(u(s))$.
-
-Verificamos que $U$ preserva la norma del espacio de Hilbert:
-$$\|U\psi\|_{L^2([0, S(U)])}^2 = \int_0^{S(U)} |\psi(u(s))|^2 ds = \int_0^U |\psi(u)|^2 a\sqrt{1+u^2} du = \|\psi\|_{L^2([0, U], \sqrt{g_u}du)}^2.$$
-
-Por lo tanto, $U$ es una isometría unitaria de espacios de Hilbert. Al transformar el operador $\Delta_\gamma$ mediante esta conjugación unitaria, obtenemos:
-$$\tilde{\Delta} = U \Delta_\gamma U^* = -\frac{d^2}{ds^2}.$$
-
-El operador $-\frac{d^2}{ds^2}$ sobre $L^2([0, S(U)], ds)$ sujeto a condiciones homogéneas de Dirichlet es un operador lineal de Sturm-Liouville regular. Su operador inverso resolvente es compacto, simétrico y autoadjunto. Por el Teorema Espectral para operadores compactos de Hilbert-Schmidt, el espectro de $\tilde{\Delta}$ es puramente discreto, puntual y estrictamente positivo.
-
-Las autofunciones ortonormales en el espacio transformado son:
-$$\phi_n(s) = \sqrt{\frac{2}{S(U)}} \sin\left(\frac{n\pi s}{S(U)}\right), \quad n \in \mathbb{N}^+,$$
-con autovalores exactos correspondientes:
-$$\lambda_n = \left(\frac{n\pi}{S(U)}\right)^2.$$
-
-Dado que la conjugación unitaria preserva el espectro, se concluye que $\sigma(\Delta_\gamma) = \sigma(\tilde{\Delta}) = \{\lambda_n\}_{n=1}^\infty$. ◼</pre>
-            </div>
+        <div id="lista-reportes">
+            <!-- Los reportes y demostraciones se inyectarán aquí automáticamente -->
         </div>
     </main>
     <footer>
-        <p>Gobernanza Exclusiva Worker 5 (Guardián Constitucional) • Sincronización en Repositorio GitHub</p>
+        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
     </footer>
 </body>
 </html>
