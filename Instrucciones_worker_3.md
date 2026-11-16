@@ -8,4 +8,4 @@
 6. **Compilación del Tratado:** Si todo es correcto, redacta el siguiente capítulo modular (4,000 – 5,500 caracteres) en orden numérico (`maestro/capitulo-XX.md`), asegurando que termine estrictamente con el carácter **`◼`**. ◼
 
 ---
-**Corrección actual:** DIRECTIVA_CORRECCION: Redefinir la medida del espacio $L^2$ o la estructura del operador $D$ para corregir la divergencia de $\psi_-$ y garantizar la coincidencia de los índices de deficiencia de von Neumann ($n_+ = n_-$).
+Corrección actual: Ninguna por el momento. Operación normal.
