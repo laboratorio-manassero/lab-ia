@@ -8,4 +8,4 @@
 6. **Compilación del Tratado:** Si todo es correcto, redacta el siguiente capítulo modular (4,000 – 5,500 caracteres) en orden numérico (`maestro/capitulo-XX.md`), asegurando que termine estrictamente con el carácter **`◼`**. ◼
 
 ---
-**Corrección actual:** Se requiere corregir la simetría del operador $D$ ajustando el potencial y recalcular los subespacios de deficiencia eliminando la divergencia exponencial de $\psi_-$ para verificar si existen extensiones autoadjuntas.
+**Corrección actual:** Corregir la integrabilidad de los vectores de deficiencia en $\mathcal{H}$, pues $\psi_- \notin L^2(\mathbb{R}^+, d\mu)$ debido a la divergencia exponencial en el infinito, invalidando los índices $(1,1)$.
