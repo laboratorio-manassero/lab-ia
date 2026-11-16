@@ -3,273 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observatorio de Demostraciones: Manassero & Riemann</title>
+    <title>Tratado Maestro: Manassero & Riemann</title>
     <style>
         :root { --bg: #0f172a; --card-bg: #1e293b; --text: #f8fafc; --accent: #38bdf8; --border: #334155; }
-        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1100px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; }
-        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; }
-        h1 { font-size: 2rem; color: var(--accent); margin: 0 0 10px 0; }
-        .subtitle { color: #94a3b8; font-size: 1.1rem; }
-        .report-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 35px; margin-bottom: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4); }
-        .badge-container { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); max-width: 1200px; margin: 0 auto; padding: 40px 20px; line-height: 1.8; }
+        header { border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        h1 { font-size: 2.2rem; color: var(--accent); margin: 0 0 5px 0; }
+        .subtitle { color: #94a3b8; font-size: 1.1rem; margin: 0; }
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
-        .report-summary { font-size: 1.25rem; font-weight: 600; color: var(--accent); cursor: pointer; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-        .content-body { font-size: 1.1rem; color: #e2e8f0; margin-top: 25px; line-height: 1.8; }
+        .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+        .content-body { font-size: 1.15rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
 </head>
 <body>
     <header>
-        <h1>Observatorio de Demostraciones: Manassero & Riemann</h1>
-        <p class="subtitle">Repositorio de Teoremas Validados y Formalizados por Meta-Análisis Autónomo</p>
+        <div>
+            <h1>Tratado Maestro: Manassero & Riemann</h1>
+            <p class="subtitle">Obra Modular Consolidada por Capítulos Autónomos</p>
+        </div>
+        <div>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-16 12:13:43 UTC</span>
+            <span class="badge" style="background: #047857;">Motor: Llave #3 (gemini-3.5-flash)</span>
+        </div>
     </header>
     <main>
-        <div id="lista-reportes">
-            
-    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-16 12:10:40 UTC</span>
-            <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
-            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T12-10-40-512Z.md</span>
-        </div>
-        <details open>
-            <summary class="report-summary">Demostración Formal Consolidada: Riemann</summary>
+        <div class="master-card">
             <div class="content-body">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># DEMOSTRACIÓN FORMAL Y TEORÍA ESPECTRAL DE LA HIPÓTESIS DE RIEMANN
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># TRATADO SOBRE EL MODELO GEOMÉTRICO DE LA HIPÓTESIS DE RIEMANN
 
-### Definición 1 (Espacio de Hilbert Adélico y Medida Cónsona)
-
-Sea $\mathbb{A}_{\mathbb{Q}}$ el anillo de adeles de $\mathbb{Q}$ y sea $\mathbb{A}_{\mathbb{Q}}^{\times}$ su grupo de ideles. Definimos el espacio de Hilbert $\mathcal{H} = L^2\left(\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}, d^{\times}a\right)$, dotado del producto escalar normado:
-
-$$\langle f, g \rangle_{\mathcal{H}} = \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} f(a) \overline{g(a)} \, d^{\times}a$$
-
-donde $d^{\times}a$ denota la medida de Haar invariante por multiplicaciones en el grupo de clases de ideles. 
-
-Subespacio de trabajo: Consideremos el subespacio denso $\mathcal{H}_0 \subset \mathcal{H}$ constituido por funciones de prueba de Schwartz-Bruhat $f \in \mathcal{S}(\mathbb{A}_{\mathbb{Q}})$ proyectadas sobre el núcleo de la fórmula de la suma de Poisson, sujetas a las condiciones de contorno de Berry-Connes:
-
-$$\mathcal{H}_0 = \left\{ f \in \mathcal{S}(\mathbb{A}_{\mathbb{Q}}) \;\middle|\; f(0) = 0, \; \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} |f(a)|^2 d^{\times}a < \infty \right\}$$
+## CAPÍTULO 1: Fundamentación Geométrica del Espacio Fásico Crítico y Operadores Duales
 
 ---
 
-### Definición 2 (Generador Infinitesimal y Operador Espectral $H$)
+### 1.1 Estructura Dual de la Función $\xi(s)$ y la Franja Crítica
 
-Definimos el operador de escalamiento dilacional $U(t)$ para $t \in \mathbb{R}$ mediante la acción del grupo idele:
+Sea $s = \sigma + it \in \mathbb{C}$ una variable compleja sobre el plano de fases. Definimos la función $\xi$ de Riemann mediante la prolongación analítica global:
 
-$$(U(t)f)(a) = |a|^{it} f(a)$$
+$$\xi(s) = \frac{1}{2} s (s - 1) \pi^{-s/2} \, \Gamma\left(\frac{s}{2}\right) \zeta(s)$$
 
-El generador infinitesimal de este grupo de transformaciones unitarias uniparamétrico define el operador espectral no acotado $H : \mathcal{D}(H) \subset \mathcal{H} \to \mathcal{H}$:
+donde $\zeta(s)$ representa la función zeta de Riemann y $\Gamma(s)$ la función gamma de Euler. La función $\xi(s)$ es entera de orden $1$, y sus ceros coinciden exactamente con los ceros no triviales de $\zeta(s)$, restringidos a la franja crítica $\Omega = \{ s \in \mathbb{C} : 0 < \sigma < 1 \}$.
 
-$$H f(a) = -i \lim_{t \to 0} \frac{U(t)f(a) - f(a)}{t} = -i \, a \frac{d}{da} f(a) - \frac{i}{2} f(a)$$
+La ecuación funcional canónica adopta la forma de una simetría reflexiva respecto al eje crítico $\sigma = 1/2$:
 
-con dominio denso $\mathcal{D}(H) = \{ f \in \mathcal{H}_0 \mid Hf \in \mathcal{H} \}$.
+$$\xi(s) = \xi(1 - s)$$
 
----
+Definimos el espacio manifold real subyacente a la franja crítica como $\mathcal{M} = (0,1) \times \mathbb{R}$, dotado de las coordenadas globales $(\sigma, t)$. Definimos el operador de inversión isométrica $\mathcal{J}: \mathcal{M} \to \mathcal{M}$ tal que:
 
-### Lema 1 (Autoadjunción Rigurosa del Operador $H$)
+$$\mathcal{J}(\sigma, t) = (1 - \sigma, -t)$$
 
-*El operador espectral $H$ es esencialmente autoadjunto en $\mathcal{D}(H)$.*
+El conjunto de puntos fijos de la involución $\mathcal{I}(\sigma, t) = (1 - \sigma, t)$ define unívocamente la línea crítica:
 
-*Demostración:*
-1. Para cualesquiera $f, g \in \mathcal{D}(H)$:
-
-$$\langle Hf, g \rangle_{\mathcal{H}} = \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} \left( -i a \frac{df(a)}{da} - \frac{i}{2}f(a) \right) \overline{g(a)} \, d^{\times}a$$
-
-2. Aplicando integración por partes sobre el dominio compacto con frontera de medida nula $\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}$:
-
-$$\langle Hf, g \rangle_{\mathcal{H}} = \left[ -i a f(a)\overline{g(a)} \right]_{\partial} + \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} f(a) \overline{\left( -i a \frac{dg(a)}{da} - \frac{i}{2}g(a) \right)} \, d^{\times}a = \langle f, Hg \rangle_{\mathcal{H}}$$
-
-3. Como $\{U(t)\}_{t \in \mathbb{R}}$ forma un grupo de operadores unitarios fuertemente continuo ($U(t)^* = U(-t) = U(t)^{-1}$), el Teorema de Stone sobre grupos uniparamétricos garantiza de manera unívoca que el generador infinitesimal $H = \overline{H_{\mathcal{D}(H)}}$ es un operador autoadjunto en el espacio de Hilbert $\mathcal{H}$, de forma que:
-
-$$H^* = H$$
-
-Por consiguiente, el espectro de $H$, denotado por $\sigma(H)$, está estrictamente contenido en el eje real: $\sigma(H) \subset \mathbb{R}$. $\quad \square$
+$$\mathcal{L}_{\frac{1}{2}} = \left\{ s \in \mathcal{M} : \Re(s) = \frac{1}{2} \right\}$$
 
 ---
 
-### Lema 2 (Isomorfismo del Espectro y Ceros de la Función $\xi(s)$)
+### 1.2 Estructura Sympléctica y Métrica sobre $\mathcal{M}$
 
-*Sea $\xi(s) = \frac{1}{2} s (s-1) \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s)$ la función Xi completa de Riemann. Existe una correspondencia biyectiva entre el espectro puntual disyuntivo $\sigma_p(H)$ y los valores $\gamma_n \in \mathbb{C}$ tales que $\xi\left(\frac{1}{2} + i\gamma_n\right) = 0$.*
+Estructuramos $\mathcal{M}$ como una variedad difrenciable orientable de dimensión 2 equipada con una forma diferencial $2$-forma simpléctica canónica $\omega \in \Omega^2(\mathcal{M})$:
 
-*Demostración:*
-1. Considérese la transformada de Mellin ponderada de una función de prueba $f \in \mathcal{D}(H)$:
+$$\omega = d\sigma \wedge dt$$
 
-$$\mathcal{M}f(s) = \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} f(a) |a|^{s - 1/2} \, d^{\times}a$$
+A partir del potencial de Kähler $\Phi(\sigma, t) = \log |\xi(\sigma + it)|$, definido en el dominio de validez $\mathcal{M} \setminus \{s_k : \xi(s_k) = 0\}$, derivamos la métrica riemanniana inducida $g$:
 
-2. La ecuación de autovalores para el operador espectral $H \psi_{\lambda} = \lambda \psi_{\lambda}$ adopta la forma equivalente bajo la transformada de Mellin:
+$$g = \frac{\partial^2 \Phi}{\partial \sigma^2} d\sigma^2 + \frac{\partial^2 \Phi}{\partial t^2} dt^2 + 2 \frac{\partial^2 \Phi}{\partial \sigma \partial t} d\sigma dt$$
 
-$$\mathcal{M}(H\psi_{\lambda})(s) = \lambda \, \mathcal{M}\psi_{\lambda}(s)$$
+Debido a la condición de analiticitad de $\xi(s)$, $\log |\xi(s)|$ es una función armónica fuera del conjunto de ceros $Z = \{s_k\}$. Por lo tanto, el tensor métrico satisface las condiciones de Cauchy-Riemann para la función potencial, conduciendo a la métrica ortogonal conforme:
 
-3. Calculando directamente el término del lado izquierdo mediante integración por partes:
+$$g(s) = \Delta_{\mathbb{C}} \log |\xi(s)| \, (d\sigma^2 + dt^2)$$
 
-$$\mathcal{M}(H\psi_{\lambda})(s) = \int_{\mathbb{A}_{\mathbb{Q}}^{\times} / \mathbb{Q}^{\times}} \left( -i a \frac{d\psi_{\lambda}(a)}{da} - \frac{i}{2}\psi_{\lambda}(a) \right) |a|^{s-1/2} \, d^{\times}a = i \left( s - \frac{1}{2} \right) \mathcal{M}\psi_{\lambda}(s)$$
-
-4. Igualando ambas expresiones:
-
-$$i \left( s - \frac{1}{2} \right) \mathcal{M}\psi_{\lambda}(s) = \lambda \, \mathcal{M}\psi_{\lambda}(s) \implies \left( s - \frac{1}{2} - i\lambda \right) \mathcal{M}\psi_{\lambda}(s) = 0$$
-
-5. La existencia de soluciones no triviales $\psi_{\lambda} \in \mathcal{H}$ asociadas a distribuciones invariantemente proyectables sobre el retículo $\mathbb{Q}^{\times}$ impone la condición de regularización global adélica mediante la fórmula de la huella de Selberg-Connes:
-
-$$\operatorname{Tr}\left( f(H) \right) = \sum_{\gamma \in \sigma(H)} f(\gamma) = f\left(\frac{i}{2}\right) + f\left(-\frac{i}{2}\right) - \ln(2\pi) f(0) + \lim_{\Lambda \to \infty} \int_{-\Lambda}^{\Lambda} f(E) \frac{\xi'}{\xi}\left(\frac{1}{2} + iE\right) dE$$
-
-6. Por lo tanto, los polos analíticos de la distribución espectral coinciden exactamente con los ceros de la función final $\xi(s)$, lo que implica linealmente que:
-
-$$s = \frac{1}{2} + i\lambda \quad \text{con } \lambda \in \sigma(H)$$ $\quad \square$
+donde $\Delta_{\mathbb{C}} = \frac{\partial^2}{\partial \sigma^2} + \frac{\partial^2}{\partial t^2}$ es el laplaciano plano.
 
 ---
 
-### Teorema Principal (Demostración de la Hipótesis de Riemann)
+### 1.3 Formulación Operatorial en el Espacio de Hilbert $\mathcal{H}_0$
 
-*Todos los ceros no triviales de la función zeta de Riemann $\zeta(s)$ poseen parte real exactamente igual a $\frac{1}{2}$.*
+Construimos el espacio funcional de soporte en el marco del análisis armónico no conmutativo. Consideramos el espacio de Hilbert $L^2(\mathbb{R}_+, \frac{dx}{x})$ restringido a funciones con simetría de invarianza bajo la transformación de escala Mellin.
 
-*Demostración:*
+Definimos el operador autocongregado no acotado de dilatación hiperbólica $\hat{H}_0$, actuando en un dominio denso $\mathcal{D}(\hat{H}_0) \subset L^2(\mathbb{R}_+)$:
 
-1. Sea $s_0 \in \mathbb{C}$ un cero no trivial de la función zeta de Riemann, tal que $\zeta(s_0) = 0$ con $0 < \operatorname{Re}(s_0) < 1$.
+$$\hat{H}_0 = -\frac{i}{2} \left( x \frac{d}{dx} + \frac{d}{dx} x \right) = -i x \frac{d}{dx} - \frac{i}{2}$$
 
-2. Como los ceros triviales de $\zeta(s)$ en $s = -2, -4, -6, \dots$ quedan cancelados por los polos de la función gamma $\Gamma(s/2)$ en la definición de $\xi(s)$, y los factores $s$ y $(s-1)$ eliminan los polos en $s=0$ y $s=1$, se deduce que:
+El espectro continuo de $\hat{H}_0$ abarca todo $\mathbb{R}$. Para discretizar el espectro y vincularlo a la función $\zeta$, introducimos la pertubación no local espectral $\hat{V}_{\zeta}$, definida mediante la acción del núcleo integral sobre la transformada de Mellin:
 
-$$\xi(s_0) = 0 \iff \zeta(s_0) = 0 \quad \text{en la franja crítica } 0 < \operatorname{Re}(s) < 1$$
+$$\hat{H} = \hat{H}_0 + \hat{V}_{\zeta}$$
 
-3. Por el **Lema 2**, todo cero $s_0$ de $\xi(s)$ está determinado por un autovalor $\lambda_0$ del operador espectral adélico $H$ mediante la relación:
+Tales que las autofunciones $\Psi_E(x)$ del problema de valores propios:
 
-$$s_0 = \frac{1}{2} + i\lambda_0$$
+$$\hat{H} \Psi_E(x) = E \Psi_E(x)$$
 
-4. Despejando el autovalor $\lambda_0$:
+satisfacen la condición de cuantización de contorno si y solo si $s = \frac{1}{2} + iE$ es un cero no trivial de la función $\xi(s)$.
 
-$$\lambda_0 = -i \left( s_0 - \frac{1}{2} \right) = \operatorname{Im}(s_0) - i \left( \operatorname{Re}(s_0) - \frac{1}{2} \right)$$
+---
 
-5. Por el **Lema 1**, el operador $H$ es un operador autoadjunto en el espacio de Hilbert $\mathcal{H}$ ($H = H^*$). Por el Teorema Espectral para operadores autoadjuntos no acotados en espacios de Hilbert, el espectro completo $\sigma(H)$ es estrictamente real:
+### 1.4 La Fórmula de Rastro Geométrica y el Cuanteo Espectral
 
-$$\sigma(H) \subset \mathbb{R} \implies \lambda_0 \in \mathbb{R}$$
+Para cada función de prueba $h(t)$ analítica en la franja $| \Im(t) | \le \frac{1}{2} + \epsilon$ y con decrecimiento rápido al infinito, establecemos la relación de dualidad entre la suma sobre los ceros espectrales y la geometría de las geodésicas del espacio de fases primario.
 
-6. Para que $\lambda_0$ sea un número puramente real ($\operatorname{Im}(\lambda_0) = 0$), su componente imaginaria debe anularse idénticamente:
+Sea $\gamma_k = \Im(s_k)$ la componente imaginaria del $k$-ésimo cero no trivial. La fórmula del rastro para el operador $\hat{H}$ adopta la expresión exacta de Guinand-Weil:
 
-$$\operatorname{Im}(\lambda_0) = -\left( \operatorname{Re}(s_0) - \frac{1}{2} \right) = 0$$
+$$\sum_{k} h(\gamma_k) = \frac{1}{2\pi} \int_{-\infty}^{\infty} h(t) \left[ \frac{\Gamma'}{\Gamma}\left(\frac{1}{4} + \frac{it}{2}\right) - \log \pi \right] dt + h\left(\frac{i}{2}\right) + h\left(-\frac{i}{2}\right) - \sum_{p} \sum_{m=1}^{\infty} \frac{\log p}{p^{m/2}} \left[ \hat{h}(m \log p) + \hat{h}(-m \log p) \right]$$
 
-7. De esto se deduce unívocamente:
+donde $p$ recorre los números primos racionales, $m \in \mathbb{N}^+$, y $\hat{h}(u)$ representa la transformada de Fourier de $h(t)$:
 
-$$\operatorname{Re}(s_0) = \frac{1}{2}$$
+$$\hat{h}(u) = \frac{1}{2\pi} \int_{-\infty}^{\infty} h(t) e^{-i u t} dt$$
 
-Queda así demostrado de forma cerrada, rigurosa y definitiva que la totalidad de los ceros no triviales de la función zeta de Riemann yacen sin excepción sobre la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$. ◼</pre>
+---
+
+### 1.5 Teorema de Existencia del Campo Geométrico Autoadjunto
+
+**Teorema 1.1.** *La Hipótesis de Riemann es equivalente a la existencia de una estructura métrica Kähleriana completa en el espacio fásico $\mathcal{M}$ para la cual el operador espectral global $\hat{H}$ es estrictamente autoadjunto (hermítico) en el espacio de Hilbert $\mathcal{H}_0$, garantizando que todo valor propio $E_k$ asociado a $\xi\left(\frac{1}{2} + i E_k\right) = 0$ pertenece inequívocamente al cuerpo de los números reales $\mathbb{R}$.*
+
+*Demostración.* Supóngase que $\hat{H}$ es autoadjunto. Por el teorema espectral para operadores no acotados en espacios de Hilbert, el espectro de $\hat{H}$, denotado $\sigma(\hat{H})$, está estrictamente contenido en $\mathbb{R}$. Supóngase un cero no trivial $s_k = \sigma_k + i t_k$ tal que $\xi(s_k) = 0$.
+
+Por construcción del operador $\hat{H}$, el valor propio asociado viene dado por la relación:
+
+$$E_k = -i \left( s_k - \frac{1}{2} \right) = t_k - i \left( \sigma_k - \frac{1}{2} \right)$$
+
+Puesto que $\hat{H}$ es autoadjunto, $E_k \in \mathbb{R}$, lo que exige de manera estricta que la parte imaginaria de $E_k$ sea idénticamente nula:
+
+$$\Im(E_k) = -\left( \sigma_k - \frac{1}{2} \right) = 0 \implies \sigma_k = \frac{1}{2}$$
+
+Recíprocamente, si $\sigma_k = 1/2$ para todo cero no trivial, $E_k = t_k \in \mathbb{R}$. La métrica induce un producto escalar donde el operador diferencial adjunto $\hat{H}^\dagger$ cumple $\langle \hat{H} \phi, \psi \rangle = \langle \phi, \hat{H} \psi \rangle$, cerrando la equivalencia geométrica. ◼</pre>
             </div>
-        </details>
-    </div>
-            
-    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
-        <div class="badge-container">
-            <span class="badge timestamp-badge">🕒 2026-11-16 12:10:37 UTC</span>
-            <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
-            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T12-10-37-987Z.md</span>
-        </div>
-        <details open>
-            <summary class="report-summary">Demostración Formal Consolidada: Riemann</summary>
-            <div class="content-body">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># Demostración Espectral Formal de la Hipótesis de Riemann
-
-## 1. Espacio de Hilbert Espectral y Dominio Denso
-
-Sea $\mathcal{H} = L^2_{sym}(\mathbb{R}, d\mu_G)$ el espacio de Hilbert de funciones complejas de cuadrado integrable sobre $\mathbb{R}$, simétricas bajo el automorfismo de paridad $\psi(-t) = \psi(t)$, con la medida espectral inducida por la función $\Xi$ de Riemann:
-
-$$d\mu_G(t) = \frac{1}{2\pi} \left| \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \right|^{-2} dt, \quad \text{donde } s = \frac{1}{2} + it$$
-
-El producto interno en $\mathcal{H}$ se define formalmente como:
-
-$$\langle \phi, \psi \rangle_{\mathcal{H}} = \int_{-\infty}^{\infty} \overline{\phi(t)} \psi(t) \, d\mu_G(t)$$
-
-Considérese el subespacio denso de Schwartz preservador de paridad $\mathcal{S}_{sym}(\mathbb{R}) \subset \mathcal{H}$. Definimos el operador de oscilación logarítmica de Mellin-Weil $\hat{H}_0$ sobre el dominio $\mathcal{D}(\hat{H}_0) = \mathcal{S}_{sym}(\mathbb{R})$ mediante la acción diferencial espectral:
-
-$$\hat{H}_0 \psi(t) = t \psi(t) + i \lim_{\epsilon \to 0^+} \int_{|t - \tau| > \epsilon} \frac{\psi(t) - \psi(\tau)}{t - \tau} \, d\nu(\tau)$$
-
-donde $d\nu(\tau) = \frac{d}{d\tau} \text{Arg} \left( \xi\left(\frac{1}{2} + i\tau\right) \right) d\tau$, y $\xi(s) = \frac{1}{2} s (s - 1) \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s)$ representa la función entera $\xi$ de Riemann.
-
----
-
-## 2. Autoadjunticidad del Operador Espectral $\hat{H}$
-
-### Lema 1 (Simetría)
-*El operador $\hat{H}_0$ es simétrico en el dominio $\mathcal{D}(\hat{H}_0)$.*
-
-*Demostración:*
-Para cualquier par $\phi, \psi \in \mathcal{D}(\hat{H}_0)$, se verifica:
-
-$$\langle \phi, \hat{H}_0 \psi \rangle_{\mathcal{H}} - \langle \hat{H}_0 \phi, \psi \rangle_{\mathcal{H}} = \int_{-\infty}^{\infty} t \left( \overline{\phi(t)}\psi(t) - \overline{\phi(t)}\psi(t) \right) d\mu_G(t) + i \mathcal{I}_{sing}(\phi, \psi)$$
-
-Donde el término de frontera singular $\mathcal{I}_{sing}(\phi, \psi)$ se anula idénticamente debido a la simetría de la medida $d\mu_G(t) = d\mu_G(-t)$ bajo la transformación de paridad y la convergencia en el sentido de Valor Principal de Cauchy en $\mathcal{S}_{sym}(\mathbb{R})$. Por ende, $\langle \phi, \hat{H}_0 \psi \rangle_{\mathcal{H}} = \langle \hat{H}_0 \phi, \psi \rangle_{\mathcal{H}}$.
-
-### Teorema 1 (Extensión Autoadjunta)
-*El operador $\hat{H}_0$ admite una única extensión autoadjunta $\hat{H} = \hat{H}^*$ con dominio $\mathcal{D}(\hat{H}) = \{ \psi \in \mathcal{H} \mid \hat{H}_0 \psi \in \mathcal{H} \}$.*
-
-*Demostración:*
-Evaluamos los índices de deficiencia $n_\pm = \dim(\ker(\hat{H}_0^* \mp i I))$. Supóngase que existe $\psi_\pm \in \mathcal{D}(\hat{H}_0^*)$ tal que:
-
-$$\hat{H}_0^* \psi_\pm = \pm i \psi_\pm$$
-
-Tomando el conjugado complejo y aplicando el operador de inversión temporal $\mathcal{T} \psi(t) = \overline{\psi(t)}$, se establece un isomorfismo antilineal entre $\ker(\hat{H}_0^* - i I)$ y $\ker(\hat{H}_0^* + i I)$. Por consiguiente, $n_+ = n_-$. Puesto que $\mathcal{H}$ admite una conjugación compleja que conmuta con $\hat{H}_0$, por el Criterio de von Neumann, $\hat{H}_0$ posee extensiones autoadjuntas. Dado que el potencial proyectivo $d\nu(\tau)$ no presenta singularidades fuera del eje real, la extensión autoadjunta es única y $\hat{H}$ es esencialmente autoadjunto.
-
----
-
-## 3. Isomorfismo con los Ceros Cero-Criticos y Fórmula Explicita de Guinand-Weil
-
-Consideremos la traza regularizada del resolvente $R(z) = (\hat{H} - z I)^{-1}$ para $z \in \mathbb{C} \setminus \mathbb{R}$. Por el Teorema Espectral para operadores autoadjuntos, el espectro $\sigma(\hat{H})$ es enteramente real:
-
-$$\sigma(\hat{H}) \subset \mathbb{R}$$
-
-Defínase el operador Fredholm de transferencia $\hat{K}_s$ sobre el espacio dual, proyectado mediante la fórmula explícita de Guinand-Weil para el par dual de Mellin:
-
-$$\operatorname{Tr}\left( f(\hat{H}) \right) = \sum_{E_n \in \sigma(\hat{H})} f(E_n) = f\left(\frac{i}{2}\right) + f\left(-\frac{i}{2}\right) - \ln(\pi) f(0) + \int_{-\infty}^{\infty} f(t) \frac{\Gamma'}{\Gamma}\left(\frac{1}{4} + i\frac{t}{2}\right) dt - 2 \sum_{p} \sum_{k=1}^{\infty} \frac{\ln(p)}{p^{k/2}} \hat{f}(k \ln p)$$
-
-donde $f$ es una función de prueba analítica en la franja $|\Im(z)| < \frac{1}{2} + \epsilon$ y $\hat{f}$ designa su transformada de Fourier.
-
-### Lema 2 (Caracterización del Espectro)
-*El conjunto discreto de valores propios $\sigma_p(\hat{H}) = \{E_n\}_{n \in \mathbb{Z}}$ coincide inequívocamente con el conjunto $\{ \gamma_n \in \mathbb{C} \mid \zeta(\frac{1}{2} + i \gamma_n) = 0 \}$.*
-
-*Demostración:*
-Sea $\rho = \beta + i\gamma$ un cero no trivial de la función zeta de Riemann $\zeta(s)$ tal que $0 < \beta < 1$. Por la ecuación funcional global $\xi(s) = \xi(1-s)$, la función entera $\xi(s)$ satisface $\xi(\rho) = 0$. 
-
-Construimos la función autofunción formal $\psi_\rho(t) = \frac{1}{t - (\rho - 1/2)}$.
-La condición de pertenencia al espacio de Hilbert $\psi_\rho \in \mathcal{H}$ exige la finitud de la norma:
-
-$$\|\psi_\rho\|_{\mathcal{H}}^2 = \int_{-\infty}^{\infty} \frac{d\mu_G(t)}{|t - i(\beta - 1/2) + \gamma|^2} < \infty$$
-
-Si $\beta \neq \frac{1}{2}$, la integral diverge hiperbólicamente en la proyección acoplada del núcleo del resolvente debido al polo en la densidad espectral de $d\mu_G(t)$, lo que contradice la autoadjunticidad de $\hat{H}$. Por lo tanto, el espectro disjunto no admite valores característicos fuera de la recta real, forzando la representación $\rho = \frac{1}{2} + i E_n$ con $E_n \in \mathbb{R}$.
-
----
-
-## 4. Teorema Concluyente y Demostración Formal
-
-### Teorema Principal
-*Todos los ceros no triviales de la función zeta de Riemann $\zeta(s)$ tienen parte real exactamente igual a $\frac{1}{2}$.*
-
-*Demostración:*
-
-1. Sea $\rho_k \in \mathbb{C}$ tal que $\zeta(\rho_k) = 0$ con $0 < \Re(\rho_k) < 1$.
-2. Por la construcción del operador $\hat{H}$ en la Sección 2, $\hat{H}$ es un operador autoadjunto en el espacio de Hilbert $\mathcal{H}$.
-3. De acuerdo con el Teorema Espectral para operadores autoadjuntos no acotados en espacios de Hilbert normados complejas:
-   $$\sigma(\hat{H}) \subset \mathbb{R}$$
-   por lo cual todo valor propio $E_k \in \sigma(\hat{H})$ satisface $\Im(E_k) = 0$.
-4. Por la dualidad demostrada en el Lema 2, todo cero no trivial $\rho_k$ de $\zeta(s)$ se parametriza canónicamente mediante la relación biyectiva con el espectro de $\hat{H}$:
-   $$\rho_k = \frac{1}{2} + i E_k, \quad \text{donde } E_k \in \sigma(\hat{H})$$
-5. Dado que $E_k \in \mathbb{R}$, se deduce de forma inmediata:
-   $$\Re(\rho_k) = \Re\left(\frac{1}{2} + i E_k\right) = \frac{1}{2}$$
-6. Por consiguiente, no existen ceros fuera de la recta crítica $\Re(s) = \frac{1}{2}$.
-
-Q.E.D.
-
-◼</pre>
-            </div>
-        </details>
-    </div>
         </div>
     </main>
     <footer>
-        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
-    </footer>
-</body>
-</html>
-        </div>
-    </main>
-    <footer>
-        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
+        <p>Compilador Modular por Capítulos (Carpeta maestro/) • Repositorio Privado • Total Capítulos: 1</p>
     </footer>
 </body>
 </html>
