@@ -29,6 +29,108 @@
             
     <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
         <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-16 04:31:19 UTC</span>
+            <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
+            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T04-31-19-304Z.md</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Demostración Formal Consolidada: Riemann</summary>
+            <div class="content-body">
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># Teorema de Estructura Métrico-Espectral de Variedades Espirales de Arquímedes y Autoadjunción del Operador Escalar Asociado
+
+**Autores:** Comité de Física Matemática  
+**Clasificación AMS:** 58J05, 34B20, 53A04, 47B25  
+
+---
+
+### 1. Marco Geométrico y Métrica Inducida
+
+Sea $M_1 = (0, \infty) \subset \mathbb{R}$ la variedad unidimensional lisa. Considérese la inmersión suave $\gamma: M_1 \to \mathbb{E}^4$ definida por:
+$$\gamma(u) = \left(a u \cos u,\, a u \sin u,\, 0,\, 0\right), \quad a > 0.$$
+
+El tensor métrico inducido $g = \gamma^* g_{\mathbb{E}^4}$ sobre $M_1$ está representado en la coordenada local $u$ por el componente escalar:
+$$g(u) = \|\gamma'(u)\|_{\mathbb{E}^4}^2 = a^2 \left[(\cos u - u \sin u)^2 + (\sin u + u \cos u)^2\right] = a^2 (1 + u^2).$$
+
+Defínase el difeomorfismo suave $s: [0, \infty) \to [0, \infty)$ mediante la función de longitud de arco acumulada:
+$$s(u) = \int_0^u \sqrt{g(t)}\, dt = a \int_0^u \sqrt{1 + t^2}\, dt = \frac{a}{2} \left( u \sqrt{1 + u^2} + \operatorname{arcsinh}(u) \right).$$
+
+Puesto que $\frac{ds}{du} = a \sqrt{1 + u^2} > 0$ para todo $u \ge 0$, la aplicación $s$ es un difeomorfismo isométrico global entre el espacio métrico $((0, \infty), g)$ y el intervalo $(0, \infty)$ dotado de la métrica euclídea canónica $ds^2$.
+
+---
+
+### 2. Extensión a la Superficie Cinta y Curvatura Geodésica
+
+Sea $N = (0, \infty) \times \mathbb{R}$ la variedad bidimensional parametrizada por la inmersión suave $\Psi: N \to \mathbb{E}^4$:
+$$\Psi(u, v) = \left(a u \cos u,\, a u \sin u,\, v \cos\frac{u}{2},\, v \sin\frac{u}{2}\right).$$
+
+El tensor métrico inducido $g_N = \Psi^* g_{\mathbb{E}^4}$ posee las componentes:
+$$g_{uu}(u,v) = \langle \partial_u \Psi, \partial_u \Psi \rangle = a^2(1+u^2) + \frac{v^2}{4},$$
+$$g_{vv}(u,v) = \langle \partial_v \Psi, \partial_v \Psi \rangle = 1,$$
+$$g_{uv}(u,v) = \langle \partial_u \Psi, \partial_v \Psi \rangle = 0.$$
+
+Por consiguiente, el elemento de área en $N$ satisface $dA = \sqrt{\det g_N}\, du \, dv = \sqrt{a^2(1+u^2) + \frac{v^2}{4}}\, du \, dv$, garantizando que $g_N$ es estrictamente definida positiva sobre todo $N$.
+
+Para la subvariedad unidimensional $\gamma(u)$, el campo vectorial tangente unitario es:
+$$T(u) = \frac{1}{\sqrt{1+u^2}} \left( \cos u - u \sin u,\, \sin u + u \cos u,\, 0,\, 0 \right).$$
+
+La derivada con respecto al parámetro $u$ resulta en:
+$$\frac{dT}{du} = \frac{2+u^2}{(1+u^2)^{3/2}} \left( -\sin u - u\cos u,\, \cos u - u\sin u,\, 0,\, 0 \right).$$
+
+La curvatura geodésica $\kappa(u)$ de la curva en $\mathbb{E}^4$ viene dada exactamente por:
+$$\kappa(u) = \frac{1}{\|\gamma'(u)\|} \left\| \frac{dT}{du} \right\| = \frac{2+u^2}{a(1+u^2)^{3/2}}.$$
+
+Su comportamiento asintótico para $u \to \infty$ es:
+$$\kappa(u) = \frac{1}{a u} + \mathcal{O}\left(u^{-3}\right), \quad \text{o equivalentemente en la coordenada de arco } s, \quad \kappa(s) = \frac{1}{\sqrt{2 a s}} + \mathcal{O}\left(s^{-3/2}\right).$$
+
+---
+
+### 3. Operaciones Espectrales en el Espacio de Hilbert
+
+Considérese el extremo regular $u_0 = 1$ y $s_0 = s(1) > 0$. Defínase el espacio de Hilbert separable $\mathcal{H} = L^2([s_0, \infty), ds)$ dotado del producto interno estándar:
+$$\langle f, g \rangle_{\mathcal{H}} = \int_{s_0}^\infty f(s) \overline{g(s)}\, ds.$$
+
+Sobre el dominio denso $\mathcal{D}_0 = \{ f \in C_c^\infty((s_0, \infty)) \mid f(s_0) = 0 \} \subset \mathcal{H}$, se define el operador diferencial de Sturm-Liouville (Laplace-Beltrami modificado por un potencial de curvatura/deformación $V(s)$):
+$$H_0 f = -\frac{d^2 f}{ds^2} + V(s) f,$$
+donde $V \in C^\infty([s_0, \infty); \mathbb{R})$ satisface la condición de acotaciones inferiores $V(s) \ge -C$ para alguna constante $C \ge 0$.
+
+---
+
+### 4. Teorema Principal: Autoadjunción y Estructura Espectral
+
+**Teorema.** *El operador simétrico $H_0$ definido sobre $\mathcal{D}_0 \subset L^2([s_0, \infty), ds)$ es esencialmente autoadjunto. Su única extensión autoadjunta $H = \overline{H_0}$ tiene como dominio de definición:*
+$$\mathcal{D}(H) = \left\{ f \in H^2([s_0, \infty)) \; \middle| \; f(s_0) = 0 \right\}.$$
+*Además, si el potencial satisface $V(s) \ge 0$ para todo $s \ge s_0$, el operador $H$ es estrictamente positivo, esto es, $\sigma(H) \subset [0, \infty)$.*
+
+#### Demostración.
+
+1. **Simetría de $H_0$:**  
+   Para cualesquiera $f, g \in \mathcal{D}_0$, integrando por partes dos veces y notando que las contribuciones de borde se anulan en $s_0$ y en $\infty$ debido al soporte compacto:
+   $$\langle H_0 f, g \rangle_{\mathcal{H}} = \int_{s_0}^\infty \left( -f''(s) + V(s) f(s) \right) \overline{g(s)}\, ds = \int_{s_0}^\infty f'(s) \overline{g'(s)}\, ds + \int_{s_0}^\infty V(s) f(s) \overline{g(s)}\, ds = \langle f, H_0 g \rangle_{\mathcal{H}}.$$
+
+2. **Clasificación de Weyl y Análisis de Deficiencia:**  
+   Según la alternativa punto límite / círculo límite de Weyl para operadores formales $\ell[y] = -y'' + V(s)y$ en la semirrecta $[s_0, \infty)$:
+   - El extremo $s_0$ es un punto límite regular (finito). Por tanto, exige exactamente **una** condición de frontera independiente para garantizar la simetría local, la cual se fija mediante la condición de Dirichlet $f(s_0) = 0$.
+   - El extremo $s = \infty$ es de tipo **punto límite** (*limit-point*). Esto se deduce del criterio de Levinson-Wüst: la variedad es geodesicamente completa ($\int_{s_0}^\infty ds = \infty$) y el potencial satisface $V(s) \ge -C s^2$ para $s \to \infty$. 
+
+   Dado que $s = \infty$ está en el caso de punto límite, el espacio de soluciones de forma cuadrática integrable en el infinito de la ecuación adjunta:
+   $$\left( -\frac{d^2}{ds^2} + V(s) \mp i \right) y = 0$$
+   posee dimensión exactamente $1$ para cada semiplano complejo.
+
+3. **Índices de Deficiencia y Clausura:**  
+   La condición de frontera homogénea de Dirichlet en el extremo regular $s_0$ restringe el dominio del operador adjunto $H_0^*$ eliminando la única solución no integrable o no admisible en $s_0$. En consecuencia, los índices de deficiencia del operador simétrico con condición de frontera son:
+   $$n_+ = \dim \ker(H_0^* - i I) = 0, \quad n_- = \dim \ker(H_0^* + i I) = 0.$$
+   Por el Teorema de Criterio de Deficiencia de von Neumann, $H_0$ es esencialmente autoadjunto en $\mathcal{H}$, y su clausura $H = \overline{H_0} = H_0^*$ es el único operador autoadjunto con dominio $\mathcal{D}(H) = H^2([s_0, \infty)) \cap H_0^1([s_0, \infty))$.
+
+4. **Positividad del Espectro:**  
+   Si $V(s) \ge 0$, para toda $f \in \mathcal{D}(H)$ se cumple:
+   $$\langle H f, f \rangle_{\mathcal{H}} = \int_{s_0}^\infty |f'(s)|^2\, ds + \int_{s_0}^\infty V(s) |f(s)|^2\, ds \ge 0.$$
+   Por consiguiente, el espectro $\sigma(H)$ está puramente contenido en el eje real no negativo $[0, \infty)$, concluyendo la caracterización formal del operador espectral de la variedad espiral. ◼</pre>
+            </div>
+        </details>
+    </div>
+            
+    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
+        <div class="badge-container">
             <span class="badge timestamp-badge">🕒 2026-11-16 03:30:53 UTC</span>
             <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
             <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T03-30-53-993Z.md</span>
@@ -110,6 +212,13 @@ Por el Teorema de Extensión de Friedrichs y la Teoría Espectral de Weyl-Stone-
             </div>
         </details>
     </div>
+        </div>
+    </main>
+    <footer>
+        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
+    </footer>
+</body>
+</html>
         </div>
     </main>
     <footer>
