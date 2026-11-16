@@ -8,4 +8,4 @@
 6. **Compilación del Tratado:** Si todo es correcto, redacta el siguiente capítulo modular (4,000 – 5,500 caracteres) en orden numérico (`maestro/capitulo-XX.md`), asegurando que termine estrictamente con el carácter **`◼`**. ◼
 
 ---
-**Corrección actual:** Corregir la integrabilidad de los vectores de deficiencia en $\mathcal{H}$, pues $\psi_- \notin L^2(\mathbb{R}^+, d\mu)$ debido a la divergencia exponencial en el infinito, invalidando los índices $(1,1)$.
+**Corrección actual:** DIRECTIVA_CORRECCION: Redefinir la medida del espacio $L^2$ o la estructura del operador $D$ para corregir la divergencia de $\psi_-$ y garantizar la coincidencia de los índices de deficiencia de von Neumann ($n_+ = n_-$).
