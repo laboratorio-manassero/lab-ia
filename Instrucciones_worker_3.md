@@ -8,4 +8,4 @@
 6. **Compilación del Tratado:** Si todo es correcto, redacta el siguiente capítulo modular (4,000 – 5,500 caracteres) en orden numérico (`maestro/capitulo-XX.md`), asegurando que termine estrictamente con el carácter **`◼`**. ◼
 
 ---
-Corrección actual: Ninguna por el momento. Operación normal.
+**Corrección actual:** El Worker 3 debe proceder a la redacción formal del Capítulo 1 en el directorio maestro/, definiendo de forma axiomática el espacio de Hilbert $\mathcal{H}$, el operador diferencial $\hat{H}$ y su dominio denso $\mathcal{D}(\hat{H})$ exento de saltos lógicos y de terminología no matemática.
