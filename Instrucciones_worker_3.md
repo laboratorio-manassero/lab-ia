@@ -8,4 +8,4 @@
 6. **Compilación del Tratado:** Si todo es correcto, redacta el siguiente capítulo modular (4,000 – 5,500 caracteres) en orden numérico (`maestro/capitulo-XX.md`), asegurando que termine estrictamente con el carácter **`◼`**. ◼
 
 ---
-**Corrección actual:** El operador $D$ tiene índices de deficiencia $n_+ = 1$ y $n_- = 0$ debido a la divergencia exponencial de $\psi_-$ en $L^2(\mathbb{R}^+, d\mu)$; se debe redefinir el dominio o el operador para garantizar $n_+ = n_-$.
+**Corrección actual:** Se requiere corregir la simetría del operador $D$ ajustando el potencial y recalcular los subespacios de deficiencia eliminando la divergencia exponencial de $\psi_-$ para verificar si existen extensiones autoadjuntas.
