@@ -29,6 +29,71 @@
             
     <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
         <div class="badge-container">
+            <span class="badge timestamp-badge">🕒 2026-11-16 02:30:52 UTC</span>
+            <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
+            <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T02-30-52-445Z.md</span>
+        </div>
+        <details open>
+            <summary class="report-summary">Demostración Formal Consolidada: Riemann</summary>
+            <div class="content-body">
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;"># CARACTERIZACIÓN GEOMÉTRICA Y ESPECTRAL DE LA ESPIRAL ARQUIMEDIANA UNIDIMENSIONAL EN $\mathbb{R}^4$
+
+## 1. Métrica Intrínsica y Geometría Local
+
+**Teorema 1.** *Sea $\gamma: [0, \infty) \to \mathbb{R}^4$ la curva parametrizada por $\gamma(u) = (a u \cos u, a u \sin u, 0, 0)$ con constante $a > 0$. Considérese el factor métrico $\rho(u) = \|\gamma'(u)\| = a \sqrt{1+u^2}$.*
+
+1. *El tensor métrico inducido $g = \gamma^* g_{\mathbb{R}^4}$ sobre el dominio paramétrico admite la forma $g(u) = a^2(1+u^2) \, du^2$.*
+2. *Existe una isometría riemanniana global $s: [0, \infty) \to [0, \infty)$ dada por el difeomorfismo de longitud de arco:*
+   $$s(u) = \frac{a}{2} \left( u \sqrt{1+u^2} + \operatorname{arcsinh}(u) \right).$$
+3. *El vector de curvatura geodésica $\mathbf{k}(u) = \frac{1}{\rho(u)} \frac{d}{du}\left(\frac{\gamma'(u)}{\rho(u)}\right)$ satisface de forma exacta:*
+   $$\|\mathbf{k}(u)\| = \frac{u^2 + 2}{a(1 + u^2)^{3/2}}.$$
+4. *En el plano normal de la curva en $\mathbb{R}^2 \times \{0\} \times \{0\}$, la métrica tubular de Fermi $\Phi(u,v) = \gamma(u) + v \mathbf{n}(u)$ con $|v| < \|\mathbf{k}(u)\|^{-1}$ está dada por:*
+   $$g_{\text{tubular}} = a^2 (1 + u^2) \left( 1 - v \frac{u^2 + 2}{a (1 + u^2)^{3/2}} \right)^2 du^2 + dv^2.$$
+
+**Demostración.** 
+El vector velocidad es $\gamma'(u) = a(\cos u - u\sin u, \sin u + u\cos u, 0, 0)$. Su norma euclídea al cuadrado es:
+$$\|\gamma'(u)\|^2 = a^2 \left( (\cos u - u\sin u)^2 + (\sin u + u\cos u)^2 \right) = a^2 (1+u^2).$$
+Por construcción del pullback, $g = \|\gamma'(u)\|^2 du^2 = a^2(1+u^2)du^2$. La diferenciabilidad de $s(u) = \int_0^u \rho(t) dt$ junto con $\frac{ds}{du} = a\sqrt{1+u^2} > 0$ asegura que $s$ es un difeomorfismo suave e isometría por construcción. La evaluación explícita de la primitiva mediante la sustitución $t = \sinh \theta$ rinde $s(u) = \frac{a}{2}\left( u\sqrt{1+u^2} + \operatorname{arcsinh}(u) \right)$.
+
+El vector tangente unitario es $T(u) = (1+u^2)^{-1/2}(\cos u - u\sin u, \, \sin u + u\cos u, \, 0, \, 0)$. Derivando respecto a $u$:
+$$T'(u) = (1+u^2)^{-3/2} \left( -(u^3+2u)\cos u - (u^2+2)\sin u, \, (u^2+2)\cos u - (u^3+2u)\sin u, \, 0, \, 0 \right).$$
+Calculando la norma euclídea directa $\|T'(u)\|^2 = \frac{(u^2+2)^2}{(1+u^2)^2}$, y dividiendo entre el factor de escala $\rho(u) = a\sqrt{1+u^2}$, resulta:
+$$\|\mathbf{k}(u)\| = \frac{\|T'(u)\|}{\rho(u)} = \frac{u^2+2}{a(1+u^2)^{3/2}}.$$
+Por la teoría de coordenadas de Fermi, la métrica tubular en la vecindad normal $\Phi(u,v)$ adopta la forma $g = \rho(u)^2 (1 - v \kappa(u))^2 du^2 + dv^2$, donde $\kappa(u) = \|\mathbf{k}(u)\|$. Sustituyendo $\rho(u)$ y $\kappa(u)$ se obtiene la expresión requerida.
+
+---
+
+## 2. Formalización del Espacio de Hilbert y Estructura Espectral
+
+**Teorema 2.** *Sea $T > 0$ fijo y $S(T) = s(T)$. Sea $\mathcal{H} = L^2((0, T), \rho(u) du)$ el espacio de Hilbert ponderado por la medida métrica intrínseca $d\mu = \rho(u)du$. Considérese el operador diferencial*
+$$A = -\frac{1}{\rho(u)} \frac{d}{d u} \left( \frac{1}{\rho(u)} \frac{d}{d u} \right)$$
+*con dominio de definición $\mathcal{D}(A) = \{ f \in H^2((0, T)) : f(0) = 0, \, f(T) = 0 \}$.*
+
+1. *El operador $A$ es estrictamente autoadjunto, fuertemente coercivo y denso en $\mathcal{H}$.*
+2. *Existe un isomorfismo unitario $U: \mathcal{H} \to L^2((0, S(T)), ds)$ tal que el operador $A$ es unitariamente equivalente al operador laplaciano plano $\tilde{A} = -\frac{d^2}{ds^2}$ sobre $H^2((0, S(T))) \cap H_0^1((0, S(T)))$.*
+3. *El espectro de $A$ es puramente discreto, no degenerado y consiste en autovalores reales:*
+   $$\lambda_n = \frac{n^2 \pi^2}{S(T)^2}, \quad n \in \mathbb{N}^+,$$
+   *con autofunciones ortonormales en $\mathcal{H}$ dadas por:*
+   $$\psi_n(u) = \sqrt{\frac{2}{S(T)}} \sin\left( \frac{n \pi s(u)}{S(T)} \right).$$
+
+**Demostración.** 
+Defínase la transformación $U: \mathcal{H} \to L^2((0, S(T)), ds)$ por $(U f)(s) = f(u(s))$, donde $u(s)$ es la función inversa de $s(u)$. Para cualquier $f, g \in \mathcal{H}$:
+$$\langle U f, U g \rangle_{L^2(ds)} = \int_0^{S(T)} f(u(s)) \overline{g(u(s))} \, ds = \int_0^T f(u) \overline{g(u)} \, \rho(u) du = \langle f, g \rangle_{\mathcal{H}},$$
+por lo que $U$ es una isometría biyectiva (transformación unitaria).
+
+Mediante la regla de la cadena, observamos que $\frac{d}{ds} = \frac{1}{\rho(u)} \frac{d}{du}$. Por consiguiente, para $f \in \mathcal{D}(A)$:
+$$(U A f)(s) = \left[ -\frac{1}{\rho(u)} \frac{d}{du} \left( \frac{1}{\rho(u)} \frac{df}{du} \right) \right] (u(s)) = -\frac{d^2}{ds^2} (U f)(s) = \tilde{A} (U f)(s).$$
+Así, $A = U^* \tilde{A} U$. El operador $\tilde{A} = -\frac{d^2}{ds^2}$ restringido a $\mathcal{D}(\tilde{A}) = H^2((0, S(T))) \cap H_0^1((0, S(T)))$ es un operador clásico de Sturm-Liouville Dirichlet, el cual es autoadjunto y posee resolvente compacta en $L^2((0, S(T)), ds)$. Por la teoría espectral de operadores unitariamente equivalentes, $A$ hereda rigurosamente la autoadjunción, la coercividad fuerte y el espectro de $\tilde{A}$.
+
+El problema de autovalores $\tilde{A} \phi = \lambda \phi$ con $\phi(0) = \phi(S(T)) = 0$ posee soluciones únicas no triviales solo para $\lambda > 0$:
+$$\phi_n(s) = \sqrt{\frac{2}{S(T)}} \sin\left( \frac{n \pi s}{S(T)} \right), \quad \lambda_n = \frac{n^2 \pi^2}{S(T)^2}, \quad n \in \mathbb{N}^+.$$
+Aplicando la isometría inversa $U^*$, las autofunciones de $A$ en $\mathcal{H}$ son $\psi_n(u) = (U^* \phi_n)(u) = \phi_n(s(u))$, completando la caracterización espectral exacta. ◼</pre>
+            </div>
+        </details>
+    </div>
+            
+    <div class="report-card" style="border-color: #38bdf8; background: #1e293b;">
+        <div class="badge-container">
             <span class="badge timestamp-badge">🕒 2026-11-16 01:31:04 UTC</span>
             <span class="badge" style="background: #047857;">Revisor Líder: Llave #2 (gemini-3.5-flash)</span>
             <span class="badge" style="background: #b45309;">🏆 Teorema Oficial: demostraciones/teorema-2026-11-16T01-31-04-988Z.md</span>
@@ -126,6 +191,13 @@ Las funciones propias del operador original $\mathcal{A}$ son $\phi_n(u) = (U^* 
             </div>
         </details>
     </div>
+        </div>
+    </main>
+    <footer>
+        <p>Infraestructura Cloudflare Workers • Pipeline Multi-Agente • Sincronización en Carpeta Demostraciones</p>
+    </footer>
+</body>
+</html>
         </div>
     </main>
     <footer>
