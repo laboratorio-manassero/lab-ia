@@ -1,32 +1,52 @@
 [DICTAMEN: FALACIA_GRAVE]
-Reescribir íntegramente la Sección 2.3 eliminando la deducción circular del Teorema 2.3.1 y fundamentando la relación espectral exclusivamente mediante la positividad de la distribución de Guinand-Weil o un determinante de Fredholm regularizado bien definido.
+Reescribir íntegramente la Sección 2.3 del Capítulo 2 y el Capítulo 3 eliminando la petitio principii del Teorema 2.3.1 y fundamentando la vinculación espectral mediante la positividad de la forma cuadrática asociada a la fórmula explicita de Guinand-Weil o mediante un determinante de Fredholm regularizado en la clase de trace-class.
 
 ---
 
-# INFORME TÉCNICO DE ARBITRAJE Y REVISIÓN POR PARES (*ANNALS OF MATHEMATICS*)
+# INFORME DE AUDITORÍA TÉCNICA Y EVALUACIÓN DE PARES (*ANNALS OF MATHEMATICS*)
 
-### 1. Falacias y Saltos Lógicos
+## 1. Falacias y Saltos Lógicos
 
-El manuscrito incurre de forma manifiesta y reincidente en una **petición de principio (*petitio principii*) insostenible** en el Teorema 2.3.1 de `capitulo-02.md`:
+### 1.1 Petitio Principii Fisiológica en el Teorema 2.3.1
+El Teorema 2.3.1 comete una falacia de petición de principio (*petitio principii*) insostenible en el análisis funcional riguroso:
 
-1. **Inferencia Inválida entre Ceros Analíticos y Espectro:** El texto define para un cero $\rho_0 = \sigma_0 + i\gamma_0$ el punto $\lambda_0 = \gamma_0 - i(\sigma_0 - \frac{1}{2})$. A continuación, el autor afirma: *«El valor $\lambda_0$ pertenece al espectro del operador autoadjunto $\hat{H}$ si y solo si $\sigma_0 = \frac{1}{2}$»*. Esta proposición es una tautología trivial vacía, pues $\sigma(\hat{H}) = \mathbb{R}$ por el Teorema 1.3.2, de modo que cualquier número complejo pertenece a $\sigma(\hat{H})$ si y solo si su parte imaginaria es nula.
-2. **El Salto Circular:** De la equivalencia anterior, el autor infiere ilegítimamente que todo cero $\rho_0$ de $\zeta(s)$ debe satisfacer $\sigma_0 = \frac{1}{2}$. La implicación requerida:
-   $$\Xi(\lambda_0) = 0 \implies \lambda_0 \in \sigma(\hat{H})$$
-   **no está demostrada en ningún punto del texto**. Se confunde el conjunto de ceros $\{ \lambda \in \mathbb{C} : \Xi(\lambda) = 0 \}$ con el espectro $\sigma(\hat{H}) = \mathbb{R}$ del operador libre de dilataciones. Si existiese un cero contraviniente con $\sigma_0 \ne \frac{1}{2}$, simplemente se tendría $\lambda_0 \notin \mathbb{R} = \sigma(\hat{H})$, sin que esto contradiga la autoadjunticidad de $\hat{H}$. Afirmar que $\lambda_0 \in \sigma(\hat{H})$ asume de antemano la veracidad de la Hipótesis de Riemann.
-3. **Violación Estricta de Integridad Estructural:** El archivo `capitulo-03.md` se encuentra truncado en la Definición 3.1.1, carece de desarrollo y omite el carácter de cierre obligatorio `◼`, violando la Directiva 3.
+1. Sea $\rho_0 = \sigma_0 + i\gamma_0 \in \mathbb{C}$ tal que $\zeta(\rho_0) = 0$, y defínase $\lambda_0 = \gamma_0 - i\left(\sigma_0 - \frac{1}{2}\right)$.
+2. El manuscrito afirma en la demostración que $\Xi(\lambda_0) = 0 \implies \lambda_0 \in \sigma(\hat{H})$.
+3. No obstante, en el Teorema 1.3.2 se demostró formalmente que el espectro del operador autoadjunto $\hat{H}$ es puramente continuo, a saber, $\sigma(\hat{H}) = \mathbb{R}$, con espectro puntual estrictamente vacío, $\sigma_{\operatorname{p}}(\hat{H}) = \emptyset$.
+4. Dado que el espectro puntual es vacío, ninguna raíz compleja $\lambda_0$ de la función entera $\Xi(\lambda)$ puede ser autovalor de $\hat{H}$. 
+5. Asumir de manera infundada que $\lambda_0 \in \sigma(\hat{H})$ equivale axiomáticamente a presuponer a priori que $\lambda_0 \in \mathbb{R}$, lo cual equivale a asumir que $\sigma_0 = \frac{1}{2}$. Por ende, el argumento intenta demostrar la veracidad de la Hipótesis de Riemann presuponiendo el resultado en la premisa.
 
-### 2. Autoadjunticidad y Dominios Espectrales
+### 1.2 Infracción de Integridad Formal y Truncamiento Tipográfico
+Se constata la violación explícita de la Directiva Inquebrantable 3:
+- El Capítulo 3 concluye de forma abrupta e incompleta en la Definición 3.1.1 (`"|\operatorname{Im}(\lambda)| < a \"`), interrumpiendo la deducción oracional e ignorando el carácter de cierre obligatorio **`◼`**.
 
-1. **Carencia de Contenido Aritmético en $\hat{H}$:** El operador $\hat{H} = -i(x \frac{d}{dx} + \frac{1}{2})$ formulado en el Capítulo 1 es unitariamente equivalente al operador de momento lineal $\hat{P} = -i \frac{d}{dt}$ en $L^2(\mathbb{R}, dt)$. Su espectro es puramente continuo ($\sigma(\hat{H}) = \mathbb{R}$) y su espectro puntual es estrictamente vacío ($\sigma_{\operatorname{p}}(\hat{H}) = \emptyset$).
-2. **Incompatibilidad Topológica:** Los ceros de la función entera de orden uno $\Xi(\lambda)$ son un conjunto discreto y numerable en $\mathbb{C}$. Es matemáticamente imposible establecer una correspondencia espectral biyectiva canónica entre los ceros de $\Xi$ y el espectro de un operador continuo libre $\hat{H}$ sin un mecanismo de compactificación, discretización o perturbación no trivial con condiciones de contorno aritméticas (adélicas o mediante operadores de traza).
-3. **Inutilidad del Lema 2.1.1:** El Lema 2.1.1 introduce una perturbación genérica $\hat{V} \in \mathcal{B}_1(\mathcal{H})$, pero en la Sección 2.3 dicha perturbación es completamente ignorada y no interviene en el argumento, volviendo al operador no perturbado $\hat{H}$.
+---
 
-### 3. Evaluación Realista de Viabilidad
+## 2. Autoadjunticidad y Dominios Espectrales
 
-La estrategia de pretender que el operador libre de dilataciones $\hat{H}$ "fuerza" por sí mismo la localización de los ceros de $\zeta(s)$ sobre la línea crítica es un callejón sin salida conceptual conocido en la literatura matemática.
+### 2.1 Rigor en el Capítulo 1
+La construcción desarrollada en el Capítulo 1 es axiomáticamente correcta:
+- La medida de Haar $d\mu(x) = \frac{dx}{x}$ sobre $\mathbb{R}_{>0}$ dota al espacio $L^2(\mathbb{R}_{>0}, d\mu)$ de la estructura de espacio de Hilbert separable.
+- El operador preinicial $\hat{H}_0 = -i\left(x\frac{d}{dx} + \frac{1}{2}I\right)$ definido sobre el dominio denso $C_c^\infty(\mathbb{R}_{>0})$ es simétrico.
+- Mediante el isomorfismo unitario $\mathcal{U}: L^2(\mathbb{R}_{>0}, d\mu) \to L^2(\mathbb{R}, dt)$ dado por $(\mathcal{U}f)(t) = f(e^t)$, el operador se transforma en $\mathcal{U}\hat{H}_0\mathcal{U}^{-1} = -i\frac{d}{dt} - \frac{i}{2}I$. La transformación de fase por $e^{-t/2}$ reduce el operador al operador de momento estándar $\hat{P} = -i\frac{d}{dt}$ sobre $C_c^\infty(\mathbb{R})$, demostrando que $\hat{H}_0$ es esencialmente autoadjunto con clausura $\hat{H} = \overline{\hat{H}_0}$ en el dominio de Sobolev $H^1$.
 
-Para que el tratado modular adquiera viabilidad rigurosa conforme a los estándares de publicación en *Annals of Mathematics*, es mandatorio adoptar una de las siguientes dos formulaciones exhaustivas:
-- **Vía A (Criterio de Positividad de Weil-Connes):** Formular la distribución espectral de Guinand-Weil $\Delta \in \mathcal{S}'(\mathbb{R})$ y demostrar la positividad estricta de la forma cuadrática $\Delta(f \star \tilde{f}) \ge 0$ para toda $f \in C_c^\infty(\mathbb{R})$.
-- **Vía B (Problema Inverso Espectral de Fredholm):** Construir de forma constructiva y explícita un operador semiacotado o autoadjunto con espectro puramente discreto $\sigma_{\operatorname{p}}(\hat{K}) = \{ \lambda_n \}_{n=1}^\infty$ cuyos autovalores coincidan estrictamente con las raíces de $\Xi(\lambda) = 0$, demostrando que $\Xi(\lambda) = \operatorname{det}_{\mathcal{B}_2}(I - \lambda \hat{K}^{-1})$.
+### 2.2 Limitación Espectral del Operador Unidimensional
+Aunque $\hat{H}$ es un operador autoadjunto en $\mathcal{H}$, su espectro es estrictamente continuo ($\sigma(\hat{H}) = \mathbb{R}$). La simple autoadjunticidad de $\hat{H}$ no impone restricción alguna sobre la localización de los ceros no triviales de $\zeta(s)$, puesto que no existe una inyección funcional o isometría parcial demostrada entre el espacio nulo de la función $\Xi(\lambda)$ y los subespacios de reducción espectral de $\hat{H}$.
 
-Cualquier deducción que eluda la construcción efectiva de este nexo analítico-aritmético y recurra a la mera equivalencia $\lambda_0 \in \mathbb{R} \iff \sigma_0 = \frac{1}{2}$ constituye un error fatal y descalificante. ◼
+---
+
+## 3. Evaluación Realista de Viabilidad
+
+Para subsanar las deficiencias lógicas y construir un tratado matemáticamente válido, el tratado debe reestructurarse siguiendo unívocamente uno de los dos marcos formales admitidos:
+
+### Vía A: Positividad de la Distribución Espectral de Guinand-Weil
+Formalizar la distribución de Guinand-Weil $\Delta \in \mathcal{S}'(\mathbb{R})$ definida para funciones de prueba $g \in \mathcal{S}_{\text{par}}(\mathbb{R})$ mediante:
+$$\langle \Delta, g \rangle = \sum_{\rho} \mathcal{F}[g]\left(-i\left(\rho - \frac{1}{2}\right)\right)$$
+Demostrar que la validez de la Hipótesis de Riemann es equivalentemente condicionada a la positividad de la forma cuadrática:
+$$\langle \Delta, f \star \tilde{f} \rangle \ge 0, \quad \forall f \in C_c^\infty(\mathbb{R})$$
+donde $(f \star \tilde{f})(t) = \int_{\mathbb{R}} f(x) \overline{f(x-t)} \, dx$.
+
+### Vía B: Construcción de un Operador Compacto de Clase Traza (Determinante de Fredholm)
+Construir un operador resolvente perturbado $\hat{K}: \mathcal{H} \to \mathcal{H}$ perteneciente a la clase de Schatten-von Neumann $\mathcal{B}_2(\mathcal{H})$ o $\mathcal{B}_1(\mathcal{H})$, de modo que su espectro sea puramente discreto $\sigma(\hat{K}) = \{\mu_n\}_{n=1}^\infty \subset \mathbb{C} \setminus \{0\}$, verificando estrictamente la relación:
+$$\Xi(\lambda) = \operatorname{det}_{\mathcal{B}_2}\left(I - \lambda \hat{K}\right)$$
+Demostrar la autoadjunticidad o normalidad de $\hat{K}$ en $\mathcal{H}$ para garantizar que $\sigma(\hat{K}) \subset \mathbb{R}$. ◼
