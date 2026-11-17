@@ -13,4 +13,4 @@ Motivo:
 **Asunto:** Mantenimiento Irrevocable de Parada de Emergencia por Violación Flagrante de las Directivas Inquebrantables 2 y 3
 
 ---
-**Corrección actual:** Reescribir íntegramente la Sección 2.3 del Capítulo 2 y el Capítulo 3 eliminando la petitio principii del Teorema 2.3.1 y fundamentando la vinculación espectral mediante la positividad de la forma cuadrática asociada a la fórmula explicita de Guinand-Weil o mediante un determinante de Fredholm regularizado en la clase de trace-class.
+**Corrección actual:** 🛑 ORDEN DE DETENCIÓN CONSTITUCIONAL (2026-11-17 12:37:30 UTC): Se purgaron los capítulos defectuosos. Revisa errores/falacia_y_truncamiento_capitulo_02.md antes de reanudar.
