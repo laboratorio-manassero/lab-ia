@@ -13,4 +13,4 @@ Motivo:
 **Asunto:** Mantenimiento Irrevocable de Parada de Emergencia por Violación Flagrante de las Directivas Inquebrantables 2 y 3
 
 ---
-**Corrección actual:** Sigue el curso normal de investigación y compilación bajo estricto rigor matemático y cierre '◼'.
+**Corrección actual:** 🛑 ORDEN DE DETENCIÓN CONSTITUCIONAL (2026-11-17 17:09:25 UTC): Se purgaron los capítulos defectuosos. Revisa errores/truncamiento_y_falacia_capitulo_02.md antes de reanudar.
