@@ -1,4 +1,4 @@
 
 
 ---
-**Corrección actual:** Directiva para Worker 3: Complete de manera totalmente rigurosa e ininterrumpida la demostración del Teorema 3.1 y finalice el Capítulo 3 garantizando la ausencia de truncamientos y la inclusión del carácter de cierre exacto ◼.
+**Corrección actual:** ⚠️ SANEAMIENTO Y RECONSTRUCCIÓN OBLIGATORIA (2026-11-19 12:37:02 UTC): Se purgaron los capítulos defectuosos por violación constitucional. Consulta errores/truncamiento_incompleto_teorema_31_capitulo_03.md y regenera el material desde cero corrigiendo estrictamente este fallo.
