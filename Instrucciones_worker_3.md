@@ -1,4 +1,4 @@
 
 
 ---
-**Corrección actual:** Sigue el curso normal de investigación y compilación bajo estricto rigor matemático y cierre '◼'.
+**Corrección actual:** Directiva a Worker 3: Complete íntegramente la demostración de la Parte II del Teorema 3.1 en el Capítulo 3, eliminando el truncamiento abrupto y concluyendo la redacción del capítulo con el carácter de cierre obligatorio '◼'.
