@@ -1,28 +1,28 @@
-# Capítulo 4: Involución Espectral y Simetría sobre la Línea Crítica
+# Capítulo 4: Espacios de Sobolev Espectrales e Invariancia en la Línea Crítica
 
-## 4.1 El Operador de Involución en la Representación Logarítmica
-En la representación de Hilbert $\mathcal{H} = L^2(\mathbb{R}, dt)$ establecida en los capítulos precedentes, introducimos la estructura de involución analítica asociada a la reflexión respecto a la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$.
+## 4.1 Dominio Soboleviano del Generador Espectral
+Sobre el espacio de Hilbert $\mathcal{H} = L^2(\mathbb{R}, dt)$, dotado del producto escalar canónico $\langle h, g \rangle = \int_{-\infty}^\infty h(t) \overline{g(t)} \, dt$, consideramos la caracterización del dominio de las potencias del operador de dilación autoadjunto $A = \overline{-i \frac{d}{dt}}$ introducido en el Capítulo 3.
 
-### Definición 4.1 (Operador de Involución Paritaria)
-Definimos el operador lineal $J: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, dt)$ mediante la acción de reflexión temporal:
-$$(Jh)(t) := h(-t), \quad \text{para casi todo } t \in \mathbb{R}.$$
-Asimismo, denotamos por $\mathcal{H}_+ = \{h \in L^2(\mathbb{R}, dt) \mid Jh = h\}$ y $\mathcal{H}_- = \{h \in L^2(\mathbb{R}, dt) \mid Jh = -h\}$ los subespacios cerrados ortogonales de funciones pares e impares, respectivamente.
+### Definición 4.1 (Espacio de Sobolev Espectral $\mathcal{H}^\alpha(\mathbb{R})$)
+Para cada $\alpha \ge 0$, se define el espacio de Sobolev espectral $\mathcal{H}^\alpha(\mathbb{R}) \subset L^2(\mathbb{R}, dt)$ asociado a $A$ como el espacio de Hilbert denso:
+$$\mathcal{H}^\alpha(\mathbb{R}) = \left\{ h \in L^2(\mathbb{R}, dt) \;\middle|\; \int_{-\infty}^\infty (1 + \gamma^2)^\alpha |(\mathcal{F}h)(\gamma)|^2 d\gamma < \infty \right\},$$
+dotado de la norma $\|h\|_{\mathcal{H}^\alpha}^2 = \int_{-\infty}^\infty (1 + \gamma^2)^\alpha |(\mathcal{F}h)(\gamma)|^2 d\gamma$.
 
 ---
 
-## 4.2 Anti-conmutación con el Generador Infinitesimal
-Analizamos la interacción algebraica entre el operador de involución $J$ y el generador autoadjunto de dilación $A = -i \frac{d}{dt}$ con dominio $\mathcal{D}(A) = H^1(\mathbb{R})$.
+## 4.2 Proyección Isométrica y Continuidad del Espectro
+Establecemos la relación entre el operador autoadjunto $A$ y la prolongación analítica de la transformada de Mellin sobre la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$.
 
-### Lema 4.1 (Estructura de Anti-conmutación y Simetría Espectral)
-El operador de involución $J$ es unitario y autoadjunto en $L^2(\mathbb{R}, dt)$ y satisface la relación de anti-conmutación exacta con el generador $A$:
-$$JA = -AJ \quad \text{sobre } \mathcal{D}(A) = H^1(\mathbb{R}).$$
-En consecuencia, el espectro de $A$ es simétrico respecto al origen y $J$ transforma las proyecciones espectrales de $A$ según $J E(\Omega) J = E(-\Omega)$ para todo boreliano $\Omega \subset \mathbb{R}$.
+### Lema 4.1 (Isometría Espectral en la Línea Crítica)
+Sea $\mathcal{M}_{1/2}: L^2((0,\infty), x^{-1}dx) \to L^2(\mathbb{R}, d\gamma)$ la transformada de Mellin evaluada sobre la línea crítica. Para todo $f \in \mathcal{D}(H)$, el operador $H = -ix\frac{d}{dx} - \frac{i}{2}I$ satisface la equivalencia funcional
+$$\mathcal{M}_{1/2}(H f)(\gamma) = \gamma (\mathcal{M}_{1/2} f)(\gamma),$$
+y preserva de forma isométrica el espacio de Sobolev espectral $\mathcal{H}^1(\mathbb{R})$.
 
 #### Demostración
-Para toda función test $h \in C_c^\infty(\mathbb{R})$, la preservación del producto escalar mediante el cambio de variable $u = -t$ establece que $\langle Jh, Jg \rangle_{L^2} = \int_{-\infty}^\infty h(-t)\overline{g(-t)}\,dt = \int_{-\infty}^\infty h(u)\overline{g(u)}\,du = \langle h, g \rangle_{L^2}$. Dado que $J^2 = I$, se deduce que $J = J^* = J^{-1}$, de modo que $J$ es unitario y autoadjunto.
+La aplicación $\mathcal{M}_{1/2}$ se factoriza unívocamente como $\mathcal{M}_{1/2} = \mathcal{F} \circ W$, donde $W: L^2((0,\infty), x^{-1}dx) \to L^2(\mathbb{R}, dt)$ es el isomorfismo unitario $(Wf)(t) = e^{t/2}f(e^t)$.
 
-Cálculo directo sobre el dominio denso $C_c^\infty(\mathbb{R})$ muestra:
-$$(A_0 J h)(t) = -i \frac{d}{dt}(h(-t)) = i h'(-t) = -\left(J \left(-i h'\right)\right)(t) = -(J A_0 h)(t).$$
-Por la densidad de $C_c^\infty(\mathbb{R})$ en la norma del grafo de $A$, la igualdad $JA = -AJ$ se extiende trivialmente a todo el dominio de Sobolev $\mathcal{D}(A) = H^1(\mathbb{R})$.
-
-Aplicando la transformada de Fourier $\mathcal{F}$, se verifica que $\mathcal{F} J = J \mathcal{F}$. Dado que $\mathcal{F} A \mathcal{F}^{-1} = M_\gamma$ (operador de multiplicación por $\gamma$), la anti-conmutación equivale a $J M_\gamma = -M_\gamma J$. Así, para todo subconjunto boreliano $\Omega \subset \mathbb{R}$ y su medida espectral asociada $E(\Omega) = \mathcal{F}^{-1} \chi_\Omega \mathcal{F}$, se concluye $J E(\Omega) J = E(-\Omega)$. ◼
+Directamente de la acción diferencial, se verifica que $W H W^{-1} = A = -i\frac{d}{dt}$ sobre el dominio denso $C_c^\infty(\mathbb{R})$. Dado que la transformada de Fourier $\mathcal{F}$ es una isometría unitaria sobre $L^2(\mathbb{R})$ por el Teorema de Plancherel, obtenemos:
+$$\mathcal{M}_{1/2}(H f) = \mathcal{F}(W H W^{-1} W f) = \mathcal{F}(A W f) = M_\gamma \mathcal{F}(W f) = \gamma \mathcal{M}_{1/2}(f).$$
+Adicionalmente, aplicando la definición de la norma en $\mathcal{H}^1(\mathbb{R})$:
+$$\|H f\|_{L^2(M)}^2 = \|\mathcal{M}_{1/2}(H f)\|_{L^2(\mathbb{R})}^2 = \int_{-\infty}^\infty \gamma^2 |(\mathcal{M}_{1/2}f)(\gamma)|^2 d\gamma < \infty,$$
+lo que demuestra que $f \in \mathcal{D}(H)$ si y solo si $\mathcal{M}_{1/2}f \in \mathcal{H}^1(\mathbb{R})$, conservando rigurosamente la estructura métrica de Hilbert. ◼
