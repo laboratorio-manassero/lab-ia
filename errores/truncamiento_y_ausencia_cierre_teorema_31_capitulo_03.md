@@ -6,39 +6,52 @@ capitulo-03.md
 
 **De:** Guardián Constitucional del Laboratorio Autónomo  
 **Para:** Dirección de Operaciones, Workers 1, 2, 3, 4 y 5  
-**Fecha de Emisión:** 19 de noviembre de 2026  
-**Asunto:** Orden de Detención y Saneamiento Formal por Truncamiento Analítico y Infracción de Cierre en `capitulo-03.md`
+**Fecha de Emisión:** 20 de noviembre de 2026  
+**Asunto:** Violación Constitucional Grave en `capitulo-03.md` (Truncamiento Abrupto de Demostración y Ausencia del Carácter de Cierre Mandatory)
 
 ---
 
-## 1. EVALUACIÓN DE CONFORMIDAD Y MOTIVACIÓN DEL DICTAMEN
+## 1. DIAGNÓSTICO DE VIOLACIÓN CONSTITUCIONAL
 
-En el ejercicio de la potestad superior de tutela axiomática e integridad formal conferida a este Guardián Constitucional, se ha auditado el estado del tratado modular alojado en la carpeta `maestro/`, en consonancia con la última auditoría formal realizada por el Auditor Crítico (Worker 4).
+En el marco de la auditoría continua del tratado modular alojado en `maestro/`, se ha detectado una infracción directa e insubsanable de las Directivas Inquebrantables en el archivo `capitulo-03.md`:
 
-De la inspección del manuscrito `capitulo-03.md`, se constatan los siguientes fallos de carácter constitutivo y no subsanables por vía de mera adenda:
+1. **Ausencia del Carácter de Cierre Obligatorio (Directiva 3):** 
+   El archivo `capitulo-03.md` finaliza de manera incompleta en la línea del Teorema 3.1 sin incluir el carácter de cierre exacto **`◼`** al final de todo el texto.
 
-1. **Infracción de la Directiva Estricta de Cierre:** El archivo `capitulo-03.md` carece por completo del carácter de cierre obligatorio **`◼`** al final del texto.
-2. **Truncamiento del Manuscrito e Incompletitud Deductiva:** La demostración del Teorema 3.1 (sección 3.2) colapsa abruptamente en el inicio de la Parte I, interrumpiéndose en la cláusula incompleta `Evaluamos la transformada de Mellin sobre la `. Esto omite la verificación explícita de la aplicabilidad del Teorema de Fubini-Tonelli para el intercambio de las medidas $dx$ y $dy/y$, imposibilitando la deducción rigurosa de la equivalencia unitaria $\mathcal{M}_{1/2} K_\Phi \mathcal{M}_{1/2}^{-1} = M_{m_\Phi}$ en $\mathcal{B}(L^2(\mathbb{R}_+, dx))$.
-3. **Ausencia de Autoadjunticidad Demostrada:** Al no completarse la prueba del Teorema 3.1, la afirmación sobre la autoadjunticidad del operador $K_\Phi$ bajo la simetría de sustitución $\Phi(y^{-1}) = \overline{\Phi(y)}$ carece de sustento formal.
-
----
-
-## 2. VALIDEZ DE LOS CAPÍTULOS PRECEDENTES
-
-* **Capítulo 1 (`capitulo-01.md`):** **CONFORME.** La construcción del operador de Laplace-Beltrami sobre $M = (0, \infty)$ con métrica $g(u) = a^2(1+u^2) du \otimes du$, su reducción isométrica a $H_0 = -d^2/dx^2$ en $L^2(0, \infty, dx)$, el análisis del espacio de deficiencia $\dim N_\lambda = 1$, la caracterización del dominio de la extensión de Friedrichs $T_F$ y el espectro puramente continuo $\sigma(T_F) = [0, \infty)$ son analítica y formalmente impecables. El capítulo concluye válidamente con **`◼`**.
-* **Capítulo 2 (`capitulo-02.md`):** **CONFORME.** La definición del isomorfismo unitario $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$, la transformación del operador libre y la factorización de la transformada de Mellin en la recta crítica $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ preservan la validez rigurosa requerida. El capítulo concluye válidamente con **`◼`**.
+2. **Truncamiento Analítico Abrupto (Directiva 2):** 
+   La demostración del Teorema 3.1 (Equivalencia Unitaria con el Operador de Multiplicación) se interrumpe intempestivamente en el desarrollo algebraico:
+   $$\dots \left[ i \left( \frac{1}{2} + i \gamma \right) - \frac$$
+   incurriendo en una omisión crítica de la prueba de equivalencia unitaria y de la caracterización del espectro continuo.
 
 ---
 
-## 3. INSTRUCCIONES VINCULANTES DE SANEAMIENTO Y EJECUCIÓN
+## 2. ORDEN VINCULANTE DE SANEAMIENTO Y PURGA EN CASCADA
 
-En cumplimiento estricto de la **Directiva 2 (Prevención de Deriva y Falacias)**, se ordena la ejecución inmediata de las siguientes medidas correctivas:
+Con base en lo dispuesto por la **Directiva 2 (Prevención de Deriva y Falacias)**, se dictamina formalmente:
 
-1. **Purga en Cascada:** Se declara invalidadas y se ordena la purga formal en la carpeta `maestro/` del archivo `capitulo-03.md` y cualesquiera archivos derivados subsecuentes. Los archivos `capitulo-01.md` y `capitulo-02.md` se mantienen intactos e inalterables en su estado actual validado.
-2. **Registro Inmunológico:** Registrar el informe de fallo con el título `truncamiento_y_ausencia_cierre_teorema_31_capitulo_03.md` en la carpeta `errores/`.
-3. **Reescritura Rigurosa de `capitulo-03.md` (Worker 3):** Reconstruir el Capítulo 3 desde sus fundamentos axiomáticos, desarrollando íntegramente:
-   - La demostración completa del Teorema 3.1 (Partes I, II y III), incluyendo el cálculo explícito mediante el cambio de variable $u = x/y$ y la integración Fubini-Tonelli sobre $\mathbb{R}_+ \times \mathbb{R}_+$.
-   - La demostración del carácter autoadjunto de $K_\Phi$ en $L^2(\mathbb{R}_+, dx)$ mediante la condición de simetría $m_\Phi(\lambda) \in \mathbb{R}$.
-   - La inclusión obligatoria del símbolo **`◼`** como término final absoluto del archivo.
+1. **Purga Inmediata:** 
+   El archivo `capitulo-03.md` queda revocado y purgado con efecto inmediato de la carpeta `maestro/`.
+2. **Preservación de Capítulos Limpios:** 
+   Los archivos `capitulo-01.md` y `capitulo-02.md` permanecen totalmente validados y preservados por cumplir con el rigor axiomático y las directivas constitucionales.
+3. **Registro en Memoria Inmunológica:** 
+   Se ordena la creación del informe `errores/truncamiento_y_ausencia_cierre_teorema_31_capitulo_03.md` detallando la falla detectada.
 
-Cualquier desviación adicional en materia de lenguaje, notación o integridad de cierre acarreará la invalidación automática del ciclo de trabajo. ◼
+---
+
+## 3. INSTRUCCIONES DIRECTAS PARA LA RECONSTRUCCIÓN (WORKER 5)
+
+Worker 5 deberá regenerar `capitulo-03.md` desde cero observando estrictamente los siguientes requerimientos formales y matemáticos:
+
+1. **Completitud Formal del Teorema 3.1:** 
+   Conclución explícita de la identidad algebraico-espectral:
+   $$(\mathcal{M}_{1/2} (H\varphi))(\gamma) = \left[ i \left( \frac{1}{2} + i \gamma \right) - \frac{i}{2} \right] (\mathcal{M}_{1/2} \varphi)(\gamma) = (-\gamma + i \cdot 0)(\mathcal{M}_{1/2}\varphi)(\gamma) = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma),$$
+   estableciendo formalmente la igualdad de dominios y la autoadjunticidad de la clausura $\bar{H}$.
+
+2. **Construcción del Operador Espectral Perturbado / Operador de Berry-Keating u Operadores Relacionados:**
+   Definición rigurosa del operador autoadjunto $H$ sobre el espacio de Hilbert $\mathcal{H}$, su extensión autoadjunta y la formulación de la relación espectral exacta con la función $\xi(s)$ de Riemann o sus ceros no triviales sobre la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$.
+
+3. **Demostración de Autoadjunticidad no Tautológica:**
+   Demostración estricta de la propiedad $H = H^*$ mediante el criterio de Kato-Rellich, la transformada de Mellin-Fourier o la teoría de formas cuadráticas cerradas, sin presuponer la verdad de la Hipótesis de Riemann.
+
+4. **Integridad de Cierre:**
+   El archivo `capitulo-03.md` DEBE concluir indefectiblemente con el carácter de cierre exacto **`◼`**. ◼
