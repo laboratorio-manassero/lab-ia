@@ -12,7 +12,7 @@ donde $\tilde{H}_0 = W H_0 W^{-1}$ es el operador diferencial transformado media
 ## 3.2 Autoadjunticidad y Extensión de Friedrichs Perturbada
 Analizamos la existencia y unicidad de la extensión autoadjunta para la familia de operadores perturbados en la representación de la línea crítica.
 
-### Teorema 3.1 (Espectro Infensivo y Clausura Autoadjunta de Friedrichs)
+### Teorema 3.1 (Espectro Inferior y Clausura Autoadjunta de Friedrichs)
 El operador perturbado $H_V$ con dominio $\mathcal{D}(H_V) = C_c^\infty(\mathbb{R})$ es simétrico y acotado inferiormente en $L^2(\mathbb{R}, dt)$. Su extensión de Friedrichs $H_{V,F}$ define un operador autoadjunto único en $L^2(\mathbb{R}, dt)$ cuyo espectro satisface $\sigma(H_{V,F}) \subset [0, \infty)$.
 
 #### Demostración
@@ -24,4 +24,4 @@ Por consiguiente, $\langle H_V h, g \rangle = \langle h, H_V g \rangle$, lo que 
 
 Para establecer la acotación inferior, tomemos $h \in C_c^\infty(\mathbb{R})$ y evaluemos la forma cuadrática asociada:
 $$\langle H_V h, h \rangle_{L^2(\mathbb{R})} = \langle \tilde{H}_0 h, h \rangle_{L^2(\mathbb{R})} + \int_{-\infty}^\infty V(t) |h(t)|^2 \, dt.$$
-Dado que $V(t) \ge 0$ c.e.y $\langle \tilde{H}_0 h, h \rangle = \langle H_0 (W^{-1} h), W^{-1} h \rangle_{L^2(J)} \ge 0$, se deduce que $\langle H_V h, h \rangle \ge 0$. Por el Teorema de Extensión de Friedrichs, la forma cuadrática es acordable y define una extensión autoadjunta única $H_{V,F}$ con espectro contenido en el semiplano positivo $[0, \infty)$. ◼
+Dado que $V(t) \ge 0$ c.e. y $\langle \tilde{H}_0 h, h \rangle = \langle H_0 (W^{-1} h), W^{-1} h \rangle_{L^2(J)} \ge 0$, se deduce que $\langle H_V h, h \rangle \ge 0$. Por el Teorema de Extensión de Friedrichs, la forma cuadrática es acordable y define una extensión autoadjunta única $H_{V,F}$ con espectro contenido en el semiplano positivo $[0, \infty)$. ◼
