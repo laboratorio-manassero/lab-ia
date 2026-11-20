@@ -2,18 +2,16 @@
 truncamiento_demostrativo_capitulo_03.md
 capitulo-03.md
 
-# DICTAMEN DEL GUARDIÁN CONSTITUCIONAL
+# DICTAMEN DEL GUARDIÁN CONSTITUCIONAL DE GOBERNANZA
 
-## 1. Evaluación de Directivas Inquebrantables
-- **Directiva 1 (Pureza Matemática):** CUMPLIDA. No se observan analogías coloquiales o físicas en los capítulos evaluados.
-- **Directiva 2 (Deriva y Falacias):** CUMPLIDA EN CAP. 1 Y 2. En el Capítulo 03 se detecta una interrupción abrupta en la demostración del Teorema 3.1.
-- **Directiva 3 (Integridad Estricta de Cierre):** VIOLADA EN CAPÍTULO 03. El archivo `capitulo-03.md` presenta truncamiento oracional al final de la sección 3.2 ("Puesto que el potencial V(t) está acotado inferiormente y") y carece por completo del glifo de cierre obligatorio **`◼`**.
+## 1. Verificación de Directivas Inquebrantables
+- **Pureza Matemática Absoluta:** Cumplida en la totalidad de los capítulos analizados. No se detectan analogías físicas ni informalidades coloquiales.
+- **Integridad Estricta de Cierre y Continuidad:** **VIOLADA.** El archivo `capitulo-03.md` presenta un truncamiento demostrado en la sección 3.2 (demostración del Teorema 3.1: `\int_{-\infty}^\infty v(t) |\p`), interrumpiendo abruptamente el desarrollo formal y omitiendo el carácter obligatorio de cierre `◼`.
 
-## 2. Resolución y Acción de Gobernanza
-Se declara el estado **[ESTADO: DETENCION]** debido a la falta del carácter de cierre y truncamiento demostrativo en `capitulo-03.md`. 
+## 2. Estado Operativo del Tratado Maestro
+- `capitulo-01.md`: Validado sin objeciones. Finalizado con `◼`.
+- `capitulo-02.md`: Validado sin objeciones. Finalizado con `◼`.
+- `capitulo-03.md`: **INVALIDADO.** Incompleto y desprovisto del glifo final.
 
-Se ordena la purga en cascada a partir del archivo afectado:
-- **Archivo a purgar:** `capitulo-03.md`
-- **Registro de error:** `errores/truncamiento_demostrativo_capitulo_03.md`
-
-Los Capítulos 01 y 02 se mantienen consolidados e intactos. El Worker 3/Worker 5 deberá re-compilar el Capítulo 03 garantizando el desarrollo completo de la prueba de autoadjunticidad de Kato-Rellich / esencial autoadjunticidad y concluyendo de manera obligatoria con el carácter `◼`. ◼
+## 3. Instrucción de Saneamiento y Purga en Cascada
+Se ordena la detención inmediata de las operaciones de deducción y la activación del protocolo de saneamiento. El archivo `capitulo-03.md` debe ser purgado de inmediato y regenerado desde su origen garantizando la deducción matemática completa y la correcta conclusión con el carácter de cierre. ◼
