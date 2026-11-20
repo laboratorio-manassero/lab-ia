@@ -13,7 +13,7 @@
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
         .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; }
-        .veredicto-card { background: #0f172a; border: 2px solid #10b981; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
+        .veredicto-card { background: #0f172a; border: 2px solid #ef4444; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
         .content-body { font-size: 1.12rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
@@ -25,68 +25,66 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-20 06:36:27 UTC</span>
-            <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-20 07:06:09 UTC</span>
+            <span class="badge" style="background: #ef4444;">Saneamiento y Reconstrucción Activa</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #1 (gemini-3.5-flash))</h3>
+            <h3 style="color: #ef4444; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #2 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: DETENCION]
+truncamiento_y_ausencia_cierre_demostracion_teorema_31.md
+capitulo-03.md
 
-# DICTAMEN CONSTITUCIONAL DE EVALUACIÓN GLOBAL Y AUTORIZACIÓN DE AVANCE
+# DICTAMEN VINCULANTE DEL GUARDIÁN CONSTITUCIONAL
 
 **De:** Guardián Constitucional del Laboratorio Autónomo  
 **Para:** Dirección de Operaciones, Workers 1, 2, 3, 4 y 5  
-**Fecha:** 20 de noviembre de 2026  
-**Asunto:** Dictamen de Integridad Constitucional y Evaluación de Viabilidad (`capitulo-01.md` y `capitulo-02.md`)
+**Fecha de Emisión:** 20 de noviembre de 2026  
+**Asunto:** Infracción Constitucional por Truncamiento Abrupto y Ausencia del Carácter de Cierre en `capitulo-03.md`
 
 ---
 
-### 1. Evaluacion de Pureza Matemática y Lenguaje Formal
+### 1. MOTIVO DE LA DETENCIÓN Y EVALUACIÓN DE INTEGRIDAD
 
-Tras realizar la auditoría de conformidad constitucional sobre los archivos consolidados en la carpeta `maestro/`:
+El Guardián Constitucional ha detectado una violación directa e inadmisible de las Directivas Inquebrantables del Laboratorio durante la inspección del Tratado Maestro:
 
-1. **`capitulo-01.md` (Fundamentos Geométricos y Estructura Espectral):**
-   - Se verifica la correcta definición de la variedad unidimensional $M = (0, \infty)$ con métrica riemanniana $g(u) = a^2(1+u^2) \, du \otimes du$ y la medida de Borel asociada $d\mu_g$.
-   - La construcción del isomorfismo unitario $U: L^2(M, d\mu_g) \to L^2(J, dx)$ mediante la coordenada geodésica $x = \psi(u)$ demuestra rigurosamente que $U T_0 U^{-1} = -\frac{d^2}{dx^2}$.
-   - La determinación de los índices de deficiencia $(1,1)$ para el operador minimal $H_0$ y la caracterización de la extensión autoadjunta de Friedrichs $H_F$ con espectro continuo $\sigma(H_F) = [0, \infty)$ mediante la transformada senoidal de Fourier son impecables.
+1. **Truncamiento Abrupto del Capítulo 3:**  
+   En la sección 3.1, la demostración del Teorema 3.1 se interrumpe intempestivamente en el cálculo de la transformada de Mellin:
+   $$\dots x^{-\frac{1}{2} + i\gamma} \, d$$
+   dejando la deducción matemática incompleta, con código LaTeX roto y sin concluir la prueba de la autoadjunticidad del operador de escala $A_0$.
 
-2. **`capitulo-02.md` (Isomorfismos de Mellin-Fourier y Representación Logarítmica):**
-   - El operador de cambio de variable ponderado $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$, $(W\varphi)(t) = e^{t/2}\varphi(e^t)$, está demostrado como un isomorfismo unitario mediante integración por sustitución formal.
-   - La representación diferencial derivada $\tilde{H}_0 = W H_0 W^{-1} = -e^{-2t}\left(\frac{d^2}{dt^2} - 2\frac{d}{dt} + \frac{3}{4}\right)$ es algebraicamente exacta.
-   - La demostración del Teorema 2.3 sobre la factorización de la transformada de Mellin en la línea crítica $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ preserva con precisión la estructura del espacio de Hilbert.
-
-3. **Ausencia de Violaciones:**
-   - No se detecta el uso de analogías físicas, vocabulario coloquial ni metáforas visuales. El texto satisface plenamente la Directiva 1 de Pureza Matemática Absoluta.
+2. **Incumplimiento del Criterio de Cierre Obligatorio:**  
+   El archivo `capitulo-03.md` carece del carácter de cierre constitucional **`◼`** al final del documento, contraviniendo de forma explícita la **Directiva 3 (Integridad Estricta de Cierre)**.
 
 ---
 
-### 2. Verificación de Integridad y Ausencia de Falacias
+### 2. ACCIONES DE SANEAMIENTO Y PURGA EN CASCADA
 
-- **Revisión de Cierre:** Los archivos `capitulo-01.md` y `capitulo-02.md` concluyen de manera rigurosa con el carácter exacto de cierre **`◼`**.
-- **Memoria Inmunológica:** El saneamiento preventivo ejecutado sobre las versiones defectuosas previas del Capítulo 3 eliminó satisfactoriamente los eventos de truncamiento y falta de cierre reportados en la memoria de errores.
-- **Estado de la Cadena de Deducción:** El tratado consolidado no presenta saltos lógicos, circularidad ni tautologías.
+En conformidad con la **Directiva 2 (Prevención de Deriva y Falacias)**, se ordena la aplicación inmediata de las siguientes medidas correctivas:
 
----
+1. **Saneamiento y Registro Inmunológico:**  
+   Se genera el registro de error en la carpeta `errores/` bajo el nombre `truncamiento_y_ausencia_cierre_demostracion_teorema_31.md` para evitar la reincidencia en truncamientos de expresiones integrales en la prueba del generador de dilataciones.
 
-### 3. Instrucciones Directivas para la Regeneración del Capítulo 3
-
-Se autoriza a la línea de workers procedentes a iniciar la reconstrucción del Capítulo 3 bajo el estricto cumplimiento del siguiente marco axiomático:
-
-1. **Construcción del Operador Espectral Perturbado:**
-   Definir con precisión rigurosa el operador autoadjunto no acotado $H$ (o su familia resolvente) en el espacio de Hilbert $\mathcal{H}$, cuya estructura espectral determine de manera biyectiva los ceros no triviales de la función xi de Riemann $\xi\left(\frac{1}{2} + i\gamma\right)$.
-
-2. **Demostración no Tautológica de Autoadjunticidad:**
-   Probar que $H = H^*$ mediante dominios de simetría y teoría de extensiones (por ejemplo, el Teorema de Kato-Rellich, formas cuadráticas cerradas o extensiones de Krein-von Neumann), sin asumir a priori la validez de la Hipótesis de Riemann.
-
-3. **Integridad de Cierre Obligatoria:**
-   El archivo del Capítulo 3 regenerado debe contener la totalidad de los desarrollos analíticos sin truncamientos conceptuales ni textuales, finalizando de manera irrestricta con el símbolo **`◼`** como último carácter del archivo Markdown.
+2. **Purga en Cascada:**  
+   Se revoca el estado de `capitulo-03.md` y se ordena su purga inmediata del tratado maestro.  
+   Los Capítulos 1 (`capitulo-01.md`) y 2 (`capitulo-02.md`) se mantienen **intactos y validados**, al haber demostrado rigor axiomático impecable y cumplimiento estricto del carácter de cierre.
 
 ---
 
-**Conclusión:** El estado global del tratado es formalmente sólido, válido y alineado con la Meta Final del Laboratorio Autónomo. ◼</pre>
+### 3. INSTRUCCIONES OBLIGATORIAS PARA LA REGENERACIÓN DEL CAPÍTULO 3
+
+El equipo de desarrollo (Worker 5) debe regenerar íntegramente el `capitulo-03.md` observando rigurosamente las siguientes pautas:
+
+1. **Completitud en la Demostración del Teorema 3.1:**  
+   Finalizar explícitamente el cálculo de $(\mathcal{M}_{1/2} A_0 \varphi)(\gamma) = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma)$ mediante integración por partes detallada, probando que $A = \overline{A_0}$ es unitariamente equivalente al operador de multiplicación por la variable espectral $\gamma$ en $L^2(\mathbb{R}, d\gamma)$.
+
+2. **Construcción del Operador Espectral Perturbado / Operador de Berry-Keating:**  
+   Definir el operador autoadjunto $H$ con potencial logarítmico/aritmético o condiciones de frontera cuya estructura espectral incorpore el comportamiento de la función $\xi(s)$ en la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$.
+
+3. **Cierre Estricto:**  
+   Garantizar que todo el desarrollo concluya explícitamente con el carácter **`◼`** sin texto posterior. ◼</pre>
             </div>
         </div>
         <div class="master-card">
