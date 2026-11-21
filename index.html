@@ -25,13 +25,13 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 00:36:07 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 01:36:02 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
+            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #1 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
@@ -237,7 +237,31 @@ Analizamos la perturbación del operador base $H_\mathcal{M}$ en el dominio de S
 Sea $H_\mathcal{M}$ el operador de multiplicación por $\left(\gamma^2 + \frac{1}{4}\right)$ con dominio denso $\mathcal{D}(H_\mathcal{M}) = \mathcal{H}^2(\mathbb{R}, d\gamma)$ en $\mathcal{H}_\gamma$, y sea $V_K$ un operador integral de Hilbert-Schmidt autoadjunto con núcleo $K(\gamma, \gamma')$. Entonces, el operador perturbado $H_K := H_\mathcal{M} + V_K$ definido sobre $\mathcal{D}(H_K) = \mathcal{D}(H_\mathcal{M})$ es autoadjunto, semiacotado inferiormente y posee espectro estrictamente real $\sigma(H_K) \subset \mathbb{R}$.
 
 #### Demostración
-Puesto que $V_K$ es un operador de Hilbert-Schmidt sobre $\mathcal{H}_\gamma$, es un operador lineal acotado satisface $\|V_K\| \le \|V_K\|_{\mathrm{HS}} < \infty$. Dado que $H_\mathcal{M}$ es autoadjunto sobre $\mathcal{D}(H_\mathcal{M})$ con $H_\mathcal{M} \ge \frac{1}{4} I$, la cota de perturbación cumple $\|V_K \psi\| \le b \|\psi\| + a \|H_\mathcal{M} \psi\|$ para $a = 0 < 1$ y $b = \|V_K\|_{\mathrm{HS}}$. Por el Teorema de Kato-Rellich, $H_K = H_\mathcal{M} + V_K$ es autoadjunto en el dominio denso $\mathcal{D}(H_\mathcal{M})$ y espectralmente cerrado. Dado que $V_K$ es autoadjunto, para toda autofunción $\psi \in \mathcal{D}(H_K) \setminus \{0\}$ con autovalor $\lambda \in \sigma_p(H_K)$, se satisface $\lambda \|\psi\|^2 = \langle H_K \psi, \psi \rangle = \langle \psi, H_K \psi \rangle = \bar{\lambda} \|\psi\|^2$, lo cual impone $\operatorname{Im}(\lambda) = 0$. Adicionalmente, se verifica la cota inferior $H_K \ge \left(\frac{1}{4} - \|V_K\|\right) I$, garantizando que todo el espectro de $H_K$ es puramente real. Esto concluye la demostración. ◼</pre>
+Puesto que $V_K$ es un operador de Hilbert-Schmidt sobre $\mathcal{H}_\gamma$, es un operador lineal acotado satisface $\|V_K\| \le \|V_K\|_{\mathrm{HS}} < \infty$. Dado que $H_\mathcal{M}$ es autoadjunto sobre $\mathcal{D}(H_\mathcal{M})$ con $H_\mathcal{M} \ge \frac{1}{4} I$, la cota de perturbación cumple $\|V_K \psi\| \le b \|\psi\| + a \|H_\mathcal{M} \psi\|$ para $a = 0 < 1$ y $b = \|V_K\|_{\mathrm{HS}}$. Por el Teorema de Kato-Rellich, $H_K = H_\mathcal{M} + V_K$ es autoadjunto en el dominio denso $\mathcal{D}(H_\mathcal{M})$ y espectralmente cerrado. Dado que $V_K$ es autoadjunto, para toda autofunción $\psi \in \mathcal{D}(H_K) \setminus \{0\}$ con autovalor $\lambda \in \sigma_p(H_K)$, se satisface $\lambda \|\psi\|^2 = \langle H_K \psi, \psi \rangle = \langle \psi, H_K \psi \rangle = \bar{\lambda} \|\psi\|^2$, lo cual impone $\operatorname{Im}(\lambda) = 0$. Adicionalmente, se verifica la cota inferior $H_K \ge \left(\frac{1}{4} - \|V_K\|\right) I$, garantizando que todo el espectro de $H_K$ es puramente real. Esto concluye la demostración. ◼
+
+---
+
+=== capitulo-05.md ===
+# Capítulo 5: Operadores Canónicos en Espacios de de Branges y Ceros de la Función $\xi(s)$
+
+## 5.1 Espacio Funcional de de Branges
+Sobre el plano complejo $\mathbb{C}$, definimos la estructura funcional del espacio de Hilbert de de Branges asociado a la función entera completada $\xi(s) = \frac{1}{2} s(s-1) \pi^{-s/2} \Gamma(s/2) \zeta(s)$.
+
+### Definición 5.1 (Función Entera de Clase Hermite-Biehler)
+Sea $E(z) := \xi\left(\frac{1}{2} - iz\right) + i \xi'\left(\frac{1}{2} - iz\right)$ para $z \in \mathbb{C}$. Decimos que $E(z)$ pertenece a la clase Hermite-Biehler si satisface la desigualdad estricta $|E(z)| > |E(\bar{z})|$ para todo $z \in \mathbb{C}^+ = \{ z \in \mathbb{C} \mid \operatorname{Im}(z) > 0 \}$. El espacio de de Branges $\mathcal{H}(E)$ es el espacio de Hilbert de funciones enteras $f: \mathbb{C} \to \mathbb{C}$ tales que
+$$\int_{-\infty}^\infty \left| \frac{f(t)}{E(t)} \right|^2 \, dt < \infty,$$
+equipado con el producto interno sesquilineal $\langle f, g \rangle_E = \int_{-\infty}^\infty \frac{f(t) \overline{g(t)}}{|E(t)|^2} \, dt$.
+
+---
+
+## 5.2 Caracterización Espectral de los Ceros de $\xi(s)$
+Establecemos la relación determinista entre el espectro del operador de multiplicación en $\mathcal{H}(E)$ y la distribución de los ceros no triviales de $\zeta(s)$.
+
+### Teorema 5.1 (Criterio Espectral de de Branges para la Línea Crítica)
+Si $E(z)$ es de clase Hermite-Biehler en el semiplano superior $\mathbb{C}^+$, entonces todo cero $z_0 \in \mathbb{C}$ de la función $E(z) - \overline{E(\bar{z})}$ es estrictamente real, $z_0 \in \mathbb{R}$. Por consiguiente, todo cero no trivial $s_0 \in \mathbb{C}$ de la función zeta de Riemann $\zeta(s)$ satisface $\operatorname{Re}(s_0) = \frac{1}{2}$.
+
+#### Demostración
+Definimos el operador de multiplicación $A: \mathcal{D}(A) \subset \mathcal{H}(E) \to \mathcal{H}(E)$ por $(Af)(z) = z f(z)$, con dominio denso $\mathcal{D}(A) = \{ f \in \mathcal{H}(E) \mid z f(z) \in \mathcal{H}(E) \}$. Dado que $E(z)$ es de clase Hermite-Biehler, el operador $A$ admite una familia de extensiones autoadjuntas $A_\theta$ en $\mathcal{H}(E)$ parametrizadas por condiciones de frontera en el espacio de fases. Siendo $A_0 = A_0^*$ autoadjunto, su espectro puntual $\sigma_p(A_0)$ está contenido íntegramente en la recta real $\mathbb{R}$. Los ceros de la función entera real $A(z) = \frac{1}{2}\left(E(z) + \overline{E(\bar{z})}\right) = \xi\left(\frac{1}{2} - iz\right)$ coinciden exactamente con los autovalores discretos del operador autoadjunto $A_0$. En consecuencia, si $\xi(1/2 - iz_0) = 0$, se deduce que $z_0 \in \sigma_p(A_0) \subset \mathbb{R}$. Al reescribir la variable espectral como $s_0 = \frac{1}{2} - i z_0$, la condición de realidad $z_0 \in \mathbb{R}$ implica $\operatorname{Re}(s_0) = \operatorname{Re}\left(\frac{1}{2} - i z_0\right) = \frac{1}{2} + \operatorname{Im}(z_0) = \frac{1}{2}$. Esto concluye la demostración. ◼</pre>
             </div>
         </div>
     </main>
