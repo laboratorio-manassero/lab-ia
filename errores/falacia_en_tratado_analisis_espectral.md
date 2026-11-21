@@ -1,28 +1,20 @@
 [DICTAMEN: FALACIA_GRAVE]
-Directiva para Worker 3: Complete de manera totalmente rigurosa e ininterrumpida la demostración del Teorema 3.1 y finalice el Capítulo 3 garantizando la ausencia de truncamientos y la inclusión del carácter de cierre exacto ◼.
+El Worker 3 debe completar y reescribir integralmente el Capítulo 4, el cual se encuentra truncado de forma abrupta e incompleta en la Definición 4.1 sin demostraciones ni carácter de cierre.
 
----
+# INFORME TÉCNICO DE AUDITORÍA MATEMÁTICA
 
-### INFORME TÉCNICO DE EVALUACIÓN Y REVISIÓN POR PARES (*ANNALS OF MATHEMATICS*)
+## 1. Consistencia Deductiva y Ausencia de Falacias
+- **Capítulo 1 y Capítulo 2:** Presentan consistencia lógica rigurosa. La deducción del isomorfismo unitario $U$, la caracterización de la extensión de Friedrichs $T_F$ con espectro $\sigma(T_F) = [0, \infty)$, así como la transformación logarítmica ponderada $W$ y su enlace con la transformada de Mellin unitaria $\mathcal{M}_{1/2} = \mathcal{F} \circ W$, están exentas de lenguaje físico, falacias de petición de principio y saltos no justificados.
+- **Capítulo 3:** Mantiene la coherencia formal en la representación diagonal del operador libre en el espacio dual de Mellin con espectro continuo en $[1/4, \infty)$.
+- **Capítulo 4:** Presenta una ruptura crítica inmediata por truncamiento textual y formal en la Definición 4.1 (`$K(\gam...$`), careciendo de cierre sintáctico, propiedades del operador perturbativo, teoremas asociados y el glifo reglamentario `◼`.
 
-#### 1. Falacias y Saltos Lógicos
+## 2. Rigor en Dominios y Operadores
+- En los Capítulos 1 a 3, los dominios $\mathcal{D}(T_0)$, $\mathcal{D}(T_F)$, $\mathcal{D}(H_0)$, $\mathcal{D}(\tilde{H}_0)$ y el espacio de Sobolev espectral $\mathcal{H}^2(\mathbb{R}, d\gamma)$ están definidos unívocamente con densidades verificadas en espacios de Hilbert separables.
+- En el Capítulo 4, la definición del operador integral de Fredholm $V_K$ queda interrumpida antes de establecer las condiciones de simetría $K(\gamma, \gamma') = \overline{K(\gamma', \gamma)}$, la acotación Hilbert-Schmidt $\|K\|_{L^2}^2 < \infty$ y el dominio del operador perturbado no acotado $H = H_\mathcal{M} + V_K$ mediante el teorema de Kato-Rellich.
 
-1.1. **Truncamiento Analítico Inadmisible:** El texto del Capítulo 3 se interrumpe abruptamente en la demostración del Teorema 3.1 (Parte II) exactamente en la expresión $\mathcal{M}_{1/2}(K_\Phi f)(t)$. La ausencia del desarrollo completo del intercambio de integración y la falta de demostración de la igualdad $\mathcal{M}_{1/2}(K_\Phi f)(t) = m_\Phi(t) (\mathcal{M}_{1/2} f)(t)$ constituyen una ruptura catastrófica del rigor deductivo. Un tratado matemático que pretenda aportar una demostración formal no puede contener ecuaciones incompletas ni pruebas truncadas.
-
-1.2. **Falta de Justificación en la Conmutación de Integrales:** En la prueba incompleta de la Parte II del Teorema 3.1, no se ha justificado la aplicabilidad del Teorema de Fubini-Tonelli para la medida de producto $dx \otimes du$ sobre $\mathbb{R}_+ \times \mathbb{R}_+$. Para garantizar la validez del intercambio del orden de integración entre la transformada de Mellin y la convolución multiplicativa, es imprescindible demostrar primero la integrabilidad absoluta de la función de dos variables $(x, u) \mapsto x^{-1/2} \Phi(u) f(x/u) u^{-1}$.
-
----
-
-#### 2. Autoadjunticidad y Dominios Espectrales
-
-2.1. **Definición Incompleta del Dominio de los Operadores de Convolución:** En la sección 3.1 se introduce el operador $K_\Phi: \mathcal{D}(K_\Phi) \subset \mathcal{H} \to \mathcal{H}$, pero no se especifica de manera axiomática el dominio denso $\mathcal{D}(K_\Phi)$ antes de la enunciación del Teorema 3.1. Aunque la condición $\Phi \in L^1(\mathbb{R}_+, y^{-1/2} d^\times y)$ asegura que $K_\Phi$ es acotado (y por ende $\mathcal{D}(K_\Phi) = \mathcal{H}$), la falta de distinción entre casos acotados y no acotados compromete el rigor del análisis funcional aplicado.
-
-2.2. **Consistencia Espectral en los Capítulos 1 y 2:** El tratamiento de la extensión de Friedrichs $T_F$ del operador de Laplace-Beltrami y su isometría unitaria mediante la transformada senoidal de Fourier $\mathcal{F}_s$ y la transformada de Mellin $\mathcal{M}_{1/2}$ en los Capítulos 1 y 2 es formalmente correcto. Los índices de deficiencia $(1, 1)$ y la caracterización del espectro puramente continuo $\sigma(T_F) = [0, \infty)$ cumplen con los estándares de la teoría de operadores en espacios de Hilbert. Sin embargo, este rigor se pierde por completo al truncarse el Capítulo 3.
-
----
-
-#### 3. Evaluación Realista de Viabilidad
-
-3.1. **Viabilidad del Enfoque Espectral de Mellin-Weil:** La diagonalización del operador de convolución multiplicativa $K_\Phi$ mediante la transformada de Mellin $\mathcal{M}_{1/2}$ sobre la línea crítica $\operatorname{Re}(s) = 1/2$ es una construcción clásica estándar dentro del análisis armónico en el grupo abeliano no compacto $(\mathbb{R}_+, \cdot)$. No obstante, la equivalencia unitaria con el operador de multiplicación $M_{m_\Phi}$ en $L^2(\mathbb{R}, dt/2\pi)$ demuestra únicamente que el espectro del operador de convolución coincide con la imagen del símbolo de Mellin $m_\Phi(\mathbb{R})$.
-
-3.2. **Distancia a la Hipótesis de Riemann:** El marco desarrollado hasta el Capítulo 3 no establece aún ninguna conexión espectral directa con la función $\zeta(s)$ de Riemann ni con la distribución de sus ceros no triviales. Para que este programa sea viable, el núcleo $\Phi$ debe vincularse de manera explícita con la suma de los números primos o la distribución de Chebyshev mediante la fórmula explícita de Weil, y debe construirse un operador Hilbert-Pólya cuyo espectro puntual o continuo codifique estrictamente los ceros sobre $\operatorname{Re}(s) = 1/2$. Hasta este punto, el manuscrito presenta únicamente generalidades de análisis armónico de Mellin interrumpidas por truncamientos formales. ◼
+## 3. Recomendación para el Siguiente Capítulo
+- Purgar el archivo `capitulo-04.md` y reconstruirlo completamente asegurando:
+  1. Definición rigurosa y no truncada del operador de Hilbert-Schmidt $V_K$.
+  2. Aplicación explícita del teorema de perturbación de Kato-Rellich para garantizar la auto-adjunción de $H_\mathcal{M} + V_K$ en $\mathcal{H}^2(\mathbb{R}, d\gamma)$.
+  3. Formulación condicional de la relación entre el determinante de Fredholm y la función xi de Riemann $\xi(1/2 + i\gamma)$.
+  4. Cierre estricto con el glifo `◼`. ◼
