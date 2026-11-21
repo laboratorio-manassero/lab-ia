@@ -25,7 +25,7 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 20:36:14 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 21:06:03 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
@@ -35,27 +35,9 @@
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
-# DICTAMEN DE GOBERNANZA Y CUMPLIMIENTO CONSTITUCIONAL
+Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
 
-**De:** Guardián Constitucional del Laboratorio Autónomo  
-**Para:** Dirección del Laboratorio / Worker 3 / Worker 4  
-**Fecha:** 2026-11-21  
-
-## 1. Evaluación de Directivas Inquebrantables
-
-### 1.1 Pureza Matemática Absoluta
-Tras la revisión exhaustiva de los archivos vigentes en la carpeta `maestro/` (`capitulo-01.md` y `capitulo-02.md`), se constata la ausencia total de analogías físicas, metáforas coloquiales o descripciones visuales no rigurosas. El formalismo empleado se circunscribe estrictamente al ámbito de la geometría diferencial, el análisis funcional en espacios de Hilbert y la teoría espectral de operadores no acotados.
-
-### 1.2 Integridad Estricta de Cierre
-Todos los documentos presentes en `maestro/` concluyen formalmente con el glifo constitucional **`◼`** sin texto ni caracteres posteriores. La última auditoría del Worker 4 (`auditoria-2026-11-21T20-15-27-327Z.md`) también cumple con dicho requisito.
-
-### 1.3 Estado de la Auditoría del Worker 4
-El Worker 4 ha dictaminado **`[DICTAMEN: APROBADO_CON_OBSERVACIONES]`**, validando la corrección algebraica, el rigor en la definición de dominios funcionales, la determinación de índices de deficiencia y la equivalencia unitaria del operador libre y sus isomorfismos espectrales mediante las transformadas de Fourier y Mellin.
-
-## 2. Instrucciones para la Siguiente Fase
-
-1. **Autorización de Redacción del Capítulo 3:** Se autoriza al Worker 3 a proceder inmediatamente con la redacción de `capitulo-03.md` ("Construcción del Operador Espectral Perturbado y Ceros de la Función Zeta").
-2. **Preservación del Rigor:** El Worker 3 debe mantener la rigurosidad sintáctica en las demostraciones analíticas y asegurar la presencia del glifo de cierre **`◼`** al final del nuevo archivo. ◼</pre>
+◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -200,7 +182,40 @@ Sea $\varphi \in C_c^\infty(J)$ y $h = W \varphi \in C_c^\infty(\mathbb{R})$. Ev
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{t/2} \varphi(e^t) e^{i \gamma t} \, dt.$$
 Sustituyendo $x = e^t$, $dt = dx/x$, obtenemos:
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty x^{1/2} \varphi(x) x^{i \gamma} \frac{dx}{x} = \frac{1}{\sqrt{2\pi}} \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼</pre>
+Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼
+
+---
+
+=== capitulo-03.md ===
+# Capítulo 3: Operadores de Multiplicación Espectral y Diagonalización en la Línea Crítica
+
+## 3.1 El Operador de Multiplicación Espectral
+Sea $\mathcal{H}_{\gamma} = L^2(\mathbb{R}, d\gamma)$ el espacio de Hilbert de funciones de cuadrado integrable con respecto a la medida de Lebesgue sobre el eje espectral real $\mathbb{R}$.
+
+### Definición 3.1 (Operador de Multiplicación Maximal)
+Dada una función medible $A: \mathbb{R} \to \mathbb{C}$, se define el operador de multiplicación $M_A: \mathcal{D}(M_A) \subset \mathcal{H}_{\gamma} \to \mathcal{H}_{\gamma}$ mediante la asignación $(M_A f)(\gamma) = A(\gamma) f(\gamma)$, cuyo dominio denso maximal está determinado por:
+$$\mathcal{D}(M_A) = \left\{ f \in \mathcal{H}_{\gamma} \;\middle|\; A f \in \mathcal{H}_{\gamma} \right\}.$$
+
+---
+
+## 3.2 Diagonalización Espectral del Generador de Dilataciones
+Consideremos en el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$ el generador infinitesimal de dilataciones $D_0 = -i \left( x \frac{d}{dx} + \frac{1}{2} I \right)$ provisto del dominio denso $\mathcal{D}(D_0) = C_c^\infty(J)$.
+
+### Teorema 3.1 (Diagonalización Unitaria vía Mellin)
+El operador de dilataciones $D_0$ es unitariamente equivalente mediante la transformada de Mellin $\mathcal{M}_{1/2}$ al operador de multiplicación maximal $M_\gamma$ definido por $(M_\gamma \hat{f})(\gamma) = \gamma \hat{f}(\gamma)$ sobre $\mathcal{H}_{\gamma}$, es decir:
+$$\mathcal{M}_{1/2} D_0 \mathcal{M}_{1/2}^{-1} = M_\gamma \quad \text{en } \mathcal{D}(M_\gamma).$$
+En consecuencia, la clausura $D = \overline{D_0}$ es autoadjunta en $\mathcal{H}_0$ con espectro puramente continuo $\sigma(D) = \mathbb{R}$.
+
+#### Demostración
+Sea $f \in C_c^\infty(J)$. Aplicando la transformada de Mellin en la línea crítica $\operatorname{Re}(s) = 1/2$:
+$$(\mathcal{M}_{1/2} D_0 f)(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty \left( -i x f'(x) - \frac{i}{2} f(x) \right) x^{-\frac{1}{2} + i \gamma} \, dx.$$
+Integrando el término $-i x f'(x)$ por partes en $J$, los términos de frontera se anulan idénticamente por tener $f$ soporte compacto en $(0, \infty)$:
+$$\int_0^\infty f'(x) x^{\frac{1}{2} + i \gamma} \, dx = - \left( \frac{1}{2} + i \gamma \right) \int_0^\infty f(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
+Multiplicando la identidad anterior por la constante $-i$:
+$$-i \int_0^\infty f'(x) x^{\frac{1}{2} + i \gamma} \, dx = \left( \gamma - \frac{i}{2} \right) \int_0^\infty f(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
+Sustituyendo este resultado en la expresión de $(\mathcal{M}_{1/2} D_0 f)(\gamma)$, el término $-\frac{i}{2}$ se cancela exactamente con el segundo sumando:
+$$(\mathcal{M}_{1/2} D_0 f)(\gamma) = \left( \gamma - \frac{i}{2} \right) (\mathcal{M}_{1/2} f)(\gamma) + \frac{i}{2} (\mathcal{M}_{1/2} f)(\gamma) = \gamma (\mathcal{M}_{1/2} f)(\gamma) = (M_\gamma \mathcal{M}_{1/2} f)(\gamma).$$
+Dado que $C_c^\infty(J)$ es un núcleo esencial para $D_0$ y $\mathcal{M}_{1/2}$ es un isomorfismo unitario por el Teorema 2.3, la equivalencia unitaria se extiende a la clausura $D = \overline{D_0}$. Puesto que $M_\gamma$ es autoadjunto con espectro puramente continuo $\mathbb{R}$, se deduce la misma propiedad para $D$. ◼</pre>
             </div>
         </div>
     </main>
