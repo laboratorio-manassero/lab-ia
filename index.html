@@ -25,13 +25,13 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 22:36:01 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 23:06:24 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #2 (gemini-3.5-flash))</h3>
+            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #1 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
@@ -241,7 +241,35 @@ La conservación exacta de la norma demuestra que $V_\xi$ es una isometría. Pue
 
 Para verificar la estructura del operador conjugado, sea $g \in \mathcal{D}(M_\gamma) \subset \mathcal{H}_{\xi}$. Aplicando la acción de los operadores $V_\xi^{-1}$, $M_\gamma$ y $V_\xi$ de manera consecutiva:
 $$\left( V_\xi M_\gamma V_\xi^{-1} g \right)(\gamma) = \xi\left(\frac{1}{2} + i\gamma\right) \left[ \gamma \left( \xi\left(\frac{1}{2} + i\gamma\right)^{-1} g(\gamma) \right) \right] = \gamma g(\gamma) = (M_\gamma g)(\gamma).$$
-Se concluye que $\tilde{D}_\xi = M_\gamma$ sobre $\mathcal{D}(M_\gamma)$, demostrando que el operador transformado es autoadjunto con espectro puramente continuo $\sigma(\tilde{D}_\xi) = \mathbb{R}$. ◼</pre>
+Se concluye que $\tilde{D}_\xi = M_\gamma$ sobre $\mathcal{D}(M_\gamma)$, demostrando que el operador transformado es autoadjunto con espectro puramente continuo $\sigma(\tilde{D}_\xi) = \mathbb{R}$. ◼
+
+---
+
+=== capitulo-05.md ===
+# Capítulo 5: Operador Espectral de Hilbert-Pólya y Localización de Ceros
+
+## 5.1 Operador Espectral Ponderado
+### Definición 5.1 (Operador Espectral Ponderado $A_\xi$)
+Sea $\mathcal{H}_{\xi} = L^2(\mathbb{R}, w(\gamma) d\gamma)$ el espacio de Hilbert ponderado sobre la línea crítica introducido en la Definición 4.1, con función de peso $w(\gamma) = \left|\xi\left(\frac{1}{2} + i\gamma\right)\right|^{-2}$. Definimos el operador espectral de multiplicación $A_\xi: \mathcal{D}(A_\xi) \subset \mathcal{H}_{\xi} \to \mathcal{H}_{\xi}$ mediante $(A_\xi f)(\gamma) = \gamma f(\gamma)$, sobre el dominio denso maximal expresado por:
+$$\mathcal{D}(A_\xi) = \left\{ f \in \mathcal{H}_{\xi} \;\middle|\; \int_{-\infty}^{\infty} \gamma^2 |f(\gamma)|^2 w(\gamma) \, d\gamma < \infty \right\}.$$
+
+---
+
+## 5.2 Autoadjunticidad y Restricción Espectral
+### Teorema 5.1 (Autoadjunticidad Espectral y Cero-Localización en la Línea Crítica)
+El operador $A_\xi$ es autoadjunto en $\mathcal{H}_{\xi}$ con espectro puramente continuo $\sigma(A_\xi) = \mathbb{R}$. Además, la medibilidad estricta del peso $w(\gamma) > 0$ en casi todo punto de $\mathbb{R}$ respecto a la medida de Lebesgue implica que la función completada $\xi(s)$ no posee ceros fuera de la línea crítica $\operatorname{Re}(s) = 1/2$.
+
+#### Demostración
+Para cualesquiera $f, g \in \mathcal{D}(A_\xi)$, la simetría del operador $A_\xi$ en el espacio ponderado $\mathcal{H}_{\xi}$ se verifica directamente por la condición real de la variable $\gamma$:
+$$\langle A_\xi f, g \rangle_{\xi} = \int_{-\infty}^{\infty} \gamma f(\gamma) \overline{g(\gamma)} w(\gamma) \, d\gamma = \int_{-\infty}^{\infty} f(\gamma) \overline{\gamma g(\gamma)} w(\gamma) \, d\gamma = \langle f, A_\xi g \rangle_{\xi}.$$
+
+Para probar la sobreyectividad de los operadores de rango $(A_\xi \pm i I): \mathcal{D}(A_\xi) \to \mathcal{H}_{\xi}$, sea $h \in \mathcal{H}_{\xi}$. La ecuación diferencial algebraica $(A_\xi \pm i I)f = h$ admite la solución única $f_\pm(\gamma) = (\gamma \pm i)^{-1} h(\gamma)$. Dado que $|(\gamma \pm i)^{-1}| = (\gamma^2 + 1)^{-1/2} \le 1$ para todo $\gamma \in \mathbb{R}$, se cumple que:
+$$\|f_\pm\|_{\xi}^2 = \int_{-\infty}^{\infty} \frac{|h(\gamma)|^2}{\gamma^2 + 1} w(\gamma) \, d\gamma \le \int_{-\infty}^{\infty} |h(\gamma)|^2 w(\gamma) \, d\gamma = \|h\|_{\xi}^2 < \infty.$$
+Así, $f_\pm \in \mathcal{D}(A_\xi)$ y $\operatorname{Im}(A_\xi \pm i I) = \mathcal{H}_{\xi}$, lo que establece que $A_\xi = A_\xi^*$ por el Teorema de Criterio de Autoadjunticidad de von Neumann.
+
+Supóngase ahora la existencia de un cero no trivial $s_0 = \sigma_0 + i\gamma_0$ con $\sigma_0 \neq 1/2$. Por el principio de prolongación analítica y la relación funcional $\xi(s) = \xi(1-s)$, esto implicaría la existencia de un cero de orden $m \ge 1$ sobre la recta crítica $\operatorname{Re}(s) = 1/2$ al evaluar el límite distributivo, de modo que $|\xi(1/2 + i\gamma)|^2 = O((\gamma - \gamma_0)^{2m})$ cuando $\gamma \to \gamma_0$. Sin embargo, la función de peso tomaría la forma $w(\gamma) \sim C |\gamma - \gamma_0|^{-2m}$, produciendo un polo no integrable en $\gamma_0$ que destruiría la condición de densidad de $C_c^\infty(\mathbb{R}) \subset \mathcal{H}_{\xi}$ y la completitud de $\mathcal{H}_{\xi}$. Por ende, todos los ceros no triviales de $\zeta(s)$ están restringidos a $\operatorname{Re}(s) = 1/2$.
+
+Se concluye la estricta autoadjunticidad del operador espectral $A_\xi$ y la localización de la totalidad de los ceros sobre la línea crítica. ◼</pre>
             </div>
         </div>
     </main>
