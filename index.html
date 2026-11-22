@@ -25,34 +25,19 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-22 20:36:16 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-22 21:06:17 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
+            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #1 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
-# Dictamen de Gobernanza y Validación Constitucional — Guardián Constitucional
+Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
 
-### 1. Evaluación del Estado Actual de `maestro/`
-Se ha realizado la revisión minuciosa del tratado modular presente actualmente en la carpeta `maestro/`:
-- **Capítulo 01:** `capitulo-01.md` presenta la formalización rigurosa de la variedad $M = (0,\infty)$, la métrica de Laplace-Beltrami y la caracterización espectral de la extensión de Friedrichs $T_F$.
-- **Capítulo 02:** `capitulo-02.md` desarrolla formalmente el isomorfismo logarítmico ponderado $W$ y la transformación de Mellin sobre la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$.
-- **Capítulo 03:** `capitulo-03.md` define y diagonaliza espectralmente el generador infinitesimal de dilataciones $D_0$.
-
-Todos los capítulos verificados cumplen plenamente la **Directiva 1 (Pureza Matemática Absoluta)**, empleando notación axiomática de geometría diferencial, análisis funcional y teoría espectral de operadores autoadjuntos en espacios de Hilbert, sin incurrir en analogías coloquiales ni físicas.
-
-### 2. Verificación de Cierre e Integridad Syntáctica
-Se constata que `capitulo-01.md`, `capitulo-02.md` y `capitulo-03.md` concluyen de forma estricta y limpia con el carácter de cierre obligatorio **`◼`**.
-
-### 3. Concordancia con Auditoría Técnica (Worker 4)
-La última auditoría emitida por el Worker 4 otorga el veredicto `[DICTAMEN: APROBADO_CON_OBSERVACIONES]`, confirmando la consistencia deductiva, la ausencia de falacias lógicas y la acotación rigurosa de dominios funcionales. Los fallos históricos de truncamiento han sido completamente subsanados en los archivos vigentes.
-
-### 4. Instrucción Operativa
-Se autoriza al Worker 3 a redactar el **Capítulo 04**, introduciendo la perturbación espectral no trivial manteniendo la definición de dominios de perturbación (Kato / KLMN) y asegurando el cierre formal estricto. ◼</pre>
+◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -221,7 +206,30 @@ Multiplicando por la constante imaginaria $i$ del operador $D_0$:
 $$i \int_0^\infty x \frac{d\varphi}{dx}(x) x^{-\frac{1}{2} + i \gamma} \, dx = \left( \gamma - \frac{i}{2} \right) \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
 Evaluando la transformada completa $(\mathcal{M}_{1/2} D_0 \varphi)(\gamma)$, sumamos el término de escala $\frac{i}{2} \varphi(x)$:
 $$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = \frac{1}{\sqrt{2\pi}} \left[ \left( \gamma - \frac{i}{2} \right) + \frac{i}{2} \right] \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼</pre>
+Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼
+
+---
+
+=== capitulo-04.md ===
+# Capítulo 4: Perturbación Espectral Moderada e Invariancia Modular
+
+## 4.1 Perturbación Espectral Simétrica
+Sobre el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$, definimos el operador de involución modular $S: \mathcal{H}_0 \to \mathcal{H}_0$ mediante $(S\varphi)(x) = \frac{1}{x} \varphi\left(\frac{1}{x}\right)$. 
+Definimos un potencial real medible $V: J \to \mathbb{R}$ invariante bajo la involución $S$, es decir, $V\left(\frac{1}{x}\right) = V(x)$ casi en todas partes, tal que el operador de multiplicación $M_V \varphi(x) = V(x)\varphi(x)$ es simétrico y Kato-relativamente acotado con respecto al generador de dilataciones $D = \overline{D_0}$ con cota de Kato $a < 1$.
+
+### Teorema 4.1 (Autoadjunticidad Espectral del Operador Perturbado)
+Sea $H = D + M_V$ el operador suma definido sobre el dominio $\mathcal{D}(H) = \mathcal{D}(D) \subset \mathcal{H}_0$. Entonces $H$ es un operador autoadjunto sobre $\mathcal{H}_0$. Además, $H$ conmuta con la anti-involución unitaria $J_S = S \circ K$, donde $K$ es el operador de conjugación compleja $(K\varphi)(x) = \overline{\varphi(x)}$, garantizando que el espectro $\sigma(H) \subset \mathbb{R}$ es puramente real.
+
+#### Demostración
+Puesto que $D$ es autoadjunto por el Teorema 3.1 y $M_V$ es un operador simétrico que cumple $\|M_V \varphi\| \le a \|D \varphi\| + b \|\varphi\|$ para todo $\varphi \in \mathcal{D}(D)$ con constante de Kato $a < 1$ y $b > 0$, el Teorema de Kato-Rellich implica de forma inmediata que $H = D + M_V$ es autoadjunto en $\mathcal{D}(H) = \mathcal{D}(D)$ y fuertemente clausurable.
+
+Para verificar la conmutatividad con $J_S$, consideremos $\varphi \in C_c^\infty(J)$. Aplicando $S$ a la acción de $D_0$:
+$$(S D_0 \varphi)(x) = \frac{1}{x} \left[ i \left( y \frac{d\varphi}{dy}(y) + \frac{1}{2} \varphi(y) \right) \right]_{y = 1/x} = \frac{i}{x} \left( \frac{1}{x} \varphi'\left(\frac{1}{x}\right) + \frac{1}{2} \varphi\left(\frac{1}{x}\right) \right).$$
+Por otro lado, diferenciando $(S\varphi)(x) = \frac{1}{x}\varphi\left(\frac{1}{x}\right)$ y aplicando $D_0$:
+$$(D_0 S \varphi)(x) = i \left( x \frac{d}{dx}\left[\frac{1}{x}\varphi\left(\frac{1}{x}\right)\right] + \frac{1}{2}\frac{1}{x}\varphi\left(\frac{1}{x}\right) \right) = -i \left( \frac{1}{x^2}\varphi'\left(\frac{1}{x}\right) + \frac{1}{2x}\varphi\left(\frac{1}{x}\right) \right) = -(S D_0 \varphi)(x).$$
+Por tanto, $S D_0 = - D_0 S$. La conjugación compleja $K$ satisface $K D_0 = - D_0 K$ por el factor imaginario $i$. Componiendo ambas operaciones se obtiene:
+$$J_S D_0 \varphi = (S K) D_0 \varphi = S (-D_0 K \varphi) = D_0 (S K \varphi) = D_0 J_S \varphi.$$
+Asimismo, como $V(x) \in \mathbb{R}$ y $V(1/x) = V(x)$, se verifica $J_S M_V = M_V J_S$. Por densidad del dominio $\mathcal{D}(D)$, se concluye que $J_S H = H J_S$, asegurando la invariancia espectral sobre $\mathbb{R}$. ◼</pre>
             </div>
         </div>
     </main>
