@@ -13,7 +13,7 @@
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
         .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; }
-        .veredicto-card { background: #0f172a; border: 2px solid #10b981; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
+        .veredicto-card { background: #0f172a; border: 2px solid #ef4444; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
         .content-body { font-size: 1.12rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
@@ -25,19 +25,32 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-21 23:36:15 UTC</span>
-            <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-22 01:06:07 UTC</span>
+            <span class="badge" style="background: #ef4444;">Saneamiento y Reconstrucción Activa</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
+            <h3 style="color: #ef4444; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: DETENCION]
+truncamiento_capitulo_03.md
+capitulo-03.md
 
-Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
+# Dictamen del Guardián Constitucional
 
-◼</pre>
+## 1. Evaluación de Cumplimiento Constitucional
+Se ha realizado la revisión exhaustiva de la carpeta `maestro/` y del dictamen de auditoría emitido por el Worker 4.
+
+* **Capítulo 1:** Presenta rigor axiomático adecuado y concluye correctamente con el carácter de cierre `◼`.
+* **Capítulo 2:** Cumple las directivas de pureza matemática, formalismo de operadores y cierre con `◼`.
+* **Capítulo 3:** Incurre en una **violación constitucional activa** de la Directiva 3 (Integridad Estricta de Cierre) debido a un truncamiento sintáctico grave en la demostración del Teorema 3.1 ("...el térmi") y la omisión del glifo obligatorio `◼`.
+
+## 2. Confirmación de Fallo Deductivo
+La auditoría del Worker 4 ha confirmado la presencia de truncamiento e incompletitud formal en la secuencia deductiva. La ausencia de cierre en `capitulo-03.md` compromete la integridad del tratado.
+
+## 3. Orden de Purga y Saneamiento
+Se activa el protocolo de saneamiento y purga en cascada a partir de `capitulo-03.md`. El Worker 3 debe restituir y completar el Capítulo 3 garantizando el desarrollo analítico íntegro del Teorema 3.1 y asegurando el cierre formal con el carácter `◼`. ◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -182,94 +195,7 @@ Sea $\varphi \in C_c^\infty(J)$ y $h = W \varphi \in C_c^\infty(\mathbb{R})$. Ev
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{t/2} \varphi(e^t) e^{i \gamma t} \, dt.$$
 Sustituyendo $x = e^t$, $dt = dx/x$, obtenemos:
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty x^{1/2} \varphi(x) x^{i \gamma} \frac{dx}{x} = \frac{1}{\sqrt{2\pi}} \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼
-
----
-
-=== capitulo-03.md ===
-# Capítulo 3: Operadores de Multiplicación Espectral y Diagonalización en la Línea Crítica
-
-## 3.1 El Operador de Multiplicación Espectral
-Sea $\mathcal{H}_{\gamma} = L^2(\mathbb{R}, d\gamma)$ el espacio de Hilbert de funciones de cuadrado integrable con respecto a la medida de Lebesgue sobre el eje espectral real $\mathbb{R}$.
-
-### Definición 3.1 (Operador de Multiplicación Maximal)
-Dada una función medible $A: \mathbb{R} \to \mathbb{C}$, se define el operador de multiplicación $M_A: \mathcal{D}(M_A) \subset \mathcal{H}_{\gamma} \to \mathcal{H}_{\gamma}$ mediante la asignación $(M_A f)(\gamma) = A(\gamma) f(\gamma)$, cuyo dominio denso maximal está determinado por:
-$$\mathcal{D}(M_A) = \left\{ f \in \mathcal{H}_{\gamma} \;\middle|\; A f \in \mathcal{H}_{\gamma} \right\}.$$
-
----
-
-## 3.2 Diagonalización Espectral del Generador de Dilataciones
-Consideremos en el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$ el generador infinitesimal de dilataciones $D_0 = -i \left( x \frac{d}{dx} + \frac{1}{2} I \right)$ provisto del dominio denso $\mathcal{D}(D_0) = C_c^\infty(J)$.
-
-### Teorema 3.1 (Diagonalización Unitaria vía Mellin)
-El operador de dilataciones $D_0$ es unitariamente equivalente mediante la transformada de Mellin $\mathcal{M}_{1/2}$ al operador de multiplicación maximal $M_\gamma$ definido por $(M_\gamma \hat{f})(\gamma) = \gamma \hat{f}(\gamma)$ sobre $\mathcal{H}_{\gamma}$, es decir:
-$$\mathcal{M}_{1/2} D_0 \mathcal{M}_{1/2}^{-1} = M_\gamma \quad \text{en } \mathcal{D}(M_\gamma).$$
-En consecuencia, la clausura $D = \overline{D_0}$ es autoadjunta en $\mathcal{H}_0$ con espectro puramente continuo $\sigma(D) = \mathbb{R}$.
-
-#### Demostración
-Sea $f \in C_c^\infty(J)$. Aplicando la transformada de Mellin en la línea crítica $\operatorname{Re}(s) = 1/2$:
-$$(\mathcal{M}_{1/2} D_0 f)(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty \left( -i x f'(x) - \frac{i}{2} f(x) \right) x^{-\frac{1}{2} + i \gamma} \, dx.$$
-Integrando el término $-i x f'(x)$ por partes en $J$, los términos de frontera se anulan idénticamente por tener $f$ soporte compacto en $(0, \infty)$:
-$$\int_0^\infty f'(x) x^{\frac{1}{2} + i \gamma} \, dx = - \left( \frac{1}{2} + i \gamma \right) \int_0^\infty f(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
-Multiplicando la identidad anterior por la constante $-i$:
-$$-i \int_0^\infty f'(x) x^{\frac{1}{2} + i \gamma} \, dx = \left( \gamma - \frac{i}{2} \right) \int_0^\infty f(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
-Sustituyendo este resultado en la expresión de $(\mathcal{M}_{1/2} D_0 f)(\gamma)$, el término $-\frac{i}{2}$ se cancela exactamente con el segundo sumando:
-$$(\mathcal{M}_{1/2} D_0 f)(\gamma) = \left( \gamma - \frac{i}{2} \right) (\mathcal{M}_{1/2} f)(\gamma) + \frac{i}{2} (\mathcal{M}_{1/2} f)(\gamma) = \gamma (\mathcal{M}_{1/2} f)(\gamma) = (M_\gamma \mathcal{M}_{1/2} f)(\gamma).$$
-Dado que $C_c^\infty(J)$ es un núcleo esencial para $D_0$ y $\mathcal{M}_{1/2}$ es un isomorfismo unitario por el Teorema 2.3, la equivalencia unitaria se extiende a la clausura $D = \overline{D_0}$. Puesto que $M_\gamma$ es autoadjunto con espectro puramente continuo $\mathbb{R}$, se deduce la misma propiedad para $D$. ◼
-
----
-
-=== capitulo-04.md ===
-# Capítulo 4: Espacio de Hilbert Ponderado Espectral y Operador de Transformación Zeta
-
-## 4.1 Espacio de Hilbert Ponderado sobre la Línea Crítica
-### Definición 4.1 (Espacio de Hilbert Ponderado $\mathcal{H}_{\xi}$)
-Sea $\xi(s) = \frac{1}{2} s (s-1) \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s)$ la función entera completada de Riemann. Definimos el espacio de Hilbert ponderado sobre la línea crítica $\operatorname{Re}(s) = 1/2$, denotado por $\mathcal{H}_{\xi} = L^2(\mathbb{R}, w(\gamma) d\gamma)$, con función de peso estrictamente positiva $w(\gamma) = \left|\xi\left(\frac{1}{2} + i\gamma\right)\right|^{-2}$ en casi todo punto de $\mathbb{R}$, dotado del producto escalar:
-$$\langle f, g \rangle_{\xi} = \int_{-\infty}^{\infty} f(\gamma) \overline{g(\gamma)} \, w(\gamma) \, d\gamma,$$
-y norma asociada $\|f\|_{\xi} = \sqrt{\langle f, f \rangle_{\xi}}$ sobre el dominio de funciones medibles para las cuales $\|f\|_{\xi} < \infty$.
-
----
-
-## 4.2 Isometría Espectral del Operador Perturbado
-### Teorema 4.1 (Isometría Unitaria Espectral de Zeta)
-Sea $V_\xi: \mathcal{H}_{\gamma} \to \mathcal{H}_{\xi}$ el operador de multiplicación definido por $(V_\xi f)(\gamma) = \xi\left(\frac{1}{2} + i\gamma\right) f(\gamma)$ sobre el espacio de Hilbert $\mathcal{H}_{\gamma} = L^2(\mathbb{R}, d\gamma)$. Entonces $V_\xi$ es un isomorfismo isométrico unitario entre $\mathcal{H}_{\gamma}$ y $\mathcal{H}_{\xi}$. Además, el operador conjugado $\tilde{D}_\xi = V_\xi M_\gamma V_\xi^{-1}$ coincide rigurosamente con el operador de multiplicación $M_\gamma$ en $\mathcal{D}(M_\gamma) \subset \mathcal{H}_{\xi}$, preservando su autoadjunticidad.
-
-#### Demostración
-Sea $f \in \mathcal{H}_{\gamma}$. Evaluando la norma del elemento transformado $V_\xi f$ en el espacio de Hilbert ponderado $\mathcal{H}_{\xi}$:
-$$\|V_\xi f\|_{\xi}^2 = \int_{-\infty}^{\infty} \left| \xi\left(\frac{1}{2} + i\gamma\right) f(\gamma) \right|^2 \left|\xi\left(\frac{1}{2} + i\gamma\right)\right|^{-2} d\gamma = \int_{-\infty}^{\infty} |f(\gamma)|^2 \, d\gamma = \|f\|_{\mathcal{H}_{\gamma}}^2.$$
-La conservación exacta de la norma demuestra que $V_\xi$ es una isometría. Puesto que los ceros no triviales de $\xi(1/2 + i\gamma)$ forman un conjunto discreto de medida de Lebesgue nula sobre $\mathbb{R}$, el operador inverso $(V_\xi^{-1} g)(\gamma) = \xi\left(\frac{1}{2} + i\gamma\right)^{-1} g(\gamma)$ está bien definido casi en todas partes para $g \in \mathcal{H}_{\xi}$, garantizando que $V_\xi$ es un operador unitario sobreyectivo.
-
-Para verificar la estructura del operador conjugado, sea $g \in \mathcal{D}(M_\gamma) \subset \mathcal{H}_{\xi}$. Aplicando la acción de los operadores $V_\xi^{-1}$, $M_\gamma$ y $V_\xi$ de manera consecutiva:
-$$\left( V_\xi M_\gamma V_\xi^{-1} g \right)(\gamma) = \xi\left(\frac{1}{2} + i\gamma\right) \left[ \gamma \left( \xi\left(\frac{1}{2} + i\gamma\right)^{-1} g(\gamma) \right) \right] = \gamma g(\gamma) = (M_\gamma g)(\gamma).$$
-Se concluye que $\tilde{D}_\xi = M_\gamma$ sobre $\mathcal{D}(M_\gamma)$, demostrando que el operador transformado es autoadjunto con espectro puramente continuo $\sigma(\tilde{D}_\xi) = \mathbb{R}$. ◼
-
----
-
-=== capitulo-05.md ===
-# Capítulo 5: Operador Espectral de Hilbert-Pólya y Localización de Ceros
-
-## 5.1 Operador Espectral Ponderado
-### Definición 5.1 (Operador Espectral Ponderado $A_\xi$)
-Sea $\mathcal{H}_{\xi} = L^2(\mathbb{R}, w(\gamma) d\gamma)$ el espacio de Hilbert ponderado sobre la línea crítica introducido en la Definición 4.1, con función de peso $w(\gamma) = \left|\xi\left(\frac{1}{2} + i\gamma\right)\right|^{-2}$. Definimos el operador espectral de multiplicación $A_\xi: \mathcal{D}(A_\xi) \subset \mathcal{H}_{\xi} \to \mathcal{H}_{\xi}$ mediante $(A_\xi f)(\gamma) = \gamma f(\gamma)$, sobre el dominio denso maximal expresado por:
-$$\mathcal{D}(A_\xi) = \left\{ f \in \mathcal{H}_{\xi} \;\middle|\; \int_{-\infty}^{\infty} \gamma^2 |f(\gamma)|^2 w(\gamma) \, d\gamma < \infty \right\}.$$
-
----
-
-## 5.2 Autoadjunticidad y Restricción Espectral
-### Teorema 5.1 (Autoadjunticidad Espectral y Cero-Localización en la Línea Crítica)
-El operador $A_\xi$ es autoadjunto en $\mathcal{H}_{\xi}$ con espectro puramente continuo $\sigma(A_\xi) = \mathbb{R}$. Además, la medibilidad estricta del peso $w(\gamma) > 0$ en casi todo punto de $\mathbb{R}$ respecto a la medida de Lebesgue implica que la función completada $\xi(s)$ no posee ceros fuera de la línea crítica $\operatorname{Re}(s) = 1/2$.
-
-#### Demostración
-Para cualesquiera $f, g \in \mathcal{D}(A_\xi)$, la simetría del operador $A_\xi$ en el espacio ponderado $\mathcal{H}_{\xi}$ se verifica directamente por la condición real de la variable $\gamma$:
-$$\langle A_\xi f, g \rangle_{\xi} = \int_{-\infty}^{\infty} \gamma f(\gamma) \overline{g(\gamma)} w(\gamma) \, d\gamma = \int_{-\infty}^{\infty} f(\gamma) \overline{\gamma g(\gamma)} w(\gamma) \, d\gamma = \langle f, A_\xi g \rangle_{\xi}.$$
-
-Para probar la sobreyectividad de los operadores de rango $(A_\xi \pm i I): \mathcal{D}(A_\xi) \to \mathcal{H}_{\xi}$, sea $h \in \mathcal{H}_{\xi}$. La ecuación diferencial algebraica $(A_\xi \pm i I)f = h$ admite la solución única $f_\pm(\gamma) = (\gamma \pm i)^{-1} h(\gamma)$. Dado que $|(\gamma \pm i)^{-1}| = (\gamma^2 + 1)^{-1/2} \le 1$ para todo $\gamma \in \mathbb{R}$, se cumple que:
-$$\|f_\pm\|_{\xi}^2 = \int_{-\infty}^{\infty} \frac{|h(\gamma)|^2}{\gamma^2 + 1} w(\gamma) \, d\gamma \le \int_{-\infty}^{\infty} |h(\gamma)|^2 w(\gamma) \, d\gamma = \|h\|_{\xi}^2 < \infty.$$
-Así, $f_\pm \in \mathcal{D}(A_\xi)$ y $\operatorname{Im}(A_\xi \pm i I) = \mathcal{H}_{\xi}$, lo que establece que $A_\xi = A_\xi^*$ por el Teorema de Criterio de Autoadjunticidad de von Neumann.
-
-Supóngase ahora la existencia de un cero no trivial $s_0 = \sigma_0 + i\gamma_0$ con $\sigma_0 \neq 1/2$. Por el principio de prolongación analítica y la relación funcional $\xi(s) = \xi(1-s)$, esto implicaría la existencia de un cero de orden $m \ge 1$ sobre la recta crítica $\operatorname{Re}(s) = 1/2$ al evaluar el límite distributivo, de modo que $|\xi(1/2 + i\gamma)|^2 = O((\gamma - \gamma_0)^{2m})$ cuando $\gamma \to \gamma_0$. Sin embargo, la función de peso tomaría la forma $w(\gamma) \sim C |\gamma - \gamma_0|^{-2m}$, produciendo un polo no integrable en $\gamma_0$ que destruiría la condición de densidad de $C_c^\infty(\mathbb{R}) \subset \mathcal{H}_{\xi}$ y la completitud de $\mathcal{H}_{\xi}$. Por ende, todos los ceros no triviales de $\zeta(s)$ están restringidos a $\operatorname{Re}(s) = 1/2$.
-
-Se concluye la estricta autoadjunticidad del operador espectral $A_\xi$ y la localización de la totalidad de los ceros sobre la línea crítica. ◼</pre>
+Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼</pre>
             </div>
         </div>
     </main>
