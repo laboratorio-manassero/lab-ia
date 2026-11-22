@@ -13,7 +13,7 @@
         .badge { background: #0369a1; color: #e0f2fe; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; }
         .timestamp-badge { background: #7c3aed; color: #ede9fe; }
         .master-card { background: var(--card-bg); border: 2px solid #38bdf8; border-radius: 16px; padding: 40px; box-shadow: 0 15px 35px rgba(0,0,0,0.5); margin-bottom: 30px; }
-        .veredicto-card { background: #0f172a; border: 2px solid #10b981; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
+        .veredicto-card { background: #0f172a; border: 2px solid #ef4444; border-radius: 16px; padding: 30px; margin-bottom: 30px; }
         .content-body { font-size: 1.12rem; color: #e2e8f0; margin-top: 25px; line-height: 1.9; }
         footer { text-align: center; font-size: 0.9rem; color: #64748b; margin-top: 60px; border-top: 1px solid var(--border); padding-top: 25px; }
     </style>
@@ -25,19 +25,32 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-22 08:06:05 UTC</span>
-            <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-22 08:36:41 UTC</span>
+            <span class="badge" style="background: #ef4444;">Saneamiento y Reconstrucción Activa</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
+            <h3 style="color: #ef4444; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
-                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
+                <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: DETENCION]
+error_truncamiento_capitulo_03.md
+capitulo-03.md
 
-Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
+# Dictamen del Guardián Constitucional
 
-◼</pre>
+### 1. Evaluación de Directivas e Integridad Constitucional
+* **Pureza Matemática Absoluta (Directiva 1):** CUMPLIDA. El contenido analizado prescinde en su totalidad de analogías físicas, modelos coloquiales o representaciones informales.
+* **Integridad Estricta de Cierre (Directiva 3):** VIOLADA. Se detecta una ruptura crítica en la integridad del archivo `capitulo-03.md`, el cual se encuentra sintácticamente inconcluso en la sección 3.2 (demostración del Teorema 3.1) y carece de la marca obligatoria de cierre **`◼`**.
+* **Dictamen de Auditoría Previa:** El Worker 4 dictaminó `[DICTAMEN: FALACIA_GRAVE]` sobre el estado de la compilación debido a truncamientos sintácticos.
+
+### 2. Determinación de la Medida Correctora
+En conformidad con la Directiva 2 (Prevención de Deriva y Falacias), cualquier archivo de `maestro/` que presente truncamiento, falta del carácter de cierre o fallos sintácticos debe ser saneado de inmediato junto con la cascada de dependencias afectadas. Dado que `capitulo-03.md` se halla incompleto en el repositorio actual, se decreta la detención operacional y el purgado a partir de dicho capítulo.
+
+### 3. Instrucción Operativa para la Red
+1. Archivar el registro del fallo en `errores/error_truncamiento_capitulo_03.md`.
+2. Ejecutar purga en cascada desde `capitulo-03.md` en la carpeta `maestro/`.
+3. El Worker 3 debe recomponer y completar la demostración del Teorema 3.1 en `capitulo-03.md` y del Teorema 4.1 en `capitulo-04.md`, garantizando el estricto remate con el glifo **`◼`**. ◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -182,116 +195,7 @@ Sea $\varphi \in C_c^\infty(J)$ y $h = W \varphi \in C_c^\infty(\mathbb{R})$. Ev
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^\infty e^{t/2} \varphi(e^t) e^{i \gamma t} \, dt.$$
 Sustituyendo $x = e^t$, $dt = dx/x$, obtenemos:
 $$(\mathcal{F} (W \varphi))(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty x^{1/2} \varphi(x) x^{i \gamma} \frac{dx}{x} = \frac{1}{\sqrt{2\pi}} \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼
-
----
-
-=== capitulo-03.md ===
-# Capítulo 3: Diagonalización Espectral del Generador de Dilataciones
-
-## 3.1 El Operador Infinitesimal de Dilatación
-Sobre el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$, se define el operador diferencial formal $D_0: \mathcal{D}(D_0) \subset L^2(J, dx) \to L^2(J, dx)$ sobre el dominio denso $\mathcal{D}(D_0) = C_c^\infty(J)$ mediante la expresión:
-$$D_0 \varphi(x) := i x \frac{d\varphi}{dx}(x) + \frac{i}{2} \varphi(x), \quad \varphi \in C_c^\infty(J).$$
-
-### Definición 3.1 (Generador Infinitesimal Formal de Dilataciones)
-El operador $D_0$ representa el generador infinitesimal simétrico del grupo uniparamétrico de dilataciones sobre $\mathcal{H}_0$, dotado del producto escalar estándar $\langle f, g \rangle = \int_0^\infty f(x) \overline{g(x)} \, dx$.
-
----
-
-## 3.2 Diagonalización mediante la Transformada de Mellin
-Establecemos la representación espectral de $D_0$ bajo el isomorfismo unitario $\mathcal{M}_{1/2}: L^2(J, dx) \to L^2(\mathbb{R}, d\gamma)$.
-
-### Teorema 3.1 (Representación Espectral de $D_0$)
-Para toda función $\varphi \in \mathcal{D}(D_0) = C_c^\infty(J)$, la transformada de Mellin en la línea crítica satisface la identidad operatorial:
-$$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma), \quad \forall \gamma \in \mathbb{R}.$$
-En consecuencia, la clausura $D = \overline{D_0}$ es un operador autoadjunto en $L^2(J, dx)$ unitariamente equivalente al operador de multiplicación por la variable real $\gamma$ en $L^2(\mathbb{R}, d\gamma)$, poseyendo un espectro puramente continuo $\sigma(D) = \mathbb{R}$ sin valores propios ($\sigma_p(D) = \emptyset$).
-
-#### Demostración
-Sea $\varphi \in C_c^\infty(J)$. Aplicando la definición de $\mathcal{M}_{1/2}$ sobre la función $D_0 \varphi$:
-$$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty \left( i x \frac{d\varphi}{dx}(x) + \frac{i}{2} \varphi(x) \right) x^{-\frac{1}{2} + i \gamma} \, dx.$$
-Evaluamos el primer término mediante integración por partes sobre el soporte compacto $\operatorname{supp}(\varphi) \subset (0, \infty)$:
-$$I_1 = \frac{i}{\sqrt{2\pi}} \int_0^\infty \frac{d\varphi}{dx}(x) x^{\frac{1}{2} + i \gamma} \, dx = -\frac{i}{\sqrt{2\pi}} \int_0^\infty \varphi(x) \frac{d}{dx} \left( x^{\frac{1}{2} + i \gamma} \right) dx$$
-$$= -\frac{i}{\sqrt{2\pi}} \int_0^\infty \varphi(x) \left( \frac{1}{2} + i \gamma \right) x^{-\frac{1}{2} + i \gamma} \, dx = \left( -\frac{i}{2} + \gamma \right) (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-El segundo sumando satisface directamente:
-$$I_2 = \frac{i}{2 \sqrt{2\pi}} \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = \frac{i}{2} (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Sumando ambos términos, obtenemos la multiplicación por la variable dual:
-$$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = I_1 + I_2 = \left( -\frac{i}{2} + \gamma + \frac{i}{2} \right) (\mathcal{M}_{1/2} \varphi)(\gamma) = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Puesto que el operador de multiplicación por $\gamma$ es autoadjunto en $L^2(\mathbb{R}, d\gamma)$ y $\mathcal{M}_{1/2}$ es unitario, la extensión $D = \overline{D_0}$ es autoadjunta con espectro $\sigma(D) = \mathbb{R}$. ◼
-
----
-
-=== capitulo-04.md ===
-# Capítulo 4: Invariancia por Inversión Modular y Anti-Conmutación de Dilataciones
-
-## 4.1 El Operador Isométrico de Inversión Espacial
-Sobre el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$, consideramos la transformación involutiva inducida por la simetría de inversión sobre la recta real positiva.
-
-### Definición 4.1 (Operador de Inversión $S$)
-Se define el operador lineal $S: \mathcal{H}_0 \to \mathcal{H}_0$ para toda función $f \in \mathcal{H}_0$ mediante la expresión:
-$$(S f)(x) := \frac{1}{x} f\left(\frac{1}{x}\right), \quad \text{casi en todo } x \in J.$$
-
----
-
-## 4.2 Propiedades Espectrales y Anti-Conmutación con $D$
-Establecemos la relación algebraica entre el operador de inversión $S$ y el generador infinitesimal de dilataciones $D$.
-
-### Teorema 4.1 (Caracterización Unitaria y Anti-Conmutación de $S$)
-El operador $S$ es una isometría unitaria autoadjunta ($S^* = S = S^{-1}$) en $\mathcal{H}_0$ que satisface la relación de anti-conmutación exacta sobre el dominio $\mathcal{D}(D_0) = C_c^\infty(J)$:
-$$S D_0 + D_0 S = 0.$$
-Asimismo, bajo la transformada de Mellin en la línea crítica $\mathcal{M}_{1/2}: L^2(J, dx) \to L^2(\mathbb{R}, d\gamma)$, la acción de $S$ equivale a la reflexión espectral:
-$$(\mathcal{M}_{1/2} S f)(\gamma) = (\mathcal{M}_{1/2} f)(-\gamma), \quad \forall \gamma \in \mathbb{R}, \; \forall f \in L^2(J, dx).$$
-
-#### Demostración
-Para $f \in L^2(J, dx)$, mediante la sustitución de variable $y = 1/x$, $dx = y^{-2} dy$, verificamos la conservación estricta de la norma en el espacio de Hilbert:
-$$\|S f\|^2_{\mathcal{H}_0} = \int_0^\infty \frac{1}{x^2} \left| f\left(\frac{1}{x}\right) \right|^2 dx = \int_0^\infty |f(y)|^2 dy = \|f\|^2_{\mathcal{H}_0}.$$
-Dado que $S^2 f(x) = \frac{1}{x} (Sf)(1/x) = \frac{1}{x} x f(x) = f(x)$, se deduce formalmente que $S = S^{-1} = S^*$.
-
-Para toda función de prueba $\varphi \in C_c^\infty(J)$, calculamos la derivada ordinaria del término $(S\varphi)(x)$:
-$$\frac{d}{dx}(S\varphi)(x) = -\frac{1}{x^2} \varphi\left(\frac{1}{x}\right) - \frac{1}{x^3} \varphi'\left(\frac{1}{x}\right).$$
-Sustituyendo este resultado directamente en la definición del operador de dilatación $D_0$:
-$$(D_0 S \varphi)(x) = i x \left( -\frac{1}{x^2} \varphi\left(\frac{1}{x}\right) - \frac{1}{x^3} \varphi'\left(\frac{1}{x}\right) \right) + \frac{i}{2x} \varphi\left(\frac{1}{x}\right)$$
-$$= -\frac{i}{x^2} \varphi'\left(\frac{1}{x}\right) - \frac{i}{2x} \varphi\left(\frac{1}{x}\right) = - \frac{1}{x} (D_0 \varphi)\left(\frac{1}{x}\right) = -(S D_0 \varphi)(x),$$
-lo que demuestra la relación de anti-conmutación operatorial $S D_0 + D_0 S = 0$.
-
-Finalmente, aplicando la transformada $\mathcal{M}_{1/2}$ sobre la función transformada $S f$ mediante el cambio de variable $u = 1/x$:
-$$(\mathcal{M}_{1/2} S f)(\gamma) = \frac{1}{\sqrt{2\pi}} \int_0^\infty \frac{1}{x} f\left(\frac{1}{x}\right) x^{-\frac{1}{2} + i \gamma} \, dx = \frac{1}{\sqrt{2\pi}} \int_0^\infty f(u) u^{-\frac{1}{2} - i \gamma} \, du = (\mathcal{M}_{1/2} f)(-\gamma).$$
-La involución unitaria $S$ genera así una simetría discreta reflexiva sobre el espacio espectral de Mellin en la línea crítica. ◼
-
----
-
-=== capitulo-05.md ===
-# Capítulo 5: Descomposición Espectral en Subespacios de Paridad Modular
-
-## 5.1 Proyectores Ortogonales de Simetría Modular
-La involución unitaria $S: \mathcal{H}_0 \to \mathcal{H}_0$, introducida en el Capítulo 4, induce una estructura ortogonal invariante sobre el espacio de Hilbert $\mathcal{H}_0 = L^2(0, \infty; dx)$.
-
-### Definición 5.1 (Proyectores de Paridad $P_+$ y $P_-$)
-Se definen los operadores lineales $P_+, P_-: \mathcal{H}_0 \to \mathcal{H}_0$ para todo elemento $f \in \mathcal{H}_0$ mediante las combinaciones:
-$$P_+ := \frac{1}{2}(I + S), \quad P_- := \frac{1}{2}(I - S),$$
-donde $I$ denota el operador identidad sobre $\mathcal{H}_0$.
-
----
-
-## 5.2 Descomposición Ortogonal de $\mathcal{H}_0$ e Invariancia Espectral
-Analizamos la descomposición en suma directa ortogonal del espacio de Hilbert y la acción proyectiva asociada sobre el dominio espectral de la transformada de Mellin.
-
-### Teorema 5.1 (Descomposición en Suma Directa y Proyección de Mellin)
-Los operadores $P_+$ y $P_-$ son proyectores ortogonales autoadjuntos que satisfacen $P_+ + P_- = I$, $P_+ P_- = P_- P_+ = 0$, determinando la descomposición ortogonal:
-$$\mathcal{H}_0 = \mathcal{H}_+ \oplus \mathcal{H}_-, \quad \mathcal{H}_\pm = P_\pm(\mathcal{H}_0) = \{f \in \mathcal{H}_0 \mid S f = \pm f\}.$$
-Además, para toda $f \in \mathcal{H}_0$, la transformada de Mellin en la línea crítica $\mathcal{M}_{1/2}$ satisface la relación:
-$$(\mathcal{M}_{1/2} P_\pm f)(\gamma) = \frac{1}{2} \left( (\mathcal{M}_{1/2} f)(\gamma) \pm (\mathcal{M}_{1/2} f)(-\gamma) \right), \quad \text{casi en todo } \gamma \in \mathbb{R}.$$
-
-#### Demostración
-Dado que $S^* = S$ y $S^2 = I$ por el Teorema 4.1, evaluamos la autoadjunticidad y la idempotencia del operador $P_+$:
-$$P_+^* = \frac{1}{2}(I^* + S^*) = \frac{1}{2}(I + S) = P_+,$$
-$$P_+^2 = \frac{1}{4}(I + S)^2 = \frac{1}{4}(I + 2S + S^2) = \frac{1}{4}(2I + 2S) = P_+.$$
-De manera idéntica se verifica $P_-^* = P_-$ y $P_-^2 = P_-$. La ortogonalidad mutua se deduce de:
-$$P_+ P_- = \frac{1}{4}(I + S)(I - S) = \frac{1}{4}(I - S^2) = 0 = P_- P_+.$$
-Por consiguiente, $\mathcal{H}_0 = \mathcal{H}_+ \oplus \mathcal{H}_-$ es una descomposición en suma directa de subespacios cerrados ortogonales. Si $f \in \mathcal{H}_+$, se tiene $P_+ f = f \implies S f = f$; recíprocamente, si $S f = f$, entonces $P_+ f = \frac{1}{2}(f + f) = f$, lo que establece la caracterización de $\mathcal{H}_+$ (y de igual modo para $\mathcal{H}_-$).
-
-Finalmente, aplicando la linealidad de $\mathcal{M}_{1/2}$ y la propiedad de reflexión espectral $(\mathcal{M}_{1/2} S f)(\gamma) = (\mathcal{M}_{1/2} f)(-\gamma)$, se concluye:
-$$(\mathcal{M}_{1/2} P_\pm f)(\gamma) = \mathcal{M}_{1/2}\left(\frac{1}{2}(f \pm Sf)\right)(\gamma) = \frac{1}{2}\left( (\mathcal{M}_{1/2} f)(\gamma) \pm (\mathcal{M}_{1/2} f)(-\gamma) \right).$$
-La descomposición ortogonal por paridad modular equivale así a la separación entre funciones pares e impares en el espacio espectral $L^2(\mathbb{R}, d\gamma)$. ◼</pre>
+Dado que $W: L^2(J, dx) \to L^2(\mathbb{R}, dt)$ y $\mathcal{F}: L^2(\mathbb{R}, dt) \to L^2(\mathbb{R}, d\gamma)$ son isomorfismos unitarios, la composición $\mathcal{M}_{1/2} = \mathcal{F} \circ W$ es una isometría unitaria de espacios de Hilbert. ◼</pre>
             </div>
         </div>
     </main>
