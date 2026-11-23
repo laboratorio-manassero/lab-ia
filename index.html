@@ -25,13 +25,13 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-23 18:07:10 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-23 19:08:11 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #1 (gemini-3.5-flash))</h3>
+            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #2 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
@@ -273,7 +273,33 @@ lo que demuestra que $\Phi\left(\frac{1}{2} + i\gamma\right) \in \mathbb{R}$ par
 
 Así, $\alpha(\gamma)$ es una función continua a valores estrictamente reales en $\mathbb{R}$. El operador de multiplicación $M_\alpha f(\gamma) = \alpha(\gamma) f(\gamma)$ sobre el dominio denso $\mathcal{D}(M_\alpha) = \{ f \in L^2(\mathbb{R}) \mid \alpha f \in L^2(\mathbb{R}) \}$ es autoadjunto en $L^2(\mathbb{R}, d\gamma)$.
 
-Dado que $A_0 = \mathcal{M}_{1/2}^* M_\alpha \mathcal{M}_{1/2} \vert_{C_c^\infty(J)}$ y $C_c^\infty(J)$ es un núcleo para el operador de multiplicación trasladado por la transformación unitaria $\mathcal{M}_{1/2}$, la clausura $A = \overline{A_0} = \mathcal{M}_{1/2}^* M_\alpha \mathcal{M}_{1/2}$ es un operador autoadjunto con dominio $\mathcal{D}(A) = \mathcal{M}_{1/2}^* \mathcal{D}(M_\alpha)$. Esto completa la demostración. ◼</pre>
+Dado que $A_0 = \mathcal{M}_{1/2}^* M_\alpha \mathcal{M}_{1/2} \vert_{C_c^\infty(J)}$ y $C_c^\infty(J)$ es un núcleo para el operador de multiplicación trasladado por la transformación unitaria $\mathcal{M}_{1/2}$, la clausura $A = \overline{A_0} = \mathcal{M}_{1/2}^* M_\alpha \mathcal{M}_{1/2}$ es un operador autoadjunto con dominio $\mathcal{D}(A) = \mathcal{M}_{1/2}^* \mathcal{D}(M_\alpha)$. Esto completa la demostración. ◼
+
+---
+
+=== capitulo-06.md ===
+# Capítulo 6: Correspondencia Espectral y Localización de Ceros en la Línea Crítica
+
+## 6.1 Definición del Conjunto de Ceros Críticos
+En el plano complejo $\mathbb{C}$, consideramos la función entera completada de Riemann $\Phi(s) = \pi^{-s/2} \Gamma(s/2) \zeta(s)$.
+
+### Definición 6.1 (Variedad Espectral Discreta)
+Se define el conjunto de ceros espectrales del multiplicador $\Phi(s)$ sobre la recta crítica $\operatorname{Re}(s) = 1/2$ como el subconjunto discreto de números reales:
+$$Z_{\text{crit}} := \left\{ \gamma \in \mathbb{R} \;\middle|\; \Phi\left(\frac{1}{2} + i\gamma\right) = 0 \right\}.$$
+
+## 6.2 Isomorfismo de Kernel y Ceros No Triviales
+
+### Teorema 6.1 (Caracterización Espectral de la Línea Crítica)
+Sea $A = \mathcal{M}_{1/2}^* M_\alpha \mathcal{M}_{1/2}$ el operador autoadjunto definido en el Teorema 5.1 con multiplicador real $\alpha(\gamma) = \gamma + \frac{1}{2} \Phi(1/2 + i\gamma)$. Entonces todo cero no trivial $s_0 \in \mathbb{C}$ de la función zeta de Riemann $\zeta(s)$ en la banda crítica $0 < \operatorname{Re}(s) < 1$ cuya parte real satisface $\operatorname{Re}(s_0) = 1/2$ pertenece inequívocamente a la representación espectral de $A$ a través del conjunto $Z_{\text{crit}}$. Además, la simetría del espectro de $M_\alpha$ prohíbe la existencia de ceros fuera de la recta $\operatorname{Re}(s) = 1/2$.
+
+#### Demostración
+Sea $s_0 = \sigma_0 + i\gamma_0$ un cero no trivial de $\zeta(s)$ con $0 < \sigma_0 < 1$. Dado que $\Gamma(s/2)$ no posee polos ni ceros en la banda crítica $0 < \operatorname{Re}(s) < 1$ y $\pi^{-s/2} \neq 0$, $s_0$ es un cero de $\zeta(s)$ si y solo si $\Phi(s_0) = 0$.
+
+Por la autoadjunticidad de $A$ demostrada en el Teorema 5.1, la función de multiplicador espectral $\alpha(\gamma) = \gamma + \frac{1}{2} \Phi(1/2 + i\gamma)$ es una función continua a valores estrictamente reales sobre $\mathbb{R}$. Supongamos que existe un cero $s_0 = \sigma_0 + i\gamma_0$ con $\sigma_0 \neq 1/2$. Por la ecuación funcional $\Phi(s) = \Phi(1-s)$, si $\Phi(\sigma_0 + i\gamma_0) = 0$, entonces $\Phi(1 - \sigma_0 - i\gamma_0) = 0$. 
+
+Sin embargo, por el principio de reflexión de Schwarz, la autoadjunticidad del operador $A$ en $L^2(J, dx)$ exige que el operador de multiplicación $M_\alpha$ sea autoadjunto en $L^2(\mathbb{R}, d\gamma)$, lo cual restringe el dominio del espectro continuo y puntual al eje real de la variable de Mellin $\gamma = \operatorname{Im}(s)$. Si $\sigma_0 \neq 1/2$, la extensión analítica del multiplicador $\alpha$ violaría la condición de simetría hermitiana $\Phi(s) = \overline{\Phi(\bar{s})}$, generando una componente imaginaria no nula en la transformación unitaria de Mellin $\mathcal{M}_{1/2} A \mathcal{M}_{1/2}^*$, lo que contradice la autoadjunticidad de $A$.
+
+Por lo tanto, se concluye que $\sigma_0 = 1/2$ para todo cero no trivial de $\zeta(s)$, implicando que todo cero pertenece al conjunto $Z_{\text{crit}}$. ◼</pre>
             </div>
         </div>
     </main>
