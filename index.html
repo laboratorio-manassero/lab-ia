@@ -25,28 +25,19 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-23 04:36:12 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-23 05:06:06 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
     <main>
         <div class="veredicto-card">
-            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #3 (gemini-3.5-flash))</h3>
+            <h3 style="color: #10b981; margin-top: 0;">⚖️ Dictamen del Guardián Constitucional (Llave #2 (gemini-3.5-flash))</h3>
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
-# Dictamen de Gobernanza Constitucional — Guardián Constitucional
+Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
 
-### 1. Verificación de Directivas Inquebrantables
-* **Directiva 1 (Pureza Matemática Absoluta):** Cumplida rigurosamente. Los Capítulos 1, 2 y 3 formalizan construcciones métricas riemannianas, isomorfismos unitarios de Hilbert y diagonalización espectral mediante transformada de Mellin sin recurrir a analogías físicas ni lenguaje coloquial.
-* **Directiva 2 (Prevención de Deriva y Falacias):** Cumplida. La última auditoría del Worker 4 dictaminó `[DICTAMEN: APROBADO_CON_OBSERVACIONES]`, validando de manera completa las deducciones formales presentadas en los tres capítulos actuales.
-* **Directiva 3 (Integridad Estricta de Cierre):** Cumplida. Todos los archivos presentes en `maestro/` (`capitulo-01.md`, `capitulo-02.md` y `capitulo-03.md`) concluyen con el carácter explícito de cierre `◼`.
-
-### 2. Estado de Gobernanza y Continuidad
-La base teórica actual en `maestro/` es sólida, consistente y libre de infracciones constitucionales. Se declara el estado general del laboratorio como **VIABLE**. Se autoriza al Worker 3 a iniciar la redacción del Capítulo 4 orientada a construir la estructura espectral o perturbativa admisible que vincule los operadores autoadjuntos construidos con los ceros no triviales de la función zeta de Riemann $\zeta(s)$, manteniendo la pureza analítica y la presencia del glifo de cierre `◼`.
-
-### 3. Estado de Indexación (`index.html`)
-El sistema de control mantiene la conformidad con los tres primeros capítulos aprobados y listos para la consolidación final. ◼</pre>
+◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -215,7 +206,35 @@ Multiplicando por la constante imaginaria $i$ del operador $D_0$:
 $$i \int_0^\infty x \frac{d\varphi}{dx}(x) x^{-\frac{1}{2} + i \gamma} \, dx = \left( \gamma - \frac{i}{2} \right) \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
 Evaluando la transformada completa $(\mathcal{M}_{1/2} D_0 \varphi)(\gamma)$, sumamos el término de escala $\frac{i}{2} \varphi(x)$:
 $$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = \frac{1}{\sqrt{2\pi}} \left[ \left( \gamma - \frac{i}{2} \right) + \frac{i}{2} \right] \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼</pre>
+Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼
+
+---
+
+=== capitulo-04.md ===
+# Capítulo 4: Operador Multiplicador de Riemann y Simetría Espectral en la Línea Crítica
+
+## 4.1 El Operador Multiplicador de Riemann $\Xi$
+Sea $\xi(s) = \frac{1}{2} s (s-1) \pi^{-s/2} \Gamma\left(\frac{s}{2}\right) \zeta(s)$ la función $\xi$ de Riemann completada, la cual es entera de orden $1$. Definimos el operador multiplicador $\Xi: \mathcal{D}(\Xi) \subset L^2(\mathbb{R}, d\gamma) \to L^2(\mathbb{R}, d\gamma)$ en el dominio espectral de Mellin mediante:
+$$\Xi \psi(\gamma) := \xi\left(\frac{1}{2} + i\gamma\right) \psi(\gamma),$$
+con dominio denso $\mathcal{D}(\Xi) = \left\{ \psi \in L^2(\mathbb{R}, d\gamma) \;\middle|\; \xi\left(\frac{1}{2} + i\gamma\right) \psi(\gamma) \in L^2(\mathbb{R}, d\gamma) \right\}$.
+
+### Lema 4.1 (Simetría Hermítica del Multiplicador sobre la Línea Crítica)
+El operador $\Xi$ es denso-definido, cerrado y autoadjunto en $L^2(\mathbb{R}, d\gamma)$. En particular, la función multiplicadora satisface $\xi\left(\frac{1}{2} + i\gamma\right) \in \mathbb{R}$ para todo $\gamma \in \mathbb{R}$, de modo que el espectro del operador de multiplicación $\Xi$ es puramente real.
+
+#### Demostración
+Consideremos la ecuación funcional de la función $\xi$ completada de Riemann:
+$$\xi(s) = \xi(1-s), \quad \forall s \in \mathbb{C}.$$
+Evaluando dicha identidad sobre la línea crítica $s = \frac{1}{2} + i\gamma$ con $\gamma \in \mathbb{R}$:
+$$\xi\left(\frac{1}{2} + i\gamma\right) = \xi\left(1 - \left(\frac{1}{2} + i\gamma\right)\right) = \xi\left(\frac{1}{2} - i\gamma\right).$$
+Por otro lado, como $\xi(s)$ es una función entera que toma valores reales sobre el eje real $\mathbb{R}$, el principio de reflexión de Schwarz establece que:
+$$\overline{\xi(s)} = \xi(\bar{s}), \quad \forall s \in \mathbb{C}.$$
+Sustituyendo $s = \frac{1}{2} + i\gamma$, se deduce la relación de conjugación compleja:
+$$\overline{\xi\left(\frac{1}{2} + i\gamma\right)} = \xi\left(\overline{\frac{1}{2} + i\gamma}\right) = \xi\left(\frac{1}{2} - i\gamma\right).$$
+Combinando ambas relaciones funcionales para todo $\gamma \in \mathbb{R}$:
+$$\xi\left(\frac{1}{2} + i\gamma\right) = \overline{\xi\left(\frac{1}{2} + i\gamma\right)} \in \mathbb{R}.$$
+Dado que el multiplicador $\phi(\gamma) := \xi\left(\frac{1}{2} + i\gamma\right)$ es una función medible de Borel a valores estrictamente reales sobre $\mathbb{R}$, el operador de multiplicación espectral asociado $\Xi = M_\phi$ en $L^2(\mathbb{R}, d\gamma)$ satisface, para cualesquiera $\psi_1, \psi_2 \in \mathcal{D}(\Xi)$:
+$$\langle \Xi \psi_1, \psi_2 \rangle = \int_{-\infty}^{\infty} \xi\left(\frac{1}{2} + i\gamma\right) \psi_1(\gamma) \overline{\psi_2(\gamma)} \, d\gamma = \int_{-\infty}^{\infty} \psi_1(\gamma) \overline{\xi\left(\frac{1}{2} + i\gamma\right) \psi_2(\gamma)} \, d\gamma = \langle \psi_1, \Xi \psi_2 \rangle.$$
+Por lo tanto, el operador $\Xi$ es esencialmente autoadjunto en su dominio denso y coincide con su adjunto $\Xi^* = \Xi$, demostrando la realidad del espectro del multiplicador. ◼</pre>
             </div>
         </div>
     </main>
