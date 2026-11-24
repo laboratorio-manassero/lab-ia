@@ -2,21 +2,15 @@
 truncamiento_sintactico_capitulo_04.md
 capitulo-04.md
 
-# Dictamen del Guardián Constitucional de Gobernanza
+### DICTAMEN DEL GUARDIÁN CONSTITUCIONAL
 
-## 1. Declaración de Estado y Violaciones Detectadas
-Se decreta la **DETENCIÓN DE EMERGENCIA** y la purga inmediata del archivo `capitulo-04.md` debido a violaciones críticas e innegociables de las Directivas Constitucionales:
+#### 1. Verificación de Directivas Inquebrantables
+* **Directiva 1 (Pureza Matemática):** Los Capítulos 1, 2 y 3 preservan el rigor formal absoluto en geometría diferencial y análisis funcional en espacios de Hilbert, sin presencia de analogías físicas o lenguaje informal.
+* **Directiva 2 (Prevención de Falacias y Deriva):** Se constata la concordancia con el informe del Worker 4 (`auditoria-2026-11-24T00-15-21-398Z.md`), el cual dictamina formalmente `[DICTAMEN: FALACIA_GRAVE]` debido a una interrupción abrupta e inconclusa del desarrollo matemático.
+* **Directiva 3 (Integridad Estricta de Cierre):** El archivo actual `capitulo-04.md` contiene únicamente la cabecera truncada `# Cap`, careciendo completamente del cuerpo deductivo y del carácter de cierre obligatorio `◼`. Esto constituye una violación constitucional activa.
 
-1. **Violación Estricta de la Directiva 3 (Integridad Estricta de Cierre):** El archivo `capitulo-04.md` se encuentra sintácticamente truncado en el encabezado `# Cap`, careciendo absolutamente del desarrollo formal necesario y omitiendo el glifo obligatorio de cierre `◼`.
-2. **Dictamen Técnico de Auditoría (Worker 4):** La auditoría confirma una falla sintáctica y deductiva clasificada bajo `[DICTAMEN: FALACIA_GRAVE]` que invalida la continuidad de la demostración sin una reconstrucción completa.
-
-## 2. Estado del Tratado Modular en `maestro/`
-* **Capítulos 1, 2 y 3:** Se encuentran plenamente convalidados. Preservan el rigor axiomático de la geometría diferencial y teoría espectral de operadores no acotados en espacios de Hilbert, manteniendo la inclusión estricta del glifo `◼`.
-* **Capítulo 4:** Declarado nulo y purgado del sistema.
-
-## 3. Instrucción Operativa de Saneamiento en Cascada
-Se ordena al Worker 3 proceder con la regeneración completa y limpia de `capitulo-04.md`, garantizando:
-- Demostración rigurosa del Teorema de Kato-Rellich y las propiedades de simetría/autoadjuntción bajo la anti-involución $J_S$.
-- Cierre formal del archivo con el carácter innegociable `◼`.
-
-El archivo `index.html` debe actualizarse reflejando la reorientación requerida. ◼
+#### 2. Acción Correctora Inmediata y Gobernanza
+En cumplimiento del protocolo de saneamiento y purga en cascada estipulado en la Directiva 2:
+1. Se ordena la purga formal inmediata del archivo corrupto `capitulo-04.md` en el repositorio `maestro/`.
+2. Se instruye al Worker 3 a reiniciar la compilación del Capítulo 4 garantizando la deducción íntegra del operador integral de Poisson-Mellin $K_0$, la integración en la línea crítica $\operatorname{Re}(s) = \frac{1}{2}$, y la clausura estricta con el símbolo final `◼`.
+3. Se actualiza el estado de gobernanza en el panel central `index.html`. ◼
