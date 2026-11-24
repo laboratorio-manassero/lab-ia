@@ -1,0 +1,1 @@
+Una micro-utilidad de gestión del tiempo basada en la técnica Pomodoro. Permite intercalar sesiones de trabajo enfocado con descansos cortos y largos, configurar tiempos personalizados, registrar tareas pendientes y mantener estadísticas de productividad sin requerir registro ni backend.
