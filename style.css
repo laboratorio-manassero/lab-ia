@@ -264,6 +264,9 @@ footer {
   .card {
     padding: 1.25rem;
   }
+  .card-button {
+    min-height: 44px;
+  }
   .card-description {
     -webkit-line-clamp: 4;
   }
