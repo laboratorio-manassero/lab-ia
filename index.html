@@ -1,8 +1,231 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<title>
-    hola
-</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Micro-Utilidades Web</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0284c7;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin-bottom: 2.5rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        p.subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        main {
+            width: 100%;
+            max-width: 1000px;
+            flex: 1;
+        }
+
+        .search-container {
+            margin-bottom: 2rem;
+            display: none; /* Se activa si hay apps */
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            background-color: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .empty-state icon {
+            font-size: 3rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.4rem 0.8rem;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        footer {
+            margin-top: 3rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            text-align: center;
+        }
+    </style>
 </head>
+<body>
+
+    <header>
+        <h1>Catálogo de Micro-Utilidades Web</h1>
+        <p class="subtitle">Herramientas estáticas, autónomas y de acceso instantáneo</p>
+    </header>
+
+    <main>
+        <div class="search-container" id="searchContainer">
+            <input type="text" id="searchInput" class="search-input" placeholder="Buscar utilidad...">
+        </div>
+
+        <div id="catalogGrid" class="grid">
+            <!-- Estado inicial: Sin aplicaciones -->
+            <div class="empty-state">
+                <h2>Catálogo Inicializado</h2>
+                <p>El sistema está preparado y a la espera de la incorporación de nuevas micro-utilidades en la raíz del repositorio.</p>
+                <span class="status-badge">Esperando nuevas utilidades</span>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Fábrica Autónoma de Micro-Utilidades Web • 2026</p>
+    </footer>
+
+    <script>
+        // Lista dinámica de aplicaciones (vacía por defecto)
+        const apps = [];
+
+        function renderApps(filter = '') {
+            const grid = document.getElementById('catalogGrid');
+            const searchContainer = document.getElementById('searchContainer');
+
+            if (apps.length === 0) {
+                searchContainer.style.display = 'none';
+                return;
+            }
+
+            searchContainer.style.display = 'block';
+            grid.innerHTML = '';
+
+            const filteredApps = apps.filter(app => 
+                app.nombre.toLowerCase().includes(filter.toLowerCase()) ||
+                app.descripcion.toLowerCase().includes(filter.toLowerCase())
+            );
+
+            if (filteredApps.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <h2>Sin resultados</h2>
+                        <p>No se encontraron utilidades que coincidan con "${filter}".</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredApps.forEach(app => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.cssText = `
+                    background-color: var(--card-bg);
+                    border: 1px solid var(--border-color);
+                    border-radius: 10px;
+                    padding: 1.5rem;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: space-between;
+                `;
+                card.innerHTML = `
+                    <div>
+                        <h3 style="margin-bottom: 0.5rem; font-size: 1.2rem; color: var(--text-primary);">${app.nombre}</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.4; margin-bottom: 1.5rem;">${app.descripcion}</p>
+                    </div>
+                    <a href="${app.archivoHtml}" style="
+                        display: inline-block;
+                        text-align: center;
+                        background-color: var(--accent-color);
+                        color: #000;
+                        font-weight: 600;
+                        padding: 0.6rem 1rem;
+                        border-radius: 6px;
+                        text-decoration: none;
+                        transition: background-color 0.2s;
+                    " onmouseover="this.style.backgroundColor=var('--accent-hover')" onmouseout="this.style.backgroundColor=var('--accent-color')">Abrir herramienta</a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            renderApps(e.target.value);
+        });
+
+        // Inicializar
+        renderApps();
+    </script>
+</body>
 </html>
