@@ -1,6 +1,12 @@
 {
-  "actualizado_en": "2026-11-24 20:30:33 UTC",
-  "motor": "Llave #3 (gemini-3.5-flash)",
-  "total_apps": 0,
-  "apps": []
+  "actualizado_en": "2026-11-24 20:37:53 UTC",
+  "motor": "Llave #1 (gemini-3.5-flash)",
+  "total_apps": 1,
+  "apps": [
+    {
+      "nombre": "CONVERTIDOR_UNIDADES_COCINA",
+      "archivoHtml": "CONVERTIDOR_UNIDADES_COCINA.html",
+      "descripcion": "Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas."
+    }
+  ]
 }
