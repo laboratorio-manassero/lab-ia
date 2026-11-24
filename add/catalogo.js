@@ -61,10 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Atajo de teclado: presionar '/' para ir al buscador, 'Escape' para limpiar
   document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement !== searchInput) {
+    const activeElem = document.activeElement;
+    const isInputActive = activeElem && (activeElem.tagName === 'INPUT' || activeElem.tagName === 'TEXTAREA');
+
+    if (e.key === '/' && !isInputActive) {
       e.preventDefault();
       searchInput.focus();
-    } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+    } else if (e.key === 'Escape' && activeElem === searchInput) {
       searchInput.value = '';
       filterApps();
       searchInput.blur();
