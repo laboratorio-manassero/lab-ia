@@ -1,0 +1,1 @@
+Esta micro-utilidad calcula al instante el tiempo estimado que tomará leer o exponer un texto en voz alta. Permite ajustar la velocidad de lectura (WPM), analizar el número de palabras, caracteres, párrafos y visualizar las palabras más repetidas para optimizar la redacción de discursos, artículos o guiones.
