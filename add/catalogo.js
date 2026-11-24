@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const shortcutHint = document.getElementById('shortcutHint');
   const cards = document.querySelectorAll('.app-card');
   const emptyState = document.getElementById('emptyState');
+  const liveStatus = document.getElementById('searchStatus');
 
   function filterApps() {
     const query = searchInput.value.trim().toLowerCase();
@@ -37,6 +38,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         emptyState.style.display = 'none';
       }
+    }
+
+    if (liveStatus) {
+      liveStatus.textContent = visibleCount === 1 
+        ? '1 utilidad encontrada' 
+        : `${visibleCount} utilidades encontradas`;
     }
   }
 
