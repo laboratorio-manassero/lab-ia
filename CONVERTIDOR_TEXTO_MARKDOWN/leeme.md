@@ -1,0 +1,1 @@
+Una utilidad web estática e instantánea para redactar y convertir sintaxis Markdown a HTML o Texto Plano en tiempo real. Permite visualizar el resultado renderizado al instante, copiar el código generado con un clic o descargar el archivo resultante sin necesidad de servidores o dependencias externas.
