@@ -284,14 +284,14 @@
             <div class="card">
                 <h2>Palabras Frecuentes</h2>
                 <div class="word-cloud" id="topWords">
-                    <span class="subtle-text">Sin datos suficientes</span>
+                    <span style="color:var(--subtle-text); font-size:0.8rem;">Sin datos suficientes</span>
                 </div>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Herramienta autónoma estática • Worker 3 • 2026</p>
+        <p>Herramienta autónoma estática • Worker 5 • 2026</p>
     </footer>
 
     <script>
@@ -393,10 +393,13 @@ Utiliza esta herramienta para estructurar tus artículos, guiones de video o pre
 
         copyBtn.addEventListener('click', () => {
             if (textInput.value) {
-                navigator.clipboard.writeText(textInput.value);
-                const originalText = copyBtn.textContent;
-                copyBtn.textContent = '¡Copiado!';
-                setTimeout(() => copyBtn.textContent = originalText, 1500);
+                navigator.clipboard.writeText(textInput.value).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = '¡Copiado!';
+                    setTimeout(() => copyBtn.textContent = originalText, 1500);
+                }).catch(err => {
+                    console.error('Error al copiar: ', err);
+                });
             }
         });
 
