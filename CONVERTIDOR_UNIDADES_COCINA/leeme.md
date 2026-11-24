@@ -1,0 +1,1 @@
+Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas.
