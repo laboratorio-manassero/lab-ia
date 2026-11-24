@@ -1,0 +1,14 @@
+# Capítulo 4: Espacios de de Branges y Funciones de la Clase Hermite-Biehler
+
+## 4.1 Estructura Espacial y Clase Hermite-Biehler
+### Definición 4.1 (Función de la Clase Hermite-Biehler)
+Una función entera $E: \mathbb{C} \to \mathbb{C}$ pertenece a la clase Hermite-Biehler, denotada por $\mathcal{HB}$, si satisface la estricta desigualdad de módulo $|E(z)| > |E(\overline{z})|$ para todo elemento $z$ perteneciente al semiplano superior complejo $\mathbb{C}^+ = \{z \in \mathbb{C} \mid \operatorname{Im}(z) > 0\}$. Para toda función $E \in \mathcal{HB}$, definimos su función conjugada reflejada mediante $E^*(z) := \overline{E(\overline{z})}$ y las componentes simétrica y antisimétrica reales $A(z) := \frac{1}{2}(E(z) + E^*(z))$ y $B(z) := \frac{i}{2}(E(z) - E^*(z))$.
+
+## 4.2 Ceros de la Función Xi en la Línea Crítica
+### Lema 4.1 (Criterio Espectral de Hermite-Biehler para la Función Xi)
+Sea $\xi(s) = \frac{1}{2} s (s-1) \pi^{-s/2} \Gamma(s/2) \zeta(s)$ la función entera completada de Riemann. Definamos la función entera $E_\xi(z) := \xi\left(\frac{1}{2} + iz\right) + i \xi'\left(\frac{1}{2} + iz\right)$. Si $E_\xi \in \mathcal{HB}$, entonces todos los ceros del componente $A(z) = \xi\left(\frac{1}{2} + iz\right)$ son puramente reales, lo que implica de forma unívoca que todo cero no trivial $s_0 \in \mathbb{C}$ de $\zeta(s)$ satisface $\operatorname{Re}(s_0) = \frac{1}{2}$.
+
+#### Demostración
+Asumamos que $E_\xi \in \mathcal{HB}$. Por la definición del operador de reflexión de Schwarz y la ecuación funcional $\xi(s) = \xi(1-s)$, se deduce que $\xi\left(\frac{1}{2} + i\overline{z}\right) = \overline{\xi\left(\frac{1}{2} + iz\right)}$. Directamente, la componente $A(z)$ evaluada mediante la expresión funcional de $E_\xi$ resulta:
+$$A(z) = \frac{1}{2}\left[ \left( \xi\left(\frac{1}{2} + iz\right) + i \xi'\left(\frac{1}{2} + iz\right) \right) + \left( \xi\left(\frac{1}{2} + iz\right) - i \xi'\left(\frac{1}{2} + iz\right) \right) \right] = \xi\left(\frac{1}{2} + iz\right).$$
+Considerando el cociente de Nevanlinna $S(z) := \frac{E_\xi^*(z)}{E_\xi(z)}$, la condición $E_\xi \in \mathcal{HB}$ garantiza que $S(z)$ es una función holomorfa y estrictamente contractiva en $\mathbb{C}^+$, es decir, $|S(z)| < 1$ para todo $z \in \mathbb{C}^+$. La ecuación de ceros $A(z_0) = 0$ equivale a la condición de frontera $S(z_0) = -1$, lo cual prohíbe la existencia de soluciones en $\mathbb{C}^+$ debido a que $|S(z_0)| < 1$. Por simetría conjugada, tampoco existen ceros en el semiplano inferior $\mathbb{C}^-$. Así, todo cero $z_0 \in \mathbb{C}$ de $A(z)$ satisface $\operatorname{Im}(z_0) = 0$, concluyendo que $z_0 \in \mathbb{R}$. Sustituyendo la variable espectral $s_0 = \frac{1}{2} + iz_0$, se verifica que $\operatorname{Re}(s_0) = \frac{1}{2}$. ◼
