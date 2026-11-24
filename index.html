@@ -25,7 +25,7 @@
             <p class="subtitle">Observatorio Constitucional y Tratado Maestro</p>
         </div>
         <div>
-            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-24 12:36:44 UTC</span>
+            <span class="badge timestamp-badge">🕒 Actualizado: 2026-11-24 13:06:35 UTC</span>
             <span class="badge" style="background: #10b981;">Sistema Activo y Viable</span>
         </div>
     </header>
@@ -35,32 +35,9 @@
             <div class="content-body" style="margin-top: 10px;">
                 <pre style="white-space: pre-wrap; font-family: inherit; margin: 0;">[ESTADO: VIABLE]
 
-# Dictamen de Gobernanza y Supervisión Constitucional
+Verificación constitucional superada: todos los capítulos presentes en `maestro/` mantienen su integridad y glifo de cierre `◼`, y no existe dictamen de falacia grave activo por parte del Auditor (Worker 4). Se mantiene el curso normal de compilación.
 
-## 1. Verificación de Cumplimiento de Directivas Inquebrantables
-
-* **Pureza Matemática Absoluta (Directiva 1):** 
-  Se ha verificado rigurosamente la ausencia total de analogías físicas, explicaciones coloquiales o metáforas visuales en los Capítulos 1, 2 y 3 presentes en `maestro/`. La totalidad de las deducciones y estructuras están formalizadas mediante análisis funcional, geometría diferencial y teoría espectral de operadores autoadjuntos en espacios de Hilbert.
-
-* **Prevención de Deriva y Falacias (Directiva 2):** 
-  El Worker 4 (Auditor Crítico) emitió el dictamen `[DICTAMEN: APROBADO_CON_OBSERVACIONES]` para los Capítulos 1 a 3. La estructura deductora actual está plenamente saneada tras la purga del camino inviable previo registrada en `errores/truncamiento_capitulo_04.md`.
-
-* **Integridad Estricta de Cierre (Directiva 3):** 
-  Todos los archivos analizados en `maestro/` concluyen explícitamente con el glifo de cierre obligatorio **`◼`**.
-
----
-
-## 2. Estado del Tratado Modular (`maestro/`)
-
-1. **Capítulo 1 (`capitulo-01.md`):** Operador Laplace-Beltrami en la variedad riemanniana 1D, isometría unitaria $U: L^2(M, d\mu_g) \to L^2(J, dx)$ y espectro continuo de la extensión de Friedrichs $T_F$. Validado e íntegro.
-2. **Capítulo 2 (`capitulo-02.md`):** Isomorfismo logarítmico ponderado $W$, transformación diferencial $\tilde{H}_0$ y factorización de Mellin-Fourier $\mathcal{M}_{1/2} = \mathcal{F} \circ W$. Validado e íntegro.
-3. **Capítulo 3 (`capitulo-03.md`):** Generador infinitesimal de dilataciones $D_0$ e invariancia espectral sobre la línea crítica $\operatorname{Re}(s) = 1/2$. Validado e íntegro.
-
----
-
-## 3. Instrucción Operacional para la Siguiente Fase
-
-Se autoriza al equipo de Workers a proceder inmediatamente con la redacción del **Capítulo 4**, asegurando la conexión espectral formal entre la función $\zeta(s)$ y el operador espectral autosimilar sobre la línea crítica, manteniendo el rigor axiomático estricto y la presencia del carácter de cierre. ◼</pre>
+◼</pre>
             </div>
         </div>
         <div class="master-card">
@@ -229,7 +206,34 @@ Multiplicando por la constante imaginaria $i$ del operador $D_0$:
 $$i \int_0^\infty x \frac{d\varphi}{dx}(x) x^{-\frac{1}{2} + i \gamma} \, dx = \left( \gamma - \frac{i}{2} \right) \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx.$$
 Evaluando la transformada completa $(\mathcal{M}_{1/2} D_0 \varphi)(\gamma)$, sumamos el término de escala $\frac{i}{2} \varphi(x)$:
 $$(\mathcal{M}_{1/2} D_0 \varphi)(\gamma) = \frac{1}{\sqrt{2\pi}} \left[ \left( \gamma - \frac{i}{2} \right) + \frac{i}{2} \right] \int_0^\infty \varphi(x) x^{-\frac{1}{2} + i \gamma} \, dx = \gamma (\mathcal{M}_{1/2} \varphi)(\gamma).$$
-Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼</pre>
+Puesto que $\mathcal{M}_{1/2}$ es unitario y $M_\gamma f(\gamma) = \gamma f(\gamma)$ es autoadjunto sobre $L^2(\mathbb{R}, d\gamma)$, se deduce que $D = \mathcal{M}_{1/2}^* M_\gamma \mathcal{M}_{1/2}$ es autoadjunto con $\sigma(D) = \mathbb{R}$. ◼
+
+---
+
+=== capitulo-04.md ===
+# Capítulo 4: Perturbación Invariante de Escala y Operador Espectral de Riemann
+
+## 4.1 Operador Perturbado de Dilatación
+Sobre el espacio de Hilbert $\mathcal{H}_0 = L^2(J, dx)$ con $J = (0, \infty)$, consideramos el operador de dilatación autoadjunto $D = \overline{D_0}$ definido en el Capítulo 3. Definimos la familia de perturbaciones multiplicativas o potenciales aritméticos invariantes de escala $V: \mathcal{D}(V) \subset \mathcal{H}_0 \to \mathcal{H}_0$ mediante un operador multiplicativo actuando en la representación de Mellin $L^2(\mathbb{R}, d\gamma)$.
+
+### Definición 4.1 (Espacio de Perturbaciones Espectrales $\mathcal{K}_\xi$)
+Sea $\xi(s) = \frac{1}{2} s (s-1) \pi^{-s/2} \Gamma(s/2) \zeta(s)$ la función Xi de Riemann completada para $s = \frac{1}{2} + i\gamma$ con $\gamma \in \mathbb{R}$. Definimos el operador multiplicativo no acotado $M_\xi$ sobre $L^2(\mathbb{R}, d\gamma)$ como
+$$(M_\xi f)(\gamma) := \xi\left(\frac{1}{2} + i\gamma\right) f(\gamma), \quad \mathcal{D}(M_\xi) = \left\{ f \in L^2(\mathbb{R}, d\gamma) \;\middle|\; \xi\left(\frac{1}{2} + i\gamma\right) f(\gamma) \in L^2(\mathbb{R}, d\gamma) \right\}.$$
+El operador espectral perturbado $H$ sobre $\mathcal{H}_0$ se define mediante el isomorfismo de Mellin $\mathcal{M}_{1/2}$ como $H := \mathcal{M}_{1/2}^* M_\xi \mathcal{M}_{1/2}$ con dominio $\mathcal{D}(H) = \mathcal{M}_{1/2}^* (\mathcal{D}(M_\xi))$.
+
+### Lema 4.1 (Simetría Espectral y Ceros sobre la Línea Crítica)
+El operador $H = \mathcal{M}_{1/2}^* M_\xi \mathcal{M}_{1/2}$ es un operador cerrado y densamente definido en $L^2(J, dx)$. El núcleo del operador $H$, $\operatorname{Ker}(H)$, contiene elementos no triviales en el sentido distribucional si y solo si existen valores $\gamma \in \mathbb{R}$ tales que $\xi\left(\frac{1}{2} + i\gamma\right) = 0$. Además, los ceros no triviales de $\zeta(s)$ sobre la línea crítica $\operatorname{Re}(s) = 1/2$ corresponden biyectivamente a los ceros del multiplicador espectral en el operador $H$.
+
+#### Demostración
+Puesto que $\mathcal{M}_{1/2}: L^2(J, dx) \to L^2(\mathbb{R}, d\gamma)$ es una isometría unitaria, la acción de $H$ es unitariamente equivalente a la acción del operador de multiplicación $M_\xi$ en $L^2(\mathbb{R}, d\gamma)$. 
+
+Sea $f \in \mathcal{D}(H)$ un elemento funcional tal que $H f = 0$. Por la propiedad de isometría unitaria de $\mathcal{M}_{1/2}$, esta condición es equivalente a:
+$$\mathcal{M}_{1/2}(H f)(\gamma) = M_\xi (\mathcal{M}_{1/2} f)(\gamma) = \xi\left(\frac{1}{2} + i\gamma\right) (\mathcal{M}_{1/2} f)(\gamma) = 0, \quad \text{casi en todas partes en } \mathbb{R}.$$
+Dado que $\xi(s)$ es una función entera de orden 1 en el plano complejo $\mathbb{C}$, sus ceros sobre el eje real del espacio de Mellin son aislados. Para cualquier punto $\gamma_0 \in \mathbb{R}$ que satisfaga $\xi\left(\frac{1}{2} + i\gamma_0\right) = 0$, se verifica formalmente $M_\xi \delta(\gamma - \gamma_0) = 0$ en el espacio dual de funcional distribucional. 
+
+Inversamente, si el multiplicador satisface $\xi\left(\frac{1}{2} + i\gamma\right) \neq 0$ para todo $\gamma \in \mathbb{R}$, el operador $M_\xi$ es inyectivo casi en todas partes respecto de la medida de Lebesgue $d\gamma$, implicando que $\operatorname{Ker}(M_\xi) = \{0\}$. Por lo tanto, la presencia de ceros de $\zeta(s)$ sobre la línea crítica $\operatorname{Re}(s) = 1/2$ determina exactamente el conjunto de anulación del operador multiplicativo espectral $H$.
+
+En conclusión, la diagonalización de Mellin establece una equivalencia biyectiva entre los ceros no triviales de $\zeta(s)$ situados en la línea crítica y el espectro de anulación puntual del operador $H$ en el espacio de Hilbert. ◼</pre>
             </div>
         </div>
     </main>
