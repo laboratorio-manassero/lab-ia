@@ -266,6 +266,7 @@ footer {
   }
   .card-button {
     min-height: 44px;
+    width: 100%;
   }
   .card-description {
     -webkit-line-clamp: 4;
