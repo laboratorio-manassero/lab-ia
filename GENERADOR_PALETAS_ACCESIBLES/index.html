@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Paletas Accesibles (WCAG)</title>
+  <style>
+    :root {
+      --bg-primary: #121214;
+      --bg-card: #1a1a1e;
+      --text-main: #e1e1e6;
+      --text-muted: #a8a8b3;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --border: #29292e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media(min-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .color-picker-row {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      border: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    input[type="text"] {
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 1rem;
+      flex: 1;
+    }
+
+    .btn {
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border);
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contrast-score {
+      font-size: 2.5rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 1rem;
+      background: var(--bg-primary);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      padding: 0.75rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.85rem;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+    }
+
+    .badge.pass {
+      border-color: #22c55e;
+      color: #4ade80;
+    }
+
+    .badge.fail {
+      border-color: #ef4444;
+      color: #f87171;
+    }
+
+    .preview-box {
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .preview-box h3 {
+      font-size: 1.4rem;
+    }
+
+    .preview-box p {
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .preview-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      align-self: flex-start;
+      border: 2px solid currentColor;
+      background: transparent;
+      color: inherit;
+    }
+
+    textarea {
+      width: 100%;
+      height: 90px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.75rem;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      resize: none;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Generador de Paletas Accesibles</h1>
+      <p>Calcula el contraste WCAG 2.1 y diseña combinaciones de colores legibles</p>
+    </header>
+
+    <div class="grid">
+      <!-- Configuración -->
+      <div class="card">
+        <h2>Colores</h2>
+        
+        <div class="control-group">
+          <label for="textColor">Color de Texto (Primer plano)</label>
+          <div class="color-picker-row">
+            <input type="color" id="textColorPicker" value="#FFFFFF">
+            <input type="text" id="textColorText" value="#FFFFFF" maxlength="7">
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="bgColor">Color de Fondo</label>
+          <div class="color-picker-row">
+            <input type="color" id="bgColorPicker" value="#0F172A">
+            <input type="text" id="bgColorText" value="#0F172A" maxlength="7">
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button class="btn" id="btnRandom">🎲 Aleatorio Accesible</button>
+          <button class="btn btn-secondary" id="btnSwap">🔄 Invertir</button>
+        </div>
+      </div>
+
+      <!-- Análisis WCAG -->
+      <div class="card">
+        <h2>Evaluación WCAG 2.1</h2>
+        <div class="results">
+          <div class="contrast-score" id="contrastRatio">21.00:1</div>
+          
+          <div class="badges">
+            <div class="badge" id="aaNormal">AA Texto Normal<br><small>(≥ 4.5:1)</small></div>
+            <div class="badge" id="aaLarge">AA Texto Grande<br><small>(≥ 3.0:1)</small></div>
+            <div class="badge" id="aaaNormal">AAA Texto Normal<br><small>(≥ 7.0:1)</small></div>
+            <div class="badge" id="aaaLarge">AAA Texto Grande<br><small>(≥ 4.5:1)</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vista Previa -->
+    <div class="card">
+      <h2>Previsualización en Vivo</h2>
+      <div class="preview-box" id="previewBox">
+        <h3 id="previewHeading">Encabezado de Ejemplo (Texto Grande)</h3>
+        <p id="previewParagraph">Este es un párrafo de prueba para verificar la legibilidad en bloques de texto continuo. Un buen contraste facilita la lectura para todos los usuarios, reduciendo la fatiga visual.</p>
+        <button class="preview-btn">Botón de Muestra</button>
+      </div>
+    </div>
+
+    <!-- Exportar -->
+    <div class="card">
+      <h2>Exportar Código CSS</h2>
+      <textarea id="cssOutput" readonly></textarea>
+      <button class="btn btn-secondary" id="btnCopy">📋 Copiar CSS</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">¡Copiado al portapapeles!</div>
+
+  <script>
+    const textColorPicker = document.getElementById('textColorPicker');
+    const textColorText = document.getElementById('textColorText');
+    const bgColorPicker = document.getElementById('bgColorPicker');
+    const bgColorText = document.getElementById('bgColorText');
+    const btnRandom = document.getElementById('btnRandom');
+    const btnSwap = document.getElementById('btnSwap');
+    const contrastRatioEl = document.getElementById('contrastRatio');
+    const previewBox = document.getElementById('previewBox');
+    const cssOutput = document.getElementById('cssOutput');
+    const btnCopy = document.getElementById('btnCopy');
+    const toast = document.getElementById('toast');
+
+    const badges = {
+      aaNormal: document.getElementById('aaNormal'),
+      aaLarge: document.getElementById('aaLarge'),
+      aaaNormal: document.getElementById('aaaNormal'),
+      aaaLarge: document.getElementById('aaaLarge')
+    };
+
+    function hexToRgb(hex) {
+      let c = hex.replace('#', '');
+      if (c.length === 3) {
+        c = c.split('').map(x => x + x).join('');
+      }
+      const num = parseInt(c, 16);
+      return {
+        r: (num >> 16) & 255,
+        g: (num >> 8) & 255,
+        b: num & 255
+      };
+    }
+
+    function getLuminance(r, g, b) {
+      const a = [r, g, b].map(v => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    }
+
+    function calculateContrast(hex1, hex2) {
+      const rgb1 = hexToRgb(hex1);
+      const rgb2 = hexToRgb(hex2);
+      const lum1 = getLuminance(rgb1.r, rgb1.g, rgb1.b);
+      const lum2 = getLuminance(rgb2.r, rgb2.g, rgb2.b);
+      const brightest = Math.max(lum1, lum2);
+      const darkest = Math.min(lum1, lum2);
+      return (brightest + 0.05) / (darkest + 0.05);
+    }
+
+    function isValidHex(hex) {
+      return /^#([0-9A-F]{3}){1,2}$/i.test(hex);
+    }
+
+    function updateBadge(element, passes) {
+      element.className = 'badge ' + (passes ? 'pass' : 'fail');
+    }
+
+    function updateUI() {
+      const textHex = textColorText.value;
+      const bgHex = bgColorText.value;
+
+      if (!isValidHex(textHex) || !isValidHex(bgHex)) return;
+
+      textColorPicker.value = textHex;
+      bgColorPicker.value = bgHex;
+
+      const ratio = calculateContrast(textHex, bgHex);
+      const formattedRatio = ratio.toFixed(2);
+
+      contrastRatioEl.textContent = `${formattedRatio}:1`;
+
+      updateBadge(badges.aaNormal, ratio >= 4.5);
+      updateBadge(badges.aaLarge, ratio >= 3.0);
+      updateBadge(badges.aaaNormal, ratio >= 7.0);
+      updateBadge(badges.aaaLarge, ratio >= 4.5);
+
+      previewBox.style.backgroundColor = bgHex;
+      previewBox.style.color = textHex;
+
+      cssOutput.value = `:root {\n  --color-text: ${textHex};\n  --color-background: ${bgHex};\n  /* Ratio de contraste WCAG: ${formattedRatio}:1 */\n}`;
+    }
+
+    function syncInputs(picker, text) {
+      picker.addEventListener('input', (e) => {
+        text.value = e.target.value.toUpperCase();
+        updateUI();
+      });
+
+      text.addEventListener('input', (e) => {
+        let val = e.target.value;
+        if (!val.startsWith('#')) val = '#' + val;
+        if (isValidHex(val)) {
+          picker.value = val;
+          updateUI();
+        }
+      });
+    }
+
+    syncInputs(textColorPicker, textColorText);
+    syncInputs(bgColorPicker, bgColorText);
+
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    btnRandom.addEventListener('click', () => {
+      let bg, text, ratio = 0;
+      // Intentar generar un par con al menos 4.5 de ratio
+      let attempts = 0;
+      while (ratio < 4.5 && attempts < 100) {
+        bg = getRandomColor();
+        text = getRandomColor();
+        ratio = calculateContrast(text, bg);
+        attempts++;
+      }
+      bgColorText.value = bg;
+      textColorText.value = text;
+      updateUI();
+    });
+
+    btnSwap.addEventListener('click', () => {
+      const temp = textColorText.value;
+      textColorText.value = bgColorText.value;
+      bgColorText.value = temp;
+      updateUI();
+    });
+
+    btnCopy.addEventListener('click', () => {
+      cssOutput.select();
+      navigator.clipboard.writeText(cssOutput.value).then(() => {
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    });
+
+    // Inicializar
+    updateUI();
+  </script>
+</body>
+</html>
