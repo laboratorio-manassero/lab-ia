@@ -1,0 +1,1 @@
+Generador y rastreador interactivo de hábitos mensuales en un solo archivo. Permite añadir hábitos personalizados, registrar el cumplimiento diario mediante un clic en el calendario, ver estadísticas en tiempo real (rachas y efectividad) y guardar todo tu progreso en el navegador o exportarlo a un archivo JSON.
