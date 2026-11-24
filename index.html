@@ -33,37 +33,33 @@
         }
 
         header {
-            max-width: 800px;
-            width: 100%;
             text-align: center;
-            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-bottom: 2.5rem;
         }
 
         h1 {
             font-size: 2.5rem;
             font-weight: 800;
+            color: var(--accent);
             margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.025em;
         }
 
         p.subtitle {
             color: var(--text-muted);
             font-size: 1.1rem;
-            margin-bottom: 1.5rem;
         }
 
-        .search-box {
+        .search-container {
             width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
-            position: relative;
+            max-width: 600px;
+            margin-bottom: 2rem;
         }
 
-        .search-box input {
+        .search-input {
             width: 100%;
-            padding: 0.8rem 1.2rem;
+            padding: 0.85rem 1.25rem;
             border-radius: 9999px;
             border: 1px solid var(--border);
             background-color: var(--card-bg);
@@ -73,14 +69,14 @@
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
-        .search-box input:focus {
+        .search-input:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
         }
 
         main {
-            max-width: 1000px;
             width: 100%;
+            max-width: 1000px;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 1.5rem;
@@ -89,7 +85,7 @@
         .card {
             background-color: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 0.75rem;
             padding: 1.5rem;
             display: flex;
             flex-direction: column;
@@ -98,7 +94,7 @@
         }
 
         .card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-2px);
             border-color: var(--accent);
         }
 
@@ -124,8 +120,8 @@
             background-color: var(--accent);
             color: #0f172a;
             font-weight: 600;
-            padding: 0.6rem 1rem;
-            border-radius: 6px;
+            padding: 0.6rem 1.2rem;
+            border-radius: 0.5rem;
             text-decoration: none;
             transition: background-color 0.2s;
         }
@@ -138,10 +134,19 @@
         .empty-state {
             grid-column: 1 / -1;
             text-align: center;
-            padding: 4rem 1rem;
+            padding: 4rem 2rem;
             background-color: var(--card-bg);
+            border-radius: 0.75rem;
             border: 1px dashed var(--border);
-            border-radius: 12px;
+        }
+
+        .empty-state h2 {
+            font-size: 1.5rem;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state p {
             color: var(--text-muted);
         }
 
@@ -157,44 +162,50 @@
 <body>
 
     <header>
-        <h1>Catálogo de Micro-Utilidades</h1>
-        <p class="subtitle">Herramientas web estáticas, rápidas y autocontenidas.</p>
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Buscar utilidad..." onkeyup="filterApps()">
-        </div>
+        <h1>Fábrica de Micro-Utilidades</h1>
+        <p class="subtitle">Herramientas web estáticas, rápidas y autónomas.</p>
     </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar utilidad por nombre o descripción..." onkeyup="filterApps()">
+    </div>
 
     <main id="appsContainer">
         
-        <article class="card app-item">
+        <article class="card" data-name="CONVERTIDOR_UNIDADES_COCINA" data-desc="Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas.">
             <div>
-                <h2 class="card-title">Convertidor de Unidades de Cocina</h2>
+                <h2 class="card-title">CONVERTIDOR UNIDADES COCINA</h2>
                 <p class="card-desc">Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas.</p>
             </div>
-            <a href="CONVERTIDOR_UNIDADES_COCINA.html" class="card-btn">Abrir Herramienta</a>
+            <a href="CONVERTIDOR_UNIDADES_COCINA.html" class="card-btn">Abrir Aplicación</a>
         </article>
         
     </main>
 
     <footer>
-        <p>Actualizado el: 2026-11-24 20:51:23 UTC</p>
+        <p>Actualizado: 2026-11-24 20:59:24 UTC</p>
     </footer>
 
     <script>
         function filterApps() {
-            const input = document.getElementById('searchInput').value.toLowerCase();
-            const cards = document.getElementsByClassName('app-item');
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const container = document.getElementById('appsContainer');
+            const cards = container.getElementsByClassName('card');
 
-            Array.from(cards).forEach(card => {
-                const title = card.querySelector('.card-title').innerText.toLowerCase();
-                const desc = card.querySelector('.card-desc').innerText.toLowerCase();
+            let visibleCount = 0;
 
-                if (title.includes(input) || desc.includes(input)) {
-                    card.style.display = "flex";
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getAttribute('data-name').toLowerCase();
+                const desc = cards[i].getAttribute('data-desc').toLowerCase();
+
+                if (title.includes(filter) || desc.includes(filter)) {
+                    cards[i].style.display = "";
+                    visibleCount++;
                 } else {
-                    card.style.display = "none";
+                    cards[i].style.display = "none";
                 }
-            });
+            }
         }
     </script>
 </body>
