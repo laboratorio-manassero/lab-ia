@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Relación de Aspecto</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #38bdf8;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --input-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 28px;
+            max-width: 650px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .preset-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover, .preset-btn.active {
+            border-color: var(--accent-color);
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-color);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        input {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .preview-container {
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+            margin-bottom: 20px;
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .preview-box {
+            background-color: var(--accent-color);
+            opacity: 0.85;
+            border-radius: 4px;
+            max-width: 100%;
+            max-height: 140px;
+            transition: all 0.3s ease;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            background: var(--input-bg);
+            padding: 12px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-value {
+            font-weight: bold;
+            color: var(--accent-color);
+            font-size: 1rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 480px) {
+            .grid-inputs {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Relación de Aspecto</h1>
+    <p class="subtitle">Calcula dimensiones proporcionales y aspect ratio de imágenes</p>
+
+    <div class="presets-grid">
+        <button class="preset-btn" onclick="setRatio(16, 9)">16:9</button>
+        <button class="preset-btn" onclick="setRatio(4, 3)">4:3</button>
+        <button class="preset-btn" onclick="setRatio(1, 1)">1:1</button>
+        <button class="preset-btn" onclick="setRatio(9, 16)">9:16</button>
+        <button class="preset-btn" onclick="setRatio(21, 9)">21:9</button>
+        <button class="preset-btn" onclick="setRatio(3, 2)">3:2</button>
+    </div>
+
+    <div class="grid-inputs">
+        <div class="input-group">
+            <label for="width">Ancho (px)</label>
+            <input type="number" id="width" value="1920" min="1" oninput="onWidthChange()">
+        </div>
+        <div class="input-group">
+            <label for="height">Alto (px)</label>
+            <input type="number" id="height" value="1080" min="1" oninput="onHeightChange()">
+        </div>
+    </div>
+
+    <div class="preview-container">
+        <div id="previewBox" class="preview-box"></div>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-item">
+            <span id="ratioText" class="stat-value">16:9</span>
+            <span class="stat-label">Ratio Relativo</span>
+        </div>
+        <div class="stat-item">
+            <span id="decimalText" class="stat-value">1.78</span>
+            <span class="stat-label">Factor Decimal</span>
+        </div>
+        <div class="stat-item">
+            <span id="mpText" class="stat-value">2.07 MP</span>
+            <span class="stat-label">Megapíxeles</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentRatio = 16 / 9;
+
+    function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function setRatio(w, h) {
+        currentRatio = w / h;
+        const widthInput = document.getElementById('width');
+        const heightInput = document.getElementById('height');
+        
+        let widthVal = parseFloat(widthInput.value) || 1920;
+        heightInput.value = Math.round(widthVal / currentRatio);
+        
+        updateAll();
+    }
+
+    function onWidthChange() {
+        const width = parseFloat(document.getElementById('width').value) || 0;
+        const heightInput = document.getElementById('height');
+        if (width > 0 && currentRatio > 0) {
+            heightInput.value = Math.round(width / currentRatio);
+        }
+        updateAll(false);
+    }
+
+    function onHeightChange() {
+        const height = parseFloat(document.getElementById('height').value) || 0;
+        const widthInput = document.getElementById('width');
+        if (height > 0 && currentRatio > 0) {
+            widthInput.value = Math.round(height * currentRatio);
+        }
+        updateAll(false);
+    }
+
+    function updateAll(updateRatioFromInputs = true) {
+        const w = parseInt(document.getElementById('width').value) || 0;
+        const h = parseInt(document.getElementById('height').value) || 0;
+
+        if (w <= 0 || h <= 0) return;
+
+        if (updateRatioFromInputs) {
+            currentRatio = w / h;
+        }
+
+        // Calcular MCD para ratio simplificado
+        const commonDivisor = gcd(w, h);
+        const ratioW = w / commonDivisor;
+        const ratioH = h / commonDivisor;
+        
+        document.getElementById('ratioText').innerText = `${ratioW}:${ratioH}`;
+        document.getElementById('decimalText').innerText = (w / h).toFixed(2);
+        
+        // Calcular Megapíxeles
+        const mp = (w * h) / 1000000;
+        document.getElementById('mpText').innerText = `${mp.toFixed(2)} MP`;
+
+        // Actualizar caja de previsualización visual
+        const previewBox = document.getElementById('previewBox');
+        const containerWidth = 240;
+        const containerHeight = 140;
+        
+        let boxW = containerWidth;
+        let boxH = boxW / (w / h);
+
+        if (boxH > containerHeight) {
+            boxH = containerHeight;
+            boxW = boxH * (w / h);
+        }
+
+        previewBox.style.width = `${boxW}px`;
+        previewBox.style.height = `${boxH}px`;
+    }
+
+    // Inicializar
+    updateAll();
+</script>
+
+</body>
+</html>
