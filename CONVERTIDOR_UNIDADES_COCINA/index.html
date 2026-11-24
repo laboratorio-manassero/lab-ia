@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertidor de Unidades de Cocina</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --primary: #e11d48;
+      --primary-hover: #be123c;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      background: var(--card);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+      color: #0f172a;
+      text-align: center;
+    }
+
+    p.subtitle {
+      font-size: 0.875rem;
+      color: #64748b;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #475569;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background-color: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--primary);
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .row .form-group {
+      flex: 1;
+    }
+
+    .results {
+      margin-top: 24px;
+      background: #fff1f2;
+      border: 1px solid #ffe4e6;
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .results h2 {
+      font-size: 1rem;
+      color: #9f1239;
+      margin-bottom: 12px;
+      border-bottom: 1px dashed #fecdd3;
+      padding-bottom: 6px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .result-item {
+      background: #ffffff;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ffe4e6;
+    }
+
+    .result-item span.val {
+      display: block;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .result-item span.lbl {
+      font-size: 0.75rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Calculadora Repostera</h1>
+  <p class="subtitle">Conversor preciso de ingredientes de cocina</p>
+
+  <div class="form-group">
+    <label for="ingredient">Ingrediente</label>
+    <select id="ingredient">
+      <option value="agua">Agua / Leche / Vino</option>
+      <option value="harina">Harina de trigo (sin cernir)</option>
+      <option value="azucar_blanca">Azúcar blanca refinada</option>
+      <option value="azucar_glass">Azúcar glass / impalpable</option>
+      <option value="mantequilla">Mantequilla / Margarina</option>
+      <option value="aceite">Aceite vegetal</option>
+      <option value="cacao">Cacao en polvo</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <div class="form-group">
+      <label for="amount">Cantidad</label>
+      <input type="number" id="amount" value="1" min="0" step="any">
+    </div>
+    <div class="form-group">
+      <label for="unit">Unidad de origen</label>
+      <select id="unit">
+        <option value="cup">Taza (Cup)</option>
+        <option value="tbsp">Cucharada (Tbsp)</option>
+        <option value="tsp">Cucharadita (Tsp)</option>
+        <option value="g">Gramos (g)</option>
+        <option value="ml">Mililitros (ml)</option>
+        <option value="oz">Onzas líquidas (fl oz)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="results">
+    <h2>Equivalencias</h2>
+    <div class="result-grid">
+      <div class="result-item">
+        <span class="val" id="res-g">0 g</span>
+        <span class="lbl">Gramos</span>
+      </div>
+      <div class="result-item">
+        <span class="val" id="res-cup">0</span>
+        <span class="lbl">Tazas</span>
+      </div>
+      <div class="result-item">
+        <span class="val" id="res-tbsp">0</span>
+        <span class="lbl">Cucharadas</span>
+      </div>
+      <div class="result-item">
+        <span class="val" id="res-tsp">0</span>
+        <span class="lbl">Cucharaditas</span>
+      </div>
+      <div class="result-item">
+        <span class="val" id="res-ml">0 ml</span>
+        <span class="lbl">Mililitros</span>
+      </div>
+      <div class="result-item">
+        <span class="val" id="res-oz">0 oz</span>
+        <span class="lbl">Onzas Líq.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Densidades aproximadas en g/ml
+  const DENSITIES = {
+    agua: 1.0,
+    harina: 0.52,
+    azucar_blanca: 0.85,
+    azucar_glass: 0.56,
+    mantequilla: 0.95,
+    aceite: 0.92,
+    cacao: 0.45
+  };
+
+  // Factores de conversión a ML (volumen estándar US/Métrico común)
+  // 1 cup = 240 ml, 1 tbsp = 15 ml, 1 tsp = 5 ml, 1 fl oz = 29.5735 ml
+  const ML_FACTORS = {
+    cup: 240,
+    tbsp: 15,
+    tsp: 5,
+    ml: 1,
+    oz: 29.5735
+  };
+
+  const ingredientEl = document.getElementById('ingredient');
+  const amountEl = document.getElementById('amount');
+  const unitEl = document.getElementById('unit');
+
+  function calculate() {
+    const ingredient = ingredientEl.value;
+    const amount = parseFloat(amountEl.value) || 0;
+    const unit = unitEl.value;
+    const density = DENSITIES[ingredient];
+
+    let volumeMl = 0;
+
+    if (unit === 'g') {
+      // De peso (g) a volumen (ml) usando densidad
+      volumeMl = amount / density;
+    } else {
+      // De volumen a ml directamente
+      volumeMl = amount * ML_FACTORS[unit];
+    }
+
+    const grams = volumeMl * density;
+
+    document.getElementById('res-g').textContent = grams >= 10 ? Math.round(grams) + ' g' : grams.toFixed(1) + ' g';
+    document.getElementById('res-cup').textContent = (volumeMl / ML_FACTORS.cup).toFixed(2);
+    document.getElementById('res-tbsp').textContent = (volumeMl / ML_FACTORS.tbsp).toFixed(1);
+    document.getElementById('res-tsp').textContent = (volumeMl / ML_FACTORS.tsp).toFixed(1);
+    document.getElementById('res-ml').textContent = Math.round(volumeMl) + ' ml';
+    document.getElementById('res-oz').textContent = (volumeMl / ML_FACTORS.oz).toFixed(2) + ' oz';
+  }
+
+  ingredientEl.addEventListener('change', calculate);
+  amountEl.addEventListener('input', calculate);
+  unitEl.addEventListener('change', calculate);
+
+  calculate();
+</script>
+</body>
+</html>
