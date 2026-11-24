@@ -1,0 +1,1 @@
+Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles.
