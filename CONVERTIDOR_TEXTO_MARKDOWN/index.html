@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor de Textos Markdown</title>
+    <style>
+        :root {
+            --bg-color: #f8fafc;
+            --panel-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --code-bg: #f1f5f9;
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .stats span strong {
+            color: var(--text-primary);
+        }
+
+        main {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .pane {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-color);
+            background: var(--panel-bg);
+        }
+
+        .pane:last-child {
+            border-right: none;
+        }
+
+        .pane-header {
+            padding: 0.75rem 1rem;
+            background-color: #f8fafc;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        button {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.75rem;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        button.primary {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        button.primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        textarea {
+            flex: 1;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            resize: none;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            outline: none;
+            background-color: var(--panel-bg);
+            color: var(--text-primary);
+        }
+
+        .preview {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            line-height: 1.6;
+        }
+
+        /* Estilos para la previsualización del Markdown */
+        .preview h1, .preview h2, .preview h3, .preview h4 {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .preview h1 { border-bottom: 1px solid var(--border-color); padding-bottom: 0.3rem; }
+        .preview p { margin-bottom: 1rem; }
+        .preview ul, .preview ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .preview blockquote {
+            border-left: 4px solid var(--accent-color);
+            padding-left: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        .preview code {
+            background-color: var(--code-bg);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        .preview pre {
+            background-color: var(--code-bg);
+            padding: 1rem;
+            border-radius: var(--radius);
+            overflow-x: auto;
+            margin-bottom: 1rem;
+        }
+        .preview pre code {
+            padding: 0;
+            background: none;
+        }
+        .preview hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 1.5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+                grid-template-rows: 1fr 1fr;
+            }
+            .pane {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Convertidor Markdown</h1>
+        <div class="stats">
+            <span>Palabras: <strong id="word-count">0</strong></span>
+            <span>Caracteres: <strong id="char-count">0</strong></span>
+            <span>Lectura: <strong id="read-time">0 min</strong></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="pane">
+            <div class="pane-header">
+                <span>MARKDOWN</span>
+                <div class="actions">
+                    <button id="btn-clear">Limpiar</button>
+                    <button id="btn-sample">Ejemplo</button>
+                </div>
+            </div>
+            <textarea id="markdown-input" placeholder="Escribe o pega tu texto en Markdown aquí..."></textarea>
+        </section>
+
+        <section class="pane">
+            <div class="pane-header">
+                <span>VISTA PREVIA / RESULTADO</span>
+                <div class="actions">
+                    <button id="btn-copy-html">Copiar HTML</button>
+                    <button class="primary" id="btn-download">Descargar .html</button>
+                </div>
+            </div>
+            <div id="preview-output" class="preview"></div>
+        </section>
+    </main>
+
+    <script>
+        const input = document.getElementById('markdown-input');
+        const output = document.getElementById('preview-output');
+        const wordCount = document.getElementById('word-count');
+        const charCount = document.getElementById('char-count');
+        const readTime = document.getElementById('read-time');
+
+        // Parser simple e independiente de Markdown a HTML
+        function parseMarkdown(md) {
+            let html = md
+                // Escapar HTML básico para prevenir inyección
+                .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                // Encabezados
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                // Formato de Texto
+                .replace(/\*\*(.*?)\*\*/gim, '<strong>$1</strong>')
+                .replace(/__(.*?)__/gim, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/gim, '<em>$1</em>')
+                .replace(/_(.*?)_/gim, '<em>$1</em>')
+                // Citas
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                // Código
+                .replace(/`([^`]+)`/gim, '<code>$1</code>')
+                // Enlaces e Imágenes
+                .replace(/!\[(.*?)\]\((.*?)\)/gim, "<img alt='$1' src='$2' />")
+                .replace(/\[(.*?)\]\((.*?)\)/gim, "<a href='$2' target='_blank'>$1</a>")
+                // Líneas horizontales
+                .replace(/^\-\-\-$ me/gim, '<hr>')
+                .replace(/^\*\*\*$/gim, '<hr>')
+                // Listas no ordenadas
+                .replace(/^\s*\-\s+(.*$)/gim, '<ul><li>$1</li></ul>')
+                .replace(/^\s*\*\s+(.*$)/gim, '<ul><li>$1</li></ul>')
+                // Párrafos (líneas simples)
+                .replace(/\n$/gim, '<br />');
+
+            // Limpieza básica para unir listas adyacentes
+            html = html.replace(/<\/ul>\s*<ul>/gim, '');
+
+            // Convertir saltos de línea dobles en párrafos si no son etiquetas HTML
+            const lines = html.split(/\n\n+/);
+            return lines.map(line => {
+                line = line.trim();
+                if (!line) return '';
+                if (line.startsWith('<h') || line.startsWith('<ul') || line.startsWith('<blockquote') || line.startsWith('<hr')) {
+                    return line;
+                }
+                return `<p>${line}</p>`;
+            }).join('');
+        }
+
+        function updateView() {
+            const text = input.value;
+            output.innerHTML = parseMarkdown(text);
+
+            // Actualizar estadísticas
+            const chars = text.length;
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            const minutes = Math.ceil(words / 200);
+
+            charCount.textContent = chars;
+            wordCount.textContent = words;
+            readTime.textContent = `${minutes} min`;
+        }
+
+        // Eventos
+        input.addEventListener('input', updateView);
+
+        document.getElementById('btn-clear').addEventListener('click', () => {
+            input.value = '';
+            updateView();
+        });
+
+        document.getElementById('btn-sample').addEventListener('click', () => {
+            input.value = `# Ejemplo de Markdown\n\nEste es un **editor sencillo** en tiempo real.\n\n## Características\n- Convierte sintaxis *Markdown* a HTML limpio.\n- Sin dependencias externas.\n- Ligero y ultra rápido.\n\n> "La sencillez es la máxima sofisticación."\n\nPuedes agregar código como \`console.log("Hola")\` fácilmente.`;
+            updateView();
+        });
+
+        document.getElementById('btn-copy-html').addEventListener('click', () => {
+            const htmlContent = output.innerHTML;
+            navigator.clipboard.writeText(htmlContent).then(() => {
+                alert('HTML copiado al portapapeles');
+            });
+        });
+
+        document.getElementById('btn-download').addEventListener('click', () => {
+            const blob = new Blob([output.innerHTML], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'documento.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        // Inicializar
+        updateView();
+    </script>
+</body>
+</html>
