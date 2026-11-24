@@ -1,306 +1,137 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catálogo de Micro-Utilidades Web</title>
-    <style>
-        :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent: #38bdf8;
-            --accent-glow: rgba(56, 189, 248, 0.15);
-            --border-color: #334155;
-            --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo de Micro-Utilidades Web</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-hover: #0284c7;
+      --border-color: #334155;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: var(--font-family);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            line-height: 1.5;
-        }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
 
-        header {
-            padding: 2.5rem 1.5rem;
-            text-align: center;
-            border-bottom: 1px solid var(--border-color);
-            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-color) 100%);
-        }
+    header {
+      text-align: center;
+      margin-bottom: 3rem;
+      max-width: 600px;
+    }
 
-        .header-content {
-            max-width: 800px;
-            margin: 0 auto;
-        }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent-color);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.025em;
+    }
 
-        h1 {
-            font-size: 2.25rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
 
-        p.subtitle {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
+    main {
+      width: 100%;
+      max-width: 1000px;
+      flex: 1;
+    }
 
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 0.35rem 0.85rem;
-            border-radius: 9999px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            margin-top: 1.25rem;
-        }
+    .empty-state {
+      background-color: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 1rem;
+      padding: 4rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
 
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #10b981;
-            border-radius: 50%;
-            box-shadow: 0 0 8px #10b981;
-        }
+    .empty-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
 
-        main {
-            flex: 1;
-            max-width: 1200px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 3rem 1.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
+    .empty-state h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+    }
 
-        .controls {
-            width: 100%;
-            max-width: 500px;
-            margin-bottom: 2rem;
-            display: none; /* Se activa si hay apps */
-        }
+    .empty-state p {
+      color: var(--text-muted);
+      max-width: 450px;
+      margin: 0 auto 1.5rem auto;
+      line-height: 1.5;
+    }
 
-        .search-input {
-            width: 100%;
-            padding: 0.75rem 1rem;
-            border-radius: 0.5rem;
-            border: 1px solid var(--border-color);
-            background-color: var(--card-bg);
-            color: var(--text-main);
-            font-size: 1rem;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
+    .badge {
+      display: inline-block;
+      background-color: rgba(56, 189, 248, 0.1);
+      color: var(--accent-color);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
 
-        .search-input:focus {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow);
-        }
+    footer {
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      text-align: center;
+    }
 
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-            width: 100%;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 0.75rem;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-            border-color: var(--accent);
-            box-shadow: 0 4px 20px var(--accent-glow);
-        }
-
-        .card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            margin-bottom: 1.5rem;
-            flex-grow: 1;
-        }
-
-        .card a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.6rem 1rem;
-            background-color: var(--accent);
-            color: #0f172a;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 0.5rem;
-            transition: opacity 0.2s;
-        }
-
-        .card a:hover {
-            opacity: 0.9;
-        }
-
-        .empty-state {
-            text-align: center;
-            padding: 4rem 2rem;
-            background: var(--card-bg);
-            border: 1px stroke var(--border-color);
-            border: 1px dashed var(--border-color);
-            border-radius: 1rem;
-            max-width: 500px;
-            width: 100%;
-        }
-
-        .empty-icon {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-            display: inline-block;
-            opacity: 0.8;
-        }
-
-        .empty-state h2 {
-            font-size: 1.35rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-main);
-        }
-
-        .empty-state p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1.5rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 640px) {
-            h1 { font-size: 1.75rem; }
-            main { padding: 2rem 1rem; }
-        }
-    </style>
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 2rem;
+      }
+      .empty-state {
+        padding: 2.5rem 1rem;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-content">
-            <h1>Fábrica de Micro-Utilidades</h1>
-            <p class="subtitle">Catálogo autónomo de herramientas web estáticas ligeras</p>
-            <div class="status-badge">
-                <span class="status-dot"></span>
-                <span>Sistema listo &bull; 0 utilidades activas</span>
-            </div>
-        </div>
-    </header>
+  <header>
+    <h1>Micro-Utilidades Web</h1>
+    <p class="subtitle">Fábrica autónoma de herramientas web estáticas ligeras y autocontenidas.</p>
+  </header>
 
-    <main>
-        <div class="controls" id="controls">
-            <input type="text" id="searchInput" class="search-input" placeholder="Buscar utilidad...">
-        </div>
+  <main>
+    <div class="empty-state">
+      <div class="empty-icon">⚙️</div>
+      <h2>Catálogo Listo</h2>
+      <p>El sistema está preparado y a la espera de que se generen y verifiquen nuevas aplicaciones en el repositorio.</p>
+      <span class="badge">0 utilidades disponibles</span>
+    </div>
+  </main>
 
-        <!-- Se renderizan las utilidades cuando existan -->
-        <div class="grid" id="appsGrid" style="display: none;"></div>
+  <footer>
+    <p>Última actualización: 2026-11-24 20:30:33 UTC</p>
+  </footer>
 
-        <!-- Estado vacío por defecto si no hay utilidades detectadas -->
-        <div class="empty-state" id="emptyState">
-            <div class="empty-icon">⚡</div>
-            <h2>Catálogo listo y a la espera</h2>
-            <p>El sistema se encuentra monitoreando la raíz. Las nuevas micro-utilidades web aparecerán aquí automáticamente una vez procesadas.</p>
-        </div>
-    </main>
-
-    <footer>
-        <p>Fábrica Autónoma de Software &bull; Última actualización: 2026-11-24 20:23:14 UTC</p>
-    </footer>
-
-    <script>
-        // Arreglo de aplicaciones inyectado dinámicamente según el estado del catálogo
-        const apps = [];
-
-        const appsGrid = document.getElementById('appsGrid');
-        const emptyState = document.getElementById('emptyState');
-        const controls = document.getElementById('controls');
-        const searchInput = document.getElementById('searchInput');
-
-        function renderApps(filter = '') {
-            if (!apps || apps.length === 0) {
-                appsGrid.style.display = 'none';
-                controls.style.display = 'none';
-                emptyState.style.display = 'block';
-                return;
-            }
-
-            const filteredApps = apps.filter(app => 
-                app.nombre.toLowerCase().includes(filter.toLowerCase()) || 
-                app.descripcion.toLowerCase().includes(filter.toLowerCase())
-            );
-
-            if (filteredApps.length === 0) {
-                appsGrid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: var(--text-muted);">No se encontraron utilidades que coincidan con "${filter}".</p>`;
-            } else {
-                appsGrid.innerHTML = filteredApps.map(app => `
-                    <article class="card">
-                        <div>
-                            <h3>${escapeHtml(app.nombre)}</h3>
-                            <p>${escapeHtml(app.descripcion)}</p>
-                        </div>
-                        <a href="${escapeHtml(app.archivoHtml)}" target="_blank" rel="noopener">Abrir utilidad &rarr;</a>
-                    </article>
-                `).join('');
-            }
-
-            emptyState.style.display = 'none';
-            controls.style.display = 'block';
-            appsGrid.style.display = 'grid';
-        }
-
-        function escapeHtml(string) {
-            const div = document.createElement('div');
-            div.innerText = string;
-            return div.innerHTML;
-        }
-
-        if (searchInput) {
-            searchInput.addEventListener('input', (e) => {
-                renderApps(e.target.value);
-            });
-        }
-
-        // Inicializar render
-        renderApps();
-    </script>
 </body>
 </html>
