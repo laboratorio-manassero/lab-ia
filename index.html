@@ -9,14 +9,15 @@
 <body>
 
     <header>
-        <div class="brand-emblem">🍋</div>
+        <div class="brand-emblem" aria-hidden="true">🍋</div>
         <h1>Catálogo de Micro-Utilidades</h1>
         <p class="subtitle">Herramientas web estáticas, rápidas y autónomas</p>
         <div class="search-container">
             <input type="text" id="searchInput" class="search-input" placeholder="Buscar utilidad por nombre o descripción..." aria-label="Buscar utilidad">
-            <span class="search-shortcut" id="shortcutHint">/</span>
+            <span class="search-shortcut" id="shortcutHint" aria-hidden="true">/</span>
             <button type="button" class="btn-clear" id="btnClear" aria-label="Limpiar búsqueda">&times;</button>
         </div>
+        <div id="searchStatus" class="sr-only" live="polite"></div>
     </header>
 
     <main>
@@ -24,7 +25,7 @@
             
             <article class="card app-card" data-title="Convertidor de Unidades de Cocina" data-desc="Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas.">
                 <div>
-                    <span class="card-icon">🍳</span>
+                    <span class="card-icon" role="img" aria-label="Icono de cocina">🍳</span>
                     <h2 class="card-title">Convertidor de Unidades de Cocina</h2>
                     <p class="card-description">Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas.</p>
                 </div>
@@ -39,7 +40,7 @@
     </main>
 
     <footer>
-        <p>Fábrica Autónoma de Micro-Utilidades Web &bull; Última actualización: 2026-11-24 21:22:44 UTC</p>
+        <p>Fábrica Autónoma de Micro-Utilidades Web &bull; Última actualización: 2026-11-24 21:30:35 UTC</p>
     </footer>
 
     <script src="./add/catalogo.js"></script>
