@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rastreador y Cronograma de Hábitos</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      min-width: 280px;
+    }
+
+    input[type="text"], select {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    input[type="text"]:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    input[type="text"] {
+      flex: 1;
+    }
+
+    button {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.btn-danger {
+      background-color: #ef4444;
+    }
+    button.btn-danger:hover {
+      background-color: #dc2626;
+    }
+
+    button.btn-secondary {
+      background-color: #475569;
+    }
+    button.btn-secondary:hover {
+      background-color: #334155;
+    }
+
+    .grid-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 750px;
+    }
+
+    th, td {
+      padding: 10px 6px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    th.habit-header, td.habit-name {
+      text-align: left;
+      padding-left: 12px;
+      min-width: 180px;
+    }
+
+    .day-cell {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      margin: 0 auto;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      transition: all 0.15s ease;
+      font-size: 0.8rem;
+    }
+
+    .day-cell:hover {
+      border-color: var(--accent);
+    }
+
+    .day-cell.completed {
+      background-color: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .stats-cell {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .streak-badge {
+      color: #f59e0b;
+      font-weight: bold;
+    }
+
+    .actions-cell {
+      width: 50px;
+    }
+
+    .btn-icon {
+      padding: 6px;
+      background: transparent;
+      color: var(--text-muted);
+    }
+    .btn-icon:hover {
+      color: #ef4444;
+      background: transparent;
+    }
+
+    .data-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 15px;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 10px; }
+      .card { padding: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Cronograma de Hábitos</h1>
+    <p class="subtitle">Diseña tus rutinas diarias, registra tus avances y construye constancia.</p>
+  </header>
+
+  <div class="container">
+    <div class="card controls">
+      <form class="form-group" id="habit-form">
+        <input type="text" id="habit-input" placeholder="Nuevo hábito (ej. Meditar 10 mins)..." required />
+        <button type="submit">+ Añadir Hábito</button>
+      </form>
+
+      <div style="display: flex; gap: 10px; align-items: center;">
+        <label for="month-select" style="font-size: 0.9rem; color: var(--text-muted);">Mes:</label>
+        <select id="month-select"></select>
+      </div>
+    </div>
+
+    <div class="card grid-container">
+      <table id="habits-table">
+        <thead>
+          <tr id="table-header">
+            <th class="habit-header">Hábito</th>
+            <!-- Días generados dinámicamente -->
+            <th>Progreso</th>
+            <th>Racha</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Filas generadas dinámicamente -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="data-actions">
+      <button class="btn-secondary" id="export-btn">Exportar Datos (JSON)</button>
+      <button class="btn-secondary" id="import-btn">Importar Datos</button>
+      <input type="file" id="import-file" accept=".json" style="display: none;" />
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'cronograma_habitos_data';
+
+    const monthNames = [
+      "Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio",
+      "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"
+    ];
+
+    let state = {
+      habits: [], // { id, name, logs: { "YYYY-MM-DD": true } }
+      selectedMonth: new Date().getMonth(),
+      selectedYear: new Date().getFullYear()
+    };
+
+    // Inicializar app
+    function init() {
+      loadStorage();
+      setupMonthSelector();
+      renderHeader();
+      renderTable();
+
+      document.getElementById('habit-form').addEventListener('submit', addHabit);
+      document.getElementById('month-select').addEventListener('change', changeMonth);
+      document.getElementById('export-btn').addEventListener('click', exportData);
+      document.getElementById('import-btn').addEventListener('click', () => document.getElementById('import-file').click());
+      document.getElementById('import-file').addEventListener('change', importData);
+    }
+
+    function loadStorage() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (data) {
+        try {
+          const parsed = JSON.parse(data);
+          state.habits = parsed.habits || [];
+        } catch(e) {
+          console.error("Error al cargar datos", e);
+        }
+      } else {
+        // Hábitos de ejemplo por defecto
+        state.habits = [
+          { id: '1', name: 'Leer 20 páginas', logs: {} },
+          { id: '2', name: 'Hacer ejercicio', logs: {} },
+          { id: '3', name: 'Tomar 2L de agua', logs: {} }
+        ];
+        saveStorage();
+      }
+    }
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ habits: state.habits }));
+    }
+
+    function setupMonthSelector() {
+      const select = document.getElementById('month-select');
+      select.innerHTML = '';
+      
+      const currentYear = new Date().getFullYear();
+      for (let m = 0; m < 12; m++) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = `${monthNames[m]} ${currentYear}`;
+        if (m === state.selectedMonth) opt.selected = true;
+        select.appendChild(opt);
+      }
+    }
+
+    function changeMonth(e) {
+      state.selectedMonth = parseInt(e.target.value);
+      renderHeader();
+      renderTable();
+    }
+
+    function getDaysInMonth(month, year) {
+      return new Date(year, month + 1, 0).getDate();
+    }
+
+    function formatDateKey(year, month, day) {
+      const m = String(month + 1).padStart(2, '0');
+      const d = String(day).padStart(2, '0');
+      return `${year}-${m}-${d}`;
+    }
+
+    function renderHeader() {
+      const headerRow = document.getElementById('table-header');
+      const daysCount = getDaysInMonth(state.selectedMonth, state.selectedYear);
+      
+      // Limpiar días anteriores manteniendo primera y últimas columnas
+      headerRow.innerHTML = '<th class="habit-header">Hábito</th>';
+
+      for (let d = 1; d <= daysCount; d++) {
+        const th = document.createElement('th');
+        th.textContent = d;
+        headerRow.appendChild(th);
+      }
+
+      const thProg = document.createElement('th');
+      thProg.textContent = 'Efectividad';
+      headerRow.appendChild(thProg);
+
+      const thStreak = document.createElement('th');
+      thStreak.textContent = 'Racha';
+      headerRow.appendChild(thStreak);
+
+      const thActions = document.createElement('th');
+      thActions.className = 'actions-cell';
+      headerRow.appendChild(thActions);
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = '';
+      const daysCount = getDaysInMonth(state.selectedMonth, state.selectedYear);
+
+      if (state.habits.length === 0) {
+        const row = document.createElement('tr');
+        const td = document.createElement('td');
+        td.colSpan = daysCount + 4;
+        td.style.padding = '30px';
+        td.style.color = 'var(--text-muted)';
+        td.textContent = 'No hay hábitos añadidos. ¡Crea uno arriba!';
+        row.appendChild(td);
+        tbody.appendChild(row);
+        return;
+      }
+
+      state.habits.forEach(habit => {
+        const tr = document.createElement('tr');
+
+        // Nombre
+        const tdName = document.createElement('td');
+        tdName.className = 'habit-name';
+        tdName.textContent = habit.name;
+        tr.appendChild(tdName);
+
+        let completedDays = 0;
+
+        // Días del mes
+        for (let d = 1; d <= daysCount; d++) {
+          const td = document.createElement('td');
+          const dateKey = formatDateKey(state.selectedYear, state.selectedMonth, d);
+          const isDone = habit.logs[dateKey];
+
+          if (isDone) completedDays++;
+
+          const cell = document.createElement('div');
+          cell.className = `day-cell ${isDone ? 'completed' : ''}`;
+          cell.textContent = isDone ? '✓' : '';
+          cell.onclick = () => toggleHabitDay(habit.id, dateKey);
+
+          td.appendChild(cell);
+          tr.appendChild(td);
+        }
+
+        // Porcentaje
+        const pct = Math.round((completedDays / daysCount) * 100);
+        const tdStats = document.createElement('td');
+        tdStats.className = 'stats-cell';
+        tdStats.textContent = `${pct}%`;
+        tr.appendChild(tdStats);
+
+        // Racha actual
+        const streak = calculateStreak(habit.logs);
+        const tdStreak = document.createElement('td');
+        tdStreak.className = 'stats-cell';
+        tdStreak.innerHTML = streak > 0 ? `<span class="streak-badge">🔥 ${streak}d</span>` : '0d';
+        tr.appendChild(tdStreak);
+
+        // Borrar
+        const tdActions = document.createElement('td');
+        tdActions.className = 'actions-cell';
+        const btnDelete = document.createElement('button');
+        btnDelete.className = 'btn-icon';
+        btnDelete.innerHTML = '✕';
+        btnDelete.title = 'Eliminar hábito';
+        btnDelete.onclick = () => deleteHabit(habit.id);
+        tdActions.appendChild(btnDelete);
+        tr.appendChild(tdActions);
+
+        tbody.appendChild(tr);
+      });
+    }
+
+    function toggleHabitDay(habitId, dateKey) {
+      const habit = state.habits.find(h => h.id === habitId);
+      if (habit) {
+        if (habit.logs[dateKey]) {
+          delete habit.logs[dateKey];
+        } else {
+          habit.logs[dateKey] = true;
+        }
+        saveStorage();
+        renderTable();
+      }
+    }
+
+    function addHabit(e) {
+      e.preventDefault();
+      const input = document.getElementById('habit-input');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const newHabit = {
+        id: Date.now().toString(),
+        name: name,
+        logs: {}
+      };
+
+      state.habits.push(newHabit);
+      saveStorage();
+      input.value = '';
+      renderTable();
+    }
+
+    function deleteHabit(id) {
+      if (confirm('¿Seguro que deseas eliminar este hábito y todos sus registros?')) {
+        state.habits = state.habits.filter(h => h.id !== id);
+        saveStorage();
+        renderTable();
+      }
+    }
+
+    function calculateStreak(logs) {
+      let streak = 0;
+      let checkDate = new Date();
+      
+      // Si hoy no está marcado, verificar desde ayer
+      let key = formatDateKey(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate());
+      if (!logs[key]) {
+        checkDate.setDate(checkDate.getDate() - 1);
+        key = formatDateKey(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate());
+      }
+
+      while (logs[key]) {
+        streak++;
+        checkDate.setDate(checkDate.getDate() - 1);
+        key = formatDateKey(checkDate.getFullYear(), checkDate.getMonth(), checkDate.getDate());
+      }
+
+      return streak;
+    }
+
+    function exportData() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state.habits, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `habitos_backup_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        try {
+          const importedHabits = JSON.parse(event.target.result);
+          if (Array.isArray(importedHabits)) {
+            state.habits = importedHabits;
+            saveStorage();
+            renderTable();
+            alert('¡Datos importados con éxito!');
+          } else {
+            alert('El archivo no tiene el formato correcto.');
+          }
+        } catch (err) {
+          alert('Error al leer el archivo JSON.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
