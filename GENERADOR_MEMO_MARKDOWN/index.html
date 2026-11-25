@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Memorandos en Markdown</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --border-color: #cccccc;
+            --primary-color: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent-color: #10b981;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        header h1 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #64748b;
+            font-size: 0.95rem;
+        }
+
+        .panel {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .panel h2 {
+            font-size: 1.25rem;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        input[type="text"], input[type="date"], textarea, select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus, input[type="date"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        pre {
+            background-color: #1e293b;
+            color: #f8fafc;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            flex: 1;
+            overflow-y: auto;
+            max-height: 500px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--accent-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Generador de Memorandos Markdown</h1>
+        <p>Crea memorandos formateados listos para copiar, enviar o incluir en la documentación de tus proyectos.</p>
+    </header>
+
+    <div class="container">
+        <!-- Formulario -->
+        <div class="panel">
+            <h2>Datos del Memorando</h2>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="para">Para:</label>
+                    <input type="text" id="para" placeholder="Ej. Equipo de Desarrollo">
+                </div>
+                <div class="form-group">
+                    <label for="de">De:</label>
+                    <input type="text" id="de" placeholder="Ej. Líder Técnico">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fecha">Fecha:</label>
+                    <input type="date" id="fecha">
+                </div>
+                <div class="form-group">
+                    <label for="prioridad">Prioridad:</label>
+                    <select id="prioridad">
+                        <option value="Normal">Normal</option>
+                        <option value="Alta">Alta</option>
+                        <option value="Urgente">Urgente</option>
+                        <option value="Baja">Baja</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="asunto">Asunto:</label>
+                <input type="text" id="asunto" placeholder="Ej. Actualización de Arquitectura Q4">
+            </div>
+
+            <div class="form-group">
+                <label for="contexto">Contexto / Antecedentes:</label>
+                <textarea id="contexto" placeholder="Explica brevemente la situación o razón de este memo..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="puntos">Puntos Clave / Detalles (uno por línea):</label>
+                <textarea id="puntos" placeholder="Punto importante 1&#10;Punto importante 2"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="acciones">Acciones Requeridas (opcional):</label>
+                <textarea id="acciones" placeholder="Ej. Revisar documento adjunto antes del viernes."></textarea>
+            </div>
+        </div>
+
+        <!-- Vista previa Markdown -->
+        <div class="panel">
+            <h2>Resultado Markdown</h2>
+            <pre id="output"></pre>
+            
+            <div class="actions">
+                <button class="btn-primary" onclick="copiarMarkdown()">Copiar Texto</button>
+                <button class="btn-secondary" onclick="descargarMarkdown()">Descargar .md</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">¡Copiado al portapapeles!</div>
+
+    <script>
+        // Establecer fecha de hoy por defecto
+        document.getElementById('fecha').valueAsDate = new Date();
+
+        const inputs = ['para', 'de', 'fecha', 'prioridad', 'asunto', 'contexto', 'puntos', 'acciones'];
+        
+        inputs.forEach(id => {
+            document.getElementById(id).addEventListener('input', generarMarkdown);
+        });
+
+        function generarMarkdown() {
+            const para = document.getElementById('para').value.trim() || '[ Destinatario ]';
+            const de = document.getElementById('de').value.trim() || '[ Remitente ]';
+            const fecha = document.getElementById('fecha').value || new Date().toISOString().split('T')[0];
+            const prioridad = document.getElementById('prioridad').value;
+            const asunto = document.getElementById('asunto').value.trim() || '[ Asunto ]';
+            const contexto = document.getElementById('contexto').value.trim();
+            const puntos = document.getElementById('puntos').value.trim();
+            const acciones = document.getElementById('acciones').value.trim();
+
+            let md = `# MEMORANDO\n\n`;
+            md += `**PARA:** ${para}  \n`;
+            md += `**DE:** ${de}  \n`;
+            md += `**FECHA:** ${fecha}  \n`;
+            md += `**ASUNTO:** ${asunto}  \n`;
+            md += `**PRIORIDAD:** ${prioridad}  \n\n`;
+            md += `---\n\n`;
+
+            if (contexto) {
+                md += `### Contexto\n${contexto}\n\n`;
+            }
+
+            if (puntos) {
+                md += `### Puntos Clave\n`;
+                const lineas = puntos.split('\n');
+                lineas.forEach(linea => {
+                    if (linea.trim()) {
+                        md += `- ${linea.trim()}\n`;
+                    }
+                });
+                md += `\n`;
+            }
+
+            if (acciones) {
+                md += `### Acciones Requeridas\n${acciones}\n\n`;
+            }
+
+            md += `---\n*Generado automáticamente.*`;
+
+            document.getElementById('output').textContent = md;
+        }
+
+        function copiarMarkdown() {
+            const contenido = document.getElementById('output').textContent;
+            navigator.clipboard.writeText(contenido).then(() => {
+                mostrarToast();
+            });
+        }
+
+        function descargarMarkdown() {
+            const contenido = document.getElementById('output').textContent;
+            const blob = new Blob([contenido], { type: 'text/markdown;charset=utf-8;' });
+            const link = document.createElement('a');
+            const asunto = document.getElementById('asunto').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '_') || 'memorando';
+            
+            link.href = URL.createObjectURL(blob);
+            link.download = `MEMO_${asunto}.md`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+
+        function mostrarToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // Inicializar
+        generarMarkdown();
+    </script>
+</body>
+</html>
