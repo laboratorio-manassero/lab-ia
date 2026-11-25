@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-24 23:30:35 UTC",
-  "motor": "Llave #2 (gemini-3.5-flash)",
-  "modo": "actualizacion_apps",
+  "actualizado_en": "2026-11-25 00:00:37 UTC",
+  "motor": "Llave #1 (gemini-3.5-flash)",
+  "modo": "mejora_incremental",
   "archivos_gestionados": [
     "index.html",
     "style.css",
