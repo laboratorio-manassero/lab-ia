@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 12:31:08 UTC",
+  "actualizado_en": "2026-11-25 12:40:18 UTC",
   "motor": "Llave #1 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 5,
+  "total_apps": 6,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -25,6 +25,11 @@
       "nombre": "CALCULADORA_DENSIDAD_PIXELS",
       "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
       "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
+    },
+    {
+      "nombre": "CALCULADORA_ESCALA_TIPOGRAFI",
+      "archivoHtml": "CALCULADORA_ESCALA_TIPOGRAFI.html",
+      "descripcion": "Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS."
     },
     {
       "nombre": "CALCULADORA_ROAS_MARGEN",
