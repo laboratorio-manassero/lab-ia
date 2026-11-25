@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Texto Dummy</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        select, input[type="number"] {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--accent-color);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .checkbox-group input {
+            cursor: pointer;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            flex: 1;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button.secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+
+        button.secondary:hover {
+            background-color: var(--border-color);
+        }
+
+        .output-container {
+            position: relative;
+        }
+
+        textarea {
+            width: 100%;
+            height: 250px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            padding: 14px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-color);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #10b981;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Generador de Texto Dummy</h1>
+    <p class="subtitle">Crea texto de relleno personalizado para tus diseños y maquetas web.</p>
+
+    <div class="controls">
+        <div class="form-group">
+            <label for="type">Tipo de Generación</label>
+            <select id="type">
+                <option value="paragraphs">Párrafos</option>
+                <option value="words">Palabras</option>
+                <option value="list">Lista (bullet points)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="count">Cantidad</label>
+            <input type="number" id="count" value="3" min="1" max="100">
+        </div>
+
+        <div class="form-group">
+            <label for="style">Estilo de Texto</label>
+            <select id="style">
+                <option value="lorem">Lorem Ipsum Clásico</option>
+                <option value="tech">Tech / Desarrollador</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="checkbox-group" style="margin-bottom: 20px;">
+        <input type="checkbox" id="htmlTags">
+        <label for="htmlTags">Envolver con etiquetas HTML (&lt;p&gt; o &lt;li&gt;)</label>
+    </div>
+
+    <div class="btn-group">
+        <button id="btnGenerate">Generar Texto</button>
+        <button id="btnCopy" class="secondary">Copiar al Portapapeles</button>
+    </div>
+
+    <div class="output-container">
+        <textarea id="output" readonly></textarea>
+    </div>
+</div>
+
+<div id="toast" class="toast">¡Copiado al portapapeles!</div>
+
+<script>
+    const dictionaryLorem = [
+        "lorem", "ipsum", "dolor", "sit", "amet", "consectetur", "adipiscing", "elit", "sed", "do",
+        "eiusmod", "tempor", "incididunt", "ut", "labore", "et", "dolore", "magna", "aliqua", "ut",
+        "enim", "ad", "minim", "veniam", "quis", "nostrud", "exercitation", "ullamco", "laboris",
+        "nisi", "ut", "aliquip", "ex", "ea", "commodo", "consequat", "duis", "aute", "irure", "dolor",
+        "in", "reprehenderit", "in", "voluptate", "velit", "esse", "cillum", "dolore", "eu", "fugiat",
+        "nulla", "pariatur", "excepteur", "sint", "occaecat", "cupidatat", "non", "proident", "sunt",
+        "in", "culpa", "qui", "officia", "deserunt", "mollit", "anim", "id", "est", "laborum"
+    ];
+
+    const dictionaryTech = [
+        "algorithm", "api", "backend", "frontend", "css", "html", "javascript", "react", "component",
+        "database", "sql", "server", "deploy", "docker", "cloud", "framework", "git", "repository",
+        "merge", "pull", "request", "bug", "refactor", "async", "await", "promise", "state", "props",
+        "hook", "dom", "node", "typescript", "microservices", "endpoint", "token", "auth", "cache"
+    ];
+
+    function getRandomWord(dict) {
+        return dict[Math.floor(Math.random() * dict.length)];
+    }
+
+    function capitalize(word) {
+        return word.charAt(0).toUpperCase() + word.slice(1);
+    }
+
+    function generateSentence(dict, minWords = 6, maxWords = 14) {
+        const count = Math.floor(Math.random() * (maxWords - minWords + 1)) + minWords;
+        let words = [];
+        for (let i = 0; i < count; i++) {
+            words.push(getRandomWord(dict));
+        }
+        return capitalize(words.join(" ")) + ".";
+    }
+
+    function generateParagraph(dict, minSentences = 3, maxSentences = 6) {
+        const count = Math.floor(Math.random() * (maxSentences - minSentences + 1)) + minSentences;
+        let sentences = [];
+        for (let i = 0; i < count; i++) {
+            sentences.push(generateSentence(dict));
+        }
+        return sentences.join(" ");
+    }
+
+    function generateText() {
+        const type = document.getElementById("type").value;
+        const count = parseInt(document.getElementById("count").value) || 1;
+        const style = document.getElementById("style").value;
+        const htmlTags = document.getElementById("htmlTags").checked;
+        const dict = style === "tech" ? dictionaryTech : dictionaryLorem;
+
+        let result = [];
+
+        if (type === "paragraphs") {
+            for (let i = 0; i < count; i++) {
+                let p = generateParagraph(dict);
+                if (i === 0 && style === "lorem") {
+                    p = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. " + p;
+                }
+                result.push(htmlTags ? `<p>${p}</p>` : p);
+            }
+            document.getElementById("output").value = result.join("\n\n");
+        } else if (type === "words") {
+            let words = [];
+            for (let i = 0; i < count; i++) {
+                words.push(getRandomWord(dict));
+            }
+            if (words.length > 0) words[0] = capitalize(words[0]);
+            let text = words.join(" ") + ".";
+            document.getElementById("output").value = htmlTags ? `<p>${text}</p>` : text;
+        } else if (type === "list") {
+            for (let i = 0; i < count; i++) {
+                let item = generateSentence(dict, 3, 8);
+                result.push(htmlTags ? `  <li>${item}</li>` : `• ${item}`);
+            }
+            if (htmlTags) {
+                document.getElementById("output").value = `<ul>\n${result.join("\n")}\n</ul>`;
+            } else {
+                document.getElementById("output").value = result.join("\n");
+            }
+        }
+    }
+
+    function copyToClipboard() {
+        const output = document.getElementById("output");
+        if (!output.value) return;
+        
+        output.select();
+        navigator.clipboard.writeText(output.value).then(() => {
+            const toast = document.getElementById("toast");
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 2000);
+        });
+    }
+
+    document.getElementById("btnGenerate").addEventListener("click", generateText);
+    document.getElementById("btnCopy").addEventListener("click", copyToClipboard);
+
+    // Generar al cargar por primera vez
+    generateText();
+</script>
+
+</body>
+</html>
