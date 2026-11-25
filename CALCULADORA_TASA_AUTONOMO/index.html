@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Tarifa Autónomo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #4ade80;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background-color: var(--card-bg);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .section {
+      background: rgba(15, 23, 42, 0.5);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .results {
+      background: #090d16;
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: 12px;
+      background: var(--card-bg);
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box.highlight {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid var(--accent);
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .stat-value.accent {
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .breakdown {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Calculadora de Tarifa Autónomo</h1>
+    <p class="subtitle">Calcula cuánto debes cobrar por hora y por mes para cubrir tu sueldo deseado, gastos e impuestos.</p>
+
+    <div class="grid">
+      <!-- Entradas -->
+      <div class="section">
+        <div class="section-title">Parámetros Financieros y Tiempo</div>
+
+        <div class="field">
+          <label for="netSalary">Sueldo Neto Mensual Deseado (€)</label>
+          <input type="number" id="netSalary" value="2000" min="0" step="50">
+        </div>
+
+        <div class="field">
+          <label for="expenses">Gastos Fijos Mensuales (software, cuota, asesoría) (€)</label>
+          <input type="number" id="expenses" value="400" min="0" step="10">
+        </div>
+
+        <div class="field">
+          <label for="taxRate">Estimación Impuestos / Retención (%)</label>
+          <input type="number" id="taxRate" value="20" min="0" max="50" step="1">
+        </div>
+
+        <div class="field">
+          <label for="workHoursDay">Horas Trabajadas por Día</label>
+          <input type="number" id="workHoursDay" value="8" min="1" max="16">
+        </div>
+
+        <div class="field">
+          <label for="billableRatio">Porcentaje de Horas Facturables (%)</label>
+          <input type="number" id="billableRatio" value="70" min="10" max="100" title="Resto de tiempo en gestión, ventas, etc.">
+        </div>
+
+        <div class="field">
+          <label for="vacationDays">Días de Vacaciones / Bajas por Año</label>
+          <input type="number" id="vacationDays" value="30" min="0" max="120">
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="results">
+        <div>
+          <div class="section-title" style="border:none; margin-bottom:8px;">Tarifa Recomendada</div>
+
+          <div class="stat-box highlight">
+            <div class="stat-label">Precio Mínimo / Hora</div>
+            <div class="stat-value" id="hourlyRate">€0.00</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Facturación Mensual Requerida</div>
+            <div class="stat-value accent" id="monthlyGross">€0.00</div>
+          </div>
+
+          <div class="stat-box">
+            <div class="stat-label">Facturación Anual Requerida</div>
+            <div class="stat-value accent" id="annualGross">€0.00</div>
+          </div>
+        </div>
+
+        <div class="breakdown">
+          <div class="breakdown-row">
+            <span>Horas Facturables / Mes:</span>
+            <strong id="billableHoursMonth" style="color:var(--text)">0 hrs</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Impuestos Estimados / Mes:</span>
+            <strong id="monthlyTaxes" style="color:var(--text)">€0.00</strong>
+          </div>
+          <div class="breakdown-row">
+            <span>Días Laborables Totales / Año:</span>
+            <strong id="workingDaysYear" style="color:var(--text)">0 días</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const netSalary = parseFloat(document.getElementById('netSalary').value) || 0;
+      const expenses = parseFloat(document.getElementById('expenses').value) || 0;
+      const taxRate = (parseFloat(document.getElementById('taxRate').value) || 0) / 100;
+      const workHoursDay = parseFloat(document.getElementById('workHoursDay').value) || 0;
+      const billableRatio = (parseFloat(document.getElementById('billableRatio').value) || 0) / 100;
+      const vacationDays = parseFloat(document.getElementById('vacationDays').value) || 0;
+
+      // Días laborables por año (aprox 261 días laborables teóricos de lunes a viernes)
+      const totalWorkDaysYear = Math.max(1, 261 - vacationDays);
+      const totalWorkDaysMonth = totalWorkDaysYear / 12;
+
+      // Horas facturables
+      const totalHoursMonth = totalWorkDaysMonth * workHoursDay;
+      const billableHoursMonth = totalHoursMonth * billableRatio;
+
+      // Necesidad bruta mensual
+      // Neto = (Bruto - Gastos) * (1 - Impuestos)  --> Bruto = (Neto / (1 - Impuestos)) + Gastos
+      const grossNeededMonth = taxRate < 1 ? (netSalary / (1 - taxRate)) + expenses : netSalary + expenses;
+      const grossNeededYear = grossNeededMonth * 12;
+
+      const taxesMonth = grossNeededMonth - netSalary - expenses;
+
+      // Tarifa por hora
+      const hourlyRate = billableHoursMonth > 0 ? grossNeededMonth / billableHoursMonth : 0;
+
+      // Formato moneda
+      const fmt = (val) => new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
+
+      document.getElementById('hourlyRate').textContent = fmt(hourlyRate);
+      document.getElementById('monthlyGross').textContent = fmt(grossNeededMonth);
+      document.getElementById('annualGross').textContent = fmt(grossNeededYear);
+      document.getElementById('monthlyTaxes').textContent = fmt(Math.max(0, taxesMonth));
+      document.getElementById('billableHoursMonth').textContent = billableHoursMonth.toFixed(1) + ' hrs';
+      document.getElementById('workingDaysYear').textContent = totalWorkDaysYear.toFixed(0) + ' días';
+    }
+
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
