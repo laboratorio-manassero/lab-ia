@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tamaño Muestral y Margen de Error</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --text-muted: #64748b;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --accent: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 28px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        p.subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 24px;
+        }
+
+        .tab-btn {
+            padding: 10px 16px;
+            border: none;
+            background: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .hint {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .results-panel {
+            background-color: var(--accent);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.2;
+            margin: 8px 0;
+        }
+
+        .result-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .info-box {
+            margin-top: 16px;
+            padding: 12px;
+            background-color: #eff6ff;
+            border-left: 4px solid var(--primary);
+            font-size: 0.85rem;
+            color: #1e40af;
+            border-radius: 0 6px 6px 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Tamaño Muestral</h1>
+    <p class="subtitle">Calcula el número de respuestas necesarias o evalúa el margen de error para tus encuestas e investigaciones.</p>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('sample')">Calcular Tamaño de Muestra</button>
+        <button class="tab-btn" onclick="switchTab('margin')">Calcular Margen de Error</button>
+    </div>
+
+    <!-- TAB 1: CALCULAR MUESTRA -->
+    <div id="tab-sample" class="tab-content active">
+        <div class="grid">
+            <div>
+                <div class="form-group">
+                    <label for="confidence1">Nivel de Confianza (%)</label>
+                    <select id="confidence1" onchange="calculateSample()">
+                        <option value="1.645">90% (Z = 1.645)</option>
+                        <option value="1.96" selected>95% (Z = 1.96)</option>
+                        <option value="2.576">99% (Z = 2.576)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="margin1">Margen de Error Aceptable (%)</label>
+                    <input type="number" id="margin1" value="5" min="0.1" max="50" step="0.1" oninput="calculateSample()">
+                    <div class="hint">Normalmente se utiliza un 5% (0.05).</div>
+                </div>
+                <div class="form-group">
+                    <label for="population1">Tamaño de la Población</label>
+                    <input type="number" id="population1" placeholder="Dejar en blanco si es infinita" min="1" oninput="calculateSample()">
+                    <div class="hint">Opcional. Déjalo vacío para poblaciones muy grandes (>100.000).</div>
+                </div>
+                <div class="form-group">
+                    <label for="heterogeneity1">Heterogeneidad / Proporción (%)</label>
+                    <input type="number" id="heterogeneity1" value="50" min="1" max="99" oninput="calculateSample()">
+                    <div class="hint">50% representa el escenario más conservador.</div>
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <div class="result-label">Tamaño de Muestra Recomendado</div>
+                <div class="result-value" id="sampleResult">385</div>
+                <div class="info-box" id="sampleDetails">
+                    Necesitas al menos <strong>385</strong> respuestas completas para obtener resultados estadísticamente representativos.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: CALCULAR MARGEN DE ERROR -->
+    <div id="tab-margin" class="tab-content">
+        <div class="grid">
+            <div>
+                <div class="form-group">
+                    <label for="confidence2">Nivel de Confianza (%)</label>
+                    <select id="confidence2" onchange="calculateMargin()">
+                        <option value="1.645">90% (Z = 1.645)</option>
+                        <option value="1.96" selected>95% (Z = 1.96)</option>
+                        <option value="2.576">99% (Z = 2.576)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sampleSize2">Muestra Obtenida (N° de encuestados)</label>
+                    <input type="number" id="sampleSize2" value="400" min="1" oninput="calculateMargin()">
+                </div>
+                <div class="form-group">
+                    <label for="population2">Tamaño de la Población</label>
+                    <input type="number" id="population2" placeholder="Dejar en blanco si es infinita" min="1" oninput="calculateMargin()">
+                    <div class="hint">Opcional.</div>
+                </div>
+                <div class="form-group">
+                    <label for="heterogeneity2">Heterogeneidad / Proporción (%)</label>
+                    <input type="number" id="heterogeneity2" value="50" min="1" max="99" oninput="calculateMargin()">
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <div class="result-label">Margen de Error Obtenido</div>
+                <div class="result-value" id="marginResult">±4.90%</div>
+                <div class="info-box" id="marginDetails">
+                    Con una muestra de <strong>400</strong>, tus resultados tienen una precisión de ±4.90%.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabName) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        
+        if (tabName === 'sample') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('tab-sample').classList.add('active');
+            calculateSample();
+        } else {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.getElementById('tab-margin').classList.add('active');
+            calculateMargin();
+        }
+    }
+
+    function calculateSample() {
+        const Z = parseFloat(document.getElementById('confidence1').value);
+        const e = parseFloat(document.getElementById('margin1').value) / 100;
+        const p = parseFloat(document.getElementById('heterogeneity1').value) / 100;
+        const NInput = document.getElementById('population1').value;
+        const N = NInput ? parseInt(NInput, 10) : null;
+
+        if (isNaN(e) || e <= 0 || isNaN(p) || p <= 0) {
+            document.getElementById('sampleResult').innerText = "-";
+            return;
+        }
+
+        // Formula tamaño muestra infinito: n0 = (Z^2 * p * (1-p)) / e^2
+        let n = (Math.pow(Z, 2) * p * (1 - p)) / Math.pow(e, 2);
+
+        // Ajuste población finita: n = n0 / (1 + (n0 - 1) / N)
+        if (N && N > 0) {
+            n = n / (1 + ((n - 1) / N));
+        }
+
+        const finalSample = Math.ceil(n);
+        document.getElementById('sampleResult').innerText = finalSample.toLocaleString();
+        
+        let details = `Necesitas al menos <strong>${finalSample.toLocaleString()}</strong> respuestas completas`;
+        if (N && N > 0) {
+            details += ` para una población total de ${N.toLocaleString()}.`;
+        } else {
+            details += ` para una población infinita o desconocida.`;
+        }
+        document.getElementById('sampleDetails').innerHTML = details;
+    }
+
+    function calculateMargin() {
+        const Z = parseFloat(document.getElementById('confidence2').value);
+        const n = parseInt(document.getElementById('sampleSize2').value, 10);
+        const p = parseFloat(document.getElementById('heterogeneity2').value) / 100;
+        const NInput = document.getElementById('population2').value;
+        const N = NInput ? parseInt(NInput, 10) : null;
+
+        if (isNaN(n) || n <= 0 || isNaN(p) || p <= 0) {
+            document.getElementById('marginResult').innerText = "-";
+            return;
+        }
+
+        // Formula error standard: e = Z * sqrt((p*(1-p))/n)
+        let margin = Z * Math.sqrt((p * (1 - p)) / n);
+
+        // Factor corrección población finita: sqrt((N-n)/(N-1))
+        if (N && N > 0 && N > n) {
+            const fpc = Math.sqrt((N - n) / (N - 1));
+            margin = margin * fpc;
+        }
+
+        const marginPercent = (margin * 100).toFixed(2);
+        document.getElementById('marginResult').innerText = `±${marginPercent}%`;
+        document.getElementById('marginDetails').innerHTML = `Con una muestra de <strong>${n.toLocaleString()}</strong>, tus resultados tienen un margen de error de ±${marginPercent}%.`;
+    }
+
+    // Inicializar cálculo al cargar
+    calculateSample();
+</script>
+
+</body>
+</html>
