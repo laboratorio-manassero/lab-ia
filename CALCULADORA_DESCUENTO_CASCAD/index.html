@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Descuentos en Cascada</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 640px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        .discount-item {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .discount-item input {
+            flex: 2;
+        }
+
+        .discount-item select {
+            flex: 1;
+        }
+
+        .btn-remove {
+            background: #fee2e2;
+            color: var(--danger);
+            border: none;
+            border-radius: 6px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .btn-remove:hover {
+            background: #fca5a5;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: #e0e7ff;
+            color: var(--primary);
+            margin-top: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: #c7d2fe;
+        }
+
+        .results {
+            background: #f1f5f9;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .result-box {
+            margin-bottom: 16px;
+        }
+
+        .result-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .result-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .result-value.highlight {
+            color: var(--success);
+        }
+
+        .result-value.primary {
+            color: var(--primary);
+        }
+
+        .breakdown {
+            margin-top: 16px;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+        }
+
+        .breakdown-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .breakdown-list {
+            list-style: none;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .breakdown-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Descuentos en Cascada</h1>
+    <p class="subtitle">Calcula el precio final acumulando varios descuentos consecutivos.</p>
+
+    <div class="grid">
+        <div class="inputs-section">
+            <div class="form-group">
+                <label for="originalPrice">Precio Original (€)</label>
+                <input type="number" id="originalPrice" value="100" min="0" step="0.01" oninput="calculate()">
+            </div>
+
+            <div class="form-group">
+                <label>Descuentos Acumulados</label>
+                <div id="discountsContainer">
+                    <!-- Filas dinámicas -->
+                </div>
+                <button class="btn btn-secondary" onclick="addDiscount()">+ Añadir Descuento</button>
+            </div>
+
+            <div class="form-group" style="margin-top: 16px;">
+                <label for="taxRate">Impuestos / IVA (%) [Opcional]</label>
+                <input type="number" id="taxRate" value="0" min="0" step="0.1" oninput="calculate()">
+            </div>
+        </div>
+
+        <div class="results">
+            <div>
+                <div class="result-box">
+                    <span class="result-title">Precio Final</span>
+                    <div class="result-value primary" id="finalPrice">0.00 €</div>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-title">Ahorro Total</span>
+                    <div class="result-value highlight" id="totalSavings">0.00 €</div>
+                </div>
+
+                <div class="result-box">
+                    <span class="result-title">Descuento Efectivo Real</span>
+                    <div class="result-value" id="effectiveDiscount">0%</div>
+                </div>
+            </div>
+
+            <div class="breakdown">
+                <div class="breakdown-title">Desglose paso a paso</div>
+                <ul class="breakdown-list" id="breakdownList">
+                    <!-- Filas de desglose -->
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let discounts = [
+        { value: 20, type: 'percent' },
+        { value: 10, type: 'percent' }
+    ];
+
+    function renderDiscounts() {
+        const container = document.getElementById('discountsContainer');
+        container.innerHTML = '';
+
+        discounts.forEach((disc, index) => {
+            const item = document.createElement('div');
+            item.className = 'discount-item';
+            item.innerHTML = `
+                <input type="number" value="${disc.value}" min="0" step="0.01" oninput="updateDiscount(${index}, 'value', this.value)">
+                <select onchange="updateDiscount(${index}, 'type', this.value)">
+                    <option value="percent" ${disc.type === 'percent' ? 'selected' : ''}>%</option>
+                    <option value="fixed" ${disc.type === 'fixed' ? 'selected' : ''}>€</option>
+                </select>
+                ${discounts.length > 1 ? `<button class="btn-remove" onclick="removeDiscount(${index})">✕</button>` : ''}
+            `;
+            container.appendChild(item);
+        });
+
+        calculate();
+    }
+
+    function addDiscount() {
+        discounts.push({ value: 5, type: 'percent' });
+        renderDiscounts();
+    }
+
+    function removeDiscount(index) {
+        if (discounts.length > 1) {
+            discounts.splice(index, 1);
+            renderDiscounts();
+        }
+    }
+
+    function updateDiscount(index, field, value) {
+        discounts[index][field] = field === 'value' ? parseFloat(value) || 0 : value;
+        calculate();
+    }
+
+    function calculate() {
+        const originalPrice = parseFloat(document.getElementById('originalPrice').value) || 0;
+        const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
+        
+        let currentPrice = originalPrice;
+        const breakdownList = document.getElementById('breakdownList');
+        breakdownList.innerHTML = '';
+
+        discounts.forEach((disc, i) => {
+            let discountAmount = 0;
+            if (disc.type === 'percent') {
+                discountAmount = currentPrice * (disc.value / 100);
+            } else {
+                discountAmount = Math.min(disc.value, currentPrice);
+            }
+
+            const priceBefore = currentPrice;
+            currentPrice -= discountAmount;
+
+            const li = document.createElement('li');
+            const label = disc.type === 'percent' ? `Desc. ${i+1} (${disc.value}%)` : `Desc. ${i+1} (${disc.value}€)`;
+            li.innerHTML = `<span>${label}:</span> <span>-${discountAmount.toFixed(2)} € (Queda: ${currentPrice.toFixed(2)} €)</span>`;
+            breakdownList.appendChild(li);
+        });
+
+        let taxAmount = 0;
+        if (taxRate > 0) {
+            taxAmount = currentPrice * (taxRate / 100);
+            const finalWithTax = currentPrice + taxAmount;
+
+            const li = document.createElement('li');
+            li.innerHTML = `<span>+ IVA/Impuestos (${taxRate}%):</span> <span>+${taxAmount.toFixed(2)} €</span>`;
+            breakdownList.appendChild(li);
+
+            currentPrice = finalWithTax;
+        }
+
+        const totalSavings = originalPrice - (currentPrice - taxAmount);
+        const effectiveDiscount = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+
+        document.getElementById('finalPrice').innerText = `${currentPrice.toFixed(2)} €`;
+        document.getElementById('totalSavings').innerText = `${totalSavings.toFixed(2)} €`;
+        document.getElementById('effectiveDiscount').innerText = `${effectiveDiscount.toFixed(1)}%`;
+    }
+
+    // Inicializar
+    renderDiscounts();
+</script>
+
+</body>
+</html>
