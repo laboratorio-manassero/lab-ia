@@ -1,0 +1,1 @@
+Herramienta estática para generar texto de relleno (Lorem Ipsum, texto técnico o casual). Permite configurar el número de párrafos, oraciones o palabras, incluir etiquetas HTML opcionales y copiar al portapapeles con un solo clic. Ideal para diseñadores y desarrolladores web.
