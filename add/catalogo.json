@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 12:01:08 UTC",
-  "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-11-25 12:04:31 UTC",
+  "motor": "Llave #2 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 7,
+  "total_apps": 8,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -35,6 +35,11 @@
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
       "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
       "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
+    },
+    {
+      "nombre": "CALCULADORA_ROAS_MARGEN",
+      "archivoHtml": "CALCULADORA_ROAS_MARGEN.html",
+      "descripcion": "Esta micro-utilidad web permite a e-commerces y marketers digitales calcular al instante el ROAS (Return on Ad Spend), el punto de equilibrio publicitario (Break-even ROAS), la ganancia neta y el margen operativo real tras descontar los costes del producto y la inversión en anuncios. Incluye tabla interactiva de simulación de escalado."
     },
     {
       "nombre": "CALCULADORA_TASA_AUTONOMO",
