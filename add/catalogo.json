@@ -42,11 +42,6 @@
       "descripcion": "Esta micro-utilidad web permite a e-commerces y marketers digitales calcular al instante el ROAS (Return on Ad Spend), el punto de equilibrio publicitario (Break-even ROAS), la ganancia neta y el margen operativo real tras descontar los costes del producto y la inversión en anuncios. Incluye tabla interactiva de simulación de escalado."
     },
     {
-      "nombre": "CALCULADORA_TASA_AUTONOMO",
-      "archivoHtml": "CALCULADORA_TASA_AUTONOMO.html",
-      "descripcion": "Calculadora práctica para autónomos y freelancers que determina cuánto debes cobrar por hora y por proyecto para alcanzar tu salario neto mensual deseado. Incluye desglose de impuestos aproximados, gastos fijos mensuales, días no laborables/vacaciones y margen de contingencia."
-    },
-    {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
       "archivoHtml": "CONVERTIDOR_UNIDADES_COCINA.html",
       "descripcion": "Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas."
