@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function filterApps() {
-    const rawQuery = searchInput.value.trim();
+    const rawQuery = searchInput ? searchInput.value.trim() : '';
     const query = normalizeText(rawQuery);
     let visibleCount = 0;
 
@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (e.key === '/' && !isInputActive) {
       e.preventDefault();
-      searchInput.focus();
+      if (searchInput) searchInput.focus();
     } else if (e.key === 'Escape' && activeElem === searchInput) {
       searchInput.value = '';
       filterApps();
