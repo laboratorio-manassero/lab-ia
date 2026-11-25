@@ -32,11 +32,6 @@
       "descripcion": "Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece mejor relación calidad/precio, mostrando el coste estandarizado y el porcentaje exacto de ahorro."
     },
     {
-      "nombre": "CALCULADORA_PRESUPUESTO_FREE",
-      "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
-      "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
-    },
-    {
       "nombre": "CALCULADORA_ROAS_MARGEN",
       "archivoHtml": "CALCULADORA_ROAS_MARGEN.html",
       "descripcion": "Esta micro-utilidad web permite a e-commerces y marketers digitales calcular al instante el ROAS (Return on Ad Spend), el punto de equilibrio publicitario (Break-even ROAS), la ganancia neta y el margen operativo real tras descontar los costes del producto y la inversión en anuncios. Incluye tabla interactiva de simulación de escalado."
