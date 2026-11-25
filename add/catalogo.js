@@ -1,4 +1,4 @@
-// add/catalogo.js - Búsqueda en vivo, atajos de teclado y accesibilidad
+// add/catalogo.js - Búsqueda en vivo, normalización de acentos, atajos y accesibilidad
 
 document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('searchInput');
@@ -8,11 +8,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const emptyState = document.getElementById('emptyState');
   const liveStatus = document.getElementById('searchStatus');
 
+  function normalizeText(text) {
+    return text
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
   function filterApps() {
-    const query = searchInput.value.trim().toLowerCase();
+    const rawQuery = searchInput.value.trim();
+    const query = normalizeText(rawQuery);
     let visibleCount = 0;
 
-    if (query.length > 0) {
+    if (rawQuery.length > 0) {
       if (btnClear) btnClear.style.display = 'block';
       if (shortcutHint) shortcutHint.style.display = 'none';
     } else {
@@ -21,10 +29,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     cards.forEach(card => {
-      const title = card.getAttribute('data-title') || card.querySelector('.card-title')?.innerText || '';
-      const desc = card.getAttribute('data-desc') || card.querySelector('.card-description')?.innerText || '';
+      const title = normalizeText(card.getAttribute('data-title') || card.querySelector('.card-title')?.innerText || '');
+      const desc = normalizeText(card.getAttribute('data-desc') || card.querySelector('.card-description')?.innerText || '');
 
-      if (title.toLowerCase().includes(query) || desc.toLowerCase().includes(query)) {
+      if (title.includes(query) || desc.includes(query)) {
         card.style.display = '';
         visibleCount++;
       } else {
@@ -41,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (liveStatus) {
-      if (query.length > 0) {
+      if (rawQuery.length > 0) {
         liveStatus.textContent = visibleCount === 1 
           ? '1 utilidad encontrada' 
           : `${visibleCount} utilidades encontradas`;
