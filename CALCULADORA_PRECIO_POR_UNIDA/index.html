@@ -232,8 +232,8 @@
           </div>
           <div class="form-grid">
             <div class="form-group">
-              <label>Precio (€/$)</label>
-              <input type="number" step="0.01" min="0" placeholder="Ej: 3.50" oninput="calculate()" class="input-price">
+              <label>Precio ($)</label>
+              <input type="number" step="0.01" min="0" placeholder="Ej: 350.50" oninput="calculate()" class="input-price">
             </div>
             <div class="form-group">
               <label>Cantidad</label>
@@ -320,7 +320,7 @@
           const { baseQty, baseUnit } = normalizeUnit(quantity, unit);
           const unitPrice = price / baseQty;
           
-          resEl.innerText = `${unitPrice.toFixed(2)} € / ${baseUnit}`;
+          resEl.innerText = `$ ${unitPrice.toFixed(2)} / ${baseUnit}`;
           results.push({ id, unitPrice, baseUnit });
         } else {
           resEl.innerText = '-';
