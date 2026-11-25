@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador y Probador de RegEx Simple</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --highlight: rgba(56, 189, 248, 0.3);
+            --success: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .panel h2 {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .builder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        select, input, textarea {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.6rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .flags-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .regex-output {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: var(--bg-color);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--accent);
+            font-family: monospace;
+            font-size: 1.1rem;
+            word-break: break-all;
+        }
+
+        .regex-output span {
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: var(--bg-color);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-left: auto;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .tester-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #test-input {
+            min-height: 100px;
+            resize: vertical;
+            font-family: monospace;
+        }
+
+        .result-box {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            min-height: 80px;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-break: break-all;
+            line-height: 1.5;
+        }
+
+        .match-highlight {
+            background-color: var(--highlight);
+            border-bottom: 2px solid var(--accent);
+            color: #fff;
+            border-radius: 2px;
+        }
+
+        .stats {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .explanation {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .explanation ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+
+        .explanation li {
+            margin-bottom: 0.3rem;
+        }
+
+        .explanation code {
+            color: var(--accent);
+            background: var(--bg-color);
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Generador de RegEx Simple</h1>
+        <p>Construye, explica y prueba expresiones regulares de forma intuitiva.</p>
+    </header>
+
+    <!-- Constructor -->
+    <div class="panel">
+        <h2>1. Configurar Patrón</h2>
+        <div class="builder-grid">
+            <div class="form-group">
+                <label for="preset">Tipo de Búsqueda Predefinida</label>
+                <select id="preset">
+                    <option value="custom">Personalizado</option>
+                    <option value="digits">Solo Números (0-9)</option>
+                    <option value="letters">Solo Letras (a-z, A-Z)</option>
+                    <option value="email">Formato Email Básico</option>
+                    <option value="url">Formato URL (http/https)</option>
+                    <option value="date">Fecha (YYYY-MM-DD)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="custom-text">Texto o Patrón Específico</label>
+                <input type="text" id="custom-text" placeholder="Ej: hola o [0-9]">
+            </div>
+
+            <div class="form-group">
+                <label for="quantifier">Repetición / Cuantificador</label>
+                <select id="quantifier">
+                    <option value="">Exactamente el patrón</option>
+                    <option value="+">Una o más veces (+)</option>
+                    <option value="*">Cero o más veces (*)</option>
+                    <option value="?">Opcional (?)</option>
+                    <option value="{2,4}">Entre 2 y 4 veces ({2,4})</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="position">Posición</label>
+                <select id="position">
+                    <option value="anywhere">En cualquier parte</option>
+                    <option value="start">Al inicio del texto (^)</option>
+                    <option value="end">Al final del texto ($)</option>
+                    <option value="exact">Coincidencia exacta (^...$)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="flags-group">
+            <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">Opciones (Flags):</span>
+            <label class="checkbox-label">
+                <input type="checkbox" id="flag-g" checked> Global (g)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="flag-i" checked> Ignorar Mayús/Minús (i)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="flag-m"> Multilínea (m)
+            </label>
+        </div>
+    </div>
+
+    <!-- RegEx Result -->
+    <div class="panel">
+        <h2>2. Expresión Regular Generada</h2>
+        <div class="regex-output">
+            /<span id="regex-pattern">.*</span>/<span id="regex-flags">gi</span>
+            <button class="btn" id="copy-btn">Copiar</button>
+        </div>
+        <div class="explanation" style="margin-top: 1rem;">
+            <strong>Explicación:</strong>
+            <ul id="explanation-list"></ul>
+        </div>
+    </div>
+
+    <!-- Tester -->
+    <div class="panel">
+        <h2>3. Probar con Texto</h2>
+        <div class="tester-area">
+            <div class="form-group">
+                <label for="test-input">Texto de Prueba</label>
+                <textarea id="test-input" placeholder="Escribe o pega aquí el texto para probar la Expresión Regular...">Hola mundo! Mi correo es usuario@example.com y mi teléfono es 123456. Fecha: 2026-11-25.</textarea>
+            </div>
+            
+            <div class="stats">
+                <span>Resultado de Coincidencias:</span>
+                <span id="match-count">0 coincidencias</span>
+            </div>
+
+            <div class="result-box" id="highlighted-result"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const presetSelect = document.getElementById('preset');
+    const customTextInput = document.getElementById('custom-text');
+    const quantifierSelect = document.getElementById('quantifier');
+    const positionSelect = document.getElementById('position');
+    
+    const flagG = document.getElementById('flag-g');
+    const flagI = document.getElementById('flag-i');
+    const flagM = document.getElementById('flag-m');
+
+    const regexPatternEl = document.getElementById('regex-pattern');
+    const regexFlagsEl = document.getElementById('regex-flags');
+    const explanationList = document.getElementById('explanation-list');
+    
+    const testInput = document.getElementById('test-input');
+    const highlightedResult = document.getElementById('highlighted-result');
+    const matchCountEl = document.getElementById('match-count');
+    const copyBtn = document.getElementById('copy-btn');
+
+    function buildRegex() {
+        let pattern = '';
+        let explanation = [];
+        const preset = presetSelect.value;
+        const customText = customTextInput.value;
+        const quant = quantifierSelect.value;
+        const pos = positionSelect.value;
+
+        if (preset === 'digits') {
+            pattern = '\\d';
+            explanation.push('<code>\\d</code> busca cualquier dígito numérico (0-9).');
+        } else if (preset === 'letters') {
+            pattern = '[a-zA-Z]';
+            explanation.push('<code>[a-zA-Z]</code> busca cualquier letra del abecedario.');
+        } else if (preset === 'email') {
+            pattern = '[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}';
+            explanation.push('Patrón estructurado para validar direcciones de correo electrónico estándar.');
+        } else if (preset === 'url') {
+            pattern = 'https?:\\/\\/[\\w\\.-]+(?:\\.[a-zA-Z]{2,})+';
+            explanation.push('Patrón para detectar enlaces HTTP o HTTPS.');
+        } else if (preset === 'date') {
+            pattern = '\\d{4}-\\d{2}-\\d{2}';
+            explanation.push('Busca fechas en formato AAAA-MM-DD.');
+        } else {
+            pattern = customText ? escapeRegExpIfNeeded(customText) : '.*';
+            explanation.push(customText ? `Busca el texto o patrón exacto <code>${escapeHtml(customText)}</code>.` : '<code>.*</code> coincide con cualquier caracter.');
+        }
+
+        // Aplicar cuantificador solo si es personalizado o presets simples
+        if (['digits', 'letters', 'custom'].includes(preset) && quant) {
+            pattern += quant;
+            if (quant === '+') explanation.push('<code>+</code> indica que debe aparecer 1 o más veces seguidas.');
+            if (quant === '*') explanation.push('<code>*</code> indica que puede aparecer 0 o más veces.');
+            if (quant === '?') explanation.push('<code>?</code> indica que el elemento anterior es opcional.');
+            if (quant === '{2,4}') explanation.push('<code>{2,4}</code> indica que debe repetirse entre 2 y 4 veces.');
+        }
+
+        // Aplicar posición
+        if (pos === 'start') {
+            pattern = '^' + pattern;
+            explanation.push('<code>^</code> fuerza a que la coincidencia empiece al inicio del texto.');
+        } else if (pos === 'end') {
+            pattern = pattern + '$';
+            explanation.push('<code>$</code> fuerza a que la coincidencia esté al final del texto.');
+        } else if (pos === 'exact') {
+            pattern = '^' + pattern + '$';
+            explanation.push('<code>^...$</code> exige que todo el texto coincida exactamente con el patrón.');
+        }
+
+        // Flags
+        let flags = '';
+        if (flagG.checked) flags += 'g';
+        if (flagI.checked) flags += 'i';
+        if (flagM.checked) flags += 'm';
+
+        regexPatternEl.textContent = pattern;
+        regexFlagsEl.textContent = flags;
+
+        // Render explicación
+        explanationList.innerHTML = explanation.map(e => `<li>• ${e}</li>`).join('');
+
+        testRegex(pattern, flags);
+    }
+
+    function escapeRegExpIfNeeded(string) {
+        // Si el usuario introduce algo con [] o (), asumir que sabe lo que hace, sino escapar basico
+        if (/[\[\]\(\)\{\}\*\+\?\^\$\\.\|]/.test(string)) {
+            return string; // Permitir caracteres especiales si los escribe manualmente
+        }
+        return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function testRegex(patternStr, flagsStr) {
+        const text = testInput.value;
+        if (!patternStr || !text) {
+            highlightedResult.innerHTML = escapeHtml(text);
+            matchCountEl.textContent = '0 coincidencias';
+            return;
+        }
+
+        try {
+            const regex = new RegExp(patternStr, flagsStr);
+            let matches = 0;
+            
+            if (flagsStr.includes('g')) {
+                const allMatches = text.match(regex);
+                matches = allMatches ? allMatches.length : 0;
+                
+                const highlighted = text.replace(regex, match => {
+                    return `<mark class="match-highlight">${escapeHtml(match)}</mark>`;
+                });
+                highlightedResult.innerHTML = highlighted;
+            } else {
+                const match = regex.exec(text);
+                if (match) {
+                    matches = 1;
+                    const start = match.index;
+                    const end = start + match[0].length;
+                    const highlighted = escapeHtml(text.slice(0, start)) + 
+                                       `<mark class="match-highlight">${escapeHtml(match[0])}</mark>` + 
+                                       escapeHtml(text.slice(end));
+                    highlightedResult.innerHTML = highlighted;
+                } else {
+                    highlightedResult.innerHTML = escapeHtml(text);
+                }
+            }
+
+            matchCountEl.textContent = `${matches} coincidencia${matches === 1 ? '' : 's'}`;
+        } catch (e) {
+            highlightedResult.innerHTML = `<span style="color: #ef4444;">Error en la expresión regular: ${escapeHtml(e.message)}</span>`;
+            matchCountEl.textContent = 'Error';
+        }
+    }
+
+    // Event Listeners
+    presetSelect.addEventListener('change', () => {
+        if (presetSelect.value !== 'custom') {
+            customTextInput.value = '';
+        }
+        buildRegex();
+    });
+
+    customTextInput.addEventListener('input', () => {
+        if (customTextInput.value) presetSelect.value = 'custom';
+        buildRegex();
+    });
+
+    quantifierSelect.addEventListener('change', buildRegex);
+    positionSelect.addEventListener('change', buildRegex);
+    flagG.addEventListener('change', buildRegex);
+    flagI.addEventListener('change', buildRegex);
+    flagM.addEventListener('change', buildRegex);
+    testInput.addEventListener('input', buildRegex);
+
+    copyBtn.addEventListener('click', () => {
+        const fullRegex = `/${regexPatternEl.textContent}/${regexFlagsEl.textContent}`;
+        navigator.clipboard.writeText(fullRegex).then(() => {
+            copyBtn.textContent = '¡Copiado!';
+            setTimeout(() => copyBtn.textContent = 'Copiar', 2000);
+        });
+    });
+
+    // Inicializar
+    buildRegex();
+</script>
+</body>
+</html>
