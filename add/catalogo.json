@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 00:30:36 UTC",
+  "actualizado_en": "2026-11-25 01:00:37 UTC",
   "motor": "Llave #2 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,12 +9,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 2,
+  "total_apps": 3,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
       "archivoHtml": "CALCULADORA_ASPECTO_IMAGEN.html",
       "descripcion": "Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles."
+    },
+    {
+      "nombre": "CALCULADORA_PRESUPUESTO_FREE",
+      "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
+      "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
