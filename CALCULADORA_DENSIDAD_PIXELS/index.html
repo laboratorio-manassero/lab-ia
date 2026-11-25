@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Densidad de Píxeles (PPI/DPI)</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #334155;
+            --success: #4ade80;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        header {
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+            justify-content: center;
+        }
+
+        .preset-btn {
+            background: #0f172a;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        input {
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 16px;
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .result-card {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .result-card.main {
+            grid-column: 1 / -1;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .result-card.main .result-value {
+            font-size: 2.5rem;
+            color: var(--accent);
+        }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Calculadora de Densidad de Píxeles</h1>
+        <p class="subtitle">Calcula PPI/DPI, píxeles totales, megapíxeles y distancia de visión</p>
+    </header>
+
+    <div class="presets">
+        <button class="preset-btn" onclick="setPreset(1920, 1080, 24)">24" FHD (1080p)</button>
+        <button class="preset-btn" onclick="setPreset(2560, 1440, 27)">27" QHD (1440p)</button>
+        <button class="preset-btn" onclick="setPreset(3840, 2160, 27)">27" 4K UHD</button>
+        <button class="preset-btn" onclick="setPreset(2556, 1179, 6.1)">iPhone 15 Pro (6.1")</button>
+        <button class="preset-btn" onclick="setPreset(3024, 1964, 14.2)">MacBook Pro 14"</button>
+    </div>
+
+    <div class="grid">
+        <div class="input-group">
+            <label for="width">Ancho (Píxeles)</label>
+            <input type="number" id="width" value="1920" min="1" step="1">
+        </div>
+        <div class="input-group">
+            <label for="height">Alto (Píxeles)</label>
+            <input type="number" id="height" value="1080" min="1" step="1">
+        </div>
+        <div class="input-group">
+            <label for="diagonal">Diagonal (Pulgadas)</label>
+            <input type="number" id="diagonal" value="24" min="0.1" step="0.1">
+        </div>
+    </div>
+
+    <div class="results-grid">
+        <div class="result-card main">
+            <span class="result-label">Densidad de Píxeles</span>
+            <span class="result-value" id="ppi-val">0 PPI</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Relación de Aspecto</span>
+            <span class="result-value" id="aspect-val">-</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Total Píxeles</span>
+            <span class="result-value" id="pixels-val">-</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Megapíxeles</span>
+            <span class="result-value" id="mp-val">-</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Distancia Óptima</span>
+            <span class="result-value" id="dist-val">-</span>
+        </div>
+    </div>
+
+    <footer>
+        <p>Herramienta estática 100% autocontenida • Utilidades Web</p>
+    </footer>
+</div>
+
+<script>
+    const widthInput = document.getElementById('width');
+    const heightInput = document.getElementById('height');
+    const diagonalInput = document.getElementById('diagonal');
+
+    const ppiVal = document.getElementById('ppi-val');
+    const aspectVal = document.getElementById('aspect-val');
+    const pixelsVal = document.getElementById('pixels-val');
+    const mpVal = document.getElementById('mp-val');
+    const distVal = document.getElementById('dist-val');
+
+    function gcd(a, b) {
+        return b === 0 ? a : gcd(b, a % b);
+    }
+
+    function calculate() {
+        const w = parseFloat(widthInput.value) || 0;
+        const h = parseFloat(heightInput.value) || 0;
+        const d = parseFloat(diagonalInput.value) || 0;
+
+        if (w <= 0 || h <= 0 || d <= 0) {
+            ppiVal.textContent = '0 PPI';
+            aspectVal.textContent = '-';
+            pixelsVal.textContent = '-';
+            mpVal.textContent = '-';
+            distVal.textContent = '-';
+            return;
+        }
+
+        // PPI Calculation: sqrt(w^2 + h^2) / d
+        const diagonalPixels = Math.sqrt((w * w) + (h * h));
+        const ppi = Math.round(diagonalPixels / d);
+
+        // Aspect Ratio
+        const commonFactor = gcd(w, h);
+        const aspectW = w / commonFactor;
+        const aspectH = h / commonFactor;
+
+        // Total pixels & MP
+        const totalPixels = w * h;
+        const megaPixels = (totalPixels / 1000000).toFixed(2);
+
+        // Visual distance calculation (Retina distance in cm based on 1/60th degree visual acuity)
+        // Distance (cm) = 8594 / PPI
+        const optDistCm = Math.round(8594 / ppi);
+
+        // Update UI
+        ppiVal.textContent = `${ppi} PPI`;
+        aspectVal.textContent = `${aspectW}:${aspectH}`;
+        pixelsVal.textContent = totalPixels.toLocaleString('es-ES');
+        mpVal.textContent = `${megaPixels} MP`;
+        distVal.textContent = `~${optDistCm} cm`;
+    }
+
+    function setPreset(w, h, d) {
+        widthInput.value = w;
+        heightInput.value = h;
+        diagonalInput.value = d;
+        calculate();
+    }
+
+    widthInput.addEventListener('input', calculate);
+    heightInput.addEventListener('input', calculate);
+    diagonalInput.addEventListener('input', calculate);
+
+    // Initial calculation
+    calculate();
+</script>
+</body>
+</html>
