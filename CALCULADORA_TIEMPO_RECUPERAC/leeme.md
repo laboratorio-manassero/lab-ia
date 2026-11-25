@@ -1,0 +1,1 @@
+Calcula fácilmente el Periodo de Recuperación (Payback) simple y descontado de cualquier proyecto o inversión. Permite ingresar una inversión inicial, tasa de descuento opcional y flujos de efectivo anuales (constantes o variables uno a uno) para determinar el año y mes exacto en que se recupera la capital.
