@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tiempo de Descarga</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --input-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 540px;
+            width: 100%;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--accent);
+            text-align: center;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="number"], select {
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"] {
+            flex: 1;
+        }
+
+        select {
+            width: 110px;
+            cursor: pointer;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .slider-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        input[type="range"] {
+            flex: 1;
+            accent-color: var(--accent);
+        }
+
+        .results {
+            background-color: var(--input-bg);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .results .time-primary {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 8px 0;
+        }
+
+        .results .details {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .results .details div span {
+            display: block;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 1rem;
+            margin-top: 2px;
+        }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Descarga</h1>
+    <p class="subtitle">Estima el tiempo necesario para descargar o subir tus archivos</p>
+
+    <div class="form-group">
+        <label for="fileSize">Tamaño del archivo</label>
+        <div class="input-group">
+            <input type="number" id="fileSize" value="50" min="0.01" step="any">
+            <select id="sizeUnit">
+                <option value="MB">MB</option>
+                <option value="GB" selected>GB</option>
+                <option value="TB">TB</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="speed">Velocidad de Internet</label>
+        <div class="input-group">
+            <input type="number" id="speed" value="300" min="0.01" step="any">
+            <select id="speedUnit">
+                <option value="Mbps" selected>Mbps</option>
+                <option value="Gbps">Gbps</option>
+                <option value="MBs">MB/s</option>
+                <option value="KBs">KB/s</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="overhead">Overhead de red / Pérdidas (<span id="overheadVal">10</span>%)</label>
+        <div class="slider-container">
+            <input type="range" id="overhead" min="0" max="30" value="10">
+        </div>
+    </div>
+
+    <div class="results">
+        <span style="font-size: 0.875rem; color: var(--text-muted);">Tiempo estimado:</span>
+        <div class="time-primary" id="timeResult">00:00:00</div>
+        <div class="details">
+            <div>
+                Velocidad real
+                <span id="realSpeed">0 MB/s</span>
+            </div>
+            <div>
+                Tamaño Total
+                <span id="totalBytes">0 GB</span>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Utilidad web 100% autocontenida y autónoma.
+    </footer>
+</div>
+
+<script>
+    const fileSizeInput = document.getElementById('fileSize');
+    const sizeUnitSelect = document.getElementById('sizeUnit');
+    const speedInput = document.getElementById('speed');
+    const speedUnitSelect = document.getElementById('speedUnit');
+    const overheadInput = document.getElementById('overhead');
+    const overheadVal = document.getElementById('overheadVal');
+
+    const timeResult = document.getElementById('timeResult');
+    const realSpeed = document.getElementById('realSpeed');
+    const totalBytes = document.getElementById('totalBytes');
+
+    function calculate() {
+        const size = parseFloat(fileSizeInput.value) || 0;
+        const sizeUnit = sizeUnitSelect.value;
+        const speed = parseFloat(speedInput.value) || 0;
+        const speedUnit = speedUnitSelect.value;
+        const overhead = parseFloat(overheadInput.value) || 0;
+
+        overheadVal.textContent = overhead;
+
+        // Convert file size to Bytes
+        let bytes = 0;
+        if (sizeUnit === 'MB') bytes = size * 1024 * 1024;
+        else if (sizeUnit === 'GB') bytes = size * 1024 * 1024 * 1024;
+        else if (sizeUnit === 'TB') bytes = size * 1024 * 1024 * 1024 * 1024;
+
+        // Convert speed to Bytes per second
+        let bytesPerSec = 0;
+        if (speedUnit === 'Mbps') bytesPerSec = (speed * 1000 * 1000) / 8;
+        else if (speedUnit === 'Gbps') bytesPerSec = (speed * 1000 * 1000 * 1000) / 8;
+        else if (speedUnit === 'MBs') bytesPerSec = speed * 1024 * 1024;
+        else if (speedUnit === 'KBs') bytesPerSec = speed * 1024;
+
+        // Apply overhead reduction
+        const effectiveBytesPerSec = bytesPerSec * (1 - (overhead / 100));
+
+        if (effectiveBytesPerSec <= 0 || bytes <= 0) {
+            timeResult.textContent = '--';
+            realSpeed.textContent = '0 MB/s';
+            totalBytes.textContent = '0 GB';
+            return;
+        }
+
+        const totalSeconds = bytes / effectiveBytesPerSec;
+
+        // Display results
+        timeResult.textContent = formatTime(totalSeconds);
+        realSpeed.textContent = (effectiveBytesPerSec / (1024 * 1024)).toFixed(2) + ' MB/s';
+        totalBytes.textContent = (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+    }
+
+    function formatTime(seconds) {
+        if (seconds === Infinity || isNaN(seconds)) return '--';
+        
+        const hrs = Math.floor(seconds / 3600);
+        const mins = Math.floor((seconds % 3600) / 60);
+        const secs = Math.floor(seconds % 60);
+
+        const days = Math.floor(hrs / 24);
+        const remHrs = hrs % 24;
+
+        if (days > 0) {
+            return `${days}d ${remHrs}h ${mins}m`;
+        }
+        return [hrs, mins, secs].map(v => v < 10 ? '0' + v : v).join(':');
+    }
+
+    [fileSizeInput, sizeUnitSelect, speedInput, speedUnitSelect, overheadInput].forEach(elem => {
+        elem.addEventListener('input', calculate);
+    });
+
+    calculate();
+</script>
+</body>
+</html>
