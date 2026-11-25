@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Estructura JSON y Tipos</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --panel-bg: #1e293b;
+            --border-color: #334155;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #38bdf8;
+            --accent-hover: #0284c7;
+            --error-color: #f43f5e;
+            --success-color: #10b981;
+            --font-code: 'Courier New', Courier, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background-color: var(--panel-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            padding: 1rem;
+            flex: 1;
+            height: calc(100vh - 70px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 0.75rem 1rem;
+            background-color: rgba(0, 0, 0, 0.2);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .panel-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        button, select {
+            background-color: var(--border-color);
+            color: var(--text-color);
+            border: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover, select:hover {
+            background-color: #475569;
+        }
+
+        button.btn-primary {
+            background-color: var(--accent-color);
+            color: #0f172a;
+            font-weight: 600;
+        }
+
+        button.btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        textarea {
+            width: 100%;
+            height: 100%;
+            flex: 1;
+            background-color: transparent;
+            color: var(--text-color);
+            border: none;
+            padding: 1rem;
+            font-family: var(--font-code);
+            font-size: 0.9rem;
+            resize: none;
+            outline: none;
+            line-height: 1.5;
+        }
+
+        .status-bar {
+            padding: 0.5rem 1rem;
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .status-valid {
+            color: var(--success-color);
+        }
+
+        .status-invalid {
+            color: var(--error-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🛠️ Generador de Estructura & Tipos JSON</h1>
+        <div class="controls">
+            <button onclick="loadSample()">Cargar Ejemplo</button>
+            <button onclick="clearAll()">Limpiar</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Entrada JSON -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Entrada JSON</span>
+                <div class="controls">
+                    <button onclick="formatJSON()">Formatear</button>
+                    <button onclick="minifyJSON()">Minificar</button>
+                </div>
+            </div>
+            <textarea id="jsonInput" placeholder="Pega tu JSON aquí..." spellcheck="false"></textarea>
+            <div class="status-bar">
+                <span id="statusText" class="status-valid">JSON Válido</span>
+                <span id="sizeText">0 bytes</span>
+            </div>
+        </div>
+
+        <!-- Salida Generada -->
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-title">Estructura Generada</span>
+                <div class="controls">
+                    <select id="outputType" onchange="generateOutput()">
+                        <option value="typescript">TypeScript Interface</option>
+                        <option value="jsonSchema">JSON Schema</option>
+                        <option value="jsdoc">JSDoc Typedef</option>
+                    </select>
+                    <button class="btn-primary" onclick="copyOutput()">Copiar</button>
+                </div>
+            </div>
+            <textarea id="jsonOutput" readonly placeholder="El resultado aparecerá aquí..." spellcheck="false"></textarea>
+            <div class="status-bar">
+                <span id="outputInfo">Generación automática activa</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const jsonInput = document.getElementById('jsonInput');
+        const jsonOutput = document.getElementById('jsonOutput');
+        const statusText = document.getElementById('statusText');
+        const sizeText = document.getElementById('sizeText');
+        const outputType = document.getElementById('outputType');
+
+        const sampleJSON = {
+            "usuario": "Carlos",
+            "id": 102,
+            "activo": true,
+            "roles": ["admin", "editor"],
+            "metadatos": {
+                "ultimoAcceso": "2026-11-25T10:50:39Z",
+                "ip": "192.168.1.1"
+            }
+        };
+
+        function updateSize(text) {
+            const bytes = new Blob([text]).size;
+            sizeText.textContent = `${bytes} bytes`;
+        }
+
+        function validateAndParse() {
+            const value = jsonInput.value.trim();
+            updateSize(value);
+
+            if (!value) {
+                statusText.textContent = "Esperando entrada";
+                statusText.className = "";
+                jsonOutput.value = "";
+                return null;
+            }
+
+            try {
+                const parsed = JSON.parse(value);
+                statusText.textContent = "JSON Válido";
+                statusText.className = "status-valid";
+                return parsed;
+            } catch (err) {
+                statusText.textContent = "Error: " + err.message;
+                statusText.className = "status-invalid";
+                return null;
+            }
+        }
+
+        function getType(val) {
+            if (val === null) return "any";
+            if (Array.isArray(val)) return "array";
+            return typeof val;
+        }
+
+        function generateTypeScript(obj, rootName = "RootObject") {
+            let result = "";
+
+            function parseObject(o, name) {
+                let keys = Object.keys(o);
+                let out = `export interface ${name} {\n`;
+
+                keys.forEach(key => {
+                    let val = o[key];
+                    let type = getType(val);
+
+                    if (type === "object" && val !== null) {
+                        let subName = key.charAt(0).toUpperCase() + key.slice(1);
+                        out += `  ${key}: ${subName};\n`;
+                        result += parseObject(val, subName) + "\n";
+                    } else if (type === "array") {
+                        if (val.length > 0) {
+                            let elemType = getType(val[0]);
+                            if (elemType === "object") {
+                                let subName = key.charAt(0).toUpperCase() + key.slice(1) + "Item";
+                                out += `  ${key}: ${subName}[];\n`;
+                                result += parseObject(val[0], subName) + "\n";
+                            } else {
+                                out += `  ${key}: ${elemType}[];\n`;
+                            }
+                        } else {
+                            out += `  ${key}: any[];\n`;
+                        }
+                    } else {
+                        out += `  ${key}: ${type};\n`;
+                    }
+                });
+
+                out += `}`;
+                return out;
+            }
+
+            let rootInterface = parseObject(obj, rootName);
+            return (result + rootInterface).trim();
+        }
+
+        function generateJSONSchema(obj) {
+            function parseNode(val) {
+                let type = getType(val);
+                if (type === "object" && val !== null) {
+                    let props = {};
+                    let required = [];
+                    Object.keys(val).forEach(k => {
+                        props[k] = parseNode(val[k]);
+                        required.push(k);
+                    });
+                    return { type: "object", properties: props, required };
+                } else if (type === "array") {
+                    let items = val.length > 0 ? parseNode(val[0]) : {};
+                    return { type: "array", items };
+                } else {
+                    return { type: type === "any" ? "null" : type };
+                }
+            }
+
+            const schema = {
+                "$schema": "http://json-schema.org/draft-07/schema#",
+                "title": "GeneratedSchema",
+                ...parseNode(obj)
+            };
+
+            return JSON.stringify(schema, null, 2);
+        }
+
+        function generateJSDoc(obj, rootName = "RootObject") {
+            let result = "";
+
+            function parseObject(o, name) {
+                let out = `/**\n * @typedef {Object} ${name}\n`;
+                Object.keys(o).forEach(key => {
+                    let val = o[key];
+                    let type = getType(val);
+                    if (type === "object" && val !== null) {
+                        let subName = key.charAt(0).toUpperCase() + key.slice(1);
+                        out += ` * @property {${subName}} ${key}\n`;
+                        parseObject(val, subName);
+                    } else if (type === "array") {
+                        let elemType = val.length > 0 ? getType(val[0]) : "Array";
+                        out += ` * @property {${elemType}[]} ${key}\n`;
+                    } else {
+                        out += ` * @property {${type}} ${key}\n`;
+                    }
+                });
+                out += ` */\n\n`;
+                result = out + result;
+            }
+
+            parseObject(obj, rootName);
+            return result.trim();
+        }
+
+        function generateOutput() {
+            const parsed = validateAndParse();
+            if (!parsed) return;
+
+            const mode = outputType.value;
+            let output = "";
+
+            if (mode === "typescript") {
+                output = generateTypeScript(parsed);
+            } else if (mode === "jsonSchema") {
+                output = generateJSONSchema(parsed);
+            } else if (mode === "jsdoc") {
+                output = generateJSDoc(parsed);
+            }
+
+            jsonOutput.value = output;
+        }
+
+        function formatJSON() {
+            const parsed = validateAndParse();
+            if (parsed) {
+                jsonInput.value = JSON.stringify(parsed, null, 2);
+                generateOutput();
+            }
+        }
+
+        function minifyJSON() {
+            const parsed = validateAndParse();
+            if (parsed) {
+                jsonInput.value = JSON.stringify(parsed);
+                generateOutput();
+            }
+        }
+
+        function copyOutput() {
+            if (!jsonOutput.value) return;
+            navigator.clipboard.writeText(jsonOutput.value).then(() => {
+                alert("¡Copiado al portapapeles!");
+            });
+        }
+
+        function loadSample() {
+            jsonInput.value = JSON.stringify(sampleJSON, null, 2);
+            generateOutput();
+        }
+
+        function clearAll() {
+            jsonInput.value = "";
+            jsonOutput.value = "";
+            validateAndParse();
+        }
+
+        jsonInput.addEventListener('input', generateOutput);
+
+        // Inicializar
+        loadSample();
+    </script>
+</body>
+</html>
