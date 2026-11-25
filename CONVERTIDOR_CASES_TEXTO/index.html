@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor de Cases de Texto</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            max-width: 800px;
+        }
+
+        h1 {
+            font-size: 2rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: var(--text-main);
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent);
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .stats-bar span strong {
+            color: var(--accent);
+        }
+
+        .grid-outputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .output-box {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: rgba(0, 0, 0, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--text-main);
+            word-break: break-all;
+            min-height: 42px;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+
+        .btn-copy {
+            background-color: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-copy:hover {
+            background-color: var(--accent);
+            color: var(--bg-color);
+        }
+
+        .btn-copy.copied {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: #ffffff;
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Convertidor de Cases de Texto</h1>
+        <p class="subtitle">Transforma cualquier texto al instante a múltiples formatos y normas de codificación o redacción.</p>
+    </header>
+
+    <div class="container">
+        <div class="input-group">
+            <label for="inputText">Texto original</label>
+            <textarea id="inputText" placeholder="Escribe o pega tu texto aquí... (ej. Hola mundo desde JavaScript)"></textarea>
+            <div class="stats-bar">
+                <span>Caracteres: <strong id="statChars">0</strong></span>
+                <span>Palabras: <strong id="statWords">0</strong></span>
+                <span>Líneas: <strong id="statLines">0</strong></span>
+            </div>
+        </div>
+
+        <div class="grid-outputs">
+            <!-- camelCase -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">camelCase</span>
+                    <button class="btn-copy" onclick="copyResult('camelCase')">Copiar</button>
+                </div>
+                <div class="output-box" id="camelCase"></div>
+            </div>
+
+            <!-- PascalCase -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">PascalCase</span>
+                    <button class="btn-copy" onclick="copyResult('PascalCase')">Copiar</button>
+                </div>
+                <div class="output-box" id="PascalCase"></div>
+            </div>
+
+            <!-- snake_case -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">snake_case</span>
+                    <button class="btn-copy" onclick="copyResult('snake_case')">Copiar</button>
+                </div>
+                <div class="output-box" id="snake_case"></div>
+            </div>
+
+            <!-- CONSTANT_CASE -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">CONSTANT_CASE</span>
+                    <button class="btn-copy" onclick="copyResult('CONSTANT_CASE')">Copiar</button>
+                </div>
+                <div class="output-box" id="CONSTANT_CASE"></div>
+            </div>
+
+            <!-- kebab-case -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">kebab-case</span>
+                    <button class="btn-copy" onclick="copyResult('kebab-case')">Copiar</button>
+                </div>
+                <div class="output-box" id="kebab-case"></div>
+            </div>
+
+            <!-- Title Case -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Title Case</span>
+                    <button class="btn-copy" onclick="copyResult('Title Case')">Copiar</button>
+                </div>
+                <div class="output-box" id="Title Case"></div>
+            </div>
+
+            <!-- Sentence case -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">Sentence case</span>
+                    <button class="btn-copy" onclick="copyResult('Sentence case')">Copiar</button>
+                </div>
+                <div class="output-box" id="Sentence case"></div>
+            </div>
+
+            <!-- lowercase -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">lowercase</span>
+                    <button class="btn-copy" onclick="copyResult('lowercase')">Copiar</button>
+                </div>
+                <div class="output-box" id="lowercase"></div>
+            </div>
+
+            <!-- UPPERCASE -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-title">UPPERCASE</span>
+                    <button class="btn-copy" onclick="copyResult('UPPERCASE')">Copiar</button>
+                </div>
+                <div class="output-box" id="UPPERCASE"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Micro-utilidad estática autocontenida • Worker 3
+    </footer>
+
+    <script>
+        const inputText = document.getElementById('inputText');
+        const statChars = document.getElementById('statChars');
+        const statWords = document.getElementById('statWords');
+        const statLines = document.getElementById('statLines');
+
+        function cleanTextToWords(text) {
+            return text
+                .replace(/([a-z])([A-Z])/g, '$1 $2')
+                .replace(/[_\-]+/g, ' ')
+                .replace(/[^\w\s\u00C0-\u024F]/g, '')
+                .trim()
+                .split(/\s+/)
+                .filter(w => w.length > 0);
+        }
+
+        function convert() {
+            const raw = inputText.value;
+
+            // Stats
+            statChars.textContent = raw.length;
+            const trimmed = raw.trim();
+            statWords.textContent = trimmed ? trimmed.split(/\s+/).length : 0;
+            statLines.textContent = raw ? raw.split(/\r\n|\r|\n/).length : 0;
+
+            const words = cleanTextToWords(raw);
+
+            // Transformations
+            const camelCase = words.map((w, i) => i === 0 ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+            const pascalCase = words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join('');
+            const snakeCase = words.map(w => w.toLowerCase()).join('_');
+            const constantCase = words.map(w => w.toUpperCase()).join('_');
+            const kebabCase = words.map(w => w.toLowerCase()).join('-');
+            const titleCase = words.map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+            
+            let sentenceCase = raw.toLowerCase();
+            sentenceCase = sentenceCase.replace(/(^\s*|[.!?]\s+)([a-z\u00C0-\u024F])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+
+            document.getElementById('camelCase').textContent = camelCase;
+            document.getElementById('PascalCase').textContent = pascalCase;
+            document.getElementById('snake_case').textContent = snakeCase;
+            document.getElementById('CONSTANT_CASE').textContent = constantCase;
+            document.getElementById('kebab-case').textContent = kebabCase;
+            document.getElementById('Title Case').textContent = titleCase;
+            document.getElementById('Sentence case').textContent = sentenceCase;
+            document.getElementById('lowercase').textContent = raw.toLowerCase();
+            document.getElementById('UPPERCASE').textContent = raw.toUpperCase();
+        }
+
+        function copyResult(id) {
+            const content = document.getElementById(id).textContent;
+            if (!content) return;
+
+            navigator.clipboard.writeText(content).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '¡Copiado!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        inputText.addEventListener('input', convert);
+        // Default text on load
+        inputText.value = "convertidor de texto a varios casos";
+        convert();
+    </script>
+</body>
+</html>
