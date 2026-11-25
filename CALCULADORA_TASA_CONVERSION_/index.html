@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Tasa de Conversión y Métricas Web</title>
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #10b981;
+      --border: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      padding: 2rem 1rem;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      padding: 2rem;
+    }
+
+    header {
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    .input-wrapper {
+      position: relative;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--primary);
+    }
+
+    .results-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .metric-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .highlight-value {
+      color: var(--primary);
+      font-size: 1.5rem;
+    }
+
+    .funnel-container {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .funnel-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .funnel-step {
+      background: #e0e7ff;
+      margin-bottom: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      color: #3730a3;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      transition: width 0.3s ease;
+    }
+
+    .funnel-step-2 {
+      background: #c7d2fe;
+      width: var(--funnel-width-2, 100%);
+    }
+
+    footer {
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Calculadora de Tasa de Conversión Web</h1>
+    <p class="subtitle">Evalúa el rendimiento de tus campañas, costos de adquisición e ingresos proyectados.</p>
+  </header>
+
+  <div class="grid">
+    <!-- Formulario de Entradas -->
+    <div class="inputs">
+      <div class="form-group">
+        <label for="visitors">Visitas Totales (Tráfico)</label>
+        <div class="input-wrapper">
+          <input type="number" id="visitors" min="1" value="10000" step="1" oninput="calculate()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="conversions">Conversiones (Ventas/Leads)</label>
+        <div class="input-wrapper">
+          <input type="number" id="conversions" min="0" value="250" step="1" oninput="calculate()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="adCost">Inversión / Gasto Total (€ / $)</label>
+        <div class="input-wrapper">
+          <input type="number" id="adCost" min="0" value="500" step="10" oninput="calculate()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="avgValue">Valor Medio por Conversión (€ / $)</label>
+        <div class="input-wrapper">
+          <input type="number" id="avgValue" min="0" value="45" step="1" oninput="calculate()">
+        </div>
+      </div>
+    </div>
+
+    <!-- Resultados -->
+    <div class="results-card">
+      <div class="metric-row">
+        <span class="metric-label">Tasa de Conversión (CR)</span>
+        <span class="metric-value highlight-value" id="crResult">2.50%</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="metric-label">Costo por Clic / Visita (CPC)</span>
+        <span class="metric-value" id="cpcResult">$0.05</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="metric-label">Costo por Adquisición (CPA)</span>
+        <span class="metric-value" id="cpaResult">$2.00</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="metric-label">Ingresos Totales Generados</span>
+        <span class="metric-value" id="revenueResult">$11,250.00</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="metric-label">Beneficio Neto (Retorno)</span>
+        <span class="metric-value" id="profitResult">$10,750.00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visualización de Embudo de Conversión -->
+  <div class="funnel-container">
+    <div class="funnel-title">Visualización del Embudo</div>
+    <div class="funnel-step" style="width: 100%;">
+      <span>1. Visitantes Totales</span>
+      <span id="funnelVisitors">10,000</span>
+    </div>
+    <div class="funnel-step funnel-step-2" id="funnelStep2">
+      <span>2. Conversiones Exitosas</span>
+      <span id="funnelConversions">250 (2.50%)</span>
+    </div>
+  </div>
+
+  <footer>
+    <p>Utilidad Web Estática Autocontenida — Creada el 25/11/2026</p>
+  </footer>
+</div>
+
+<script>
+  function calculate() {
+    const visitors = parseFloat(document.getElementById('visitors').value) || 0;
+    const conversions = parseFloat(document.getElementById('conversions').value) || 0;
+    const adCost = parseFloat(document.getElementById('adCost').value) || 0;
+    const avgValue = parseFloat(document.getElementById('avgValue').value) || 0;
+
+    // Métricas
+    const cr = visitors > 0 ? (conversions / visitors) * 100 : 0;
+    const cpc = visitors > 0 ? adCost / visitors : 0;
+    const cpa = conversions > 0 ? adCost / conversions : 0;
+    const totalRevenue = conversions * avgValue;
+    const profit = totalRevenue - adCost;
+
+    // Actualizar pantalla
+    document.getElementById('crResult').innerText = cr.toFixed(2) + '%';
+    document.getElementById('cpcResult').innerText = '$' + cpc.toFixed(2);
+    document.getElementById('cpaResult').innerText = conversions > 0 ? '$' + cpa.toFixed(2) : 'N/A';
+    document.getElementById('revenueResult').innerText = '$' + totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('profitResult').innerText = '$' + profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    // Actualizar Embudo
+    document.getElementById('funnelVisitors').innerText = visitors.toLocaleString();
+    document.getElementById('funnelConversions').innerText = `${conversions.toLocaleString()} (${cr.toFixed(2)}%)`;
+
+    // Ajustar ancho gráfico del embudo (mínimo 15% para visibilidad de texto)
+    const funnelStep2 = document.getElementById('funnelStep2');
+    const widthPercentage = Math.max(Math.min(cr, 100), 15);
+    funnelStep2.style.setProperty('--funnel-width-2', widthPercentage + '%');
+  }
+
+  // Inicialización al cargar la página
+  window.onload = calculate;
+</script>
+
+</body>
+</html>
