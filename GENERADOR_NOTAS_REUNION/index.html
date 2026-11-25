@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Minutas de Reunión</title>
+  <style>
+    :root {
+      --bg-color: #f8fafc;
+      --card-bg: #ffffff;
+      --text-color: #1e293b;
+      --border-color: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --secondary: #64748b;
+      --danger: #ef4444;
+      --success: #10b981;
+      --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family);
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.5;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    @media (min-width: 900px) {
+      .container { grid-template-columns: 1fr 1fr; }
+    }
+
+    header {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+
+    h1 { font-size: 1.875rem; font-weight: 700; color: #0f172a; margin-bottom: 0.5rem; }
+    p.subtitle { color: var(--secondary); font-size: 0.95rem; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      border: 1px solid var(--border-color);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.5rem;
+    }
+
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem; }
+    
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s;
+      gap: 0.5rem;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary); color: white; }
+    .btn-secondary:hover { background: #475569; }
+    .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
+    .btn-danger:hover { background: #fef2f2; }
+
+    .dynamic-list { margin-bottom: 1rem; }
+    .dynamic-item {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    .task-item {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1rem;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.85rem;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .actions { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #10b981;
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Generador de Minutas de Reunión</h1>
+    <p class="subtitle">Estructura notas, acuerdos y compromisos en tiempo real de forma ágil</p>
+  </header>
+
+  <!-- FORMULARIO DE ENTRADA -->
+  <div class="card">
+    <h2>Datos de la Reunión</h2>
+    
+    <div class="form-group">
+      <label for="title">Título / Objetivo de la Reunión</label>
+      <input type="text" id="title" placeholder="Ej: Sincronización semanal del Proyecto Alpha" oninput="updateOutput()">
+    </div>
+
+    <div class="grid-2 form-group">
+      <div>
+        <label for="date">Fecha</label>
+        <input type="date" id="date" onchange="updateOutput()">
+      </div>
+      <div>
+        <label for="time">Hora / Duración</label>
+        <input type="text" id="time" placeholder="Ej: 10:00 AM (45 min)" oninput="updateOutput()">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Asistentes</label>
+      <div id="attendees-list" class="dynamic-list"></div>
+      <button class="btn btn-secondary" onclick="addAttendee()">+ Agregar Asistente</button>
+    </div>
+
+    <div class="form-group">
+      <label>Temas Tratados / Puntos Clave</label>
+      <div id="topics-list" class="dynamic-list"></div>
+      <button class="btn btn-secondary" onclick="addTopic()">+ Agregar Tema</button>
+    </div>
+
+    <div class="form-group">
+      <label>Acuerdos / Decisiones Tomadas</label>
+      <div id="agreements-list" class="dynamic-list"></div>
+      <button class="btn btn-secondary" onclick="addAgreement()">+ Agregar Acuerdo</button>
+    </div>
+
+    <div class="form-group">
+      <label>Plan de Acción (Compromisos)</label>
+      <div id="tasks-list" class="dynamic-list"></div>
+      <button class="btn btn-secondary" onclick="addTask()">+ Agregar Tarea</button>
+    </div>
+  </div>
+
+  <!-- VISTA PREVIA Y EXPORTACIÓN -->
+  <div class="card">
+    <h2>Resumen Generado</h2>
+    <div class="form-group">
+      <label for="format">Formato de Salida</label>
+      <select id="format" onchange="updateOutput()">
+        <option value="markdown">Markdown (.md)</option>
+        <option value="text">Texto Plano (Email / Chat)</option>
+      </select>
+    </div>
+
+    <pre id="output"></pre>
+
+    <div class="actions">
+      <button class="btn btn-primary" onclick="copyToClipboard()">Copiar al Portapapeles</button>
+      <button class="btn btn-secondary" onclick="downloadFile()">Descargar como Archivo</button>
+      <button class="btn btn-danger" onclick="resetForm()">Limpiar Todo</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">¡Copiado con éxito!</div>
+
+<script>
+  document.getElementById('date').valueAsDate = new Date();
+
+  function addAttendee(value = '') {
+    const list = document.getElementById('attendees-list');
+    const div = document.createElement('div');
+    div.className = 'dynamic-item';
+    div.innerHTML = `
+      <input type="text" value="${value}" placeholder="Nombre y Rol (ej: Ana - Lead Dev)" oninput="updateOutput()">
+      <button class="btn btn-danger" onclick="this.parentElement.remove(); updateOutput();">✕</button>
+    `;
+    list.appendChild(div);
+    updateOutput();
+  }
+
+  function addTopic(value = '') {
+    const list = document.getElementById('topics-list');
+    const div = document.createElement('div');
+    div.className = 'dynamic-item';
+    div.innerHTML = `
+      <input type="text" value="${value}" placeholder="Tema discutido o nota breve" oninput="updateOutput()">
+      <button class="btn btn-danger" onclick="this.parentElement.remove(); updateOutput();">✕</button>
+    `;
+    list.appendChild(div);
+    updateOutput();
+  }
+
+  function addAgreement(value = '') {
+    const list = document.getElementById('agreements-list');
+    const div = document.createElement('div');
+    div.className = 'dynamic-item';
+    div.innerHTML = `
+      <input type="text" value="${value}" placeholder="Acuerdo alcanzado" oninput="updateOutput()">
+      <button class="btn btn-danger" onclick="this.parentElement.remove(); updateOutput();">✕</button>
+    `;
+    list.appendChild(div);
+    updateOutput();
+  }
+
+  function addTask(task = '', owner = '', date = '') {
+    const list = document.getElementById('tasks-list');
+    const div = document.createElement('div');
+    div.className = 'task-item';
+    div.innerHTML = `
+      <input type="text" value="${task}" placeholder="Tarea / Compromiso" oninput="updateOutput()">
+      <input type="text" value="${owner}" placeholder="Responsable" oninput="updateOutput()">
+      <input type="date" value="${date}" onchange="updateOutput()">
+      <button class="btn btn-danger" onclick="this.parentElement.remove(); updateOutput();">✕</button>
+    `;
+    list.appendChild(div);
+    updateOutput();
+  }
+
+  function getValueList(containerId) {
+    const items = document.querySelectorAll(`#${containerId} input[type="text"]`);
+    return Array.from(items).map(i => i.value.trim()).filter(v => v !== '');
+  }
+
+  function getTasksList() {
+    const rows = document.querySelectorAll('#tasks-list .task-item');
+    const tasks = [];
+    rows.forEach(row => {
+      const inputs = row.querySelectorAll('input');
+      const desc = inputs[0].value.trim();
+      const owner = inputs[1].value.trim();
+      const dueDate = inputs[2].value;
+      if (desc) {
+        tasks.push({ desc, owner: owner || 'Sin asignar', dueDate: dueDate || 'Sin fecha' });
+      }
+    });
+    return tasks;
+  }
+
+  function updateOutput() {
+    const title = document.getElementById('title').value.trim() || 'Sin Título';
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value.trim();
+    const format = document.getElementById('format').value;
+
+    const attendees = getValueList('attendees-list');
+    const topics = getValueList('topics-list');
+    const agreements = getValueList('agreements-list');
+    const tasks = getTasksList();
+
+    let res = '';
+
+    if (format === 'markdown') {
+      res += `# 📝 Minuta: ${title}\n\n`;
+      res += `**Fecha:** ${date} ${time ? '| **Hora/Duración:** ' + time : ''}\n\n`;
+
+      if (attendees.length > 0) {
+        res += `## 👥 Asistentes\n`;
+        attendees.forEach(a => res += `- ${a}\n`);
+        res += `\n`;
+      }
+
+      if (topics.length > 0) {
+        res += `## 📌 Puntos Tratados\n`;
+        topics.forEach(t => res += `- ${t}\n`);
+        res += `\n`;
+      }
+
+      if (agreements.length > 0) {
+        res += `## 🤝 Acuerdos y Decisiones\n`;
+        agreements.forEach(a => res += `- ${a}\n`);
+        res += `\n`;
+      }
+
+      if (tasks.length > 0) {
+        res += `## 🚀 Plan de Acción / Compromisos\n`;
+        tasks.forEach(t => res += `- [ ] **${t.desc}** → *Responsable:* ${t.owner} | *Fecha límite:* ${t.dueDate}\n`);
+      }
+    } else {
+      res += `MINUTA DE REUNIÓN: ${title.toUpperCase()}\n`;
+      res += `====================================\n`;
+      res += `Fecha: ${date} ${time ? '(' + time + ')' : ''}\n\n`;
+
+      if (attendees.length > 0) {
+        res += `ASISTENTES:\n`;
+        attendees.forEach(a => res += ` • ${a}\n`);
+        res += `\n`;
+      }
+
+      if (topics.length > 0) {
+        res += `PUNTOS TRATADOS:\n`;
+        topics.forEach(t => res += ` • ${t}\n`);
+        res += `\n`;
+      }
+
+      if (agreements.length > 0) {
+        res += `ACUERDOS Y DECISIONES:\n`;
+        agreements.forEach(a => res += ` • ${a}\n`);
+        res += `\n`;
+      }
+
+      if (tasks.length > 0) {
+        res += `PLAN DE ACCIÓN:\n`;
+        tasks.forEach(t => res += ` [ ] ${t.desc} (Resp: ${t.owner} | Límite: ${t.dueDate})\n`);
+      }
+    }
+
+    document.getElementById('output').textContent = res;
+  }
+
+  function copyToClipboard() {
+    const text = document.getElementById('output').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    });
+  }
+
+  function downloadFile() {
+    const text = document.getElementById('output').textContent;
+    const format = document.getElementById('format').value;
+    const ext = format === 'markdown' ? 'md' : 'txt';
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `minuta_${new Date().toISOString().slice(0,10)}.${ext}`;
+    a.click();
+  }
+
+  function resetForm() {
+    if (confirm('¿Estás seguro de limpiar todos los datos de la minuta?')) {
+      document.getElementById('title').value = '';
+      document.getElementById('time').value = '';
+      document.getElementById('attendees-list').innerHTML = '';
+      document.getElementById('topics-list').innerHTML = '';
+      document.getElementById('agreements-list').innerHTML = '';
+      document.getElementById('tasks-list').innerHTML = '';
+      addAttendee();
+      addTopic();
+      addTask();
+      updateOutput();
+    }
+  }
+
+  // Inicialización con algunos campos por defecto
+  addAttendee();
+  addTopic();
+  addAgreement();
+  addTask();
+</script>
+</body>
+</html>
