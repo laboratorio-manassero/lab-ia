@@ -1,0 +1,1 @@
+Generador de Memorandos en Markdown. Permite llenar un formulario estructurado (para, de, asunto, fecha, cuerpo y acciones) y genera instantáneamente un documento Markdown limpio con vista previa en vivo y opciones de copia al portapapeles o descarga directa como archivo .md.
