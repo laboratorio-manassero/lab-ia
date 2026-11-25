@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Cuota Hipotecaria</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --success: #4ade80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding: 2rem 1rem; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+    .container { max-width: 900px; width: 100%; background: var(--card-bg); padding: 2rem; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 10px 25px rgba(0,0,0,0.3); }
+    h1 { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--accent); }
+    p.desc { color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    label { font-size: 0.85rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    input, select { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.75rem; border-radius: 6px; font-size: 1rem; outline: none; transition: border 0.2s; }
+    input:focus, select:focus { border-color: var(--accent); }
+    .results { background: rgba(56, 189, 248, 0.05); border: 1px solid rgba(56, 189, 248, 0.2); padding: 1.5rem; border-radius: 8px; display: flex; flex-direction: column; gap: 1rem; }
+    .result-item { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
+    .result-item:last-child { border-bottom: none; }
+    .result-value { font-size: 1.25rem; font-weight: bold; color: var(--accent); }
+    .highlight { color: var(--success); }
+    .table-container { margin-top: 1.5rem; max-height: 300px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.85rem; }
+    th, td { padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--bg); position: sticky; top: 0; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Simulador de Cuota Hipotecaria</h1>
+    <p class="desc">Calcula tu cuota mensual (método francés) y analiza el impacto de amortizaciones anticipadas.</p>
+    
+    <div class="grid">
+      <div>
+        <div class="form-group">
+          <label for="amount">Importe de la Hipoteca (€)</label>
+          <input type="number" id="amount" value="150000" step="1000" min="1000">
+        </div>
+        <div class="form-group">
+          <label for="interest">Interés Anual (%)</label>
+          <input type="number" id="interest" value="3.5" step="0.1" min="0.1">
+        </div>
+        <div class="form-group">
+          <label for="years">Plazo (Años)</label>
+          <input type="number" id="years" value="25" min="1" max="40">
+        </div>
+        <div class="form-group">
+          <label for="extra">Amortización Extra Mensual (€)</label>
+          <input type="number" id="extra" value="0" step="50" min="0">
+        </div>
+        <div class="form-group">
+          <label for="extraType">Estrategia Amortización Extra</label>
+          <select id="extraType">
+            <option value="time">Reducir Plazo</option>
+            <option value="quota">Reducir Cuota</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="result-item">
+          <span>Cuota Mensual Inicial:</span>
+          <span class="result-value" id="monthlyQuota">0,00 €</span>
+        </div>
+        <div class="result-item">
+          <span>Total Intereses:</span>
+          <span class="result-value" id="totalInterest">0,00 €</span>
+        </div>
+        <div class="result-item">
+          <span>Total a Pagar:</span>
+          <span class="result-value" id="totalPaid">0,00 €</span>
+        </div>
+        <div class="result-item">
+          <span>Tiempo Real de Pago:</span>
+          <span class="result-value highlight" id="realTime">0 años</span>
+        </div>
+        <div class="result-item">
+          <span>Ahorro en Intereses:</span>
+          <span class="result-value highlight" id="interestSavings">0,00 €</span>
+        </div>
+      </div>
+    </div>
+
+    <h2 style="font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: var(--text-muted);">Cuadro de Amortización (Primeros meses)</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Cuota</th>
+            <th>Capital</th>
+            <th>Interés</th>
+            <th>Pendiente</th>
+          </tr>
+        </thead>
+        <tbody id="scheduleBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const amountInput = document.getElementById('amount');
+    const interestInput = document.getElementById('interest');
+    const yearsInput = document.getElementById('years');
+    const extraInput = document.getElementById('extra');
+    const extraTypeInput = document.getElementById('extraType');
+
+    const monthlyQuotaEl = document.getElementById('monthlyQuota');
+    const totalInterestEl = document.getElementById('totalInterest');
+    const totalPaidEl = document.getElementById('totalPaid');
+    const realTimeEl = document.getElementById('realTime');
+    const interestSavingsEl = document.getElementById('interestSavings');
+    const scheduleBody = document.getElementById('scheduleBody');
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
+    }
+
+    function calculate() {
+      const P = parseFloat(amountInput.value) || 0;
+      const annualRate = parseFloat(interestInput.value) || 0;
+      const years = parseInt(yearsInput.value) || 0;
+      const extra = parseFloat(extraInput.value) || 0;
+      const extraType = extraTypeInput.value;
+
+      if (P <= 0 || annualRate <= 0 || years <= 0) return;
+
+      const r = (annualRate / 100) / 12;
+      const n = years * 12;
+
+      // Base French System Quota
+      const baseQuota = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      
+      // Base calculation without extra payment
+      let baseTotalInterest = 0;
+      let tempBalance = P;
+      for (let i = 0; i < n; i++) {
+        let interest = tempBalance * r;
+        let capital = baseQuota - interest;
+        tempBalance -= capital;
+        baseTotalInterest += interest;
+      }
+
+      // Calculation with extra payment
+      let balance = P;
+      let totalInterest = 0;
+      let months = 0;
+      let currentQuota = baseQuota;
+      
+      scheduleBody.innerHTML = '';
+
+      while (balance > 0.01 && months < n) {
+        months++;
+        let interest = balance * r;
+        let capital = currentQuota - interest;
+        
+        let extraPayment = extra;
+        let totalCapital = capital + extraPayment;
+
+        if (totalCapital > balance) {
+          totalCapital = balance;
+          extraPayment = Math.max(0, totalCapital - capital);
+        }
+
+        balance -= totalCapital;
+        totalInterest += interest;
+
+        if (extraType === 'quota' && extraPayment > 0 && balance > 0) {
+          let remainingMonths = n - months;
+          if (remainingMonths > 0) {
+            currentQuota = (balance * r * Math.pow(1 + r, remainingMonths)) / (Math.pow(1 + r, remainingMonths) - 1);
+          }
+        }
+
+        if (months <= 360) {
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${months}</td>
+            <td>${formatCurrency(currentQuota + extraPayment)}</td>
+            <td>${formatCurrency(totalCapital)}</td>
+            <td>${formatCurrency(interest)}</td>
+            <td>${formatCurrency(Math.max(0, balance))}</td>
+          `;
+          scheduleBody.appendChild(row);
+        }
+      }
+
+      const totalPaid = P + totalInterest;
+      const savings = Math.max(0, baseTotalInterest - totalInterest);
+
+      monthlyQuotaEl.textContent = formatCurrency(baseQuota);
+      totalInterestEl.textContent = formatCurrency(totalInterest);
+      totalPaidEl.textContent = formatCurrency(totalPaid);
+      realTimeEl.textContent = `${Math.floor(months / 12)}a ${months % 12}m`;
+      interestSavingsEl.textContent = formatCurrency(savings);
+    }
+
+    [amountInput, interestInput, yearsInput, extraInput, extraTypeInput].forEach(elem => {
+      elem.addEventListener('input', calculate);
+    });
+
+    calculate();
+  </script>
+</body>
+</html>
