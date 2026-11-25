@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Interés Compuesto</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --success: #4ade80;
+            --border: #334155;
+            --input-bg: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .results-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .metric-card {
+            background-color: var(--input-bg);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .metric-val {
+            font-size: 1.25rem;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+
+        .val-total { color: var(--accent); }
+        .val-gain { color: var(--success); }
+
+        .chart-container {
+            position: relative;
+            height: 250px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        .table-wrapper {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.875rem;
+            text-align: right;
+        }
+
+        th, td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: var(--input-bg);
+            color: var(--text-muted);
+            position: sticky;
+            top: 0;
+        }
+
+        td:first-child, th:first-child {
+            text-align: left;
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: #000;
+            border: none;
+            border-radius: 6px;
+            padding: 10px 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            margin-top: 10px;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(56, 189, 248, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📈 Simulador de Interés Compuesto</h1>
+
+    <!-- Panel de Entradas -->
+    <div class="card">
+        <div class="form-group">
+            <label for="initial">Inversión Inicial ($)</label>
+            <input type="number" id="initial" value="1000" min="0" step="100">
+        </div>
+
+        <div class="form-group">
+            <label for="contribution">Aportación Periódica ($)</label>
+            <input type="number" id="contribution" value="100" min="0" step="10">
+        </div>
+
+        <div class="form-group">
+            <label for="frequency">Frecuencia de Aportación</label>
+            <select id="frequency">
+                <option value="12" selected>Mensual</option>
+                <option value="1">Anual</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="rate">Tasa de Interés Anual (%)</label>
+            <input type="number" id="rate" value="8" min="0" max="100" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label for="years">Años de Inversión</label>
+            <input type="number" id="years" value="10" min="1" max="50">
+        </div>
+
+        <div class="form-group">
+            <label for="inflation">Inflación Estimada Anual (%)</label>
+            <input type="number" id="inflation" value="3" min="0" max="50" step="0.1">
+        </div>
+
+        <button class="btn-outline" id="exportBtn">📥 Exportar CSV</button>
+    </div>
+
+    <!-- Panel de Resultados -->
+    <div class="card">
+        <div class="results-summary">
+            <div class="metric-card">
+                <div class="metric-label">Monto Final</div>
+                <div class="metric-val val-total" id="resTotal">$0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Total Depositado</div>
+                <div class="metric-val" id="resDeposits">$0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Ganancia Interés</div>
+                <div class="metric-val val-gain" id="resInterest">$0</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Ajustado Inflación</div>
+                <div class="metric-val" id="resReal">$0</div>
+            </div>
+        </div>
+
+        <div class="chart-container">
+            <canvas id="growthChart"></canvas>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Depósitos</th>
+                        <th>Intereses</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const fmt = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+    const inputs = ['initial', 'contribution', 'frequency', 'rate', 'years', 'inflation'].map(id => document.getElementById(id));
+    const [initialIn, contribIn, freqIn, rateIn, yearsIn, inflaIn] = inputs;
+    
+    const canvas = document.getElementById('growthChart');
+    const ctx = canvas.getContext('2d');
+
+    let scheduleData = [];
+
+    function calculate() {
+        const initial = parseFloat(initialIn.value) || 0;
+        const contrib = parseFloat(contribIn.value) || 0;
+        const freq = parseInt(freqIn.value) || 12;
+        const rate = (parseFloat(rateIn.value) || 0) / 100;
+        const years = parseInt(yearsIn.value) || 1;
+        const inflation = (parseFloat(inflaIn.value) || 0) / 100;
+
+        let totalDeposits = initial;
+        let currentBalance = initial;
+        let totalInterest = 0;
+        
+        scheduleData = [];
+
+        for (let year = 1; year <= years; year++) {
+            let yearInterest = 0;
+            let yearDeposits = 0;
+
+            for (let period = 0; period < freq; period++) {
+                const periodContrib = contrib;
+                yearDeposits += periodContrib;
+                
+                // Crecimiento periódico (tasa dividida por frecuencia)
+                const interestEarned = (currentBalance + periodContrib) * (rate / freq);
+                yearInterest += interestEarned;
+                currentBalance += periodContrib + interestEarned;
+            }
+
+            totalDeposits += yearDeposits;
+            totalInterest += yearInterest;
+
+            const realBalance = currentBalance / Math.pow(1 + inflation, year);
+
+            scheduleData.push({
+                year,
+                deposits: totalDeposits,
+                interest: totalInterest,
+                balance: currentBalance,
+                realBalance
+            });
+        }
+
+        updateUI(totalDeposits, totalInterest, currentBalance, scheduleData[scheduleData.length - 1].realBalance);
+        drawChart();
+    }
+
+    function updateUI(deposits, interest, balance, realBalance) {
+        document.getElementById('resTotal').innerText = fmt.format(balance);
+        document.getElementById('resDeposits').innerText = fmt.format(deposits);
+        document.getElementById('resInterest').innerText = fmt.format(interest);
+        document.getElementById('resReal').innerText = fmt.format(realBalance);
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        
+        scheduleData.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>Año ${row.year}</td>
+                <td>${fmt.format(row.deposits)}</td>
+                <td>${fmt.format(row.interest)}</td>
+                <td><strong>${fmt.format(row.balance)}</strong></td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function drawChart() {
+        // Redimensionar canvas para evitar distorsión DPI
+        const dpr = window.devicePixelRatio || 1;
+        const rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.scale(dpr, dpr);
+
+        ctx.clearRect(0, 0, rect.width, rect.height);
+
+        if (scheduleData.length === 0) return;
+
+        const maxVal = scheduleData[scheduleData.length - 1].balance;
+        const padding = 30;
+        const w = rect.width - padding * 2;
+        const h = rect.height - padding * 2;
+
+        const stepX = w / (scheduleData.length - 1 || 1);
+
+        // Dibujar área de depósitos
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.2)';
+        ctx.moveTo(padding, rect.height - padding);
+        scheduleData.forEach((d, i) => {
+            const x = padding + i * stepX;
+            const y = rect.height - padding - (d.deposits / maxVal) * h;
+            ctx.lineTo(x, y);
+        });
+        ctx.lineTo(padding + (scheduleData.length - 1) * stepX, rect.height - padding);
+        ctx.closePath();
+        ctx.fill();
+
+        // Dibujar línea de Balance Total
+        ctx.beginPath();
+        ctx.strokeStyle = '#38bdf8';
+        ctx.lineWidth = 3;
+        scheduleData.forEach((d, i) => {
+            const x = padding + i * stepX;
+            const y = rect.height - padding - (d.balance / maxVal) * h;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        // Dibujar línea de Depósitos
+        ctx.beginPath();
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 4]);
+        scheduleData.forEach((d, i) => {
+            const x = padding + i * stepX;
+            const y = rect.height - padding - (d.deposits / maxVal) * h;
+            if (i === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+    }
+
+    function exportCSV() {
+        let csv = 'Ano,Total Depositado,Interes Acumulado,Balance Total,Ajustado Inflacion\n';
+        scheduleData.forEach(r => {
+            csv += `${r.year},${r.deposits.toFixed(2)},${r.interest.toFixed(2)},${r.balance.toFixed(2)},${r.realBalance.toFixed(2)}\n`;
+        });
+        
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.setAttribute('href', url);
+        a.setAttribute('download', 'proyeccion_inversion.csv');
+        a.click();
+    }
+
+    inputs.forEach(input => input.addEventListener('input', calculate));
+    document.getElementById('exportBtn').addEventListener('click', exportCSV);
+    window.addEventListener('resize', drawChart);
+
+    calculate();
+</script>
+</body>
+</html>
