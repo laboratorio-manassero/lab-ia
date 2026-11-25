@@ -1,0 +1,1 @@
+Esta micro-utilidad web permite a e-commerces y marketers digitales calcular al instante el ROAS (Return on Ad Spend), el punto de equilibrio publicitario (Break-even ROAS), la ganancia neta y el margen operativo real tras descontar los costes del producto y la inversión en anuncios. Incluye tabla interactiva de simulación de escalado.
