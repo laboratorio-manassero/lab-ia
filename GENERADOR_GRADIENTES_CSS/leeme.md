@@ -1,0 +1,1 @@
+Generador interactivo y visual de gradientes CSS (lineales y radiales). Permite agregar o remover paradas de color, modificar ángulos y posiciones, previsualizar en tiempo real el resultado en pantalla completa y copiar el código CSS generado con un solo clic.
