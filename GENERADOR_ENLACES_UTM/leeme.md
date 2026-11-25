@@ -1,0 +1,1 @@
+El Generador de Enlaces UTM permite construir URLs etiquetadas con parámetros de seguimiento (fuente, medio, campaña, término y contenido) para analítica web como Google Analytics. Incluye preajustes para redes sociales, boletines y anuncios, codificación automática de caracteres y copia con un solo clic.
