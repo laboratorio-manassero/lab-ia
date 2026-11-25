@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tarifas Freelance</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #111827;
+            padding: 24px;
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            padding: 24px;
+        }
+
+        @media (min-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--accent);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px 14px;
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent);
+        }
+
+        .results {
+            background-color: #0f172a;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .result-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .result-value.highlight {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        .project-calc {
+            grid-column: 1 / -1;
+            background-color: #1a2234;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Calculadora de Tarifas Freelance</h1>
+        <p>Calcula tu precio por hora ideal y cotizaciones para proyectos independientes</p>
+    </header>
+
+    <div class="grid">
+        <!-- Parámetros Mensuales -->
+        <div>
+            <div class="section-title">1. Meta Económica Mensual</div>
+            <div class="input-group">
+                <label for="desired-salary">Sueldo Neto Deseado (€/$)</label>
+                <input type="number" id="desired-salary" value="2000" min="0">
+            </div>
+            <div class="input-group">
+                <label for="fixed-expenses">Gastos Fijos (Software, alquiler, luz, cuotas)</label>
+                <input type="number" id="fixed-expenses" value="400" min="0">
+            </div>
+            <div class="input-group">
+                <label for="tax-rate">Impuestos / Retenciones (%)</label>
+                <input type="number" id="tax-rate" value="20" min="0" max="100">
+            </div>
+            <div class="input-group">
+                <label for="billable-hours">Horas Facturables al Mes (Realistas: ~80-120h)</label>
+                <input type="number" id="billable-hours" value="100" min="1">
+            </div>
+        </div>
+
+        <!-- Resumen de Tarifa por Hora -->
+        <div>
+            <div class="section-title">2. Tu Tarifa Hora Mínima</div>
+            <div class="results">
+                <div class="result-item">
+                    <span class="result-label">Ingreso Bruto Mensual Necesario</span>
+                    <span class="result-value" id="gross-monthly">$3,000.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Gastos + Impuestos Mensuales</span>
+                    <span class="result-value" id="total-taxes">$1,000.00</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Tarifa por Hora Sugerida</span>
+                    <span class="result-value highlight" id="hourly-rate">$30.00 / h</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calculadora de Proyectos -->
+        <div class="project-calc">
+            <div class="section-title">3. Cotizador de Proyecto Específico</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+                <div class="input-group">
+                    <label for="project-hours">Horas Estimadas del Proyecto</label>
+                    <input type="number" id="project-hours" value="40" min="1">
+                </div>
+                <div class="input-group">
+                    <label for="contingency">Margen de Imprevistos (%)</label>
+                    <input type="number" id="contingency" value="15" min="0">
+                </div>
+            </div>
+            <div class="results" style="margin-top: 16px;">
+                <div class="result-item">
+                    <span class="result-label">Precio Final Recomendado para el Proyecto</span>
+                    <span class="result-value highlight" id="project-total">$1,380.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const desiredSalaryInput = document.getElementById('desired-salary');
+    const fixedExpensesInput = document.getElementById('fixed-expenses');
+    const taxRateInput = document.getElementById('tax-rate');
+    const billableHoursInput = document.getElementById('billable-hours');
+    const projectHoursInput = document.getElementById('project-hours');
+    const contingencyInput = document.getElementById('contingency');
+
+    const grossMonthlyOutput = document.getElementById('gross-monthly');
+    const totalTaxesOutput = document.getElementById('total-taxes');
+    const hourlyRateOutput = document.getElementById('hourly-rate');
+    const projectTotalOutput = document.getElementById('project-total');
+
+    function formatCurrency(val) {
+        return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
+    }
+
+    function calculate() {
+        const desiredSalary = parseFloat(desiredSalaryInput.value) || 0;
+        const fixedExpenses = parseFloat(fixedExpensesInput.value) || 0;
+        const taxRate = (parseFloat(taxRateInput.value) || 0) / 100;
+        const billableHours = parseFloat(billableHoursInput.value) || 1;
+
+        // Formula: Net = Gross * (1 - Tax) - Expenses => Gross = (Net + Expenses) / (1 - Tax)
+        const requiredNetPlusExpenses = desiredSalary + fixedExpenses;
+        const grossMonthly = taxRate < 1 ? requiredNetPlusExpenses / (1 - taxRate) : requiredNetPlusExpenses;
+        const totalExpensesAndTaxes = grossMonthly - desiredSalary;
+        const hourlyRate = grossMonthly / billableHours;
+
+        // Project calculation
+        const projectHours = parseFloat(projectHoursInput.value) || 0;
+        const contingency = (parseFloat(contingencyInput.value) || 0) / 100;
+        const projectBase = projectHours * hourlyRate;
+        const projectTotal = projectBase * (1 + contingency);
+
+        // Update UI
+        grossMonthlyOutput.textContent = formatCurrency(grossMonthly);
+        totalTaxesOutput.textContent = formatCurrency(totalExpensesAndTaxes);
+        hourlyRateOutput.textContent = `${formatCurrency(hourlyRate)} / h`;
+        projectTotalOutput.textContent = formatCurrency(projectTotal);
+    }
+
+    const inputs = [desiredSalaryInput, fixedExpensesInput, taxRateInput, billableHoursInput, projectHoursInput, contingencyInput];
+    inputs.forEach(input => input.addEventListener('input', calculate));
+
+    calculate();
+</script>
+
+</body>
+</html>
