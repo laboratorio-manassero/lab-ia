@@ -1,0 +1,1 @@
+Esta utilidad web permite validar y estructurar cadenas de código JSON en tiempo real. Genera automáticamente definiciones de tipos en TypeScript, esquemas JSON Schema e interfaces JS a partir de cualquier JSON de entrada, ofreciendo opciones para formatear, minificar y copiar el código transformado al portapapeles.
