@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Ciclos de Sueño</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --good: #10b981;
+      --fair: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      background-color: rgba(15, 23, 42, 0.6);
+      padding: 0.35rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 0.6rem 1rem;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      color: #fff;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    input[type="time"], input[type="number"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      background-color: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      color: var(--text);
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="time"]:focus, input[type="number"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 0.85rem;
+      background-color: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .results-container {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .result-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.25rem;
+      background-color: #0f172a;
+      border-left: 4px solid var(--accent);
+      border-radius: 0.5rem;
+    }
+
+    .result-card.best {
+      border-left-color: var(--good);
+    }
+
+    .result-card.fair {
+      border-left-color: var(--fair);
+    }
+
+    .result-time {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .result-info {
+      text-align: right;
+    }
+
+    .result-duration {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .result-cycles {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.25rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      display: inline-block;
+    }
+
+    .badge-good {
+      background-color: rgba(16, 185, 129, 0.2);
+      color: var(--good);
+    }
+
+    .badge-fair {
+      background-color: rgba(245, 158, 11, 0.2);
+      color: var(--fair);
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+      text-align: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Calculadora de Ciclos de Sueño</h1>
+      <p>Optimiza tu descanso calculando despertares según ciclos de 90 minutos</p>
+    </header>
+
+    <div class="card">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setMode('wake')">Quiero despertarme a...</button>
+        <button class="tab-btn" onclick="setMode('sleep')">Me iré a dormir a...</button>
+        <button class="tab-btn" onclick="setMode('now')">Dormir ahora</button>
+      </div>
+
+      <div id="time-input-container" class="input-group">
+        <label id="time-label" for="time-input">Hora objetivo:</label>
+        <input type="time" id="time-input">
+      </div>
+
+      <div class="input-group">
+        <label for="latency-input">Tiempo estimado para conciliar el sueño (minutos):</label>
+        <input type="number" id="latency-input" value="14" min="0" max="120">
+      </div>
+
+      <button class="btn" onclick="calculate()">Calcular Horario Óptimo</button>
+
+      <div class="results-container" id="results"></div>
+    </div>
+
+    <p class="hint">
+      * Un ciclo de sueño promedio dura 90 minutos. Al despertar entre ciclos te sentirás con más energía y evitarás la inercia del sueño.
+    </p>
+  </div>
+
+  <script>
+    let currentMode = 'wake';
+
+    // Inicializar hora con la hora actual aproximada redondeada
+    const now = new Date();
+    const formattedHours = String(now.getHours()).padStart(2, '0');
+    const formattedMinutes = String(now.getMinutes()).padStart(2, '0');
+    document.getElementById('time-input').value = `${formattedHours}:${formattedMinutes}`;
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.tab-btn').forEach((btn, index) => {
+        btn.classList.toggle('active', 
+          (mode === 'wake' && index === 0) || 
+          (mode === 'sleep' && index === 1) || 
+          (mode === 'now' && index === 2)
+        );
+      });
+
+      const timeContainer = document.getElementById('time-input-container');
+      const timeLabel = document.getElementById('time-label');
+
+      if (mode === 'now') {
+        timeContainer.style.display = 'none';
+      } else {
+        timeContainer.style.display = 'flex';
+        timeLabel.textContent = mode === 'wake' ? '¿A qué hora quieres despertarte?' : '¿A qué hora planeas ir a la cama?';
+      }
+      calculate();
+    }
+
+    function calculate() {
+      const latency = parseInt(document.getElementById('latency-input').value) || 0;
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = '';
+
+      let baseDate = new Date();
+
+      if (currentMode !== 'now') {
+        const timeVal = document.getElementById('time-input').value;
+        if (!timeVal) return;
+        const [hours, minutes] = timeVal.split(':').map(Number);
+        baseDate.setHours(hours, minutes, 0, 0);
+      }
+
+      const cycles = [6, 5, 4, 3]; // Ciclos recomendados (9h, 7.5h, 6h, 4.5h)
+      const isWakeMode = currentMode === 'wake';
+
+      cycles.forEach(numCycles => {
+        const cycleMinutes = numCycles * 90;
+        const totalMinutes = cycleMinutes + latency;
+
+        let targetDate = new Date(baseDate.getTime());
+
+        if (isWakeMode) {
+          // Si especificamos hora de despertar, restamos tiempo para hallar la hora de dormir
+          targetDate.setMinutes(targetDate.getMinutes() - totalMinutes);
+        } else {
+          // Si especificamos hora de dormir/ahora, sumamos tiempo para hallar hora de despertar
+          targetDate.setMinutes(targetDate.getMinutes() + totalMinutes);
+        }
+
+        const formattedTime = targetDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const hoursSlept = (cycleMinutes / 60).toFixed(1);
+
+        let badgeClass = 'badge-fair';
+        let cardClass = 'fair';
+        let label = `${numCycles} ciclos (${hoursSlept} hrs de sueño)`;
+
+        if (numCycles === 5 || numCycles === 6) {
+          badgeClass = 'badge-good';
+          cardClass = 'best';
+        }
+
+        const card = document.createElement('div');
+        card.className = `result-card ${cardClass}`;
+        card.innerHTML = `
+          <div>
+            <div class="result-time">${formattedTime}</div>
+            <span class="badge ${badgeClass}">${isWakeMode ? 'Ir a dormir' : 'Despertar'}</span>
+          </div>
+          <div class="result-info">
+            <div class="result-duration">${hoursSlept} Horas</div>
+            <div class="result-cycles">${numCycles} ciclos de 90 min</div>
+          </div>
+        `;
+        resultsDiv.appendChild(card);
+      });
+    }
+
+    // Calcular al cargar
+    calculate();
+  </script>
+</body>
+</html>
