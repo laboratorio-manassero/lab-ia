@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 10:00:40 UTC",
+  "actualizado_en": "2026-11-25 10:31:11 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 6,
+  "total_apps": 7,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -25,6 +25,11 @@
       "nombre": "CALCULADORA_DENSIDAD_PIXELS",
       "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
       "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
+    },
+    {
+      "nombre": "CALCULADORA_PRECIO_POR_UNIDA",
+      "archivoHtml": "CALCULADORA_PRECIO_POR_UNIDA.html",
+      "descripcion": "Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece mejor relación calidad/precio, mostrando el coste estandarizado y el porcentaje exacto de ahorro."
     },
     {
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
