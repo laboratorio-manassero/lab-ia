@@ -1,0 +1,1 @@
+Esta utilidad permite estimar la velocidad de renderizado/transcodificación, el tiempo total necesario y el tamaño final aproximado de un archivo de video según su duración, códec de exportación (H.264, H.265/HEVC, ProRes, AV1), resolución, tasa de fotogramas y potencia de procesamiento estimada.
