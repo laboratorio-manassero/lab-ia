@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de ROAS y Punto de Equilibrio</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper span {
+            position: absolute;
+            left: 12px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px 12px 10px 30px;
+            background: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus {
+            border-color: var(--accent);
+        }
+
+        .results {
+            background: #0f172a;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .metric-card {
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .metric-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .metric-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .positive { color: var(--success); }
+        .negative { color: var(--danger); }
+        .neutral { color: var(--accent); }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .badge-success { background: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .badge-danger { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        footer {
+            margin-top: 24px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de ROAS y Punto de Equilibrio</h1>
+    <p class="subtitle">Determina la rentabilidad de tus campañas publicitarias y tu Break-even ROAS.</p>
+
+    <div class="grid">
+        <!-- Entradas -->
+        <div class="inputs">
+            <div class="input-group">
+                <label for="adSpend">Inversión en Publicidad (€)</label>
+                <div class="input-wrapper">
+                    <span>€</span>
+                    <input type="number" id="adSpend" value="500" min="0" step="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="revenue">Ingresos Generados (€)</label>
+                <div class="input-wrapper">
+                    <span>€</span>
+                    <input type="number" id="revenue" value="2000" min="0" step="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="cogs">Coste de Bienes / Producto (€)</label>
+                <div class="input-wrapper">
+                    <span>€</span>
+                    <input type="number" id="cogs" value="600" min="0" step="10">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="otherCosts">Otros Costes (Envío, Comisiones) (€)</label>
+                <div class="input-wrapper">
+                    <span>€</span>
+                    <input type="number" id="otherCosts" value="100" min="0" step="5">
+                </div>
+            </div>
+        </div>
+
+        <!-- Resultados -->
+        <div class="results">
+            <div class="metric-card">
+                <div class="metric-label">ROAS Conseguido</div>
+                <div class="metric-value neutral" id="roasVal">4.00x</div>
+                <div class="metric-label" style="font-size:0.75rem; margin-top:2px;">(400% retorno)</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">ROAS de Punto de Equilibrio (Break-even)</div>
+                <div class="metric-value" id="breakEvenVal" style="color: #f59e0b;">1.54x</div>
+                <div class="metric-label" style="font-size:0.75rem; margin-top:2px;">Mínimo para no perder dinero</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Beneficio Neto</div>
+                <div class="metric-value positive" id="profitVal">800.00 €</div>
+                <div id="statusBadge" class="status-badge badge-success">Campaña Rentable</div>
+            </div>
+
+            <div class="metric-card">
+                <div class="metric-label">Margen Neto</div>
+                <div class="metric-value" id="marginVal" style="font-size: 1.2rem;">40.0%</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        Micro-utilidad estática • 100% Autocontenida • Calculadora de ROAS
+    </footer>
+</div>
+
+<script>
+    const adSpendInput = document.getElementById('adSpend');
+    const revenueInput = document.getElementById('revenue');
+    const cogsInput = document.getElementById('cogs');
+    const otherCostsInput = document.getElementById('otherCosts');
+
+    const roasVal = document.getElementById('roasVal');
+    const breakEvenVal = document.getElementById('breakEvenVal');
+    const profitVal = document.getElementById('profitVal');
+    const marginVal = document.getElementById('marginVal');
+    const statusBadge = document.getElementById('statusBadge');
+
+    function calculate() {
+        const adSpend = parseFloat(adSpendInput.value) || 0;
+        const revenue = parseFloat(revenueInput.value) || 0;
+        const cogs = parseFloat(cogsInput.value) || 0;
+        const otherCosts = parseFloat(otherCostsInput.value) || 0;
+
+        // ROAS = Revenue / Ad Spend
+        const roas = adSpend > 0 ? (revenue / adSpend) : 0;
+
+        // Profit = Revenue - Ad Spend - COGS - Other Costs
+        const totalCosts = adSpend + cogs + otherCosts;
+        const profit = revenue - totalCosts;
+
+        // Gross Profit Margin before ads = (Revenue - COGS - Other Costs) / Revenue
+        const profitBeforeAds = revenue - cogs - otherCosts;
+        const grossMarginPercentage = revenue > 0 ? (profitBeforeAds / revenue) : 0;
+
+        // Break-even ROAS = 1 / Gross Margin Percentage
+        const breakEvenROAS = grossMarginPercentage > 0 ? (1 / grossMarginPercentage) : 0;
+
+        // Net Margin = (Profit / Revenue) * 100
+        const netMargin = revenue > 0 ? ((profit / revenue) * 100) : 0;
+
+        // Render UI
+        roasVal.textContent = roas.toFixed(2) + 'x';
+        breakEvenVal.textContent = breakEvenROAS > 0 ? breakEvenROAS.toFixed(2) + 'x' : 'N/A';
+        profitVal.textContent = profit.toFixed(2) + ' €';
+        marginVal.textContent = netMargin.toFixed(1) + '%';
+
+        if (profit >= 0) {
+            profitVal.className = 'metric-value positive';
+            statusBadge.className = 'status-badge badge-success';
+            statusBadge.textContent = 'Campaña Rentable';
+        } else {
+            profitVal.className = 'metric-value negative';
+            statusBadge.className = 'status-badge badge-danger';
+            statusBadge.textContent = 'Campaña en Pérdida';
+        }
+    }
+
+    [adSpendInput, revenueInput, cogsInput, otherCostsInput].forEach(input => {
+        input.addEventListener('input', calculate);
+    });
+
+    calculate();
+</script>
+
+</body>
+</html>
