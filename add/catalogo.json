@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-11-25 08:30:37 UTC",
+  "actualizado_en": "2026-11-25 09:00:40 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 5,
+  "total_apps": 6,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -20,6 +20,11 @@
       "nombre": "CALCULADORA_CO2_TRANSPORTE",
       "archivoHtml": "CALCULADORA_CO2_TRANSPORTE.html",
       "descripcion": "Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas."
+    },
+    {
+      "nombre": "CALCULADORA_DENSIDAD_PIXELS",
+      "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
+      "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
     },
     {
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
