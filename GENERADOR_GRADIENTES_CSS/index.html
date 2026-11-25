@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Gradientes CSS</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, #818cf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+    }
+
+    .preview-box {
+      width: 100%;
+      height: 240px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+      transition: background 0.2s ease;
+    }
+
+    .control-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: all 0.2s ease;
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .stop-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #0f172a;
+      padding: 0.5rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    .stop-item input[type="color"] {
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .stop-item .pos-val {
+      font-size: 0.8rem;
+      width: 45px;
+      text-align: right;
+      color: var(--text-muted);
+    }
+
+    .btn-danger {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 0 0.4rem;
+    }
+
+    .btn-danger:hover {
+      color: #dc2626;
+    }
+
+    .code-output {
+      width: 100%;
+      background: #090d16;
+      color: #38bdf8;
+      font-family: monospace;
+      padding: 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      resize: none;
+      height: 90px;
+      font-size: 0.85rem;
+    }
+
+    .btn-action {
+      background: var(--accent);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.75rem;
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: var(--accent-hover);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      background: #10b981;
+      color: white;
+      padding: 0.6rem 1.2rem;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Generador de Gradientes CSS</h1>
+    <p>Diseña gradientes personalizados y copia el código CSS listo para producción.</p>
+  </header>
+
+  <div class="container">
+    <!-- Panel Vista Previa & Código -->
+    <div class="card">
+      <div class="control-group">
+        <label>Vista Previa</label>
+        <div id="preview" class="preview-box"></div>
+      </div>
+
+      <div class="control-group">
+        <label for="cssCode">Código CSS</label>
+        <textarea id="cssCode" class="code-output" readonly></textarea>
+        <button class="btn-action" onclick="copiarCSS()">Copiar CSS</button>
+      </div>
+    </div>
+
+    <!-- Panel de Controles -->
+    <div class="card">
+      <div class="control-group">
+        <label>Tipo de Gradiente</label>
+        <div class="btn-group">
+          <button id="btnLinear" class="btn active" onclick="setType('linear')">Lineal</button>
+          <button id="btnRadial" class="btn" onclick="setType('radial')">Radial</button>
+        </div>
+      </div>
+
+      <div class="control-group" id="angleGroup">
+        <label for="angleInput">Ángulo: <span id="angleValue">90</span>°</label>
+        <input type="range" id="angleInput" min="0" max="360" value="90" oninput="updateGradient()">
+      </div>
+
+      <div class="control-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+          <label style="margin-bottom: 0;">Paradas de Color</label>
+          <button class="btn" style="flex: none; padding: 0.3rem 0.6rem;" onclick="addStop()">+ Agregar</button>
+        </div>
+        <div id="stopsContainer"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">¡Código CSS copiado al portapapeles!</div>
+
+  <script>
+    let type = 'linear';
+    let stops = [
+      { color: '#6366f1', position: 0 },
+      { color: '#a855f7', position: 50 },
+      { color: '#ec4899', position: 100 }
+    ];
+
+    function setType(t) {
+      type = t;
+      document.getElementById('btnLinear').classList.toggle('active', t === 'linear');
+      document.getElementById('btnRadial').classList.toggle('active', t === 'radial');
+      document.getElementById('angleGroup').style.display = t === 'linear' ? 'block' : 'none';
+      updateGradient();
+    }
+
+    function renderStops() {
+      const container = document.getElementById('stopsContainer');
+      container.innerHTML = '';
+
+      stops.forEach((stop, index) => {
+        const div = document.createElement('div');
+        div.className = 'stop-item';
+        div.innerHTML = `
+          <input type="color" value="${stop.color}" onchange="updateStopColor(${index}, this.value)">
+          <input type="range" min="0" max="100" value="${stop.position}" oninput="updateStopPos(${index}, this.value)">
+          <span class="pos-val">${stop.position}%</span>
+          ${stops.length > 2 ? `<button class="btn-danger" onclick="removeStop(${index})">&times;</button>` : ''}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function updateStopColor(index, val) {
+      stops[index].color = val;
+      updateGradient();
+    }
+
+    function updateStopPos(index, val) {
+      stops[index].position = parseInt(val, 10);
+      updateGradient();
+    }
+
+    function addStop() {
+      const lastPos = stops[stops.length - 1].position;
+      const newPos = Math.min(100, lastPos + 10);
+      stops.push({ color: '#3b82f6', position: newPos });
+      renderStops();
+      updateGradient();
+    }
+
+    function removeStop(index) {
+      if (stops.length > 2) {
+        stops.splice(index, 1);
+        renderStops();
+        updateGradient();
+      }
+    }
+
+    function generateCSS() {
+      const sortedStops = [...stops].sort((a, b) => a.position - b.position);
+      const stopsStr = sortedStops.map(s => `${s.color} ${s.position}%`).join(', ');
+
+      if (type === 'linear') {
+        const angle = document.getElementById('angleInput').value;
+        return `background: linear-gradient(${angle}deg, ${stopsStr});`;
+      } else {
+        return `background: radial-gradient(circle, ${stopsStr});`;
+      }
+    }
+
+    function updateGradient() {
+      const angle = document.getElementById('angleInput').value;
+      document.getElementById('angleValue').innerText = angle;
+      const css = generateCSS();
+      document.getElementById('preview').style.background = css.replace('background: ', '').replace(';', '');
+      document.getElementById('cssCode').value = css;
+    }
+
+    function copiarCSS() {
+      const code = document.getElementById('cssCode');
+      navigator.clipboard.writeText(code.value).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2000);
+      });
+    }
+
+    renderStops();
+    updateGradient();
+  </script>
+</body>
+</html>
