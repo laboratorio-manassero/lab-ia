@@ -1,0 +1,2 @@
+Calculadora de Desglose de Impuestos para Facturas (IVA e IRPF).
+Permite obtener instantáneamente la base imponible, cuota de IVA, retención de IRPF y total final, calculando tanto desde la base imponible como desde el total cobrado. Incluye porcentajes preconfigurables y función de copia rápida para desglose directo en presupuestos o facturas.
