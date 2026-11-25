@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tiempo y Tamaño de Renderizado de Video</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 800px;
+            padding: 28px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .results {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .result-card {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .result-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .result-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Renderizado de Video</h1>
+    <p class="subtitle">Estima el tiempo necesario para procesar o transcodificar un video y su peso de archivo estimado.</p>
+
+    <div class="grid">
+        <div class="form-group">
+            <label for="duration">Duración Video (minutos)</label>
+            <input type="number" id="duration" value="10" min="0.1" step="0.5">
+        </div>
+
+        <div class="form-group">
+            <label for="resolution">Resolución Objetivo</label>
+            <select id="resolution">
+                <option value="1">1080p Full HD</option>
+                <option value="2.25">2K QHD (1440p)</option>
+                <option value="4">4K UHD (2160p)</option>
+                <option value="16">8K UHD (4320p)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="fps">Fotogramas por Segundo (FPS)</label>
+            <select id="fps">
+                <option value="24">24 fps</option>
+                <option value="30" selected>30 fps</option>
+                <option value="60">60 fps</option>
+                <option value="120">120 fps</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="codec">Códec de Salida</label>
+            <select id="codec">
+                <option value="h264" data-bitrate="12" data-complexity="1.0">H.264 / AVC (Estándar)</option>
+                <option value="h265" data-bitrate="7" data-complexity="1.8">H.265 / HEVC (Eficiente)</option>
+                <option value="av1" data-bitrate="5.5" data-complexity="2.5">AV1 (Alta Compresión)</option>
+                <option value="prores" data-bitrate="150" data-complexity="0.4">Apple ProRes 422 (Liviano de CPU)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="hardware">Potencia del Equipo</label>
+            <select id="hardware">
+                <option value="0.4">Baja (Laptop Básica / CPU Integrada)</option>
+                <option value="1.0" selected>Media (PC Gama Media / GPU Dedicada)</option>
+                <option value="2.5">Alta (Estación de trabajo / GPU Gama Alta)</option>
+                <option value="5.0">Muy Alta (Render Farm / M-Max/Ultra)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="effects">Complejidad / Efectos</label>
+            <select id="effects">
+                <option value="1.0">Básica (Corte directo, sin efectos)</option>
+                <option value="1.5" selected>Media (Corrección color, títulos)</option>
+                <option value="3.0">Alta (Efectos 3D, Reducción de ruido, FX)</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="results">
+        <div class="result-card">
+            <span class="result-label">Tiempo Estimado</span>
+            <span class="result-value" id="res-time">--</span>
+            <span class="result-sub" id="res-speed">Velocidad: --</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Tamaño Aprox. Archivo</span>
+            <span class="result-value" id="res-size">--</span>
+            <span class="result-sub" id="res-bitrate">Tasa de bits: --</span>
+        </div>
+        <div class="result-card">
+            <span class="result-label">Total Fotogramas</span>
+            <span class="result-value" id="res-frames">--</span>
+            <span class="result-sub" id="res-fps-rate">Procesando a -- FPS</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculate() {
+        const durationMin = parseFloat(document.getElementById('duration').value) || 0;
+        const resMultiplier = parseFloat(document.getElementById('resolution').value);
+        const fps = parseInt(document.getElementById('fps').value);
+        
+        const codecSelect = document.getElementById('codec');
+        const selectedCodec = codecSelect.options[codecSelect.selectedIndex];
+        const baseBitrate = parseFloat(selectedCodec.getAttribute('data-bitrate'));
+        const codecComplexity = parseFloat(selectedCodec.getAttribute('data-complexity'));
+
+        const hwPower = parseFloat(document.getElementById('hardware').value);
+        const fxComplexity = parseFloat(document.getElementById('effects').value);
+
+        // Duración en segundos y fotogramas totales
+        const totalSeconds = durationMin * 60;
+        const totalFrames = totalSeconds * fps;
+
+        // Rendimiento base: FPS procesados por segundo en hardware medio a 1080p30 H.264 sin FX
+        const baseProcFps = 45; 
+        
+        // Carga relativa
+        const loadFactor = (resMultiplier * (fps / 30) * codecComplexity * fxComplexity);
+        const actualProcFps = Math.max(1, (baseProcFps * hwPower) / loadFactor);
+
+        // Tiempo total estimado de renderizado
+        const renderTimeSeconds = totalFrames / actualProcFps;
+        
+        // Bitrate estimado escalado por resolución y FPS
+        const estimatedBitrateMbps = baseBitrate * Math.sqrt(resMultiplier) * (fps / 30);
+        
+        // Tamaño en Megabytes (Mbps * segundos / 8)
+        const sizeMB = (estimatedBitrateMbps * totalSeconds) / 8;
+
+        // Formatear resultados
+        document.getElementById('res-time').textContent = formatTime(renderTimeSeconds);
+        document.getElementById('res-speed').textContent = `${(actualProcFps / fps).toFixed(2)}x (Tiempo real)`;
+        
+        document.getElementById('res-size').textContent = formatSize(sizeMB);
+        document.getElementById('res-bitrate').textContent = `Bitrate: ${estimatedBitrateMbps.toFixed(1)} Mbps`;
+
+        document.getElementById('res-frames').textContent = Math.round(totalFrames).toLocaleString();
+        document.getElementById('res-fps-rate').textContent = `Procesando a ${actualProcFps.toFixed(1)} FPS`;
+    }
+
+    function formatTime(seconds) {
+        if (seconds < 60) return `${Math.round(seconds)} sec`;
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60);
+        if (mins < 60) return `${mins}m ${secs}s`;
+        const hrs = Math.floor(mins / 60);
+        const remMins = mins % 60;
+        return `${hrs}h ${remMins}m`;
+    }
+
+    function formatSize(mb) {
+        if (mb >= 1024) {
+            return `${(mb / 1024).toFixed(2)} GB`;
+        }
+        return `${Math.round(mb)} MB`;
+    }
+
+    document.querySelectorAll('input, select').forEach(element => {
+        element.addEventListener('input', calculate);
+    });
+
+    calculate();
+</script>
+
+</body>
+</html>
