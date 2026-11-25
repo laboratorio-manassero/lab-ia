@@ -1,4 +1,4 @@
-// add/catalogo.js - Búsqueda en vivo, atajos y experiencia de usuario
+// add/catalogo.js - Búsqueda en vivo, atajos de teclado y accesibilidad
 
 document.addEventListener('DOMContentLoaded', () => {
   const searchInput = document.getElementById('searchInput');
@@ -41,9 +41,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (liveStatus) {
-      liveStatus.textContent = visibleCount === 1 
-        ? '1 utilidad encontrada' 
-        : `${visibleCount} utilidades encontradas`;
+      if (query.length > 0) {
+        liveStatus.textContent = visibleCount === 1 
+          ? '1 utilidad encontrada' 
+          : `${visibleCount} utilidades encontradas`;
+      } else {
+        liveStatus.textContent = '';
+      }
     }
   }
 
@@ -59,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Atajo de teclado: presionar '/' para ir al buscador, 'Escape' para limpiar
+  // Atajos de teclado: '/' para enfocar buscador, 'Esc' para limpiar
   document.addEventListener('keydown', (e) => {
     const activeElem = document.activeElement;
     const isInputActive = activeElem && (activeElem.tagName === 'INPUT' || activeElem.tagName === 'TEXTAREA');
