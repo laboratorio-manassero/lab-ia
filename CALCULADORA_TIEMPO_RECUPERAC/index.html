@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Tiempo de Recuperación de Inversión (Payback)</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        p.subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px 12px;
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .flows-container {
+            max-height: 220px;
+            overflow-y: auto;
+            padding-right: 5px;
+            margin-bottom: 15px;
+        }
+
+        .flow-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .flow-row span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            width: 70px;
+        }
+
+        button.btn-add {
+            background-color: transparent;
+            border: 1px dashed var(--accent);
+            color: var(--accent);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+        }
+
+        button.btn-add:hover {
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+
+        button.btn-remove {
+            background: none;
+            border: none;
+            color: #ef4444;
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0 5px;
+        }
+
+        .results-box {
+            background-color: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .metric-card {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .metric-card:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .metric-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: var(--success);
+            margin-top: 4px;
+        }
+
+        .metric-value.warn {
+            color: var(--warning);
+        }
+
+        .table-wrapper {
+            margin-top: 25px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            color: var(--text-muted);
+            font-weight: 600;
+            background-color: rgba(15, 23, 42, 0.4);
+        }
+
+        .recovered {
+            background-color: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Tiempo de Recuperación de Inversión</h1>
+    <p class="subtitle">Calcula el Payback simple y descontado de tus proyectos financieros.</p>
+
+    <div class="grid">
+        <div class="inputs-section">
+            <div class="form-group">
+                <label for="initialInvestment">Inversión Inicial (€ / $)</label>
+                <input type="number" id="initialInvestment" value="10000" min="0" step="100">
+            </div>
+
+            <div class="form-group">
+                <label for="discountRate">Tasa de Descuento / Anual (%)</label>
+                <input type="number" id="discountRate" value="5" min="0" max="100" step="0.1">
+            </div>
+
+            <div class="form-group">
+                <label for="flowType">Tipo de Flujos de Caja</label>
+                <select id="flowType">
+                    <option value="constant">Constantes (Mismo monto/año)</option>
+                    <option value="variable">Variables (Personalizado por año)</option>
+                </select>
+            </div>
+
+            <div id="constantFlowGroup" class="form-group">
+                <label for="constantAmount">Flujo Anual Estimado (€ / $)</label>
+                <input type="number" id="constantAmount" value="3000" min="0" step="100">
+            </div>
+
+            <div id="variableFlowGroup" style="display: none;">
+                <label>Flujos Anuales</label>
+                <div class="flows-container" id="flowsContainer"></div>
+                <button class="btn-add" id="addFlowBtn">+ Añadir Año</button>
+            </div>
+        </div>
+
+        <div class="results-box">
+            <div class="metric-card">
+                <div class="metric-title">Payback Simple</div>
+                <div class="metric-value" id="simplePaybackResult">--</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Payback Descontado</div>
+                <div class="metric-value" id="discountedPaybackResult">--</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-title">Retorno de Inversión Total (ROI Estimado)</div>
+                <div class="metric-value" id="roiResult">--</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>Año</th>
+                    <th>Flujo Bruto</th>
+                    <th>Flujo Descontado</th>
+                    <th>Acumulado Simple</th>
+                    <th>Acumulado Descontado</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    const initialInvestmentInput = document.getElementById('initialInvestment');
+    const discountRateInput = document.getElementById('discountRate');
+    const flowTypeSelect = document.getElementById('flowType');
+    const constantFlowGroup = document.getElementById('constantFlowGroup');
+    const variableFlowGroup = document.getElementById('variableFlowGroup');
+    const constantAmountInput = document.getElementById('constantAmount');
+    const flowsContainer = document.getElementById('flowsContainer');
+    const addFlowBtn = document.getElementById('addFlowBtn');
+
+    const simplePaybackResult = document.getElementById('simplePaybackResult');
+    const discountedPaybackResult = document.getElementById('discountedPaybackResult');
+    const roiResult = document.getElementById('roiResult');
+    const tableBody = document.getElementById('tableBody');
+
+    let variableFlows = [3000, 3500, 4000, 4500, 5000];
+
+    function renderVariableFlowInputs() {
+        flowsContainer.innerHTML = '';
+        variableFlows.forEach((val, idx) => {
+            const div = document.createElement('div');
+            div.className = 'flow-row';
+            div.innerHTML = `
+                <span>Año ${idx + 1}:</span>
+                <input type="number" value="${val}" step="100" data-index="${idx}" class="variable-flow-input">
+                ${variableFlows.length > 1 ? `<button class="btn-remove" data-index="${idx}">&times;</button>` : ''}
+            `;
+            flowsContainer.appendChild(div);
+        });
+
+        document.querySelectorAll('.variable-flow-input').forEach(input => {
+            input.addEventListener('input', (e) => {
+                const idx = parseInt(e.target.dataset.index);
+                variableFlows[idx] = parseFloat(e.target.value) || 0;
+                calculate();
+            });
+        });
+
+        document.querySelectorAll('.btn-remove').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = parseInt(e.target.dataset.index);
+                variableFlows.splice(idx, 1);
+                renderVariableFlowInputs();
+                calculate();
+            });
+        });
+    }
+
+    addFlowBtn.addEventListener('click', () => {
+        const lastVal = variableFlows.length > 0 ? variableFlows[variableFlows.length - 1] : 1000;
+        variableFlows.push(lastVal);
+        renderVariableFlowInputs();
+        calculate();
+    });
+
+    flowTypeSelect.addEventListener('change', () => {
+        if (flowTypeSelect.value === 'constant') {
+            constantFlowGroup.style.display = 'block';
+            variableFlowGroup.style.display = 'none';
+        } else {
+            constantFlowGroup.style.display = 'none';
+            variableFlowGroup.style.display = 'block';
+            renderVariableFlowInputs();
+        }
+        calculate();
+    });
+
+    [initialInvestmentInput, discountRateInput, constantAmountInput].forEach(elem => {
+        elem.addEventListener('input', calculate);
+    });
+
+    function formatTime(yearsFloat) {
+        if (yearsFloat === null || isNaN(yearsFloat) || !isFinite(yearsFloat)) return "No recuperado";
+        const years = Math.floor(yearsFloat);
+        const months = Math.round((yearsFloat - years) * 12);
+        if (years === 0 && months === 0) return "En < 1 mes";
+        let str = "";
+        if (years > 0) str += `${years} año${years > 1 ? 's' : ''}`;
+        if (months > 0) {
+            if (str.length > 0) str += " y ";
+            str += `${months} mes${months > 1 ? 'es' : ''}`;
+        }
+        return str;
+    }
+
+    function calculate() {
+        const investment = parseFloat(initialInvestmentInput.value) || 0;
+        const rate = (parseFloat(discountRateInput.value) || 0) / 100;
+        const isConstant = flowTypeSelect.value === 'constant';
+
+        let flows = [];
+        if (isConstant) {
+            const annual = parseFloat(constantAmountInput.value) || 0;
+            const estimatedYears = annual > 0 ? Math.max(Math.ceil(investment / annual) + 3, 5) : 5;
+            for (let i = 0; i < estimatedYears; i++) flows.push(annual);
+        } else {
+            flows = [...variableFlows];
+        }
+
+        tableBody.innerHTML = '';
+        let accumSimple = -investment;
+        let accumDiscounted = -investment;
+
+        let simplePaybackYear = null;
+        let discountedPaybackYear = null;
+        let totalCashIn = 0;
+
+        flows.forEach((flow, i) => {
+            const year = i + 1;
+            const discountedFlow = flow / Math.pow(1 + rate, year);
+            totalCashIn += flow;
+
+            const prevSimple = accumSimple;
+            const prevDiscounted = accumDiscounted;
+
+            accumSimple += flow;
+            accumDiscounted += discountedFlow;
+
+            if (simplePaybackYear === null && accumSimple >= 0) {
+                const fraction = Math.abs(prevSimple) / flow;
+                simplePaybackYear = (year - 1) + fraction;
+            }
+
+            if (discountedPaybackYear === null && accumDiscounted >= 0) {
+                const fraction = Math.abs(prevDiscounted) / discountedFlow;
+                discountedPaybackYear = (year - 1) + fraction;
+            }
+
+            const tr = document.createElement('tr');
+            if (accumSimple >= 0) tr.classList.add('recovered');
+
+            tr.innerHTML = `
+                <td>Año ${year}</td>
+                <td>${flow.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                <td>${discountedFlow.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                <td>${accumSimple.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+                <td>${accumDiscounted.toLocaleString('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2})}</td>
+            `;
+            tableBody.appendChild(tr);
+        });
+
+        // Actualizar UI
+        simplePaybackResult.textContent = formatTime(simplePaybackYear);
+        simplePaybackResult.className = `metric-value ${simplePaybackYear === null ? 'warn' : ''}`;
+
+        discountedPaybackResult.textContent = formatTime(discountedPaybackYear);
+        discountedPaybackResult.className = `metric-value ${discountedPaybackYear === null ? 'warn' : ''}`;
+
+        const roi = investment > 0 ? ((totalCashIn - investment) / investment) * 100 : 0;
+        roiResult.textContent = `${roi.toFixed(1)}%`;
+        roiResult.className = `metric-value ${roi < 0 ? 'warn' : ''}`;
+    }
+
+    renderVariableFlowInputs();
+    calculate();
+</script>
+</body>
+</html>
