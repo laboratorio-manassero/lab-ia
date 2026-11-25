@@ -1,0 +1,1 @@
+Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos.
