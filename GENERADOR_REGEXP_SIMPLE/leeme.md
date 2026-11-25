@@ -1,0 +1,1 @@
+Generador y probador visual de Expresiones Regulares (Regex). Permite a desarrolladores y creadores de contenido construir reglas de búsqueda de texto mediante selecciones simples (dígitos, palabras, emails, rangos, repeticiones) y probar la coincidencia sobre texto en tiempo real con explicación detallada del patrón.
