@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generador de Enlaces UTM</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-hover: #0284c7;
+      --accent: #22c55e;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    }
+
+    .presets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .preset-btn {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 600px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    label .required {
+      color: #ef4444;
+    }
+
+    label .hint {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-left: 0.25rem;
+    }
+
+    input[type="text"], input[type="url"] {
+      width: 100%;
+      padding: 0.75rem;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    .result-box {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      word-break: break-all;
+      font-family: monospace;
+      font-size: 0.9rem;
+      color: #7dd3fc;
+      min-height: 50px;
+      display: flex;
+      align-items: center;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      background: var(--accent);
+      color: #052e16;
+      padding: 0.75rem 1.5rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.3s, transform 0.3s;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Generador de Enlaces UTM</h1>
+    <p>Construye enlaces de seguimiento para tus campañas de marketing digital de forma simple e instantánea.</p>
+  </header>
+
+  <div class="card">
+    <div class="presets">
+      <span style="font-size:0.85rem; color:var(--text-muted); display:flex; align-items:center;">Plantillas rápidas:</span>
+      <button class="preset-btn" onclick="applyPreset('google', 'cpc')">Google Ads</button>
+      <button class="preset-btn" onclick="applyPreset('facebook', 'social')">Facebook Post</button>
+      <button class="preset-btn" onclick="applyPreset('newsletter', 'email')">Boletín Email</button>
+      <button class="preset-btn" onclick="applyPreset('linkedin', 'social')">LinkedIn Ads</button>
+      <button class="preset-btn" onclick="applyPreset('instagram', 'bio')">Instagram Bio</button>
+    </div>
+
+    <form id="utmForm" onsubmit="event.preventDefault();">
+      <div class="form-group">
+        <label for="url">URL Base <span class="required">*</span> <span class="hint">(ej. https://miejemplo.com/producto)</span></label>
+        <input type="url" id="url" placeholder="https://ejemplo.com" required oninput="generateUrl()">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="utm_source">Fuente (utm_source) <span class="required">*</span> <span class="hint">(ej. google, newsletter)</span></label>
+          <input type="text" id="utm_source" placeholder="google" required oninput="generateUrl()">
+        </div>
+        <div class="form-group">
+          <label for="utm_medium">Medio (utm_medium) <span class="required">*</span> <span class="hint">(ej. cpc, email, social)</span></label>
+          <input type="text" id="utm_medium" placeholder="cpc" required oninput="generateUrl()">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="utm_campaign">Campaña (utm_campaign) <span class="required">*</span> <span class="hint">(ej. promo_black_friday)</span></label>
+        <input type="text" id="utm_campaign" placeholder="lanzamiento_otoño" required oninput="generateUrl()">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="utm_term">Término (utm_term) <span class="hint">(opcional - palabras clave)</span></label>
+          <input type="text" id="utm_term" placeholder="zapatillas_running" oninput="generateUrl()">
+        </div>
+        <div class="form-group">
+          <label for="utm_content">Contenido (utm_content) <span class="hint">(opcional - diferenciar anuncios/links)</span></label>
+          <input type="text" id="utm_content" placeholder="banner_azul" oninput="generateUrl()">
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <label style="margin-bottom: 0.5rem; display: block;">Enlace generado:</label>
+    <div class="result-box" id="resultUrl">Ingresa los datos requeridos arriba...</div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="copyResult()">Copiar Enlace</button>
+      <button class="btn btn-secondary" onclick="resetForm()">Limpiar Campos</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">¡Enlace copiado al portapapeles!</div>
+
+<script>
+  function generateUrl() {
+    let baseUrl = document.getElementById('url').value.trim();
+    const source = document.getElementById('utm_source').value.trim();
+    const medium = document.getElementById('utm_medium').value.trim();
+    const campaign = document.getElementById('utm_campaign').value.trim();
+    const term = document.getElementById('utm_term').value.trim();
+    const content = document.getElementById('utm_content').value.trim();
+
+    const resultBox = document.getElementById('resultUrl');
+
+    if (!baseUrl) {
+      resultBox.textContent = 'Ingresa los datos requeridos arriba...';
+      return '';
+    }
+
+    if (!/^https?:\/\//i.test(baseUrl)) {
+      baseUrl = 'https://' + baseUrl;
+    }
+
+    try {
+      const urlObj = new URL(baseUrl);
+      
+      if (source) urlObj.searchParams.set('utm_source', source);
+      if (medium) urlObj.searchParams.set('utm_medium', medium);
+      if (campaign) urlObj.searchParams.set('utm_campaign', campaign);
+      if (term) urlObj.searchParams.set('utm_term', term);
+      if (content) urlObj.searchParams.set('utm_content', content);
+
+      const finalUrl = urlObj.toString();
+      resultBox.textContent = finalUrl;
+      return finalUrl;
+    } catch (e) {
+      resultBox.textContent = 'URL base inválida';
+      return '';
+    }
+  }
+
+  function applyPreset(source, medium) {
+    document.getElementById('utm_source').value = source;
+    document.getElementById('utm_medium').value = medium;
+    generateUrl();
+  }
+
+  function copyResult() {
+    const text = document.getElementById('resultUrl').textContent;
+    if (!text || text.startsWith('Ingresa') || text.startsWith('URL base')) return;
+
+    navigator.clipboard.writeText(text).then(() => {
+      showToast();
+    }).catch(() => {
+      // Fallback
+      const input = document.createElement('textarea');
+      input.value = text;
+      document.body.appendChild(input);
+      input.select();
+      document.execCommand('copy');
+      document.body.removeChild(input);
+      showToast();
+    });
+  }
+
+  function showToast() {
+    const toast = document.getElementById('toast');
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2000);
+  }
+
+  function resetForm() {
+    document.getElementById('utmForm').reset();
+    document.getElementById('resultUrl').textContent = 'Ingresa los datos requeridos arriba...';
+  }
+</script>
+
+</body>
+</html>
