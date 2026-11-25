@@ -1,6 +1,6 @@
 # Errores detectados en CALCULADORA_PRECIO_POR_UNIDA
 
-- **Auditado por:** Worker 4 (2026-11-25 13:01:02 UTC)
-- **Motor:** Llave #3 (gemini-3.5-flash)
+- **Auditado por:** Worker 4 (2026-11-25 13:16:01 UTC)
+- **Motor:** Llave #1 (gemini-3.5-flash)
 
-- Moneda incorrecta en la salida de datos de JavaScript: En el cálculo (`resEl.innerText = `${unitPrice.toFixed(2)} € / ${baseUnit}`;`), la aplicación continúa mostrando la moneda hardcodeada en euros (`€`) en lugar de utilizar principalmente la moneda argentina (`$` / ARS), contraviniendo la regla general de monedas del proyecto. Debe mostrar el símbolo de pesos (`$`).
+1. **Moneda incorrecta en JavaScript**: En la línea 264 de `CALCULADORA_PRECIO_POR_UNIDA/index.html`, la función `calculate()` asigna el resultado formateado usando euros (`${unitPrice.toFixed(2)} € / ${baseUnit}`) en lugar de la moneda argentina (`$ / ARS`), incumpliendo la regla principal de utilizar pesos argentinos (`$`) en las utilidades. Debe reemplazarse el símbolo `€` por `$`.
