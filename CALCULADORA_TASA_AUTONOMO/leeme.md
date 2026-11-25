@@ -1,0 +1,1 @@
+Calculadora práctica para autónomos y freelancers que determina cuánto debes cobrar por hora y por proyecto para alcanzar tu salario neto mensual deseado. Incluye desglose de impuestos aproximados, gastos fijos mensuales, días no laborables/vacaciones y margen de contingencia.
