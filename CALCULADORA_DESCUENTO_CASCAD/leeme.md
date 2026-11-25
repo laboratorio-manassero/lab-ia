@@ -1,0 +1,1 @@
+Esta herramienta permite calcular el precio final exacto de un producto o servicio cuando se aplican múltiples descuentos sucesivos o en cascada (porcentuales o fijos). Muestra el ahorro total en moneda, el porcentaje de descuento real acumulado y el desglose paso a paso de cada rebaja aplicada.
