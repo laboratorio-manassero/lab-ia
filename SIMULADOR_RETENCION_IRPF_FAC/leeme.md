@@ -1,0 +1,2 @@
+Herramienta sencilla para profesionales autónomos y freelancers que permite calcular el desglose exacto de una factura con IVA y retención del IRPF.
+Permite ajustar el porcentaje de IRPF (general 15%, nuevos autónomos 7%, etc.) y del IVA, descontar costes de producción directos y obtener el neto real ingresado.
