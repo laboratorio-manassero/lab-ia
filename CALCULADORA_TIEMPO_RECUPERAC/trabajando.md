@@ -1,4 +1,4 @@
 Responsable: worker 3
 Estado: completado
 Pendientes: ninguno
-Creada (2026-11-25 19:20:39 UTC): Calculadora de Tiempo de Recuperación de Inversión (Payback Period Calculator) estática e interactiva con soporte para flujos de caja constantes o variables, métricas de ROI y Payback Descontado.
+Avance (2026-11-25 19:50:39 UTC): Se completó el archivo HTML/JS/CSS de la Calculadora de Tiempo de Recuperación de Inversión (Payback). Se ajustaron las etiquetas y formateos para la localización en pesos argentinos (ARS, es-AR), se implementó el cálculo dinámico del Payback Simple y Descontado, el ROI estimado y la tabla detallada por año.
