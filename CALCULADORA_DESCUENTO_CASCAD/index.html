@@ -1,27 +1,31 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Calculadora de Descuentos en Cascada</title>
     <style>
         :root {
-            --primary: #4f46e5;
-            --primary-hover: #4338ca;
+            --primary: #4338ca;
+            --primary-light: #6366f1;
+            --primary-bg: #eef2ff;
             --bg: #f8fafc;
             --card-bg: #ffffff;
             --text: #0f172a;
             --text-muted: #64748b;
-            --border: #e2e8f0;
+            --border: #cbd5e1;
             --danger: #ef4444;
-            --success: #10b981;
+            --danger-bg: #fee2e2;
+            --success: #059669;
+            --success-bg: #d1fae5;
+            --radius: 10px;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
@@ -31,45 +35,56 @@
             justify-content: center;
             align-items: center;
             min-height: 100vh;
-            padding: 20px;
+            padding: 24px 16px;
         }
 
         .container {
             width: 100%;
-            max-width: 800px;
+            max-width: 900px;
             background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 14px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
             padding: 32px;
+            border: 1px solid #e2e8f0;
+        }
+
+        header {
+            margin-bottom: 24px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 16px;
         }
 
         h1 {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 8px;
+            font-size: 1.75rem;
+            font-weight: 800;
             color: var(--primary);
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
         }
 
         p.subtitle {
             color: var(--text-muted);
             font-size: 0.95rem;
-            margin-bottom: 24px;
+            line-height: 1.4;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 28px;
         }
 
-        @media (max-width: 640px) {
+        @media (max-width: 768px) {
             .grid {
                 grid-template-columns: 1fr;
+            }
+            .container {
+                padding: 20px 16px;
             }
         }
 
         .form-group {
-            margin-bottom: 16px;
+            margin-bottom: 18px;
         }
 
         label {
@@ -77,27 +92,91 @@
             font-size: 0.875rem;
             font-weight: 600;
             margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .input-prefix {
+            position: absolute;
+            left: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        input.with-prefix {
+            padding-left: 32px;
         }
 
         input, select {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 1rem;
+            border-radius: var(--radius);
+            font-size: 0.95rem;
             outline: none;
-            transition: border-color 0.2s;
+            transition: all 0.2s;
+            background-color: #fff;
+            color: var(--text);
         }
 
         input:focus, select:focus {
-            border-color: var(--primary);
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .presets {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+            margin-bottom: 14px;
+        }
+
+        .preset-badge {
+            background: var(--primary-bg);
+            color: var(--primary);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            border: none;
+            transition: background 0.15s;
+        }
+
+        .preset-badge:hover {
+            background: #e0e7ff;
+        }
+
+        .discounts-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .discount-item {
             display: flex;
             gap: 8px;
-            margin-bottom: 8px;
             align-items: center;
+            background: #f8fafc;
+            padding: 8px;
+            border-radius: var(--radius);
+            border: 1px solid #edf2f7;
+        }
+
+        .item-order {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 20px;
+            text-align: center;
         }
 
         .discount-item input {
@@ -105,170 +184,267 @@
         }
 
         .discount-item select {
-            flex: 1;
+            flex: 1.2;
+            min-width: 80px;
         }
 
         .btn-remove {
-            background: #fee2e2;
+            background: var(--danger-bg);
             color: var(--danger);
             border: none;
-            border-radius: 6px;
-            padding: 10px 14px;
+            border-radius: 8px;
+            width: 36px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            font-weight: bold;
+            font-size: 1.1rem;
             transition: background 0.2s;
+            flex-shrink: 0;
         }
 
-        .btn-remove:hover {
+        .btn-remove:hover:not(:disabled) {
             background: #fca5a5;
+            color: #991b1b;
+        }
+
+        .btn-remove:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
         }
 
         .btn {
-            background: var(--primary);
-            color: white;
             border: none;
-            border-radius: 6px;
-            padding: 10px 16px;
+            border-radius: var(--radius);
+            padding: 10px 14px;
             font-size: 0.9rem;
             font-weight: 600;
             cursor: pointer;
-            width: 100%;
-            transition: background 0.2s;
+            transition: all 0.15s ease-in-out;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
 
-        .btn:hover {
-            background: var(--primary-hover);
-        }
-
-        .btn-secondary {
-            background: #e0e7ff;
-            color: var(--primary);
-            margin-top: 8px;
-        }
-
-        .btn-secondary:hover {
-            background: #c7d2fe;
-        }
-
-        .results {
+        .btn-add {
             background: #f1f5f9;
-            border-radius: 8px;
-            padding: 20px;
+            color: var(--primary);
+            border: 1px dashed var(--primary-light);
+            width: 100%;
+        }
+
+        .btn-add:hover {
+            background: var(--primary-bg);
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
         .result-box {
-            margin-bottom: 16px;
+            margin-bottom: 20px;
         }
 
         .result-title {
-            font-size: 0.85rem;
+            font-size: 0.78rem;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 4px;
         }
 
         .result-value {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 800;
             color: var(--text);
-        }
-
-        .result-value.highlight {
-            color: var(--success);
+            line-height: 1.1;
         }
 
         .result-value.primary {
             color: var(--primary);
         }
 
-        .breakdown {
-            margin-top: 16px;
-            border-top: 1px solid var(--border);
-            padding-top: 12px;
+        .result-value.success {
+            color: var(--success);
+        }
+
+        .result-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .summary-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breakdown-box {
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            padding: 14px;
         }
 
         .breakdown-title {
-            font-size: 0.9rem;
-            font-weight: 600;
-            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
         }
 
         .breakdown-list {
             list-style: none;
             font-size: 0.85rem;
-            color: var(--text-muted);
         }
 
         .breakdown-list li {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 4px;
+            align-items: center;
+            padding: 5px 0;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+
+        .breakdown-list li:last-child {
+            border-bottom: none;
+            padding-top: 8px;
+            font-weight: 700;
+        }
+
+        .tag-pill {
+            font-size: 0.7rem;
+            background: #e2e8f0;
+            color: #475569;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 6px;
+        }
+
+        .notice-diff {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: #475569;
+            background: #fffbeb;
+            border-left: 3px solid #f59e0b;
+            padding: 8px 10px;
+            border-radius: 0 6px 6px 0;
+            line-height: 1.35;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>Descuentos en Cascada</h1>
-    <p class="subtitle">Calcula el precio final acumulando varios descuentos consecutivos.</p>
+    <header>
+        <h1>Calculadora de Descuentos en Cascada</h1>
+        <p class="subtitle">Calculá el costo final real acumulando promociones sucesivas (ej. 20% bancario + 10% cupón + bono fijo) en pesos argentinos.</p>
+    </header>
 
     <div class="grid">
         <div class="inputs-section">
             <div class="form-group">
-                <label for="originalPrice">Precio Original (€)</label>
-                <input type="number" id="originalPrice" value="100" min="0" step="0.01" oninput="calculate()">
+                <label for="originalPrice">Precio de Lista Original ($ ARS)</label>
+                <div class="input-group">
+                    <span class="input-prefix">$</span>
+                    <input type="number" id="originalPrice" class="with-prefix" value="10000" min="0" step="any" oninput="calculate()">
+                </div>
+                <div class="presets">
+                    <span style="font-size: 0.75rem; color: var(--text-muted); align-self: center;">Ejemplos:</span>
+                    <button type="button" class="preset-badge" onclick="setPrice(5000)">$ 5.000</button>
+                    <button type="button" class="preset-badge" onclick="setPrice(25000)">$ 25.000</button>
+                    <button type="button" class="preset-badge" onclick="setPrice(100000)">$ 100.000</button>
+                </div>
             </div>
 
             <div class="form-group">
-                <label>Descuentos Acumulados</label>
-                <div id="discountsContainer">
+                <label>Descuentos Sucesivos (en orden de aplicación)</label>
+                <div id="discountsContainer" class="discounts-list">
                     <!-- Filas dinámicas -->
                 </div>
-                <button class="btn btn-secondary" onclick="addDiscount()">+ Añadir Descuento</button>
+                <button type="button" class="btn btn-add" onclick="addDiscount()">+ Agregar otro descuento</button>
             </div>
 
-            <div class="form-group" style="margin-top: 16px;">
-                <label for="taxRate">Impuestos / IVA (%) [Opcional]</label>
-                <input type="number" id="taxRate" value="0" min="0" step="0.1" oninput="calculate()">
+            <div class="form-group" style="margin-top: 20px;">
+                <label for="taxRate">IVA / Recargo Adicional (Opcional)</label>
+                <select id="taxRate" onchange="calculate()">
+                    <option value="0">Sin recargo / IVA incluido (0%)</option>
+                    <option value="21">IVA estándar (+21%)</option>
+                    <option value="10.5">IVA reducido (+10,5%)</option>
+                </select>
             </div>
         </div>
 
-        <div class="results">
+        <div class="results-panel">
             <div>
                 <div class="result-box">
-                    <span class="result-title">Precio Final</span>
-                    <div class="result-value primary" id="finalPrice">0.00 €</div>
+                    <span class="result-title">Precio Final a Pagar</span>
+                    <div class="result-value primary" id="finalPrice">$ 0,00</div>
+                    <div class="result-sub" id="taxDetailNote">IVA incluido / sin recargo</div>
                 </div>
 
-                <div class="result-box">
-                    <span class="result-title">Ahorro Total</span>
-                    <div class="result-value highlight" id="totalSavings">0.00 €</div>
-                </div>
-
-                <div class="result-box">
-                    <span class="result-title">Descuento Efectivo Real</span>
-                    <div class="result-value" id="effectiveDiscount">0%</div>
+                <div class="summary-row">
+                    <div>
+                        <span class="result-title">Ahorro Total</span>
+                        <div class="result-value success" style="font-size: 1.4rem;" id="totalSavings">$ 0,00</div>
+                    </div>
+                    <div>
+                        <span class="result-title">Descuento Real</span>
+                        <div class="result-value" style="font-size: 1.4rem;" id="effectiveDiscount">0%</div>
+                    </div>
                 </div>
             </div>
 
-            <div class="breakdown">
-                <div class="breakdown-title">Desglose paso a paso</div>
-                <ul class="breakdown-list" id="breakdownList">
-                    <!-- Filas de desglose -->
-                </ul>
+            <div>
+                <div class="breakdown-box">
+                    <div class="breakdown-title">Desglose paso a paso</div>
+                    <ul class="breakdown-list" id="breakdownList">
+                        <!-- Desglose paso a paso -->
+                    </ul>
+                </div>
+
+                <div class="notice-diff" id="cascadeExplanation">
+                    Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado.
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
+    const ARS_FORMAT = new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
     let discounts = [
-        { value: 20, type: 'percent' },
-        { value: 10, type: 'percent' }
+        { value: 20, type: 'percent', label: 'Promo 1' },
+        { value: 10, type: 'percent', label: 'Promo 2' }
     ];
+
+    function setPrice(amount) {
+        document.getElementById('originalPrice').value = amount;
+        calculate();
+    }
 
     function renderDiscounts() {
         const container = document.getElementById('discountsContainer');
@@ -278,83 +454,150 @@
             const item = document.createElement('div');
             item.className = 'discount-item';
             item.innerHTML = `
-                <input type="number" value="${disc.value}" min="0" step="0.01" oninput="updateDiscount(${index}, 'value', this.value)">
+                <span class="item-order">#${index + 1}</span>
+                <input type="number" value="${disc.value}" min="0" step="any" placeholder="Valor" oninput="updateDiscount(${index}, 'value', this.value)">
                 <select onchange="updateDiscount(${index}, 'type', this.value)">
-                    <option value="percent" ${disc.type === 'percent' ? 'selected' : ''}>%</option>
-                    <option value="fixed" ${disc.type === 'fixed' ? 'selected' : ''}>€</option>
+                    <option value="percent" ${disc.type === 'percent' ? 'selected' : ''}>% Porcentaje</option>
+                    <option value="fixed" ${disc.type === 'fixed' ? 'selected' : ''}>$ Fijo ARS</option>
                 </select>
-                ${discounts.length > 1 ? `<button class="btn-remove" onclick="removeDiscount(${index})">✕</button>` : ''}
+                <button type="button" class="btn-remove" title="Eliminar descuento" ${discounts.length <= 1 ? 'disabled' : ''} onclick="removeDiscount(${index})">&times;</button>
             `;
             container.appendChild(item);
         });
-
-        calculate();
     }
 
     function addDiscount() {
-        discounts.push({ value: 5, type: 'percent' });
+        discounts.push({ value: 10, type: 'percent' });
         renderDiscounts();
+        calculate();
     }
 
     function removeDiscount(index) {
         if (discounts.length > 1) {
             discounts.splice(index, 1);
             renderDiscounts();
+            calculate();
         }
     }
 
-    function updateDiscount(index, field, value) {
-        discounts[index][field] = field === 'value' ? parseFloat(value) || 0 : value;
+    function updateDiscount(index, field, val) {
+        if (field === 'value') {
+            discounts[index].value = parseFloat(val) || 0;
+        } else if (field === 'type') {
+            discounts[index].type = val;
+        }
         calculate();
     }
 
     function calculate() {
-        const originalPrice = parseFloat(document.getElementById('originalPrice').value) || 0;
+        const originalPriceInput = parseFloat(document.getElementById('originalPrice').value);
+        const originalPrice = isNaN(originalPriceInput) || originalPriceInput < 0 ? 0 : originalPriceInput;
         const taxRate = parseFloat(document.getElementById('taxRate').value) || 0;
-        
+
         let currentPrice = originalPrice;
-        const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = '';
+        const breakdownItems = [];
+        let nominalPercentSum = 0;
+        let hasFixed = false;
 
-        discounts.forEach((disc, i) => {
-            let discountAmount = 0;
-            if (disc.type === 'percent') {
-                discountAmount = currentPrice * (disc.value / 100);
-            } else {
-                discountAmount = Math.min(disc.value, currentPrice);
-            }
-
-            const priceBefore = currentPrice;
-            currentPrice -= discountAmount;
-
-            const li = document.createElement('li');
-            const label = disc.type === 'percent' ? `Desc. ${i+1} (${disc.value}%)` : `Desc. ${i+1} (${disc.value}€)`;
-            li.innerHTML = `<span>${label}:</span> <span>-${discountAmount.toFixed(2)} € (Queda: ${currentPrice.toFixed(2)} €)</span>`;
-            breakdownList.appendChild(li);
+        breakdownItems.push({
+            name: 'Precio Base Original',
+            subtotal: currentPrice,
+            delta: 0
         });
 
+        discounts.forEach((disc, idx) => {
+            let discountAmount = 0;
+            const val = disc.value || 0;
+
+            if (disc.type === 'percent') {
+                discountAmount = currentPrice * (val / 100);
+                nominalPercentSum += val;
+            } else {
+                discountAmount = Math.min(val, currentPrice);
+                hasFixed = true;
+            }
+
+            // Evitar que el precio quede negativo
+            if (discountAmount > currentPrice) {
+                discountAmount = currentPrice;
+            }
+
+            currentPrice = Math.max(0, currentPrice - discountAmount);
+
+            breakdownItems.push({
+                name: `Descuento #${idx + 1} (${disc.type === 'percent' ? val + '%' : ARS_FORMAT.format(val)})`,
+                delta: -discountAmount,
+                subtotal: currentPrice
+            });
+        });
+
+        const subtotalAfterDiscounts = currentPrice;
         let taxAmount = 0;
         if (taxRate > 0) {
-            taxAmount = currentPrice * (taxRate / 100);
-            const finalWithTax = currentPrice + taxAmount;
-
-            const li = document.createElement('li');
-            li.innerHTML = `<span>+ IVA/Impuestos (${taxRate}%):</span> <span>+${taxAmount.toFixed(2)} €</span>`;
-            breakdownList.appendChild(li);
-
-            currentPrice = finalWithTax;
+            taxAmount = subtotalAfterDiscounts * (taxRate / 100);
+            currentPrice += taxAmount;
+            breakdownItems.push({
+                name: `IVA / Recargo (${taxRate}%)`,
+                delta: taxAmount,
+                subtotal: currentPrice
+            });
         }
 
-        const totalSavings = originalPrice - (currentPrice - taxAmount);
-        const effectiveDiscount = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+        // Ahorro total respecto al precio de lista original (sin incluir eventual impuesto)
+        const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
+        const effectivePercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
-        document.getElementById('finalPrice').innerText = `${currentPrice.toFixed(2)} €`;
-        document.getElementById('totalSavings').innerText = `${totalSavings.toFixed(2)} €`;
-        document.getElementById('effectiveDiscount').innerText = `${effectiveDiscount.toFixed(1)}%`;
+        // Render resultados
+        document.getElementById('finalPrice').textContent = ARS_FORMAT.format(currentPrice);
+        document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
+        document.getElementById('effectiveDiscount').textContent = `${effectivePercent.toFixed(2).replace('.', ',')}%`;
+
+        const taxDetail = document.getElementById('taxDetailNote');
+        if (taxRate > 0) {
+            taxDetail.textContent = `Incluye ${ARS_FORMAT.format(taxAmount)} de impuestos (${taxRate}%)`;
+        } else {
+            taxDetail.textContent = 'Sin impuestos ni recargos adicionales';
+        }
+
+        // Render lista breakdown
+        const listContainer = document.getElementById('breakdownList');
+        listContainer.innerHTML = '';
+
+        breakdownItems.forEach((b, i) => {
+            const li = document.createElement('li');
+            if (i === 0) {
+                li.innerHTML = `<span>${b.name}</span> <span>${ARS_FORMAT.format(b.subtotal)}</span>`;
+            } else if (b.delta < 0) {
+                li.innerHTML = `
+                    <span>${b.name} <span class="tag-pill">-${ARS_FORMAT.format(Math.abs(b.delta))}</span></span>
+                    <span>${ARS_FORMAT.format(b.subtotal)}</span>
+                `;
+            } else {
+                li.innerHTML = `
+                    <span>${b.name} <span class="tag-pill">+${ARS_FORMAT.format(b.delta)}</span></span>
+                    <span>${ARS_FORMAT.format(b.subtotal)}</span>
+                `;
+            }
+            listContainer.appendChild(li);
+        });
+
+        // Nota explicativa
+        const exp = document.getElementById('cascadeExplanation');
+        if (!hasFixed && discounts.length > 1 && nominalPercentSum > 0) {
+            const diff = nominalPercentSum - effectivePercent;
+            if (diff > 0.05) {
+                exp.innerHTML = `⚠️ Si los porcentajes se sumaran directamente daría <strong>${nominalPercentSum}%</strong>, pero al ser en cascada el descuento real efectivo es <strong>${effectivePercent.toFixed(2).replace('.', ',')}%</strong> (ahorrás ${ARS_FORMAT.format(totalSavings)} en vez de ${ARS_FORMAT.format(originalPrice * (nominalPercentSum/100))}).`;
+            } else {
+                exp.textContent = 'Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el remanente anterior.';
+            }
+        } else {
+            exp.textContent = 'Cada rebaja se descuenta del subtotal acumulado hasta llegar al importe neto a abonar.';
+        }
     }
 
-    // Inicializar
+    // Inicialización
     renderDiscounts();
+    calculate();
 </script>
 
 </body>
