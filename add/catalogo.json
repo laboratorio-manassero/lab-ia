@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 05:00:38 UTC",
+  "actualizado_en": "2026-11-25 07:30:37 UTC",
   "motor": "Llave #1 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 3,
+  "total_apps": 4,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -20,6 +20,11 @@
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
       "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
       "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
+    },
+    {
+      "nombre": "CALCULADORA_TASA_AUTONOMO",
+      "archivoHtml": "CALCULADORA_TASA_AUTONOMO.html",
+      "descripcion": "Calculadora práctica para autónomos y freelancers que determina cuánto debes cobrar por hora y por proyecto para alcanzar tu salario neto mensual deseado. Incluye desglose de impuestos aproximados, gastos fijos mensuales, días no laborables/vacaciones y margen de contingencia."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
