@@ -1,0 +1,1 @@
+Herramienta práctica para estructurar minutas de reunión al instante. Permite organizar asistentes, puntos del orden del día, decisiones clave y tareas con responsable y fecha límite. Genera automáticamente un resumen estructurado listo para copiar a Slack, Email o guardar en Markdown.
