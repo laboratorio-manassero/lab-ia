@@ -1,0 +1,1 @@
+El Simulador de Interés Compuesto permite proyectar el crecimiento de tus inversiones a lo largo del tiempo. Configura tu depósito inicial, aportaciones periódicas, tasa de interés anual y estimación de inflación para obtener un desglose detallado con gráficos visuales y exportación de datos a CSV.
