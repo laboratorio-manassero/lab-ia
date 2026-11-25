@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 08:00:37 UTC",
+  "actualizado_en": "2026-11-25 08:30:37 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,12 +9,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 4,
+  "total_apps": 5,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
       "archivoHtml": "CALCULADORA_ASPECTO_IMAGEN.html",
       "descripcion": "Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles."
+    },
+    {
+      "nombre": "CALCULADORA_CO2_TRANSPORTE",
+      "archivoHtml": "CALCULADORA_CO2_TRANSPORTE.html",
+      "descripcion": "Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas."
     },
     {
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
