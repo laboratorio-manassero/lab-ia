@@ -51,11 +51,12 @@ header {
   margin-bottom: 1rem;
   box-shadow: var(--sh);
   user-select: none;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .brand-emblem:hover {
   transform: scale(1.05) rotate(-3deg);
+  box-shadow: var(--sh-hover);
 }
 
 h1 {
