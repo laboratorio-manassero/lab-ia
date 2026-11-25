@@ -1,0 +1,2 @@
+Esta herramienta permite diseñar y visualizar estructuras de proyectos en formato de árbol tipográfico (estilo comando `tree`).
+Solo escribe o pega la estructura usando sangría de espacios o tabulaciones y obtén instantáneamente la representación visual para Markdown y los comandos `mkdir` ejecutables en consola.
