@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Favicon SVG</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0284c7;
+            --border: #475569;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .panel h2 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        input[type="text"], select {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 0.6rem 0.8rem;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .color-inputs {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+        }
+
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        input[type="color"]::-webkit-color-swatch {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: var(--accent);
+        }
+
+        .preview-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background-color: var(--bg-primary);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px dashed var(--border);
+        }
+
+        #svgPreview {
+            width: 160px;
+            height: 160px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+        }
+
+        .preset-emojis {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-emoji {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            font-size: 1.2rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-emoji:hover {
+            background: var(--border);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            background-color: var(--accent);
+            color: var(--bg-primary);
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .code-output {
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 0.8rem;
+            font-family: monospace;
+            font-size: 0.8rem;
+            color: #a7f3d0;
+            white-space: pre-wrap;
+            word-break: break-all;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Generador de Favicon SVG</h1>
+        <p>Crea favicons limpios, vectoriales y personalizados para tus proyectos web en segundos.</p>
+    </header>
+
+    <div class="container">
+        <!-- Panel de Controles -->
+        <div class="panel">
+            <h2>Personalización</h2>
+
+            <div class="form-group">
+                <label for="textInput">Texto o Emoji</label>
+                <input type="text" id="textInput" value="🚀" maxlength="4">
+                <div class="preset-emojis" style="margin-top: 0.4rem;">
+                    <button class="btn-emoji" onclick="setPreset('🚀')">🚀</button>
+                    <button class="btn-emoji" onclick="setPreset('⚡')">⚡</button>
+                    <button class="btn-emoji" onclick="setPreset('🔥')">🔥</button>
+                    <button class="btn-emoji" onclick="setPreset('💻')">💻</button>
+                    <button class="btn-emoji" onclick="setPreset('A')">A</button>
+                    <button class="btn-emoji" onclick="setPreset('JS')">JS</button>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="fontSelect">Fuente</label>
+                    <select id="fontSelect">
+                        <option value="system-ui">System UI</option>
+                        <option value="Arial">Arial</option>
+                        <option value="'Courier New'">Courier New</option>
+                        <option value="'Georgia'">Georgia</option>
+                        <option value="'Impact'">Impact</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fontSize">Tamaño Texto (<span id="fontSizeVal">60</span>px)</label>
+                    <input type="range" id="fontSize" min="20" max="90" value="60">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="textColor">Color Texto</label>
+                    <div class="color-inputs">
+                        <input type="color" id="textColor" value="#ffffff">
+                        <input type="text" id="textColorText" value="#ffffff">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bgColor">Color Fondo</label>
+                    <div class="color-inputs">
+                        <input type="color" id="bgColor" value="#0284c7">
+                        <input type="text" id="bgColorText" value="#0284c7">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="shapeSelect">Forma de Fondo</label>
+                    <select id="shapeSelect">
+                        <option value="rounded">Cuadrado Redondeado</option>
+                        <option value="circle">Círculo</option>
+                        <option value="square">Cuadrado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borderRadius">Radio Borde (<span id="borderRadiusVal">24</span>%)</label>
+                    <input type="range" id="borderRadius" min="0" max="50" value="24">
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Vista Previa y Exportación -->
+        <div class="panel">
+            <h2>Vista Previa</h2>
+            
+            <div class="preview-box">
+                <div id="svgContainer"></div>
+            </div>
+
+            <div class="btn-group">
+                <button class="btn" onclick="downloadSVG()">Descargar SVG</button>
+                <button class="btn btn-secondary" onclick="downloadPNG()">Descargar PNG</button>
+            </div>
+
+            <h2>Código HTML</h2>
+            <div class="code-output" id="htmlCode"></div>
+            <button class="btn btn-secondary" onclick="copyHTMLCode()">Copiar enlace HTML</button>
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+        const fontSelect = document.getElementById('fontSelect');
+        const fontSize = document.getElementById('fontSize');
+        const fontSizeVal = document.getElementById('fontSizeVal');
+        const textColor = document.getElementById('textColor');
+        const textColorText = document.getElementById('textColorText');
+        const bgColor = document.getElementById('bgColor');
+        const bgColorText = document.getElementById('bgColorText');
+        const shapeSelect = document.getElementById('shapeSelect');
+        const borderRadius = document.getElementById('borderRadius');
+        const borderRadiusVal = document.getElementById('borderRadiusVal');
+        const svgContainer = document.getElementById('svgContainer');
+        const htmlCode = document.getElementById('htmlCode');
+
+        function setPreset(val) {
+            textInput.value = val;
+            updateFavicon();
+        }
+
+        function syncColors(colorInput, textInput) {
+            colorInput.addEventListener('input', (e) => {
+                textInput.value = e.target.value;
+                updateFavicon();
+            });
+            textInput.addEventListener('input', (e) => {
+                if(/^#[0-9A-F]{6}$/i.test(e.target.value)) {
+                    colorInput.value = e.target.value;
+                    updateFavicon();
+                }
+            });
+        }
+
+        syncColors(textColor, textColorText);
+        syncColors(bgColor, bgColorText);
+
+        fontSize.addEventListener('input', (e) => {
+            fontSizeVal.textContent = e.target.value;
+            updateFavicon();
+        });
+
+        borderRadius.addEventListener('input', (e) => {
+            borderRadiusVal.textContent = e.target.value;
+            updateFavicon();
+        });
+
+        shapeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'circle') {
+                borderRadius.value = 50;
+                borderRadius.disabled = true;
+            } else if (e.target.value === 'square') {
+                borderRadius.value = 0;
+                borderRadius.disabled = true;
+            } else {
+                borderRadius.disabled = false;
+                borderRadius.value = 24;
+            }
+            borderRadiusVal.textContent = borderRadius.value;
+            updateFavicon();
+        });
+
+        textInput.addEventListener('input', updateFavicon);
+        fontSelect.addEventListener('change', updateFavicon);
+
+        function generateSVGString() {
+            const text = textInput.value;
+            const font = fontSelect.value;
+            const size = fontSize.value;
+            const tColor = textColor.value;
+            const bColor = bgColor.value;
+            const rx = (borderRadius.value / 100) * 100;
+
+            return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+    <rect width="100" height="100" rx="${rx}" fill="${bColor}" />
+    <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="${tColor}" font-family="${font}" font-size="${size}px" font-weight="bold">${text}</text>
+</svg>`;
+        }
+
+        function updateFavicon() {
+            const svgStr = generateSVGString();
+            svgContainer.innerHTML = svgStr;
+            const svgElement = svgContainer.querySelector('svg');
+            svgElement.id = "svgPreview";
+
+            // Actualizar favicon de la página actual
+            const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            let link = document.querySelector("link[rel*='icon']");
+            if (!link) {
+                link = document.createElement('link');
+                link.rel = 'shortcut icon';
+                document.head.appendChild(link);
+            }
+            link.type = 'image/svg+xml';
+            link.href = url;
+
+            // Actualizar código HTML sugerido
+            const encodedSvg = encodeURIComponent(svgStr).replace(/'/g, "%27").replace(/"/g, "%22");
+            htmlCode.textContent = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodedSvg}">`;
+        }
+
+        function downloadSVG() {
+            const svgStr = generateSVGString();
+            const blob = new Blob([svgStr], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'favicon.svg';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadPNG() {
+            const svgStr = generateSVGString();
+            const blob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = 512;
+                canvas.height = 512;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, 512, 512);
+                
+                const pngUrl = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = pngUrl;
+                a.download = 'favicon.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            };
+            img.src = url;
+        }
+
+        function copyHTMLCode() {
+            navigator.clipboard.writeText(htmlCode.textContent).then(() => {
+                alert('¡Código HTML copiado al portapapeles!');
+            });
+        }
+
+        // Inicializar
+        updateFavicon();
+    </script>
+</body>
+</html>
