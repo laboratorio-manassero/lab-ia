@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-25 13:40:18 UTC",
+  "actualizado_en": "2026-11-26 12:04:01 UTC",
   "motor": "Llave #2 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,12 +9,62 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 2,
+  "total_apps": 12,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
       "archivoHtml": "CALCULADORA_ASPECTO_IMAGEN.html",
       "descripcion": "Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles."
+    },
+    {
+      "nombre": "CALCULADORA_CICLOS_SUENO",
+      "archivoHtml": "CALCULADORA_CICLOS_SUENO.html",
+      "descripcion": "Calculadora de Ciclos de Sueño diseñada para determinar la hora idónea para despertar o ir a dormir sin interrumpir fases de sueño profundo. Permite personalizar el tiempo necesario para conciliar el sueño y obtener recomendaciones claras basadas en ciclos completos de 90 minutos."
+    },
+    {
+      "nombre": "CALCULADORA_CO2_TRANSPORTE",
+      "archivoHtml": "CALCULADORA_CO2_TRANSPORTE.html",
+      "descripcion": "Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas."
+    },
+    {
+      "nombre": "CALCULADORA_DENSIDAD_PIXELS",
+      "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
+      "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
+    },
+    {
+      "nombre": "CALCULADORA_ESCALA_TIPOGRAFI",
+      "archivoHtml": "CALCULADORA_ESCALA_TIPOGRAFI.html",
+      "descripcion": "Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS."
+    },
+    {
+      "nombre": "CALCULADORA_IMPUESTO_FACTURA",
+      "archivoHtml": "CALCULADORA_IMPUESTO_FACTURA.html",
+      "descripcion": "Calculadora de Desglose de Impuestos para Facturas (IVA e IRPF).\nPermite obtener instantáneamente la base imponible, cuota de IVA, retención de IRPF y total final, calculando tanto desde la base imponible como desde el total cobrado. Incluye porcentajes preconfigurables y función de copia rápida para desglose directo en presupuestos o facturas."
+    },
+    {
+      "nombre": "CALCULADORA_PRECIO_POR_UNIDA",
+      "archivoHtml": "CALCULADORA_PRECIO_POR_UNIDA.html",
+      "descripcion": "Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece la mejor relación calidad/precio, mostrando el costo estandarizado en pesos ($ / ARS) y el porcentaje exacto de ahorro."
+    },
+    {
+      "nombre": "CALCULADORA_PRESUPUESTO_FREE",
+      "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
+      "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
+    },
+    {
+      "nombre": "CALCULADORA_PUNTO_EQUILIBRIO",
+      "archivoHtml": "CALCULADORA_PUNTO_EQUILIBRIO.html",
+      "descripcion": "La Calculadora de Punto de Equilibrio ayuda a pequeños emprendedores, autónomos y empresas a determinar el volumen mínimo de ventas necesario para cubrir el 100% de los costes fijos y variables. Introduce tus costes fijos, el precio de venta unitario y los costes variables unitarios para obtener al instante las unidades necesarias a vender, los ing"
+    },
+    {
+      "nombre": "CALCULADORA_RELACION_ASPECTO",
+      "archivoHtml": "CALCULADORA_RELACION_ASPECTO.html",
+      "descripcion": "Utilidad web CALCULADORA RELACION ASPECTO."
+    },
+    {
+      "nombre": "CALCULADORA_TAMANO_MUESTRAL",
+      "archivoHtml": "CALCULADORA_TAMANO_MUESTRAL.html",
+      "descripcion": "Utilidad web CALCULADORA TAMANO MUESTRAL."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
