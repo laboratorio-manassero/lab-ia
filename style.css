@@ -28,6 +28,7 @@ body {
   flex-direction: column;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 header {
@@ -99,6 +100,10 @@ p.subtitle {
 .search-input:focus {
   border-color: var(--pr);
   box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.25), var(--sh);
+}
+
+.search-input::placeholder {
+  color: #9ca3af;
 }
 
 .search-shortcut {
@@ -190,6 +195,7 @@ main {
   font-size: 1.6rem;
   margin-bottom: 0.75rem;
   display: inline-block;
+  line-height: 1;
 }
 
 .card-title {
@@ -271,6 +277,7 @@ footer {
   }
   .grid {
     grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
   .card {
     padding: 1.25rem;
