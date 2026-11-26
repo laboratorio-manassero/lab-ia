@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 12,
+  "total_apps": 10,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -37,11 +37,6 @@
       "descripcion": "Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS."
     },
     {
-      "nombre": "CALCULADORA_IMPUESTO_FACTURA",
-      "archivoHtml": "CALCULADORA_IMPUESTO_FACTURA.html",
-      "descripcion": "Calculadora de Desglose de Impuestos para Facturas (IVA e IRPF).\nPermite obtener instantáneamente la base imponible, cuota de IVA, retención de IRPF y total final, calculando tanto desde la base imponible como desde el total cobrado. Incluye porcentajes preconfigurables y función de copia rápida para desglose directo en presupuestos o facturas."
-    },
-    {
       "nombre": "CALCULADORA_PRECIO_POR_UNIDA",
       "archivoHtml": "CALCULADORA_PRECIO_POR_UNIDA.html",
       "descripcion": "Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece la mejor relación calidad/precio, mostrando el costo estandarizado en pesos ($ / ARS) y el porcentaje exacto de ahorro."
@@ -50,11 +45,6 @@
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
       "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
       "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
-    },
-    {
-      "nombre": "CALCULADORA_PUNTO_EQUILIBRIO",
-      "archivoHtml": "CALCULADORA_PUNTO_EQUILIBRIO.html",
-      "descripcion": "La Calculadora de Punto de Equilibrio ayuda a pequeños emprendedores, autónomos y empresas a determinar el volumen mínimo de ventas necesario para cubrir el 100% de los costes fijos y variables. Introduce tus costes fijos, el precio de venta unitario y los costes variables unitarios para obtener al instante las unidades necesarias a vender, los ing"
     },
     {
       "nombre": "CALCULADORA_RELACION_ASPECTO",
