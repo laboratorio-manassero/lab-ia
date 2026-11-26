@@ -1,88 +1,143 @@
-// add/catalogo.js - Búsqueda en vivo, normalización de acentos, atajos y accesibilidad
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("appsGrid");
+  const searchInput = document.getElementById("searchInput");
+  const btnClear = document.getElementById("btnClear");
+  const shortcutHint = document.getElementById("shortcutHint");
+  const emptyState = document.getElementById("emptyState");
+  const statusEl = document.getElementById("searchStatus");
+  const footerDate = document.querySelector("footer p");
 
-document.addEventListener('DOMContentLoaded', () => {
-  const searchInput = document.getElementById('searchInput');
-  const btnClear = document.getElementById('btnClear');
-  const shortcutHint = document.getElementById('shortcutHint');
-  const cards = document.querySelectorAll('.app-card');
-  const emptyState = document.getElementById('emptyState');
-  const liveStatus = document.getElementById('searchStatus');
+  let allCards = [];
 
-  function normalizeText(text) {
-    return text
-      .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
-  }
+  const escapar = (str) =>
+    String(str ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[c]));
 
-  function filterApps() {
-    const rawQuery = searchInput ? searchInput.value.trim() : '';
-    const query = normalizeText(rawQuery);
-    let visibleCount = 0;
+  const formatearTitulo = (slug) =>
+    String(slug || "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
 
-    if (rawQuery.length > 0) {
-      if (btnClear) btnClear.style.display = 'block';
-      if (shortcutHint) shortcutHint.style.display = 'none';
-    } else {
-      if (btnClear) btnClear.style.display = 'none';
-      if (shortcutHint) shortcutHint.style.display = 'block';
+  const renderizarApps = (apps) => {
+    if (!grid) return;
+
+    const emptyNode = emptyState || document.createElement("div");
+    emptyNode.id = "emptyState";
+    emptyNode.className = "empty-state";
+    emptyNode.style.display = "none";
+    if (!emptyNode.innerHTML.trim()) {
+      emptyNode.innerHTML = "<p>No se encontraron utilidades que coincidan con tu búsqueda.</p>";
     }
 
-    cards.forEach(card => {
-      const title = normalizeText(card.getAttribute('data-title') || card.querySelector('.card-title')?.innerText || '');
-      const desc = normalizeText(card.getAttribute('data-desc') || card.querySelector('.card-description')?.innerText || '');
+    if (!Array.isArray(apps) || apps.length === 0) {
+      grid.innerHTML = `
+        <div class="empty-state" style="display:block;">
+          <p>El catálogo está listo y esperando nuevas utilidades verificadas.</p>
+        </div>
+      `;
+      allCards = [];
+      return;
+    }
 
-      if (title.includes(query) || desc.includes(query)) {
-        card.style.display = '';
-        visibleCount++;
-      } else {
-        card.style.display = 'none';
-      }
+    const fragment = document.createDocumentFragment();
+    apps.forEach((app) => {
+      const titulo = escapar(formatearTitulo(app.nombre));
+      const desc = escapar(String(app.descripcion || "").replace(/\s+/g, " ").trim());
+      const href = escapar(`./${app.archivoHtml || (app.nombre + ".html")}`);
+
+      const article = document.createElement("article");
+      article.className = "card app-card";
+      article.dataset.title = titulo;
+      article.dataset.desc = desc;
+      article.innerHTML = `
+        <div>
+          <span class="card-icon" aria-hidden="true">🧩</span>
+          <h2 class="card-title">${titulo}</h2>
+          <p class="card-description">${desc}</p>
+        </div>
+        <a href="${href}" class="card-button">Abrir aplicación</a>
+      `;
+      fragment.appendChild(article);
     });
 
-    if (emptyState) {
-      if (visibleCount === 0 && cards.length > 0) {
-        emptyState.style.display = 'block';
-      } else {
-        emptyState.style.display = 'none';
-      }
+    grid.innerHTML = "";
+    grid.appendChild(fragment);
+    grid.appendChild(emptyNode);
+    allCards = Array.from(grid.querySelectorAll(".app-card"));
+  };
+
+  const aplicarFiltro = () => {
+    if (!searchInput) return;
+    const q = searchInput.value.trim().toLowerCase();
+
+    if (btnClear) {
+      btnClear.style.display = q ? "inline-flex" : "none";
+    }
+    if (shortcutHint) {
+      shortcutHint.style.display = q ? "none" : "inline-block";
     }
 
-    if (liveStatus) {
-      if (rawQuery.length > 0) {
-        liveStatus.textContent = visibleCount === 1 
-          ? '1 utilidad encontrada' 
-          : `${visibleCount} utilidades encontradas`;
-      } else {
-        liveStatus.textContent = '';
-      }
+    let visibles = 0;
+    allCards.forEach((card) => {
+      const t = (card.dataset.title || card.textContent || "").toLowerCase();
+      const d = (card.dataset.desc || "").toLowerCase();
+      const coincide = !q || t.includes(q) || d.includes(q);
+      card.style.display = coincide ? "" : "none";
+      if (coincide) visibles++;
+    });
+
+    const emptyEl = document.getElementById("emptyState");
+    if (emptyEl && allCards.length > 0) {
+      emptyEl.style.display = visibles === 0 ? "block" : "none";
     }
-  }
+
+    if (statusEl) {
+      statusEl.textContent = q
+        ? `${visibles} utilidad(es) encontrada(s) para "${searchInput.value.trim()}"`
+        : "";
+    }
+  };
 
   if (searchInput) {
-    searchInput.addEventListener('input', filterApps);
+    searchInput.addEventListener("input", aplicarFiltro);
   }
 
-  if (btnClear) {
-    btnClear.addEventListener('click', () => {
-      searchInput.value = '';
-      filterApps();
+  if (btnClear && searchInput) {
+    btnClear.addEventListener("click", () => {
+      searchInput.value = "";
+      aplicarFiltro();
       searchInput.focus();
     });
   }
 
-  // Atajos de teclado: '/' para enfocar buscador, 'Esc' para limpiar
-  document.addEventListener('keydown', (e) => {
-    const activeElem = document.activeElement;
-    const isInputActive = activeElem && (activeElem.tagName === 'INPUT' || activeElem.tagName === 'TEXTAREA');
-
-    if (e.key === '/' && !isInputActive) {
+  document.addEventListener("keydown", (e) => {
+    if (
+      e.key === "/" &&
+      searchInput &&
+      document.activeElement !== searchInput &&
+      !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)
+    ) {
       e.preventDefault();
-      if (searchInput) searchInput.focus();
-    } else if (e.key === 'Escape' && activeElem === searchInput) {
-      searchInput.value = '';
-      filterApps();
-      searchInput.blur();
+      searchInput.focus();
     }
   });
+
+  fetch(`./add/catalogo.json?v=${Date.now()}`, { cache: "no-store" })
+    .then((res) => (res.ok ? res.json() : Promise.reject(new Error("No se pudo cargar add/catalogo.json"))))
+    .then((data) => {
+      renderizarApps(Array.isArray(data.apps) ? data.apps : []);
+      if (footerDate && data.actualizado_en) {
+        footerDate.textContent = `Fábrica Autónoma de Micro-Utilidades Web • Última actualización: ${data.actualizado_en}`;
+      }
+      aplicarFiltro();
+    })
+    .catch(() => {
+      renderizarApps([]);
+    });
 });
