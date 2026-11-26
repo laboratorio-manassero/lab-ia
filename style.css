@@ -18,6 +18,10 @@
   padding: 0;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--font-sans);
   background: var(--bg-gradient);
@@ -29,6 +33,7 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
 }
 
 header {
@@ -274,6 +279,9 @@ footer {
   }
   h1 {
     font-size: 1.85rem;
+  }
+  main {
+    padding: 1rem 1rem 2.5rem;
   }
   .grid {
     grid-template-columns: 1fr;
