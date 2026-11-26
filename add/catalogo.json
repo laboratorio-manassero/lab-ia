@@ -9,32 +9,12 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 6,
+  "total_apps": 2,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
       "archivoHtml": "CALCULADORA_ASPECTO_IMAGEN.html",
       "descripcion": "Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles."
-    },
-    {
-      "nombre": "CALCULADORA_CO2_TRANSPORTE",
-      "archivoHtml": "CALCULADORA_CO2_TRANSPORTE.html",
-      "descripcion": "Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas."
-    },
-    {
-      "nombre": "CALCULADORA_DENSIDAD_PIXELS",
-      "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
-      "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
-    },
-    {
-      "nombre": "CALCULADORA_ESCALA_TIPOGRAFI",
-      "archivoHtml": "CALCULADORA_ESCALA_TIPOGRAFI.html",
-      "descripcion": "Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS."
-    },
-    {
-      "nombre": "CALCULADORA_ROAS_MARGEN",
-      "archivoHtml": "CALCULADORA_ROAS_MARGEN.html",
-      "descripcion": "Esta micro-utilidad web permite a e-commerces y marketers digitales calcular al instante el ROAS (Return on Ad Spend), el punto de equilibrio publicitario (Break-even ROAS), la ganancia neta y el margen operativo real tras descontar los costes del producto y la inversión en anuncios. Incluye tabla interactiva de simulación de escalado."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
