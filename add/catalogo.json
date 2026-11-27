@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-11-27 10:00:06 UTC",
+  "actualizado_en": "2026-11-27 10:40:06 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 13,
+  "total_apps": 14,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -70,6 +70,11 @@
       "nombre": "CONVERTIDOR_CASES_TEXTO",
       "archivoHtml": "CONVERTIDOR_CASES_TEXTO.html",
       "descripcion": "Convertidor de formato y casing de texto instantáneo para desarrolladores y redactores. \nPermite transformar cualquier texto a camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title Case, Sentence case y más. \nIncluye métricas del texto (caracteres, palabras, líneas) y copia de un clic al portapapeles."
+    },
+    {
+      "nombre": "CONVERTIDOR_TEXTO_MARKDOWN",
+      "archivoHtml": "CONVERTIDOR_TEXTO_MARKDOWN.html",
+      "descripcion": "Una utilidad web estática e instantánea para redactar y convertir sintaxis Markdown a HTML o Texto Plano en tiempo real. Permite visualizar el resultado renderizado al instante, copiar el código generado con un clic o descargar el archivo resultante sin necesidad de servidores o dependencias externas."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
