@@ -524,61 +524,39 @@
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
         const effectiveDiscountPct = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
-        // Render UI
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPct)}%`;
 
         const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            taxDetailNote.textContent = `Incluye subtotal ${ARS_FORMAT.format(subtotalAfterDiscounts)} + recargo/IVA (${taxRate}% = ${ARS_FORMAT.format(taxAmount)})`;
+            taxDetailNote.textContent = `Incluye ${PERCENT_FORMAT.format(taxRate)}% de recargo/IVA (${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            taxDetailNote.textContent = 'Sin recargos o IVA adicional';
+            taxDetailNote.textContent = `IVA incluido / sin recargo`;
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
-            <li>
-                <span>Precio original:</span>
-                <strong>${ARS_FORMAT.format(originalPrice)}</strong>
-            </li>
-        `;
+        let html = `<li><span>Precio original</span><span>${ARS_FORMAT.format(originalPrice)}</span></li>`;
 
-        breakdownItems.forEach((item) => {
-            const li = document.createElement('li');
-            li.innerHTML = `
-                <span>${item.name}</span>
-                <span>-${ARS_FORMAT.format(item.amount)} &rarr; <strong>${ARS_FORMAT.format(item.subtotal)}</strong></span>
-            `;
-            breakdownList.appendChild(li);
+        breakdownItems.forEach(item => {
+            html += `<li><span>${item.name}</span><span style="color: var(--success);">- ${ARS_FORMAT.format(item.amount)}</span></li>`;
         });
 
         if (taxRate > 0) {
-            const liTax = document.createElement('li');
-            liTax.innerHTML = `
-                <span>+ IVA / Recargo (${taxRate}%)</span>
-                <span>+${ARS_FORMAT.format(taxAmount)}</span>
-            `;
-            breakdownList.appendChild(liTax);
+            html += `<li><span>Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span style="color: var(--danger);">+ ${ARS_FORMAT.format(taxAmount)}</span></li>`;
         }
 
-        const liFinal = document.createElement('li');
-        liFinal.innerHTML = `
-            <span>Total final a pagar:</span>
-            <strong>${ARS_FORMAT.format(finalPrice)}</strong>
-        `;
-        breakdownList.appendChild(liFinal);
+        html += `<li><span>Subtotal final</span><span style="font-size: 1rem;">${ARS_FORMAT.format(finalPrice)}</span></li>`;
+        breakdownList.innerHTML = html;
 
-        const explanation = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
-            const diff = nominalPercentSum - effectiveDiscountPct;
-            explanation.innerHTML = `La suma nominal es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento acumulado real es <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong> (${PERCENT_FORMAT.format(diff)}% de diferencia por aplicación en cascada).`;
+        const cascadeNotice = document.getElementById('cascadeExplanation');
+        if (onlyPercents && discounts.length > 1) {
+            cascadeNotice.innerHTML = `La suma nominal directa sería <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero al encadenarse el descuento real neto obtenido es de <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong>.`;
         } else {
-            explanation.innerHTML = `Los descuentos se aplican de forma secuencial sobre el saldo parcial resultante de cada paso previo.`;
+            cascadeNotice.innerHTML = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o deducción fija se calcula sobre el saldo remanente.`;
         }
     }
 
-    // Inicialización
     renderDiscounts();
     calculate();
 </script>
