@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 01:20:05 UTC",
-  "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-11-27 03:00:06 UTC",
+  "motor": "Llave #2 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 10,
+  "total_apps": 11,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -50,6 +50,11 @@
       "nombre": "CALCULADORA_RELACION_ASPECTO",
       "archivoHtml": "CALCULADORA_RELACION_ASPECTO.html",
       "descripcion": "Utilidad web CALCULADORA RELACION ASPECTO."
+    },
+    {
+      "nombre": "CALCULADORA_ROAS_MARGEN",
+      "archivoHtml": "CALCULADORA_ROAS_MARGEN.html",
+      "descripcion": "Esta micro-utilidad web permite a e-commerces y especialistas en marketing digital calcular de forma inmediata el ROAS (Retorno de la Inversión Publicitaria), el punto de equilibrio (Break-even ROAS), la ganancia neta y el margen operativo real en pesos argentinos ($ ARS) tras descontar costos de mercadería, comisiones, envíos y presupuesto publici"
     },
     {
       "nombre": "CALCULADORA_TAMANO_MUESTRAL",
