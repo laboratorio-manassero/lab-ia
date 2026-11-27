@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-11-27 10:40:06 UTC",
+  "actualizado_en": "2026-11-27 11:00:06 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 14,
+  "total_apps": 15,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -80,6 +80,11 @@
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
       "archivoHtml": "CONVERTIDOR_UNIDADES_COCINA.html",
       "descripcion": "Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas."
+    },
+    {
+      "nombre": "GENERADOR_ARBOL_DIRECTORIOS",
+      "archivoHtml": "GENERADOR_ARBOL_DIRECTORIOS.html",
+      "descripcion": "Esta herramienta permite diseñar y visualizar estructuras de proyectos en formato de árbol tipográfico (estilo comando `tree`).\nSolo escribe o pega la estructura usando sangría de espacios o tabulaciones y obtén instantáneamente la representación visual para Markdown y los comandos `mkdir` ejecutables en consola."
     }
   ]
 }
