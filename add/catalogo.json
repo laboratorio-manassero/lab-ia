@@ -1,6 +1,6 @@
 {
-  "actualizado_en": "2026-11-27 12:00:06 UTC",
-  "motor": "Llave #1 (gemini-3.5-flash)",
+  "actualizado_en": "2026-11-27 12:20:06 UTC",
+  "motor": "Llave #3 (gemini-3.5-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 16,
+  "total_apps": 17,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -90,6 +90,11 @@
       "nombre": "GENERADOR_ENLACES_UTM",
       "archivoHtml": "GENERADOR_ENLACES_UTM.html",
       "descripcion": "El Generador de Enlaces UTM permite construir URLs etiquetadas con parámetros de seguimiento (fuente, medio, campaña, término y contenido) para analítica web como Google Analytics. Incluye preajustes para redes sociales, boletines y anuncios, codificación automática de caracteres y copia con un solo clic."
+    },
+    {
+      "nombre": "GENERADOR_ESTRUCTURA_JSON",
+      "archivoHtml": "GENERADOR_ESTRUCTURA_JSON.html",
+      "descripcion": "Esta utilidad web permite validar y estructurar cadenas de código JSON en tiempo real. Genera automáticamente definiciones de tipos en TypeScript, esquemas JSON Schema e interfaces JS a partir de cualquier JSON de entrada, ofreciendo opciones para formatear, minificar y copiar el código transformado al portapapeles."
     }
   ]
 }
