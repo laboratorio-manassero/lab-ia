@@ -537,56 +537,70 @@
             }
 
             currentPrice = Math.max(0, currentPrice - discountAmount);
-
             breakdownItems.push({
-                name: `Descuento #${idx + 1}`,
+                name: `Desc. #${idx + 1}`,
                 detail: detail,
                 subtotal: currentPrice,
                 delta: -discountAmount
             });
         });
 
+        const subtotalAfterDiscounts = currentPrice;
         let taxAmount = 0;
         if (taxRate > 0) {
-            taxAmount = currentPrice * (taxRate / 100);
+            taxAmount = subtotalAfterDiscounts * (taxRate / 100);
             currentPrice += taxAmount;
             breakdownItems.push({
-                name: `Recargo / IVA (+${PERCENT_FORMAT.format(taxRate)}%)`,
-                detail: `+${ARS_FORMAT.format(taxAmount)}`,
+                name: `Recargo / IVA (+${taxRate}%)`,
+                detail: `+${PERCENT_FORMAT.format(taxRate)}%`,
                 subtotal: currentPrice,
                 delta: taxAmount
             });
         }
 
-        const totalSavings = originalPrice > currentPrice ? originalPrice - currentPrice : 0;
+        const finalPrice = currentPrice;
+        const totalSavings = originalPrice - subtotalAfterDiscounts;
         const effectivePercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
-        document.getElementById('finalPrice').innerText = ARS_FORMAT.format(currentPrice);
-        document.getElementById('totalSavings').innerText = ARS_FORMAT.format(totalSavings);
-        document.getElementById('effectiveDiscount').innerText = `${PERCENT_FORMAT.format(effectivePercent)}%`;
+        document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
+        document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
+        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercent)}%`;
 
-        document.getElementById('taxDetailNote').innerText = taxRate > 0 
-            ? `Incluye recargo/IVA del ${PERCENT_FORMAT.format(taxRate)}% (+${ARS_FORMAT.format(taxAmount)})`
-            : 'Sin IVA / Recargo adicional aplicado';
+        const taxDetailNote = document.getElementById('taxDetailNote');
+        if (taxRate > 0) {
+            taxDetailNote.textContent = `Incluye ${ARS_FORMAT.format(taxAmount)} por recargo/IVA (${taxRate}%)`;
+        } else {
+            taxDetailNote.textContent = 'Sin recargos ni impuestos adicionados';
+        }
 
-        const breakdownListEl = document.getElementById('breakdownList');
-        breakdownListEl.innerHTML = '';
+        const breakdownList = document.getElementById('breakdownList');
+        breakdownList.innerHTML = '';
 
-        breakdownItems.forEach((item) => {
+        breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            const detailSpan = item.detail ? `<span class="tag-pill ${item.delta < 0 ? 'negative' : 'positive'}">${item.detail}</span>` : '';
+            let tagHTML = '';
+            if (item.detail) {
+                const tagClass = item.delta < 0 ? 'negative' : 'positive';
+                tagHTML = `<span class="tag-pill ${tagClass}">${item.detail}</span>`;
+            }
+
             li.innerHTML = `
-                <span>${item.name} ${detailSpan}</span>
+                <span>${item.name}${tagHTML}</span>
                 <span>${ARS_FORMAT.format(item.subtotal)}</span>
             `;
-            breakdownListEl.appendChild(li);
+            breakdownList.appendChild(li);
         });
 
-        const explanationEl = document.getElementById('cascadeExplanation');
+        const cascadeExplanation = document.getElementById('cascadeExplanation');
         if (onlyPercents && discounts.length > 1) {
-            explanationEl.innerText = `Suma directa lineal: ${PERCENT_FORMAT.format(nominalPercentSum)}%. Sin embargo, por aplicación en cascada el descuento real efectivo es ${PERCENT_FORMAT.format(effectivePercent)}%.`;
+            const diff = nominalPercentSum - effectivePercent;
+            if (diff > 0.01) {
+                cascadeExplanation.textContent = `La suma nominal de los descuentos es ${PERCENT_FORMAT.format(nominalPercentSum)}%, pero el descuento real efectivo es ${PERCENT_FORMAT.format(effectivePercent)}% (${PERCENT_FORMAT.format(diff)}% menos de lo aparente debido al efecto cascada).`;
+            } else {
+                cascadeExplanation.textContent = `Los descuentos sucesivos no se suman de forma directa: se aplican en cascada sobre el valor ya rebajado.`;
+            }
         } else {
-            explanationEl.innerText = 'Los descuentos sucesivos se aplican progresivamente sobre los subtotales ya rebajados.';
+            cascadeExplanation.textContent = `Los descuentos en cascada recalculan el monto acumulado en cada paso.`;
         }
     }
 
