@@ -1,6 +1,6 @@
 {
-  "actualizado_en": "2026-11-27 14:00:07 UTC",
-  "motor": "Llave #3 (gemini-3.5-flash)",
+  "actualizado_en": "2026-11-27 14:20:07 UTC",
+  "motor": "Llave #1 (gemini-3.5-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 19,
+  "total_apps": 20,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -124,6 +124,12 @@
       "titulo": "Generador de Memorandos en Markdown",
       "archivoHtml": "GENERADOR_MEMO_MARKDOWN.html",
       "descripcion": "Generador de Memorandos en Markdown. Permite llenar un formulario estructurado (para, de, asunto, fecha, cuerpo y acciones) y genera instantáneamente un documento Markdown limpio con vista previa en vivo y opciones de copia al portapapeles o descarga directa como archivo .md."
+    },
+    {
+      "nombre": "GENERADOR_NOTAS_REUNION",
+      "titulo": "Generador de Minutas de Reunión",
+      "archivoHtml": "GENERADOR_NOTAS_REUNION.html",
+      "descripcion": "Herramienta práctica para estructurar minutas de reunión al instante. Permite organizar asistentes, puntos del orden del día, decisiones clave y tareas con responsable y fecha límite. Genera automáticamente un resumen estructurado listo para copiar a Slack, Email o guardar en Markdown."
     }
   ]
 }
