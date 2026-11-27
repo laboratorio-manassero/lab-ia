@@ -522,29 +522,33 @@
         const taxAmount = subtotalAfterDiscounts * (taxRate / 100);
         const finalPrice = subtotalAfterDiscounts + taxAmount;
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
-        const effectiveDiscount = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+        const effectiveDiscountPct = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
+        // Render UI
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
-        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscount)}%`;
+        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPct)}%`;
 
         const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            taxDetailNote.textContent = `Incluye recargo/IVA del ${PERCENT_FORMAT.format(taxRate)}% (+${ARS_FORMAT.format(taxAmount)})`;
+            taxDetailNote.textContent = `Incluye subtotal ${ARS_FORMAT.format(subtotalAfterDiscounts)} + recargo/IVA (${taxRate}% = ${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            taxDetailNote.textContent = `IVA incluido / sin recargo`;
+            taxDetailNote.textContent = 'Sin recargos o IVA adicional';
         }
 
         const breakdownList = document.getElementById('breakdownList');
         breakdownList.innerHTML = `
-            <li><span>Precio de Lista:</span> <strong>${ARS_FORMAT.format(originalPrice)}</strong></li>
+            <li>
+                <span>Precio original:</span>
+                <strong>${ARS_FORMAT.format(originalPrice)}</strong>
+            </li>
         `;
 
         breakdownItems.forEach((item) => {
             const li = document.createElement('li');
             li.innerHTML = `
-                <span>${item.name}:</span>
-                <span>-${ARS_FORMAT.format(item.amount)}</span>
+                <span>${item.name}</span>
+                <span>-${ARS_FORMAT.format(item.amount)} &rarr; <strong>${ARS_FORMAT.format(item.subtotal)}</strong></span>
             `;
             breakdownList.appendChild(li);
         });
@@ -552,7 +556,7 @@
         if (taxRate > 0) {
             const liTax = document.createElement('li');
             liTax.innerHTML = `
-                <span>Recargo/IVA (+${PERCENT_FORMAT.format(taxRate)}%):</span>
+                <span>+ IVA / Recargo (${taxRate}%)</span>
                 <span>+${ARS_FORMAT.format(taxAmount)}</span>
             `;
             breakdownList.appendChild(liTax);
@@ -560,19 +564,21 @@
 
         const liFinal = document.createElement('li');
         liFinal.innerHTML = `
-            <span>Total Final:</span>
-            <span>${ARS_FORMAT.format(finalPrice)}</span>
+            <span>Total final a pagar:</span>
+            <strong>${ARS_FORMAT.format(finalPrice)}</strong>
         `;
         breakdownList.appendChild(liFinal);
 
         const explanation = document.getElementById('cascadeExplanation');
         if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
-            explanation.innerHTML = `Suma nominal de descuentos: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>. Descuento real acumulado en cascada: <strong>${PERCENT_FORMAT.format(effectiveDiscount)}%</strong> (Ahorro: ${ARS_FORMAT.format(totalSavings)}).`;
+            const diff = nominalPercentSum - effectiveDiscountPct;
+            explanation.innerHTML = `La suma nominal es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento acumulado real es <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong> (${PERCENT_FORMAT.format(diff)}% de diferencia por aplicación en cascada).`;
         } else {
-            explanation.innerHTML = `Los descuentos sucesivos se aplican paso a paso sobre el subtotal acumulado.`;
+            explanation.innerHTML = `Los descuentos se aplican de forma secuencial sobre el saldo parcial resultante de cada paso previo.`;
         }
     }
 
+    // Inicialización
     renderDiscounts();
     calculate();
 </script>
