@@ -550,45 +550,52 @@
             taxAmount = currentPrice * (taxRate / 100);
             currentPrice += taxAmount;
             breakdownItems.push({
-                name: `IVA/Recargo (+${PERCENT_FORMAT.format(taxRate)}%)`,
-                detail: `+${ARS_FORMAT.format(taxAmount)}`,
+                name: `Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)`,
+                detail: `+${PERCENT_FORMAT.format(taxRate)}%`,
                 subtotal: currentPrice,
                 delta: taxAmount
             });
         }
 
         const totalSavings = Math.max(0, originalPrice - (currentPrice - taxAmount));
-        const effectiveDiscountPercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+        const effectivePercentage = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(currentPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
-        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPercent)}%`;
+        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercentage)}%`;
 
         const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
             taxDetailNote.textContent = `Incluye recargo/IVA de ${ARS_FORMAT.format(taxAmount)}`;
         } else {
-            taxDetailNote.textContent = 'Sin recargo adicional aplicado';
+            taxDetailNote.textContent = 'Sin recargos adicionales';
         }
 
         const breakdownList = document.getElementById('breakdownList');
         breakdownList.innerHTML = '';
-        breakdownItems.forEach((item, index) => {
+
+        breakdownItems.forEach((item) => {
             const li = document.createElement('li');
-            let tagClass = item.delta < 0 ? 'negative' : (item.delta > 0 ? 'positive' : '');
-            let detailHtml = item.detail ? `<span class="tag-pill ${tagClass}">${item.detail}</span>` : '';
+            let tagHTML = '';
+            if (item.delta !== null && item.delta !== 0) {
+                if (item.delta < 0) {
+                    tagHTML = `<span class="tag-pill negative">${ARS_FORMAT.format(item.delta)}</span>`;
+                } else {
+                    tagHTML = `<span class="tag-pill positive">+${ARS_FORMAT.format(item.delta)}</span>`;
+                }
+            }
             li.innerHTML = `
-                <span>${item.name} ${detailHtml}</span>
-                <strong>${ARS_FORMAT.format(item.subtotal)}</strong>
+                <span>${item.name} ${item.detail ? `<small style="color:var(--text-muted);">(${item.detail})</small>` : ''}</span>
+                <span>${ARS_FORMAT.format(item.subtotal)} ${tagHTML}</span>
             `;
             breakdownList.appendChild(li);
         });
 
         const cascadeExplanation = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1) {
-            cascadeExplanation.innerHTML = `Suma nominal de porcentajes: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>. Descuento real en cascada: <strong>${PERCENT_FORMAT.format(effectiveDiscountPercent)}%</strong>. ¡Ahorrás un ${PERCENT_FORMAT.format(nominalPercentSum - effectiveDiscountPercent)}% menos que sumándolos directo!`;
+        if (onlyPercents && discounts.length > 1 && originalPrice > 0) {
+            cascadeExplanation.innerHTML = `Suma nominal: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>. Descuento real aplicado: <strong>${PERCENT_FORMAT.format(effectivePercentage)}%</strong> (diferencia por cálculo en cascada).`;
         } else {
-            cascadeExplanation.innerHTML = 'Los descuentos se aplican de forma sucesiva sobre el subtotal que queda tras el descuento anterior.';
+            cascadeExplanation.textContent = 'Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado.';
         }
     }
 
