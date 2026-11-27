@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 13:40:06 UTC",
+  "actualizado_en": "2026-11-27 14:00:07 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 18,
+  "total_apps": 19,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -118,6 +118,12 @@
       "titulo": "Generador de Gradientes CSS",
       "archivoHtml": "GENERADOR_GRADIENTES_CSS.html",
       "descripcion": "Generador interactivo y visual de gradientes CSS (lineales y radiales). Permite agregar o remover paradas de color, modificar ángulos y posiciones, previsualizar en tiempo real el resultado en pantalla completa y copiar el código CSS generado con un solo clic."
+    },
+    {
+      "nombre": "GENERADOR_MEMO_MARKDOWN",
+      "titulo": "Generador de Memorandos en Markdown",
+      "archivoHtml": "GENERADOR_MEMO_MARKDOWN.html",
+      "descripcion": "Generador de Memorandos en Markdown. Permite llenar un formulario estructurado (para, de, asunto, fecha, cuerpo y acciones) y genera instantáneamente un documento Markdown limpio con vista previa en vivo y opciones de copia al portapapeles o descarga directa como archivo .md."
     }
   ]
 }
