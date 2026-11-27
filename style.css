@@ -46,15 +46,15 @@ header {
 }
 
 .brand-emblem {
-  width: 56px;
-  height: 56px;
+  width: 58px;
+  height: 58px;
   background-color: #ffffff;
   border: 1px solid var(--b);
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.55rem;
   margin-bottom: 1rem;
   box-shadow: var(--sh);
   user-select: none;
@@ -62,17 +62,17 @@ header {
 }
 
 .brand-emblem:hover {
-  transform: scale(1.05) rotate(-3deg);
+  transform: scale(1.06) rotate(-3deg);
   box-shadow: var(--sh-hover);
 }
 
 h1 {
   font-family: var(--font-serif);
-  font-size: 2.4rem;
+  font-size: 2.45rem;
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 0.5rem;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   text-transform: none;
 }
 
@@ -92,7 +92,7 @@ p.subtitle {
 
 .search-input {
   width: 100%;
-  padding: 0.85rem 2.8rem 0.85rem 1.25rem;
+  padding: 0.85rem 3rem 0.85rem 1.25rem;
   font-size: 0.95rem;
   font-family: var(--font-sans);
   border-radius: 9999px;
@@ -127,6 +127,7 @@ p.subtitle {
   pointer-events: none;
   font-weight: 600;
   user-select: none;
+  transition: opacity 0.2s ease;
 }
 
 .btn-clear {
@@ -137,7 +138,7 @@ p.subtitle {
   background: none;
   border: none;
   color: var(--m);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   cursor: pointer;
   display: none;
   padding: 0.2rem 0.5rem;
@@ -159,7 +160,7 @@ main {
   max-width: 1140px;
   width: 100%;
   margin: 0 auto;
-  padding: 1rem 1.5rem 3rem;
+  padding: 1rem 1.5rem 3.5rem;
 }
 
 .sr-only {
@@ -200,10 +201,11 @@ main {
 }
 
 .card-icon {
-  font-size: 1.6rem;
+  font-size: 1.65rem;
   margin-bottom: 0.75rem;
   display: inline-block;
   line-height: 1;
+  user-select: none;
 }
 
 .card-title {
@@ -224,7 +226,7 @@ main {
   font-size: 0.92rem;
   margin-bottom: 1.5rem;
   flex-grow: 1;
-  line-height: 1.5;
+  line-height: 1.55;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -240,7 +242,7 @@ main {
   color: var(--pd);
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.65rem 1.2rem;
+  padding: 0.65rem 1.25rem;
   border-radius: 0.5rem;
   text-decoration: none;
   border: 1px solid var(--b);
@@ -281,13 +283,13 @@ footer {
   border-top: 1px solid var(--b);
   color: var(--m);
   font-size: 0.85rem;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.45);
   backdrop-filter: blur(8px);
 }
 
 @media (max-width: 640px) {
   header {
-    padding: 2rem 1.25rem 1.5rem;
+    padding: 2.25rem 1.25rem 1.5rem;
   }
   h1 {
     font-size: 1.85rem;
