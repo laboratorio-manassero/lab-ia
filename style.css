@@ -142,7 +142,7 @@ p.subtitle {
   padding: 0.2rem 0.5rem;
   line-height: 1;
   border-radius: 50%;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
 }
 
 .btn-clear:hover,
@@ -150,6 +150,7 @@ p.subtitle {
   color: var(--ink);
   background-color: var(--soft);
   outline: none;
+  transform: translateY(-50%) scale(1.1);
 }
 
 main {
