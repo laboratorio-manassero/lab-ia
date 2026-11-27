@@ -1,6 +1,6 @@
 {
-  "actualizado_en": "2026-11-27 13:03:54 UTC",
-  "motor": "Llave #1 (gemini-3.5-flash)",
+  "actualizado_en": "2026-11-27 13:14:42 UTC",
+  "motor": "Llave #2 (gemini-3.5-flash)",
   "modo": "mejora_incremental",
   "archivos_gestionados": [
     "index.html",
@@ -13,91 +13,109 @@
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
+      "titulo": "Calculadora de Relación de Aspecto",
       "archivoHtml": "CALCULADORA_ASPECTO_IMAGEN.html",
       "descripcion": "Herramienta estática para diseñadores, fotógrafos y desarrolladores que permite calcular dimensiones proporcionales de imágenes al escalar ancho o alto. Incluye presets populares (16:9, 4:3, 1:1, etc.), cálculo del MCD para determinar el aspect ratio exacto de cualquier resolución y estimador de tamaño en Megapíxeles."
     },
     {
       "nombre": "CALCULADORA_CICLOS_SUENO",
+      "titulo": "Calculadora de Ciclos de Sueño",
       "archivoHtml": "CALCULADORA_CICLOS_SUENO.html",
       "descripcion": "Calculadora de Ciclos de Sueño diseñada para determinar la hora idónea para despertar o ir a dormir sin interrumpir fases de sueño profundo. Permite personalizar el tiempo necesario para conciliar el sueño y obtener recomendaciones claras basadas en ciclos completos de 90 minutos."
     },
     {
       "nombre": "CALCULADORA_CO2_TRANSPORTE",
+      "titulo": "Calculadora de Huella de Carbono en Transporte",
       "archivoHtml": "CALCULADORA_CO2_TRANSPORTE.html",
       "descripcion": "Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas."
     },
     {
       "nombre": "CALCULADORA_DENSIDAD_PIXELS",
+      "titulo": "Calculadora de Densidad de Píxeles (PPI/DPI)",
       "archivoHtml": "CALCULADORA_DENSIDAD_PIXELS.html",
       "descripcion": "Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.\nPermite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla."
     },
     {
       "nombre": "CALCULADORA_ESCALA_TIPOGRAFI",
+      "titulo": "Calculadora de Escala Tipográfica",
       "archivoHtml": "CALCULADORA_ESCALA_TIPOGRAFI.html",
       "descripcion": "Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS."
     },
     {
       "nombre": "CALCULADORA_PRECIO_POR_UNIDA",
+      "titulo": "Calculadora de Precio por Unidad",
       "archivoHtml": "CALCULADORA_PRECIO_POR_UNIDA.html",
       "descripcion": "Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece la mejor relación calidad/precio, mostrando el costo estandarizado en pesos ($ / ARS) y el porcentaje exacto de ahorro."
     },
     {
       "nombre": "CALCULADORA_PRESUPUESTO_FREE",
+      "titulo": "Calculadora de Tarifa Freelance y Presupuestos",
       "archivoHtml": "CALCULADORA_PRESUPUESTO_FREE.html",
       "descripcion": "Esta utilidad ayuda a profesionales independientes y freelancers a calcular su tarifa por hora ideal y estimar presupuestos de proyectos. Permite ingresar gastos mensuales, días trabajados, horas facturables y margen deseado para obtener costos claros e instantáneos."
     },
     {
       "nombre": "CALCULADORA_RELACION_ASPECTO",
+      "titulo": "Calculadora de Relación de Aspecto",
       "archivoHtml": "CALCULADORA_RELACION_ASPECTO.html",
       "descripcion": "Utilidad web CALCULADORA RELACION ASPECTO."
     },
     {
       "nombre": "CALCULADORA_ROAS_MARGEN",
+      "titulo": "Calculadora de ROAS y Punto de Equilibrio",
       "archivoHtml": "CALCULADORA_ROAS_MARGEN.html",
       "descripcion": "Esta micro-utilidad web permite a e-commerces y especialistas en marketing digital calcular de forma inmediata el ROAS (Retorno de la Inversión Publicitaria), el punto de equilibrio (Break-even ROAS), la ganancia neta y el margen operativo real en pesos argentinos ($ ARS) tras descontar costos de mercadería, comisiones, envíos y presupuesto publici"
     },
     {
       "nombre": "CALCULADORA_TAMANO_MUESTRAL",
+      "titulo": "Calculadora de Tamaño Muestral y Margen de Error",
       "archivoHtml": "CALCULADORA_TAMANO_MUESTRAL.html",
       "descripcion": "Utilidad web CALCULADORA TAMANO MUESTRAL."
     },
     {
       "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
+      "titulo": "Calculadora de Tiempo y Tamaño de Renderizado de Video",
       "archivoHtml": "CALCULADORA_TIEMPO_TRANSCODE.html",
       "descripcion": "Esta utilidad permite estimar la velocidad de renderizado/transcodificación, el tiempo total necesario y el tamaño final aproximado de un archivo de video según su duración, códec de exportación (H.264, H.265/HEVC, ProRes, AV1), resolución, tasa de fotogramas y potencia de procesamiento estimada."
     },
     {
       "nombre": "CONVERTIDOR_CASES_TEXTO",
+      "titulo": "Convertidor de Cases de Texto",
       "archivoHtml": "CONVERTIDOR_CASES_TEXTO.html",
       "descripcion": "Convertidor de formato y casing de texto instantáneo para desarrolladores y redactores. \nPermite transformar cualquier texto a camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title Case, Sentence case y más. \nIncluye métricas del texto (caracteres, palabras, líneas) y copia de un clic al portapapeles."
     },
     {
       "nombre": "CONVERTIDOR_TEXTO_MARKDOWN",
+      "titulo": "Convertidor de Textos Markdown",
       "archivoHtml": "CONVERTIDOR_TEXTO_MARKDOWN.html",
       "descripcion": "Una utilidad web estática e instantánea para redactar y convertir sintaxis Markdown a HTML o Texto Plano en tiempo real. Permite visualizar el resultado renderizado al instante, copiar el código generado con un clic o descargar el archivo resultante sin necesidad de servidores o dependencias externas."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
+      "titulo": "Convertidor de Unidades de Cocina",
       "archivoHtml": "CONVERTIDOR_UNIDADES_COCINA.html",
       "descripcion": "Una utilidad estática y rápida para convertir mediciones de cocina (tazas, cucharadas, gramos, ml, oz) ajustadas según la densidad de ingredientes comunes como harina, azúcar o mantequilla. Permite calcular equivalencias instantáneas sin conexión a internet ni dependencias externas."
     },
     {
       "nombre": "GENERADOR_ARBOL_DIRECTORIOS",
+      "titulo": "Generador de Árbol de Directorios",
       "archivoHtml": "GENERADOR_ARBOL_DIRECTORIOS.html",
       "descripcion": "Esta herramienta permite diseñar y visualizar estructuras de proyectos en formato de árbol tipográfico (estilo comando `tree`).\nSolo escribe o pega la estructura usando sangría de espacios o tabulaciones y obtén instantáneamente la representación visual para Markdown y los comandos `mkdir` ejecutables en consola."
     },
     {
       "nombre": "GENERADOR_ENLACES_UTM",
+      "titulo": "Generador de Enlaces UTM",
       "archivoHtml": "GENERADOR_ENLACES_UTM.html",
       "descripcion": "El Generador de Enlaces UTM permite construir URLs etiquetadas con parámetros de seguimiento (fuente, medio, campaña, término y contenido) para analítica web como Google Analytics. Incluye preajustes para redes sociales, boletines y anuncios, codificación automática de caracteres y copia con un solo clic."
     },
     {
       "nombre": "GENERADOR_ESTRUCTURA_JSON",
+      "titulo": "Generador de Estructura JSON y Tipos",
       "archivoHtml": "GENERADOR_ESTRUCTURA_JSON.html",
       "descripcion": "Esta utilidad web permite validar y estructurar cadenas de código JSON en tiempo real. Genera automáticamente definiciones de tipos en TypeScript, esquemas JSON Schema e interfaces JS a partir de cualquier JSON de entrada, ofreciendo opciones para formatear, minificar y copiar el código transformado al portapapeles."
     },
     {
       "nombre": "GENERADOR_GRADIENTES_CSS",
+      "titulo": "Generador de Gradientes CSS",
       "archivoHtml": "GENERADOR_GRADIENTES_CSS.html",
       "descripcion": "Generador interactivo y visual de gradientes CSS (lineales y radiales). Permite agregar o remover paradas de color, modificar ángulos y posiciones, previsualizar en tiempo real el resultado en pantalla completa y copiar el código CSS generado con un solo clic."
     }
