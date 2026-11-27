@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 14:40:06 UTC",
-  "motor": "Llave #1 (gemini-3.7-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-11-27 15:00:06 UTC",
+  "motor": "Llave #2 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 20,
+  "total_apps": 21,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -130,6 +130,12 @@
       "titulo": "Generador de Minutas de Reunión",
       "archivoHtml": "GENERADOR_NOTAS_REUNION.html",
       "descripcion": "Herramienta práctica para estructurar minutas de reunión al instante. Permite organizar asistentes, puntos del orden del día, decisiones clave y tareas con responsable y fecha límite. Genera automáticamente un resumen estructurado listo para copiar a Slack, Email o guardar en Markdown."
+    },
+    {
+      "nombre": "GENERADOR_PALETAS_ACCESIBLES",
+      "titulo": "Generador de Paletas Accesibles (WCAG)",
+      "archivoHtml": "GENERADOR_PALETAS_ACCESIBLES.html",
+      "descripcion": "Herramienta estática para diseñar y validar paletas de colores enfocadas en accesibilidad web (WCAG 2.1). Permite generar colores aleatorios accesibles, ajustar texto/fondo, verificar el ratio de contraste para cumplimiento AA/AAA en texto normal y grande, e inspeccionar componentes en tiempo real con exportación rápida a CSS."
     }
   ]
 }
