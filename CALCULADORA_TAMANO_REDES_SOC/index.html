@@ -413,13 +413,29 @@
         platformSelect.addEventListener('change', updateFormats);
         formatSelect.addEventListener('change', updateInfo);
 
+        function fallbackCopy(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('¡Especificaciones copiadas al portapapeles!');
+            } catch (err) {
+                alert('No se pudo copiar automáticamente. Podés seleccionar el texto y copiarlo manualmente.');
+            }
+            document.body.removeChild(textarea);
+        }
+
         downloadSpecsBtn.addEventListener('click', () => {
             const platformName = platformSelect.options[platformSelect.selectedIndex].text;
             const formatName = formatSelect.options[formatSelect.selectedIndex].text;
             const idx = formatSelect.value;
             const preset = PRESETS[platformSelect.value][idx];
 
-            const specs = `Ficha Técnica de Imagen:\nPlataforma: ${platformName}\nFormato: ${formatName}\nDimensiones: ${preset.width}x${preset.height} px\nProporción: ${preset.ratio}\nTipo de Archivo: ${preset.type}`;
+            const specs = `Ficha Técnica de Imagen:\nPlataforma: ${platformName}\nFormato: ${formatName}\nDimensiones: ${preset.width} x ${preset.height} px\nProporción: ${preset.ratio}\nTipo de Archivo: ${preset.type}`;
             
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(specs).then(() => {
@@ -431,16 +447,6 @@
                 fallbackCopy(specs);
             }
         });
-
-        function fallbackCopy(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-            alert('¡Especificaciones copiadas al portapapeles!');
-        }
 
         // Init
         updateFormats();
