@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 15:20:06 UTC",
+  "actualizado_en": "2026-11-27 17:00:07 UTC",
   "motor": "Llave #1 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 21,
+  "total_apps": 23,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -136,6 +136,18 @@
       "titulo": "Generador de Paletas Accesibles (WCAG)",
       "archivoHtml": "GENERADOR_PALETAS_ACCESIBLES.html",
       "descripcion": "Herramienta estática para diseñar y validar paletas de colores enfocadas en accesibilidad web (WCAG 2.1). Permite generar colores aleatorios accesibles, ajustar texto/fondo, verificar el ratio de contraste para cumplimiento AA/AAA en texto normal y grande, e inspeccionar componentes en tiempo real con exportación rápida a CSS."
+    },
+    {
+      "nombre": "GENERADOR_SOMBRAS_CSS",
+      "titulo": "Generador de Sombras CSS (Box-Shadow)",
+      "archivoHtml": "GENERADOR_SOMBRAS_CSS.html",
+      "descripcion": "Herramienta estática para diseñar y generar código CSS de sombras (`box-shadow`) complejas o multinivel en tiempo real. Ajusta controles deslizantes de posición, desenfoque y opacidad, o elige entre presets predefinidos de diseño UI moderno. Copia el código CSS generado con un solo clic para usarlo en tus proyectos web."
+    },
+    {
+      "nombre": "GENERADOR_TEXTO_DUMMY_LOREM",
+      "titulo": "Generador de Texto Dummy",
+      "archivoHtml": "GENERADOR_TEXTO_DUMMY_LOREM.html",
+      "descripcion": "Herramienta estática para generar texto de relleno (Lorem Ipsum, texto técnico o casual). Permite configurar el número de párrafos, oraciones o palabras, incluir etiquetas HTML opcionales y copiar al portapapeles con un solo clic. Ideal para diseñadores y desarrolladores web."
     }
   ]
 }
