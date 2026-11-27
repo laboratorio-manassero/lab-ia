@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -172,40 +172,40 @@
 
 <div class="container">
     <h1>Calculadora de ROAS y Punto de Equilibrio</h1>
-    <p class="subtitle">Determina la rentabilidad de tus campañas publicitarias y tu Break-even ROAS.</p>
+    <p class="subtitle">Determiná la rentabilidad de tus campañas publicitarias y tu Break-even ROAS en pesos argentinos ($).</p>
 
     <div class="grid">
         <!-- Entradas -->
         <div class="inputs">
             <div class="input-group">
-                <label for="adSpend">Inversión en Publicidad (€)</label>
+                <label for="adSpend">Inversión en Publicidad ($ ARS)</label>
                 <div class="input-wrapper">
-                    <span>€</span>
-                    <input type="number" id="adSpend" value="500" min="0" step="10">
+                    <span>$</span>
+                    <input type="number" id="adSpend" value="50000" min="0" step="500">
                 </div>
             </div>
 
             <div class="input-group">
-                <label for="revenue">Ingresos Generados (€)</label>
+                <label for="revenue">Ingresos Generados ($ ARS)</label>
                 <div class="input-wrapper">
-                    <span>€</span>
-                    <input type="number" id="revenue" value="2000" min="0" step="10">
+                    <span>$</span>
+                    <input type="number" id="revenue" value="200000" min="0" step="1000">
                 </div>
             </div>
 
             <div class="input-group">
-                <label for="cogs">Coste de Bienes / Producto (€)</label>
+                <label for="cogs">Costo de Bienes / Producto ($ ARS)</label>
                 <div class="input-wrapper">
-                    <span>€</span>
-                    <input type="number" id="cogs" value="600" min="0" step="10">
+                    <span>$</span>
+                    <input type="number" id="cogs" value="60000" min="0" step="500">
                 </div>
             </div>
 
             <div class="input-group">
-                <label for="otherCosts">Otros Costes (Envío, Comisiones) (€)</label>
+                <label for="otherCosts">Otros Costos (Envío, Comisiones) ($ ARS)</label>
                 <div class="input-wrapper">
-                    <span>€</span>
-                    <input type="number" id="otherCosts" value="100" min="0" step="5">
+                    <span>$</span>
+                    <input type="number" id="otherCosts" value="10000" min="0" step="500">
                 </div>
             </div>
         </div>
@@ -214,25 +214,25 @@
         <div class="results">
             <div class="metric-card">
                 <div class="metric-label">ROAS Conseguido</div>
-                <div class="metric-value neutral" id="roasVal">4.00x</div>
+                <div class="metric-value neutral" id="roasVal">4,00x</div>
                 <div class="metric-label" style="font-size:0.75rem; margin-top:2px;">(400% retorno)</div>
             </div>
 
             <div class="metric-card">
                 <div class="metric-label">ROAS de Punto de Equilibrio (Break-even)</div>
-                <div class="metric-value" id="breakEvenVal" style="color: #f59e0b;">1.54x</div>
+                <div class="metric-value" id="breakEvenVal" style="color: #f59e0b;">1,54x</div>
                 <div class="metric-label" style="font-size:0.75rem; margin-top:2px;">Mínimo para no perder dinero</div>
             </div>
 
             <div class="metric-card">
-                <div class="metric-label">Beneficio Neto</div>
-                <div class="metric-value positive" id="profitVal">800.00 €</div>
+                <div class="metric-label">Ganancia Neta</div>
+                <div class="metric-value positive" id="profitVal">$ 80.000,00</div>
                 <div id="statusBadge" class="status-badge badge-success">Campaña Rentable</div>
             </div>
 
             <div class="metric-card">
                 <div class="metric-label">Margen Neto</div>
-                <div class="metric-value" id="marginVal" style="font-size: 1.2rem;">40.0%</div>
+                <div class="metric-value" id="marginVal" style="font-size: 1.2rem;">40,0%</div>
             </div>
         </div>
     </div>
@@ -253,6 +253,23 @@
     const profitVal = document.getElementById('profitVal');
     const marginVal = document.getElementById('marginVal');
     const statusBadge = document.getElementById('statusBadge');
+
+    const currencyFormatter = new Intl.NumberFormat('es-AR', {
+        style: 'currency',
+        currency: 'ARS',
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const numberFormatter = new Intl.NumberFormat('es-AR', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+    const percentFormatter = new Intl.NumberFormat('es-AR', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1
+    });
 
     function calculate() {
         const adSpend = parseFloat(adSpendInput.value) || 0;
@@ -278,10 +295,10 @@
         const netMargin = revenue > 0 ? ((profit / revenue) * 100) : 0;
 
         // Render UI
-        roasVal.textContent = roas.toFixed(2) + 'x';
-        breakEvenVal.textContent = breakEvenROAS > 0 ? breakEvenROAS.toFixed(2) + 'x' : 'N/A';
-        profitVal.textContent = profit.toFixed(2) + ' €';
-        marginVal.textContent = netMargin.toFixed(1) + '%';
+        roasVal.textContent = numberFormatter.format(roas) + 'x';
+        breakEvenVal.textContent = breakEvenROAS > 0 ? numberFormatter.format(breakEvenROAS) + 'x' : 'N/A';
+        profitVal.textContent = currencyFormatter.format(profit);
+        marginVal.textContent = percentFormatter.format(netMargin) + '%';
 
         if (profit >= 0) {
             profitVal.className = 'metric-value positive';
