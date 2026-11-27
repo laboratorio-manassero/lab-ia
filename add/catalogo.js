@@ -47,14 +47,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const fragment = document.createDocumentFragment();
     apps.forEach((app) => {
-      const titulo = escapar(formatearTitulo(app.nombre));
+      const tituloLimpio = String(app.titulo || "").trim() || formatearTitulo(app.nombre);
+      const titulo = escapar(tituloLimpio);
       const desc = escapar(String(app.descripcion || "").replace(/\s+/g, " ").trim());
+      const slugTexto = escapar(formatearTitulo(app.nombre));
       const href = escapar(`./${app.archivoHtml || (app.nombre + ".html")}`);
 
       const article = document.createElement("article");
       article.className = "card app-card";
       article.dataset.title = titulo;
       article.dataset.desc = desc;
+      article.dataset.slug = slugTexto;
       article.innerHTML = `
         <div>
           <span class="card-icon" aria-hidden="true">🧩</span>
@@ -87,7 +90,8 @@ document.addEventListener("DOMContentLoaded", () => {
     allCards.forEach((card) => {
       const t = (card.dataset.title || card.textContent || "").toLowerCase();
       const d = (card.dataset.desc || "").toLowerCase();
-      const coincide = !q || t.includes(q) || d.includes(q);
+      const s = (card.dataset.slug || "").toLowerCase();
+      const coincide = !q || t.includes(q) || d.includes(q) || s.includes(q);
       card.style.display = coincide ? "" : "none";
       if (coincide) visibles++;
     });
