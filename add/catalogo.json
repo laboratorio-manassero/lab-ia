@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 09:00:06 UTC",
+  "actualizado_en": "2026-11-27 09:20:07 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 11,
+  "total_apps": 12,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -60,6 +60,11 @@
       "nombre": "CALCULADORA_TAMANO_MUESTRAL",
       "archivoHtml": "CALCULADORA_TAMANO_MUESTRAL.html",
       "descripcion": "Utilidad web CALCULADORA TAMANO MUESTRAL."
+    },
+    {
+      "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
+      "archivoHtml": "CALCULADORA_TIEMPO_TRANSCODE.html",
+      "descripcion": "Esta utilidad permite estimar la velocidad de renderizado/transcodificación, el tiempo total necesario y el tamaño final aproximado de un archivo de video según su duración, códec de exportación (H.264, H.265/HEVC, ProRes, AV1), resolución, tasa de fotogramas y potencia de procesamiento estimada."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
