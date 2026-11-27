@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 09:40:06 UTC",
-  "motor": "Llave #1 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-11-27 10:00:06 UTC",
+  "motor": "Llave #3 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 12,
+  "total_apps": 13,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -65,6 +65,11 @@
       "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
       "archivoHtml": "CALCULADORA_TIEMPO_TRANSCODE.html",
       "descripcion": "Esta utilidad permite estimar la velocidad de renderizado/transcodificación, el tiempo total necesario y el tamaño final aproximado de un archivo de video según su duración, códec de exportación (H.264, H.265/HEVC, ProRes, AV1), resolución, tasa de fotogramas y potencia de procesamiento estimada."
+    },
+    {
+      "nombre": "CONVERTIDOR_CASES_TEXTO",
+      "archivoHtml": "CONVERTIDOR_CASES_TEXTO.html",
+      "descripcion": "Convertidor de formato y casing de texto instantáneo para desarrolladores y redactores. \nPermite transformar cualquier texto a camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, Title Case, Sentence case y más. \nIncluye métricas del texto (caracteres, palabras, líneas) y copia de un clic al portapapeles."
     },
     {
       "nombre": "CONVERTIDOR_UNIDADES_COCINA",
