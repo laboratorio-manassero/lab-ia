@@ -164,7 +164,7 @@
 <div class="container">
     <header>
         <h1>Calculadora de Tarifas Freelance</h1>
-        <p>Calcula tu precio por hora ideal y cotizaciones para proyectos independientes</p>
+        <p>Calculá tu precio por hora ideal y cotizaciones para proyectos independientes en pesos argentinos</p>
     </header>
 
     <div class="grid">
@@ -172,16 +172,16 @@
         <div>
             <div class="section-title">1. Meta Económica Mensual</div>
             <div class="input-group">
-                <label for="desired-salary">Sueldo Neto Deseado (€/$)</label>
-                <input type="number" id="desired-salary" value="2000" min="0">
+                <label for="desired-salary">Sueldo Neto Deseado ($ ARS)</label>
+                <input type="number" id="desired-salary" value="800000" min="0" step="1000">
             </div>
             <div class="input-group">
-                <label for="fixed-expenses">Gastos Fijos (Software, alquiler, luz, cuotas)</label>
-                <input type="number" id="fixed-expenses" value="400" min="0">
+                <label for="fixed-expenses">Gastos Fijos ($ ARS: Software, alquiler, servicios, monotributo)</label>
+                <input type="number" id="fixed-expenses" value="200000" min="0" step="1000">
             </div>
             <div class="input-group">
                 <label for="tax-rate">Impuestos / Retenciones (%)</label>
-                <input type="number" id="tax-rate" value="20" min="0" max="100">
+                <input type="number" id="tax-rate" value="15" min="0" max="100">
             </div>
             <div class="input-group">
                 <label for="billable-hours">Horas Facturables al Mes (Realistas: ~80-120h)</label>
@@ -195,15 +195,15 @@
             <div class="results">
                 <div class="result-item">
                     <span class="result-label">Ingreso Bruto Mensual Necesario</span>
-                    <span class="result-value" id="gross-monthly">$3,000.00</span>
+                    <span class="result-value" id="gross-monthly">$ 0,00</span>
                 </div>
                 <div class="result-item">
                     <span class="result-label">Gastos + Impuestos Mensuales</span>
-                    <span class="result-value" id="total-taxes">$1,000.00</span>
+                    <span class="result-value" id="total-taxes">$ 0,00</span>
                 </div>
                 <div class="result-item">
                     <span class="result-label">Tarifa por Hora Sugerida</span>
-                    <span class="result-value highlight" id="hourly-rate">$30.00 / h</span>
+                    <span class="result-value highlight" id="hourly-rate">$ 0,00 / h</span>
                 </div>
             </div>
         </div>
@@ -224,7 +224,7 @@
             <div class="results" style="margin-top: 16px;">
                 <div class="result-item">
                     <span class="result-label">Precio Final Recomendado para el Proyecto</span>
-                    <span class="result-value highlight" id="project-total">$1,380.00</span>
+                    <span class="result-value highlight" id="project-total">$ 0,00</span>
                 </div>
             </div>
         </div>
@@ -245,7 +245,7 @@
     const projectTotalOutput = document.getElementById('project-total');
 
     function formatCurrency(val) {
-        return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
+        return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 2 }).format(val);
     }
 
     function calculate() {
