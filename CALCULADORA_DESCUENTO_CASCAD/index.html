@@ -524,52 +524,50 @@
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
         const effectiveDiscountPct = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
-        // Renderizado de UI
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPct)}%`;
 
         if (taxRate > 0) {
-            document.getElementById('taxDetailNote').textContent = `Subtotal: ${ARS_FORMAT.format(subtotalAfterDiscounts)} + IVA (${PERCENT_FORMAT.format(taxRate)}%: ${ARS_FORMAT.format(taxAmount)})`;
+            document.getElementById('taxDetailNote').textContent = `Incluye ${PERCENT_FORMAT.format(taxRate)}% de IVA (${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            document.getElementById('taxDetailNote').textContent = 'IVA incluido / sin recargo';
+            document.getElementById('taxDetailNote').textContent = 'Sin recargo / IVA incluido';
         }
 
         const breakdownList = document.getElementById('breakdownList');
         breakdownList.innerHTML = '';
 
         const initialLi = document.createElement('li');
-        initialLi.innerHTML = `<span>Precio Inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span>`;
+        initialLi.innerHTML = `<span>Precio de Lista Inicial</span><strong>${ARS_FORMAT.format(originalPrice)}</strong>`;
         breakdownList.appendChild(initialLi);
 
-        breakdownItems.forEach(item => {
+        breakdownItems.forEach((item) => {
             const li = document.createElement('li');
-            li.innerHTML = `<span>${item.name}</span><span style="color: var(--success); font-weight: 600;">-${ARS_FORMAT.format(item.amount)}</span>`;
+            li.innerHTML = `<span>${item.name}</span><span>${ARS_FORMAT.format(item.subtotal)}</span>`;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
             const taxLi = document.createElement('li');
-            taxLi.innerHTML = `<span>Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span style="color: var(--danger); font-weight: 600;">+${ARS_FORMAT.format(taxAmount)}</span>`;
+            taxLi.innerHTML = `<span>+ Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span>+${ARS_FORMAT.format(taxAmount)}</span>`;
             breakdownList.appendChild(taxLi);
         }
 
         const finalLi = document.createElement('li');
-        finalLi.innerHTML = `<span>Total Final</span><span>${ARS_FORMAT.format(finalPrice)}</span>`;
+        finalLi.innerHTML = `<span>Total Final</span><strong>${ARS_FORMAT.format(finalPrice)}</strong>`;
         breakdownList.appendChild(finalLi);
 
         const explanation = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1) {
-            explanation.innerHTML = `<strong>Aviso importante:</strong> La suma simple de porcentajes es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero al aplicarse en cascada el descuento real efectivo es de <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong>.`;
+        if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
+            explanation.innerHTML = `Nota: La suma simple de porcentajes es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero por aplicarse en cascada el descuento real efectivo es <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong>. ¡Te ahorrás ${ARS_FORMAT.format(totalSavings)}!`;
         } else {
-            explanation.textContent = 'Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado en la etapa anterior.';
+            explanation.innerHTML = `Los descuentos en cascada se aplican sobre el subtotal acumulado en cada paso.`;
         }
     }
 
-    // Inicializar
+    // Inicialización
     renderDiscounts();
     calculate();
 </script>
-
 </body>
 </html>
