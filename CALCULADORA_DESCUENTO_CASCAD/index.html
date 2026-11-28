@@ -524,47 +524,52 @@
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
         const effectiveDiscountPct = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
+        // Renderizado de UI
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPct)}%`;
 
         if (taxRate > 0) {
-            document.getElementById('taxDetailNote').textContent = `Incluye recargo/IVA del ${PERCENT_FORMAT.format(taxRate)}% (+${ARS_FORMAT.format(taxAmount)})`;
+            document.getElementById('taxDetailNote').textContent = `Subtotal: ${ARS_FORMAT.format(subtotalAfterDiscounts)} + IVA (${PERCENT_FORMAT.format(taxRate)}%: ${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            document.getElementById('taxDetailNote').textContent = 'Sin recargo / IVA incluido';
+            document.getElementById('taxDetailNote').textContent = 'IVA incluido / sin recargo';
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
-            <li><span>Precio de Lista:</span> <span>${ARS_FORMAT.format(originalPrice)}</span></li>
-        `;
+        breakdownList.innerHTML = '';
+
+        const initialLi = document.createElement('li');
+        initialLi.innerHTML = `<span>Precio Inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span>`;
+        breakdownList.appendChild(initialLi);
 
         breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `<span>${item.name}:</span> <span style="color: var(--success);">${ARS_FORMAT.format(item.subtotal)} (-${ARS_FORMAT.format(item.amount)})</span>`;
+            li.innerHTML = `<span>${item.name}</span><span style="color: var(--success); font-weight: 600;">-${ARS_FORMAT.format(item.amount)}</span>`;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
             const taxLi = document.createElement('li');
-            taxLi.innerHTML = `<span>+ Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%):</span> <span>+${ARS_FORMAT.format(taxAmount)}</span>`;
+            taxLi.innerHTML = `<span>Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span style="color: var(--danger); font-weight: 600;">+${ARS_FORMAT.format(taxAmount)}</span>`;
             breakdownList.appendChild(taxLi);
         }
 
-        const totalLi = document.createElement('li');
-        totalLi.innerHTML = `<span>Precio Final:</span> <span>${ARS_FORMAT.format(finalPrice)}</span>`;
-        breakdownList.appendChild(totalLi);
+        const finalLi = document.createElement('li');
+        finalLi.innerHTML = `<span>Total Final</span><span>${ARS_FORMAT.format(finalPrice)}</span>`;
+        breakdownList.appendChild(finalLi);
 
-        const expEl = document.getElementById('cascadeExplanation');
+        const explanation = document.getElementById('cascadeExplanation');
         if (onlyPercents && discounts.length > 1) {
-            expEl.innerHTML = `Suma de porcentajes nominales: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong> vs. Descuento real efectivo: <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong>. ¡La aplicación en cascada no suma linealmente!`;
+            explanation.innerHTML = `<strong>Aviso importante:</strong> La suma simple de porcentajes es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero al aplicarse en cascada el descuento real efectivo es de <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong>.`;
         } else {
-            expEl.innerHTML = `Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado.`;
+            explanation.textContent = 'Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado en la etapa anterior.';
         }
     }
 
+    // Inicializar
     renderDiscounts();
     calculate();
 </script>
+
 </body>
 </html>
