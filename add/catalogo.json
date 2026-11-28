@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-27 22:40:05 UTC",
-  "motor": "Llave #1 (gemini-3.8-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-11-28 03:20:06 UTC",
+  "motor": "Llave #2 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 23,
+  "total_apps": 24,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -70,6 +70,12 @@
       "titulo": "Calculadora de Tamaño Muestral y Margen de Error",
       "archivoHtml": "CALCULADORA_TAMANO_MUESTRAL.html",
       "descripcion": "Utilidad web CALCULADORA TAMANO MUESTRAL."
+    },
+    {
+      "nombre": "CALCULADORA_TARIFAS_FREELANC",
+      "titulo": "Calculadora de Tarifas Freelance",
+      "archivoHtml": "CALCULADORA_TARIFAS_FREELANC.html",
+      "descripcion": "Calculadora práctica para profesionales independientes que permite determinar exactamente cuánto cobrar por hora o por proyecto en pesos argentinos (ARS). Permite ingresar sueldo deseado, gastos fijos mensualizados, horas facturables reales, margen de imprevistos e impuestos para calcular la tarifa por hora ideal y cotizar presupuestos con total pr"
     },
     {
       "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
