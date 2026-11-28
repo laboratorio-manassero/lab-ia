@@ -315,4 +315,7 @@ footer {
   .card-description {
     -webkit-line-clamp: 4;
   }
+  .search-shortcut {
+    display: none;
+  }
 }
