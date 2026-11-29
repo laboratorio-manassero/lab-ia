@@ -529,49 +529,40 @@
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPercent)}%`;
 
         if (taxRate > 0) {
-            document.getElementById('taxDetailNote').textContent = `Subtotal: ${ARS_FORMAT.format(subtotalAfterDiscounts)} + Recargo/IVA (${taxRate}%): ${ARS_FORMAT.format(taxAmount)}`;
+            document.getElementById('taxDetailNote').textContent = `Incluye +${PERCENT_FORMAT.format(taxRate)}% recargo/IVA (${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            document.getElementById('taxDetailNote').textContent = 'IVA incluido / sin recargo';
+            document.getElementById('taxDetailNote').textContent = 'Sin recargo adicional / IVA incluido';
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
-            <li>
-                <span>Precio inicial:</span>
-                <span>${ARS_FORMAT.format(originalPrice)}</span>
-            </li>
-        `;
+        breakdownList.innerHTML = '';
 
-        breakdownItems.forEach((item) => {
+        const startLi = document.createElement('li');
+        startLi.innerHTML = `<span>Precio original:</span> <span>${ARS_FORMAT.format(originalPrice)}</span>`;
+        breakdownList.appendChild(startLi);
+
+        breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `
-                <span>${item.name}:</span>
-                <span>-${ARS_FORMAT.format(item.amount)} (Queda: ${ARS_FORMAT.format(item.subtotal)})</span>
-            `;
+            li.innerHTML = `<span>${item.name}:</span> <span>${ARS_FORMAT.format(item.subtotal)} (-${ARS_FORMAT.format(item.amount)})</span>`;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
-            const liTax = document.createElement('li');
-            liTax.innerHTML = `
-                <span>Recargo / IVA (${taxRate}%):</span>
-                <span>+${ARS_FORMAT.format(taxAmount)}</span>
-            `;
-            breakdownList.appendChild(liTax);
+            const taxLi = document.createElement('li');
+            taxLi.innerHTML = `<span>Recargo/IVA (+${PERCENT_FORMAT.format(taxRate)}%):</span> <span>+${ARS_FORMAT.format(taxAmount)}</span>`;
+            breakdownList.appendChild(taxLi);
         }
 
-        const liFinal = document.createElement('li');
-        liFinal.innerHTML = `
-            <span>Precio final:</span>
-            <span>${ARS_FORMAT.format(finalPrice)}</span>
-        `;
-        breakdownList.appendChild(liFinal);
+        const endLi = document.createElement('li');
+        endLi.innerHTML = `<span>Total final:</span> <span>${ARS_FORMAT.format(finalPrice)}</span>`;
+        breakdownList.appendChild(endLi);
 
-        const explanationEl = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1 && originalPrice > 0) {
-            explanationEl.innerHTML = `Suma nominal: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>. Descuento real en cascada: <strong>${PERCENT_FORMAT.format(effectiveDiscountPercent)}%</strong>. ¡Cada descuento se aplica sobre el monto ya reducido!`;
+        const cascadeNotice = document.getElementById('cascadeExplanation');
+        if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
+            const diff = nominalPercentSum - effectiveDiscountPercent;
+            cascadeNotice.innerHTML = `<strong>Nota sobre la cascada:</strong> La suma directa de porcentajes es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento real efectivo es <strong>${PERCENT_FORMAT.format(effectiveDiscountPercent)}%</strong> (diferencia de ${PERCENT_FORMAT.format(diff)}% por aplicarse sobre subtotales reducidos).`;
         } else {
-            explanationEl.innerHTML = `Los descuentos sucesivos no se suman linealmente: cada porcentaje se aplica sobre el subtotal ya rebajado.`;
+            cascadeNotice.innerHTML = `Los descuentos sucesivos se aplican en orden en cascada sobre el subtotal restante de la etapa anterior.`;
         }
     }
 
