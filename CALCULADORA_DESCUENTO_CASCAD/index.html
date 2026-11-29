@@ -530,61 +530,60 @@
 
         const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            taxDetailNote.textContent = `Incluye +${PERCENT_FORMAT.format(taxRate)}% de IVA/Recargo (${ARS_FORMAT.format(taxAmount)})`;
+            taxDetailNote.textContent = `Subtotal: ${ARS_FORMAT.format(subtotalAfterDiscounts)} + IVA (${PERCENT_FORMAT.format(taxRate)}%): ${ARS_FORMAT.format(taxAmount)}`;
         } else {
-            taxDetailNote.textContent = 'Sin recargo adicional de IVA';
+            taxDetailNote.textContent = 'IVA incluido / sin recargo adicional';
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
+        let breakdownHTML = `
             <li>
-                <span>Precio Original</span>
-                <strong>${ARS_FORMAT.format(originalPrice)}</strong>
+                <span>Precio base:</span>
+                <span>${ARS_FORMAT.format(originalPrice)}</span>
             </li>
         `;
 
         breakdownItems.forEach(item => {
-            const li = document.createElement('li');
-            li.innerHTML = `
-                <span>${item.name}</span>
-                <span style="color: var(--success); font-weight: 600;">-${ARS_FORMAT.format(item.amount)}</span>
+            breakdownHTML += `
+                <li>
+                    <span>${item.name}:</span>
+                    <span style="color: var(--success);">- ${ARS_FORMAT.format(item.amount)}</span>
+                </li>
             `;
-            breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
-            const taxLi = document.createElement('li');
-            taxLi.innerHTML = `
-                <span>Recargo / IVA (+${PERCENT_FORMAT.format(taxRate)}%)</span>
-                <span style="color: var(--danger); font-weight: 600;">+${ARS_FORMAT.format(taxAmount)}</span>
+            breakdownHTML += `
+                <li>
+                    <span>Recargo IVA (+${PERCENT_FORMAT.format(taxRate)}%):</span>
+                    <span style="color: #ea580c;">+ ${ARS_FORMAT.format(taxAmount)}</span>
+                </li>
             `;
-            breakdownList.appendChild(taxLi);
         }
 
-        const finalLi = document.createElement('li');
-        finalLi.innerHTML = `
-            <span>Total Final</span>
-            <span>${ARS_FORMAT.format(finalPrice)}</span>
+        breakdownHTML += `
+            <li>
+                <span>Total final:</span>
+                <span>${ARS_FORMAT.format(finalPrice)}</span>
+            </li>
         `;
-        breakdownList.appendChild(finalLi);
 
-        const explanation = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
-            const diff = nominalPercentSum - effectiveDiscountPct;
-            explanation.innerHTML = `
-                La suma nominal es <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento efectivo real en cascada es <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong> (una diferencia de ${PERCENT_FORMAT.format(diff)}% por aplicar sobre subtotales reducidos).
+        breakdownList.innerHTML = breakdownHTML;
+
+        const cascadeExplanation = document.getElementById('cascadeExplanation');
+        if (onlyPercents && discounts.length > 1 && originalPrice > 0) {
+            cascadeExplanation.innerHTML = `
+                <strong>Atención:</strong> La suma simple de porcentajes sería <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento real en cascada es <strong>${PERCENT_FORMAT.format(effectiveDiscountPct)}%</strong> porque cada descuento aplica sobre el subtotal restante.
             `;
         } else {
-            explanation.innerHTML = `
-                Los descuentos en cascada reducen el subtotal de forma escalonada según el orden de la lista.
+            cascadeExplanation.innerHTML = `
+                Los descuentos en cascada se aplican secuencialmente sobre el saldo remanente de cada paso anterior.
             `;
         }
     }
 
-    // Inicializar interfaz
     renderDiscounts();
     calculate();
 </script>
-
 </body>
 </html>
