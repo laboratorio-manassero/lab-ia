@@ -141,7 +141,10 @@ p.subtitle {
   font-size: 1.25rem;
   cursor: pointer;
   display: none;
-  padding: 0.2rem 0.5rem;
+  width: 28px;
+  height: 28px;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
   border-radius: 50%;
   transition: color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
@@ -200,9 +203,15 @@ main {
   border-color: var(--pr);
 }
 
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
 .card-icon {
   font-size: 1.65rem;
-  margin-bottom: 0.75rem;
   display: inline-block;
   line-height: 1;
   user-select: none;
