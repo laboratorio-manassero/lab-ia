@@ -1,6 +1,6 @@
 {
-  "actualizado_en": "2026-11-29 18:40:05 UTC",
-  "motor": "Llave #1 (gemini-3.8-flash)",
+  "actualizado_en": "2026-11-29 19:40:06 UTC",
+  "motor": "Llave #2 (gemini-3.8-flash)",
   "modo": "mejora_incremental",
   "archivos_gestionados": [
     "index.html",
