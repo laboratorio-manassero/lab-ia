@@ -58,11 +58,11 @@ header {
   margin-bottom: 1rem;
   box-shadow: var(--sh);
   user-select: none;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
 }
 
 .brand-emblem:hover {
-  transform: scale(1.06) rotate(-3deg);
+  transform: scale(1.08) rotate(-4deg);
   box-shadow: var(--sh-hover);
 }
 
@@ -106,7 +106,7 @@ p.subtitle {
 
 .search-input:focus {
   border-color: var(--pr);
-  box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.25), var(--sh);
+  box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.28), var(--sh);
 }
 
 .search-input::placeholder {
@@ -193,7 +193,7 @@ main {
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--sh);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
 .card:hover,
