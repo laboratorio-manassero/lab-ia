@@ -182,7 +182,7 @@
 <div class="container">
   <header>
     <h1>Calculadora de Tasa de Conversión Web</h1>
-    <p class="subtitle">Evalúa el rendimiento de tus campañas, costos de adquisición e ingresos proyectados.</p>
+    <p class="subtitle">Evalúa el rendimiento de tus campañas, costos de adquisición e ingresos proyectados en pesos argentinos ($).</p>
   </header>
 
   <div class="grid">
@@ -203,16 +203,16 @@
       </div>
 
       <div class="form-group">
-        <label for="adCost">Inversión / Gasto Total (€ / $)</label>
+        <label for="adCost">Inversión / Gasto Total ($ ARS)</label>
         <div class="input-wrapper">
-          <input type="number" id="adCost" min="0" value="500" step="10" oninput="calculate()">
+          <input type="number" id="adCost" min="0" value="50000" step="100" oninput="calculate()">
         </div>
       </div>
 
       <div class="form-group">
-        <label for="avgValue">Valor Medio por Conversión (€ / $)</label>
+        <label for="avgValue">Valor Medio por Conversión ($ ARS)</label>
         <div class="input-wrapper">
-          <input type="number" id="avgValue" min="0" value="45" step="1" oninput="calculate()">
+          <input type="number" id="avgValue" min="0" value="4500" step="50" oninput="calculate()">
         </div>
       </div>
     </div>
@@ -221,27 +221,27 @@
     <div class="results-card">
       <div class="metric-row">
         <span class="metric-label">Tasa de Conversión (CR)</span>
-        <span class="metric-value highlight-value" id="crResult">2.50%</span>
+        <span class="metric-value highlight-value" id="crResult">2,50%</span>
       </div>
 
       <div class="metric-row">
         <span class="metric-label">Costo por Clic / Visita (CPC)</span>
-        <span class="metric-value" id="cpcResult">$0.05</span>
+        <span class="metric-value" id="cpcResult">$ 5,00</span>
       </div>
 
       <div class="metric-row">
         <span class="metric-label">Costo por Adquisición (CPA)</span>
-        <span class="metric-value" id="cpaResult">$2.00</span>
+        <span class="metric-value" id="cpaResult">$ 200,00</span>
       </div>
 
       <div class="metric-row">
         <span class="metric-label">Ingresos Totales Generados</span>
-        <span class="metric-value" id="revenueResult">$11,250.00</span>
+        <span class="metric-value" id="revenueResult">$ 1.125.000,00</span>
       </div>
 
       <div class="metric-row">
         <span class="metric-label">Beneficio Neto (Retorno)</span>
-        <span class="metric-value" id="profitResult">$10,750.00</span>
+        <span class="metric-value" id="profitResult">$ 1.075.000,00</span>
       </div>
     </div>
   </div>
@@ -251,11 +251,11 @@
     <div class="funnel-title">Visualización del Embudo</div>
     <div class="funnel-step" style="width: 100%;">
       <span>1. Visitantes Totales</span>
-      <span id="funnelVisitors">10,000</span>
+      <span id="funnelVisitors">10.000</span>
     </div>
     <div class="funnel-step funnel-step-2" id="funnelStep2">
       <span>2. Conversiones Exitosas</span>
-      <span id="funnelConversions">250 (2.50%)</span>
+      <span id="funnelConversions">250 (2,50%)</span>
     </div>
   </div>
 
@@ -265,6 +265,13 @@
 </div>
 
 <script>
+  function formatMoney(amount) {
+    return '$ ' + amount.toLocaleString('es-AR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+  }
+
   function calculate() {
     const visitors = parseFloat(document.getElementById('visitors').value) || 0;
     const conversions = parseFloat(document.getElementById('conversions').value) || 0;
@@ -278,16 +285,18 @@
     const totalRevenue = conversions * avgValue;
     const profit = totalRevenue - adCost;
 
+    const crFormatted = cr.toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+
     // Actualizar pantalla
-    document.getElementById('crResult').innerText = cr.toFixed(2) + '%';
-    document.getElementById('cpcResult').innerText = '$' + cpc.toFixed(2);
-    document.getElementById('cpaResult').innerText = conversions > 0 ? '$' + cpa.toFixed(2) : 'N/A';
-    document.getElementById('revenueResult').innerText = '$' + totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    document.getElementById('profitResult').innerText = '$' + profit.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    document.getElementById('crResult').innerText = crFormatted;
+    document.getElementById('cpcResult').innerText = formatMoney(cpc);
+    document.getElementById('cpaResult').innerText = conversions > 0 ? formatMoney(cpa) : 'N/A';
+    document.getElementById('revenueResult').innerText = formatMoney(totalRevenue);
+    document.getElementById('profitResult').innerText = formatMoney(profit);
 
     // Actualizar Embudo
-    document.getElementById('funnelVisitors').innerText = visitors.toLocaleString();
-    document.getElementById('funnelConversions').innerText = `${conversions.toLocaleString()} (${cr.toFixed(2)}%)`;
+    document.getElementById('funnelVisitors').innerText = visitors.toLocaleString('es-AR');
+    document.getElementById('funnelConversions').innerText = `${conversions.toLocaleString('es-AR')} (${crFormatted})`;
 
     // Ajustar ancho gráfico del embudo (mínimo 15% para visibilidad de texto)
     const funnelStep2 = document.getElementById('funnelStep2');
