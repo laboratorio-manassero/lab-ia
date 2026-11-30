@@ -1,2 +1,2 @@
-Calculadora de Tasa de Conversión Web e Métricas de Embudo.
-Permite a especialistas en marketing, e-commerce y emprendedores evaluar el rendimiento de sus campañas analizando métricas clave como Tasa de Conversión (CR), Costo por Adquisición (CPA), Costo por Clic (CPC) y Retorno / Valor Total Generado. Incluye gráficos interactivos y desglose claro sin librerías externas.
+Calculadora de Tasa de Conversión Web y Métricas de Embudo adaptada para Argentina (ARS).
+Permite a especialistas en marketing, dueños de e-commerce y emprendedores evaluar el rendimiento de sus campañas analizando métricas clave como Tasa de Conversión (CR), Costo por Adquisición (CPA), Costo por Clic (CPC), Ingresos proyectados y Retorno / Beneficio Neto en pesos argentinos ($). Incluye visualización gráfica del embudo de conversión sin librerías externas.
