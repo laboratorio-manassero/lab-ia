@@ -217,6 +217,17 @@ main {
   user-select: none;
 }
 
+.card-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--pd);
+  background: var(--soft);
+  border: 1px solid var(--b);
+  padding: 0.2rem 0.5rem;
+  border-radius: 9999px;
+  line-height: 1.2;
+}
+
 .card-title {
   font-family: var(--font-serif);
   font-size: 1.25rem;
