@@ -522,54 +522,43 @@
         const taxAmount = subtotalAfterDiscounts * (taxRate / 100);
         const finalPrice = subtotalAfterDiscounts + taxAmount;
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
-        const effectiveDiscountPercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+        const effectivePercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
-        document.getElementById('taxDetailNote').textContent = taxRate > 0 
-            ? `Incluye recargo/IVA del ${PERCENT_FORMAT.format(taxRate)}% (+${ARS_FORMAT.format(taxAmount)})`
-            : 'Sin recargo / IVA incluido';
-
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
-        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectiveDiscountPercent)}%`;
+        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercent)}%`;
+
+        const taxNote = document.getElementById('taxDetailNote');
+        if (taxRate > 0) {
+            taxNote.textContent = `Incluye subtotal ${ARS_FORMAT.format(subtotalAfterDiscounts)} + recargo/IVA (${taxRate}%: ${ARS_FORMAT.format(taxAmount)})`;
+        } else {
+            taxNote.textContent = 'Sin recargo / IVA incluido';
+        }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
-            <li>
-                <span>Precio original</span>
-                <span>${ARS_FORMAT.format(originalPrice)}</span>
-            </li>
-        `;
+        breakdownList.innerHTML = `<li><span>Precio Base:</span> <span>${ARS_FORMAT.format(originalPrice)}</span></li>`;
 
-        breakdownItems.forEach((item) => {
+        breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `
-                <span>${item.name}</span>
-                <span>-${ARS_FORMAT.format(item.amount)}</span>
-            `;
+            li.innerHTML = `<span>${item.name}:</span> <span>-${ARS_FORMAT.format(item.amount)} &rarr; ${ARS_FORMAT.format(item.subtotal)}</span>`;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
             const liTax = document.createElement('li');
-            liTax.innerHTML = `
-                <span>Recargo / IVA (${PERCENT_FORMAT.format(taxRate)}%)</span>
-                <span>+${ARS_FORMAT.format(taxAmount)}</span>
-            `;
+            liTax.innerHTML = `<span>Recargo/IVA (+${taxRate}%):</span> <span>+${ARS_FORMAT.format(taxAmount)}</span>`;
             breakdownList.appendChild(liTax);
         }
 
         const liFinal = document.createElement('li');
-        liFinal.innerHTML = `
-            <span>Subtotal / Final</span>
-            <span>${ARS_FORMAT.format(finalPrice)}</span>
-        `;
+        liFinal.innerHTML = `<span>Total Final:</span> <span>${ARS_FORMAT.format(finalPrice)}</span>`;
         breakdownList.appendChild(liFinal);
 
-        const expEl = document.getElementById('cascadeExplanation');
+        const explanation = document.getElementById('cascadeExplanation');
         if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
-            expEl.textContent = `La suma nominal de porcentajes es ${PERCENT_FORMAT.format(nominalPercentSum)}%, pero por aplicarse en cascada el descuento real efectivo es de ${PERCENT_FORMAT.format(effectiveDiscountPercent)}%.`;
+            explanation.textContent = `Atención: La suma directa nominal da ${PERCENT_FORMAT.format(nominalPercentSum)}%, pero el descuento real efectivo acumulado es ${PERCENT_FORMAT.format(effectivePercent)}% debido a la aplicación en cascada.`;
         } else {
-            expEl.textContent = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal acumulado.`;
+            explanation.textContent = `Los descuentos sucesivos se aplican paso a paso sobre el subtotal restante en pesos argentinos ($ ARS).`;
         }
     }
 
