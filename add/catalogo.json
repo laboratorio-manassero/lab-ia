@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-11-30 19:40:06 UTC",
-  "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "actualizado_en": "2026-12-01 02:00:07 UTC",
+  "motor": "Llave #1 (gemini-3.5-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 24,
+  "total_apps": 25,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -76,6 +76,12 @@
       "titulo": "Calculadora de Tarifas Freelance",
       "archivoHtml": "CALCULADORA_TARIFAS_FREELANC.html",
       "descripcion": "Calculadora práctica para profesionales independientes que permite determinar exactamente cuánto cobrar por hora o por proyecto en pesos argentinos (ARS). Permite ingresar sueldo deseado, gastos fijos mensualizados, horas facturables reales, margen de imprevistos e impuestos para calcular la tarifa por hora ideal y cotizar presupuestos con total pr"
+    },
+    {
+      "nombre": "CALCULADORA_TASA_AUTONOMO",
+      "titulo": "Calculadora de Tarifa Autónomo",
+      "archivoHtml": "CALCULADORA_TASA_AUTONOMO.html",
+      "descripcion": "Calculadora práctica para autónomos y freelancers orientada a Argentina que determina cuánto cobrar por hora y por proyecto para alcanzar el sueldo neto mensual deseado en pesos argentinos ($ / ARS). Incluye desglose de impuestos estimados, gastos fijos mensuales operativos, días no laborables o vacaciones y porcentaje de horas facturables."
     },
     {
       "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
