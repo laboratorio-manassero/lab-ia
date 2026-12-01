@@ -1,7 +1,7 @@
 {
-  "actualizado_en": "2026-12-01 03:00:06 UTC",
+  "actualizado_en": "2026-12-01 08:00:06 UTC",
   "motor": "Llave #3 (gemini-3.5-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -9,7 +9,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 25,
+  "total_apps": 26,
   "apps": [
     {
       "nombre": "CALCULADORA_ASPECTO_IMAGEN",
@@ -82,6 +82,12 @@
       "titulo": "Calculadora de Tarifa Autónomo",
       "archivoHtml": "CALCULADORA_TASA_AUTONOMO.html",
       "descripcion": "Calculadora práctica para autónomos y freelancers orientada a Argentina que determina cuánto cobrar por hora y por proyecto para alcanzar el sueldo neto mensual deseado en pesos argentinos ($ / ARS). Incluye desglose de impuestos estimados, gastos fijos mensuales operativos, días no laborables o vacaciones y porcentaje de horas facturables."
+    },
+    {
+      "nombre": "CALCULADORA_TASA_CONVERSION_",
+      "titulo": "Calculadora de Tasa de Conversión y Métricas Web",
+      "archivoHtml": "CALCULADORA_TASA_CONVERSION_.html",
+      "descripcion": "Calculadora de Tasa de Conversión Web y Métricas de Embudo adaptada para Argentina (ARS). Permite a especialistas en marketing, dueños de e-commerce y emprendedores evaluar el rendimiento de sus campañas analizando métricas clave como Tasa de Conversión (CR), Costo por Adquisición (CPA), Costo por Clic (CPC), Ingresos proyectados y Retorno / Benefi"
     },
     {
       "nombre": "CALCULADORA_TIEMPO_TRANSCODE",
