@@ -178,6 +178,7 @@ main {
   border: 0;
 }
 
+/* Vista PC (Multi-columna) */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -307,6 +308,7 @@ footer {
   backdrop-filter: blur(8px);
 }
 
+/* Vista Celular (Una sola columna, áreas táctiles amplias) */
 @media (max-width: 640px) {
   header {
     padding: 2.25rem 1.25rem 1.5rem;
