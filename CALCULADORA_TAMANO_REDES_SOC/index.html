@@ -14,6 +14,7 @@
             --accent-hover: #0284c7;
             --border: #334155;
             --radius: 12px;
+            --success: #22c55e;
         }
 
         * {
@@ -149,6 +150,7 @@
             align-items: center;
             justify-content: center;
             position: relative;
+            width: 100%;
         }
 
         canvas {
@@ -170,6 +172,7 @@
             font-size: 0.8rem;
             font-weight: bold;
             border: 1px solid var(--border);
+            z-index: 2;
         }
 
         .actions {
@@ -191,10 +194,28 @@
             background-color: var(--accent-hover);
         }
 
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
         .btn-file {
             position: relative;
             overflow: hidden;
             text-align: center;
+            cursor: pointer;
+            display: flex;
+        }
+
+        .btn-file button {
+            width: 100%;
             cursor: pointer;
         }
 
@@ -206,6 +227,28 @@
             width: 100%;
             height: 100%;
             cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--success);
+            color: #000;
+            font-weight: bold;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         footer {
@@ -262,13 +305,14 @@
             <div class="form-group">
                 <label>Cargar Imagen de Prueba</label>
                 <div class="btn-file">
-                    <button type="button">Seleccionar Imagen...</button>
+                    <button type="button" id="uploadBtnLabel">Seleccionar Imagen...</button>
                     <input type="file" id="imageInput" accept="image/*">
                 </div>
             </div>
 
             <div class="actions">
                 <button class="btn-primary" id="downloadSpecsBtn">Copiar Ficha Técnica</button>
+                <button class="btn-secondary" id="clearImageBtn" type="button" style="display: none;">Quitar Imagen</button>
             </div>
         </section>
 
@@ -283,6 +327,8 @@
             </div>
         </section>
     </main>
+
+    <div id="toast" class="toast">¡Ficha técnica copiada!</div>
 
     <footer>
         <p>Utilidad Web Estática • Autocontenida • 2026</p>
@@ -330,11 +376,22 @@
         const typeText = document.getElementById('typeText');
         const badgeRatio = document.getElementById('badgeRatio');
         const imageInput = document.getElementById('imageInput');
+        const uploadBtnLabel = document.getElementById('uploadBtnLabel');
+        const clearImageBtn = document.getElementById('clearImageBtn');
         const canvas = document.getElementById('previewCanvas');
         const ctx = canvas.getContext('2d');
         const downloadSpecsBtn = document.getElementById('downloadSpecsBtn');
+        const toast = document.getElementById('toast');
 
         let currentImage = null;
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
 
         function updateFormats() {
             const platform = platformSelect.value;
@@ -371,18 +428,15 @@
             canvas.height = preset.height;
 
             if (currentImage) {
-                // Background fill
                 ctx.fillStyle = "#090d16";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-                // Draw Image Cover Mode
                 const scale = Math.max(canvas.width / currentImage.width, canvas.height / currentImage.height);
                 const x = (canvas.width / 2) - (currentImage.width / 2) * scale;
                 const y = (canvas.height / 2) - (currentImage.height / 2) * scale;
 
                 ctx.drawImage(currentImage, x, y, currentImage.width * scale, currentImage.height * scale);
             } else {
-                // Placeholder pattern
                 ctx.fillStyle = "#1e293b";
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -402,12 +456,22 @@
                     const img = new Image();
                     img.onload = () => {
                         currentImage = img;
+                        uploadBtnLabel.textContent = file.name;
+                        clearImageBtn.style.display = 'block';
                         updateInfo();
                     };
                     img.src = evt.target.result;
                 };
                 reader.readAsDataURL(file);
             }
+        });
+
+        clearImageBtn.addEventListener('click', () => {
+            currentImage = null;
+            imageInput.value = '';
+            uploadBtnLabel.textContent = 'Seleccionar Imagen...';
+            clearImageBtn.style.display = 'none';
+            updateInfo();
         });
 
         platformSelect.addEventListener('change', updateFormats);
@@ -422,7 +486,7 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                alert('¡Especificaciones copiadas al portapapeles!');
+                showToast('¡Especificaciones copiadas al portapapeles!');
             } catch (err) {
                 alert('No se pudo copiar automáticamente. Podés seleccionar el texto y copiarlo manualmente.');
             }
@@ -439,7 +503,7 @@
             
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(specs).then(() => {
-                    alert('¡Especificaciones copiadas al portapapeles!');
+                    showToast('¡Especificaciones copiadas al portapapeles!');
                 }).catch(() => {
                     fallbackCopy(specs);
                 });
@@ -448,7 +512,7 @@
             }
         });
 
-        // Init
+        // Inicialización
         updateFormats();
     </script>
 </body>
