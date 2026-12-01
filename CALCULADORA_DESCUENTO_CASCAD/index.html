@@ -528,40 +528,51 @@
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercent)}%`;
 
+        const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            document.getElementById('taxDetailNote').textContent = `Subtotal: ${ARS_FORMAT.format(subtotalAfterDiscounts)} + Recargo (${taxRate}%): ${ARS_FORMAT.format(taxAmount)}`;
+            taxDetailNote.textContent = `Incluye ${PERCENT_FORMAT.format(taxRate)}% IVA/recargo (${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            document.getElementById('taxDetailNote').textContent = 'Sin recargo / IVA incluido';
+            taxDetailNote.textContent = 'Sin recargo / IVA incluido';
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = '';
-
-        const initialLi = document.createElement('li');
-        initialLi.innerHTML = `<span>Precio inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span>`;
-        breakdownList.appendChild(initialLi);
+        let htmlList = `<li><span>Precio inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span></li>`;
 
         breakdownItems.forEach(item => {
-            const li = document.createElement('li');
-            li.innerHTML = `<span>${item.name}</span><span>Subtotal: ${ARS_FORMAT.format(item.subtotal)}</span>`;
-            breakdownList.appendChild(li);
+            htmlList += `
+                <li>
+                    <span>${item.name}</span>
+                    <span style="color: var(--success);">- ${ARS_FORMAT.format(item.amount)}</span>
+                </li>
+            `;
         });
 
         if (taxRate > 0) {
-            const taxLi = document.createElement('li');
-            taxLi.innerHTML = `<span>+ Recargo / IVA (${taxRate}%)</span><span>${ARS_FORMAT.format(taxAmount)}</span>`;
-            breakdownList.appendChild(taxLi);
+            htmlList += `
+                <li>
+                    <span>Subtotal rebajado</span>
+                    <span>${ARS_FORMAT.format(subtotalAfterDiscounts)}</span>
+                </li>
+                <li>
+                    <span>IVA / Recargo (${PERCENT_FORMAT.format(taxRate)}%)</span>
+                    <span style="color: #b45309;">+ ${ARS_FORMAT.format(taxAmount)}</span>
+                </li>
+            `;
         }
 
-        const finalLi = document.createElement('li');
-        finalLi.innerHTML = `<span>Total Final</span><span>${ARS_FORMAT.format(finalPrice)}</span>`;
-        breakdownList.appendChild(finalLi);
+        htmlList += `
+            <li>
+                <span>Total a pagar</span>
+                <span>${ARS_FORMAT.format(finalPrice)}</span>
+            </li>
+        `;
+        breakdownList.innerHTML = htmlList;
 
-        const explanationEl = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1 && originalPrice > 0) {
-            explanationEl.textContent = `Suma nominal de porcentajes: ${PERCENT_FORMAT.format(nominalPercentSum)}%. Debido al efecto cascada, el descuento real efectivo aplicado es del ${PERCENT_FORMAT.format(effectivePercent)}%.`;
+        const notice = document.getElementById('cascadeExplanation');
+        if (onlyPercents && discounts.length > 1) {
+            notice.innerHTML = `<strong>Aclaración en cascada:</strong> Suma nominal = <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>, pero el descuento real efectivo es <strong>${PERCENT_FORMAT.format(effectivePercent)}%</strong> porque cada descuento se aplica sobre el remanente.`;
         } else {
-            explanationEl.textContent = 'Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal ya rebajado.';
+            notice.innerHTML = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal ya rebajado.`;
         }
     }
 
