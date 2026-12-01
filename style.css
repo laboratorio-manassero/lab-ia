@@ -308,7 +308,7 @@ footer {
   backdrop-filter: blur(8px);
 }
 
-/* Vista Celular (Una columna, áreas táctiles confortables y cero desbordes) */
+/* Vista Celular (Una sola columna, áreas táctiles confortables y cero desborde) */
 @media (max-width: 640px) {
   header {
     padding: 2.25rem 1.25rem 1.5rem;
