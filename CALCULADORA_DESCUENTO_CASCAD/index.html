@@ -524,42 +524,55 @@
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
         const effectivePercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
+        // Render visual outcomes
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
         document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercent)}%`;
 
-        const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            taxDetailNote.textContent = `Incluye ${PERCENT_FORMAT.format(taxRate)}% de recargo/IVA (${ARS_FORMAT.format(taxAmount)})`;
+            document.getElementById('taxDetailNote').textContent = `Incluye recargo/IVA del ${PERCENT_FORMAT.format(taxRate)}% (+${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            taxDetailNote.textContent = `Sin recargo / IVA incluido`;
+            document.getElementById('taxDetailNote').textContent = 'Sin recargo / IVA incluido';
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = '';
-
-        const initialLi = document.createElement('li');
-        initialLi.innerHTML = `<span>Precio Inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span>`;
-        breakdownList.appendChild(initialLi);
+        breakdownList.innerHTML = `
+            <li>
+                <span>Precio inicial:</span>
+                <span>${ARS_FORMAT.format(originalPrice)}</span>
+            </li>
+        `;
 
         breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `<span>${item.name}</span><span>${ARS_FORMAT.format(item.subtotal)}</span>`;
+            li.innerHTML = `
+                <span>${item.name}:</span>
+                <span style="color: var(--success); font-weight: 600;">-${ARS_FORMAT.format(item.amount)}</span>
+            `;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
-            const taxLi = document.createElement('li');
-            taxLi.innerHTML = `<span>Recargo/IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span>+${ARS_FORMAT.format(taxAmount)}</span>`;
-            breakdownList.appendChild(taxLi);
+            const liTax = document.createElement('li');
+            liTax.innerHTML = `
+                <span>Recargo/IVA (${PERCENT_FORMAT.format(taxRate)}%):</span>
+                <span style="color: var(--danger); font-weight: 600;">+${ARS_FORMAT.format(taxAmount)}</span>
+            `;
+            breakdownList.appendChild(liTax);
         }
 
+        const liFinal = document.createElement('li');
+        liFinal.innerHTML = `
+            <span>Total a abonar:</span>
+            <span>${ARS_FORMAT.format(finalPrice)}</span>
+        `;
+        breakdownList.appendChild(liFinal);
+
         const explanation = document.getElementById('cascadeExplanation');
-        if (onlyPercents && discounts.length > 1) {
-            const diff = nominalPercentSum - effectivePercent;
-            explanation.textContent = `Suma nominal de porcentajes: ${PERCENT_FORMAT.format(nominalPercentSum)}%. Debido a la cascada, el descuento real es ${PERCENT_FORMAT.format(effectivePercent)}% (diferencia de ${PERCENT_FORMAT.format(diff)}%).`;
+        if (onlyPercents && discounts.length > 1 && nominalPercentSum > 0) {
+            explanation.textContent = `Suma directa de porcentajes: ${PERCENT_FORMAT.format(nominalPercentSum)}%. Sin embargo, al aplicarse en cascada, el descuento real efectivo es del ${PERCENT_FORMAT.format(effectivePercent)}%.`;
         } else {
-            explanation.textContent = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal ya rebajado.`;
+            explanation.textContent = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal acumulado ya rebajado.`;
         }
     }
 
