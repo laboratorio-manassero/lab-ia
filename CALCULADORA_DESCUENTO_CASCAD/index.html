@@ -522,52 +522,49 @@
         const taxAmount = subtotalAfterDiscounts * (taxRate / 100);
         const finalPrice = subtotalAfterDiscounts + taxAmount;
         const totalSavings = Math.max(0, originalPrice - subtotalAfterDiscounts);
-        const effectivePercentage = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
+        const effectivePercent = originalPrice > 0 ? (totalSavings / originalPrice) * 100 : 0;
 
         document.getElementById('finalPrice').textContent = ARS_FORMAT.format(finalPrice);
         document.getElementById('totalSavings').textContent = ARS_FORMAT.format(totalSavings);
-        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercentage)}%`;
+        document.getElementById('effectiveDiscount').textContent = `${PERCENT_FORMAT.format(effectivePercent)}%`;
 
-        const taxDetailElem = document.getElementById('taxDetailNote');
+        const taxDetailNote = document.getElementById('taxDetailNote');
         if (taxRate > 0) {
-            taxDetailElem.textContent = `Incluye subtotal ${ARS_FORMAT.format(subtotalAfterDiscounts)} + recargo (${taxRate}%): ${ARS_FORMAT.format(taxAmount)}`;
+            taxDetailNote.textContent = `Incluye ${PERCENT_FORMAT.format(taxRate)}% de recargo/IVA (${ARS_FORMAT.format(taxAmount)})`;
         } else {
-            taxDetailElem.textContent = 'Sin recargo / IVA incluido';
+            taxDetailNote.textContent = `Sin recargo / IVA incluido`;
         }
 
         const breakdownList = document.getElementById('breakdownList');
-        breakdownList.innerHTML = `
-            <li><span>Precio Original:</span> <span>${ARS_FORMAT.format(originalPrice)}</span></li>
-        `;
+        breakdownList.innerHTML = '';
+
+        const initialLi = document.createElement('li');
+        initialLi.innerHTML = `<span>Precio Inicial</span><span>${ARS_FORMAT.format(originalPrice)}</span>`;
+        breakdownList.appendChild(initialLi);
 
         breakdownItems.forEach(item => {
             const li = document.createElement('li');
-            li.innerHTML = `<span>${item.name}:</span> <span>- ${ARS_FORMAT.format(item.amount)}</span>`;
+            li.innerHTML = `<span>${item.name}</span><span>${ARS_FORMAT.format(item.subtotal)}</span>`;
             breakdownList.appendChild(li);
         });
 
         if (taxRate > 0) {
             const taxLi = document.createElement('li');
-            taxLi.innerHTML = `<span>Recargo / IVA (${taxRate}%):</span> <span>+ ${ARS_FORMAT.format(taxAmount)}</span>`;
+            taxLi.innerHTML = `<span>Recargo/IVA (${PERCENT_FORMAT.format(taxRate)}%)</span><span>+${ARS_FORMAT.format(taxAmount)}</span>`;
             breakdownList.appendChild(taxLi);
         }
 
-        const totalLi = document.createElement('li');
-        totalLi.innerHTML = `<span>Subtotal / Final:</span> <span>${ARS_FORMAT.format(finalPrice)}</span>`;
-        breakdownList.appendChild(totalLi);
-
-        const explanationElem = document.getElementById('cascadeExplanation');
+        const explanation = document.getElementById('cascadeExplanation');
         if (onlyPercents && discounts.length > 1) {
-            explanationElem.innerHTML = `Suma nominal de porcentajes: <strong>${PERCENT_FORMAT.format(nominalPercentSum)}%</strong>.<br>Descuento real efectivo aplicado en cascada: <strong>${PERCENT_FORMAT.format(effectivePercentage)}%</strong>.`;
+            const diff = nominalPercentSum - effectivePercent;
+            explanation.textContent = `Suma nominal de porcentajes: ${PERCENT_FORMAT.format(nominalPercentSum)}%. Debido a la cascada, el descuento real es ${PERCENT_FORMAT.format(effectivePercent)}% (diferencia de ${PERCENT_FORMAT.format(diff)}%).`;
         } else {
-            explanationElem.innerHTML = 'Los descuentos sucesivos se aplican progresivamente sobre cada subtotal resultante.';
+            explanation.textContent = `Los descuentos sucesivos no se suman linealmente: cada porcentaje o monto fijo se aplica sobre el subtotal ya rebajado.`;
         }
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-        renderDiscounts();
-        calculate();
-    });
+    renderDiscounts();
+    calculate();
 </script>
 </body>
 </html>
