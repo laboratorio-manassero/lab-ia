@@ -486,9 +486,9 @@
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('¡Especificaciones copiadas al portapapeles!');
+                showToast('¡Ficha técnica copiada!');
             } catch (err) {
-                alert('No se pudo copiar automáticamente. Podés seleccionar el texto y copiarlo manualmente.');
+                showToast('Error al copiar ficha técnica');
             }
             document.body.removeChild(textarea);
         }
@@ -496,17 +496,18 @@
         downloadSpecsBtn.addEventListener('click', () => {
             const platformName = platformSelect.options[platformSelect.selectedIndex].text;
             const formatName = formatSelect.options[formatSelect.selectedIndex].text;
+            const platformKey = platformSelect.value;
             const idx = formatSelect.value;
-            const preset = PRESETS[platformSelect.value][idx];
+            const preset = PRESETS[platformKey][idx];
 
-            const specs = `Ficha Técnica de Imagen:\nPlataforma: ${platformName}\nFormato: ${formatName}\nDimensiones: ${preset.width} x ${preset.height} px\nProporción: ${preset.ratio}\nTipo de Archivo: ${preset.type}`;
-            
-            if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(specs).then(() => {
-                    showToast('¡Especificaciones copiadas al portapapeles!');
-                }).catch(() => {
-                    fallbackCopy(specs);
-                });
+            if (!preset) return;
+
+            const specs = `FICHA TÉCNICA DE IMAGEN\n--------------------------\nPlataforma: ${platformName}\nFormato: ${formatName}\nDimensiones: ${preset.width} x ${preset.height} px\nRelación de Aspecto: ${preset.ratio}\nArchivos Recomendados: ${preset.type}`;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(specs)
+                    .then(() => showToast('¡Ficha técnica copiada!'))
+                    .catch(() => fallbackCopy(specs));
             } else {
                 fallbackCopy(specs);
             }
