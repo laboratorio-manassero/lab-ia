@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 17:40:06 UTC",
+  "actualizado_en": "2026-12-03 18:00:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #1 (gemini-3.5-flash-lite)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 4,
+  "total_apps": 5,
   "apps": [
     {
       "nombre": "PS3_MOD_MENU_MANAGER",
@@ -27,6 +27,11 @@
       "nombre": "PS3_SLEEP_TIMER",
       "archivoHtml": "PS3_SLEEP_TIMER.html",
       "descripcion": "Qué hace: Permite programar un temporizador de apagado automático o cuenta regresiva para tu PS3 con webMAN MOD. Es ideal para dejar la consola descargando contenido pesado, reproduciendo música o películas, y asegurarse de que se apague sola de forma segura tras cumplirse el tiempo estipulado, ahorrando energía y evitando desgaste innecesario.\nCóm"
+    },
+    {
+      "nombre": "PS3_THERMAL_LOGBOOK",
+      "archivoHtml": "PS3_THERMAL_LOGBOOK.html",
+      "descripcion": "Qué hace: [PS3_THERMAL_LOGBOOK funciona como una bitácora de diagnóstico térmico y de rendimiento para tu PS3 con HEN y webMAN MOD. Permite consultar la temperatura actual de la consola mediante la API web de webMAN MOD, registrar manualmente o por sesión el comportamiento del sistema (temperaturas de CPU y RSX, velocidad del ventilador, juego prob"
     },
     {
       "nombre": "PS3_TOUCH_PAD",
