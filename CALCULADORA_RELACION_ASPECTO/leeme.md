@@ -1,2 +1,0 @@
-Esta herramienta permite calcular y ajustar dimensiones de pantalla o imágenes manteniendo constante la relación de aspecto (Aspect Ratio).
-Introduce la anchura o la altura y obtén automáticamente la dimensión equivalente proporcional, o calcula la relación exacta a partir de dos medidas personalizadas. Incluye presets rápidos (16:9, 4:3, 1:1, 21:9) y botón para copiar medidas.
