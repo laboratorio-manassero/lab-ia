@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 20:00:06 UTC",
+  "actualizado_en": "2026-12-03 20:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #2 (gemini-3.6-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 9,
+  "total_apps": 10,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
@@ -37,6 +37,11 @@
       "nombre": "PS3_OSD_ANNOUNCER",
       "archivoHtml": "PS3_OSD_ANNOUNCER.html",
       "descripcion": "Qué hace:\nPS3_OSD_ANNOUNCER permite enviar notificaciones emergentes (popups en pantalla / OSD) directamente a la televisión donde se está usando la PS3 con webMAN MOD, controlado desde cualquier dispositivo con navegador (celular, tablet o PC) dentro de la misma red local.\n\nCómo se usa:\n1. Abrí `index.html` en el navegador de tu celular, tablet o "
+    },
+    {
+      "nombre": "PS3_QUICK_FAV_LAUNCHER",
+      "archivoHtml": "PS3_QUICK_FAV_LAUNCHER.html",
+      "descripcion": "Qué hace: [PS3_QUICK_FAV_LAUNCHER permite armar una botonera de favoritos personalizada con las rutas de tus juegos en webMAN MOD. Facilita el lanzamiento rápido, filtrado por categorías y guardado local de tus títulos preferidos sin saturar la RAM de la PS3.]\nCómo se usa: [1. Ingresá la IP de tu PS3 y el puerto de webMAN MOD en la barra de configu"
     },
     {
       "nombre": "PS3_QUICK_MACRO_DECK",
