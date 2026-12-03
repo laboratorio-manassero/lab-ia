@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-03 22:50:33 UTC): PS3_REMOTE_CONTENT_EXPLORER. Se diferencia de las herramientas anteriores (como PS3_NET_ISO_LAUNCHER o PS3_QUICK_FAV_LAUNCHER) en que ofrece un explorador dinámico de carpetas y montaje en tiempo real de juegos por lotes en unidades USB (dev_usb000..007) y disco interno (dev_hdd0), con soporte para carpetas PS3ISO, PS2ISO, PSXISO, PSPISO y PKG, filtrado dinámico de nombres, montaje con un clic mediante hipervínculos webMAN MOD (`/mount.ps3/...`) y generación de URLs personalizadas sin depender de listas estáticas ni indexación pesada.
