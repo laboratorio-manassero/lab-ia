@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 13:30:30 UTC",
+  "actualizado_en": "2026-12-03 13:37:08 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,12 +11,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 1,
+  "total_apps": 2,
   "apps": [
     {
       "nombre": "PS3_QUICK_COMMANDS",
       "archivoHtml": "PS3_QUICK_COMMANDS.html",
       "descripcion": "Qué hace: PS3_QUICK_COMMANDS es una utilidad web liviana y 100% autocontenida que permite enviar comandos HTTP directos a webMAN MOD desde el navegador de la propia PS3, un celular o una PC en la misma red local. Incluye accesos rápidos para ver temperaturas, apagar/reiniciar la consola, alternar el ventilador (Fan Control), recargar la lista de ju"
+    },
+    {
+      "nombre": "PS3_SYS_DASHBOARD",
+      "archivoHtml": "PS3_SYS_DASHBOARD.html",
+      "descripcion": "Qué hace: PS3_SYS_DASHBOARD es un tablero web ultraliviano y 100% autocontenido para administrar una consola PlayStation 3 con HEN y webMAN MOD. Permite configurar la IP de la consola, consultar el estado del sistema (CPU/RSX), ajustar perfiles del ventilador y ejecutar comandos rápidos de energía (reinicio, apagado, soft reboot) sin instalar nada "
     }
   ]
 }
