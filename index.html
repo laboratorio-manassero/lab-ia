@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Utilidades PS3 HEN + webMAN MOD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="emblem" aria-hidden="true">🎮</div>
+            <h1>Utilidades PS3 HEN</h1>
+            <p>Herramientas web livianas, paneles remotos y apoyo para webMAN MOD</p>
+        </header>
+
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Buscar utilidad (ej. webMAN, temperatura, HEN)..." aria-label="Buscar utilidades">
+            <button id="btnClear" style="display:none;" type="button">Limpiar</button>
+            <span id="shortcutHint" class="sr-only">Presiona / para buscar</span>
+        </div>
+
+        <div id="searchStatus" class="sr-only" aria-live="polite"></div>
+
+        <main>
+            <div class="grid" id="appsGrid">
+                <div class="empty-state" id="emptyState" style="display:none;">
+                    <p>No se encontraron utilidades PS3 / webMAN que coincidan con tu búsqueda.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="./add/catalogo.js"></script>
+</body>
+</html>
