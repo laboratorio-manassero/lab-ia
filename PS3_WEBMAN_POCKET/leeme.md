@@ -1,6 +1,6 @@
-Qué hace: PS3_WEBMAN_POCKET es un panel de control de bolsillo diseñado para operar webMAN MOD de forma fluida tanto desde el navegador interno de la PS3 como desde un celular o PC en la misma red local. Permite configurar la IP de la consola, ejecutar comandos de apagado/reinicio, ajustar la velocidad del ventilador, montar/expulsar unidades y verificar el estado general sin consumir recursos pesados del XMB.
+Qué hace: PS3 webMAN Pocket es una utilidad web ultraliviana y modular diseñada para controlar de forma remota una PlayStation 3 con HEN y webMAN MOD instalado. Permite gestionar funciones del sistema, perfiles de temperatura/ventilador y accesos rápidos a unidades desde el navegador de la propia consola o desde un celular/PC conectado a la misma red local.
 Cómo se usa: 
-1. Abrir el archivo `index.html` en el navegador (ya sea desde la PS3 o un dispositivo externo).
-2. Ingresar la dirección IP de tu PS3 (ej: `192.168.1.50`) en la barra de configuración superior y hacer clic en "Guardar IP".
-3. Utilizar las solapas y botones táctiles/clic para disparar comandos instantáneos a webMAN MOD (como temperatura, reinicio rápido o perfiles de ventilador).
-Precauciones: Asegurate de que tu PS3 tenga webMAN MOD activo y esté conectada a la misma red local. Los comandos se ejecutan mediante peticiones seguras de bajo impacto compatibles con el navegador nativo de PS3. No requiere conexión a internet ni dependencias externas.
+1. Abrir la utilidad desde el navegador web (ya sea en la PS3 o un celular).
+2. Ingresar la dirección IP local asignada a tu PS3 (ej: `192.168.1.50`) en el campo superior y presionar "Guardar" (la IP se recordará automáticamente en el dispositivo).
+3. Navegar entre las pestañas (Sistema, Ventilador, Unidades) y hacer clic sobre el comando deseado para ejecutarlo al instante mediante peticiones HTTP a webMAN MOD.
+Precauciones: Herramienta 100% segura que no accede ni modifica particiones críticas del sistema (como flash o `dev_blind`). Requiere que webMAN MOD esté activo en la PS3. Diseñada con un consumo mínimo de recursos para evitar sobrecargar la memoria del navegador de la PS3.
