@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03 20:40:06 UTC",
+  "actualizado_en": "2026-12-03 21:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 11,
+  "total_apps": 12,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
@@ -57,6 +57,11 @@
       "nombre": "PS3_SLEEP_TIMER",
       "archivoHtml": "PS3_SLEEP_TIMER.html",
       "descripcion": "Qué hace: Permite programar un temporizador de apagado automático o cuenta regresiva para tu PS3 con webMAN MOD. Es ideal para dejar la consola descargando contenido pesado, reproduciendo música o películas, y asegurarse de que se apague sola de forma segura tras cumplirse el tiempo estipulado, ahorrando energía y evitando desgaste innecesario.\nCóm"
+    },
+    {
+      "nombre": "PS3_STORAGE_CLEANER_HUB",
+      "archivoHtml": "PS3_STORAGE_CLEANER_HUB.html",
+      "descripcion": "Qué hace: [PS3_STORAGE_CLEANER_HUB es una utilidad web liviana y autocontenida diseñada para asistir en la auditoría de almacenamiento de la PS3, organizar tareas de limpieza de archivos temporales/caché y ejecutar comandos rápidos de mantenimiento de webMAN MOD de forma ordenada y segura.]\nCómo se usa: [1. Abrir el archivo index.html desde el nave"
     },
     {
       "nombre": "PS3_THERMAL_LOGBOOK",
