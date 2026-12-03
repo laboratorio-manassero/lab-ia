@@ -1,1 +1,0 @@
-Calculadora de Ciclos de Sueño diseñada para determinar la hora idónea para despertar o ir a dormir sin interrumpir fases de sueño profundo. Permite personalizar el tiempo necesario para conciliar el sueño y obtener recomendaciones claras basadas en ciclos completos de 90 minutos.
