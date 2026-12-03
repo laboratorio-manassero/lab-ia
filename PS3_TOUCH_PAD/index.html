@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PS3 Touch Pad - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #0070d1;
+            --accent-hover: #005fb8;
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --btn-bg: #2c2c2c;
+            --btn-active: #0070d1;
+            --border-color: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            width: 100%;
+            max-width: 480px;
+            background: var(--panel-bg);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+            letter-spacing: 0.5px;
+        }
+
+        .config-box {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: #0b0b0b;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        button {
+            background: var(--accent-color);
+            color: var(--text-color);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        button:active {
+            background: var(--accent-hover);
+            transform: scale(0.96);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .section-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        /* Controles de Navegación / D-Pad y Acciones */
+        .controls-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .dpad-container {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+        }
+
+        .dpad-btn {
+            position: absolute;
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.1s;
+        }
+
+        .dpad-btn:active {
+            background: var(--accent-color);
+        }
+
+        #dpad-up { top: 0; left: 50px; width: 50px; height: 50px; border-radius: 8px 8px 0 0; }
+        #dpad-down { bottom: 0; left: 50px; width: 50px; height: 50px; border-radius: 0 0 8px 8px; }
+        #dpad-left { top: 50px; left: 0; width: 50px; height: 50px; border-radius: 8px 0 0 8px; }
+        #dpad-right { top: 50px; right: 0; width: 50px; height: 50px; border-radius: 0 8px 8px 0; }
+        #dpad-center { top: 50px; left: 50px; width: 50px; height: 50px; background: #222; }
+
+        .action-pad {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .action-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .action-btn:active {
+            background: var(--accent-color);
+        }
+
+        .system-shortcuts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .sys-btn {
+            background: var(--btn-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .sys-btn:active {
+            background: var(--accent-color);
+        }
+
+        #status-bar {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 10px;
+            min-height: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Touch Pad</h1>
+        <div class="config-box">
+            <input type="text" id="ps3-ip" placeholder="IP de PS3 (ej: 192.168.1.50)">
+            <button onclick="guardarIP()">Guardar</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Panel D-Pad y Acciones Principales -->
+        <div class="panel">
+            <div class="section-title">Navegación XMB</div>
+            <div class="controls-grid">
+                <div class="dpad-container">
+                    <button class="dpad-btn" id="dpad-up" onclick="enviarComando('up')">▲</button>
+                    <button class="dpad-btn" id="dpad-down" onclick="enviarComando('down')">▼</button>
+                    <button class="dpad-btn" id="dpad-left" onclick="enviarComando('left')">◀</button>
+                    <button class="dpad-btn" id="dpad-right" onclick="enviarComando('right')">▶</button>
+                    <div class="dpad-btn" id="dpad-center"></div>
+                </div>
+                <div class="action-pad">
+                    <button class="action-btn" onclick="enviarComando('cross')">ENTER (X)</button>
+                    <button class="action-btn" onclick="enviarComando('circle')">ATRÁS (O)</button>
+                    <button class="action-btn" onclick="enviarComando('triangle')">MENÚ (△)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de Comandos del Sistema -->
+        <div class="panel">
+            <div class="section-title">Atajos webMAN MOD</div>
+            <div class="system-shortcuts">
+                <button class="sys-btn" onclick="enviarComando('ps')">PS HOME</button>
+                <button class="sys-btn" onclick="enviarComando('select')">SELECT</button>
+                <button class="sys-btn" onclick="enviarComando('start')">START</button>
+                <button class="sys-btn" onclick="enviarComando('copapi')">COPA / TAF</button>
+                <button class="sys-btn" onclick="abrirRuta('/index.ps3')">HTML XMB</button>
+                <button class="sys-btn" onclick="abrirRuta('/mount.ps3')">Juegos</button>
+            </div>
+        </div>
+
+        <div id="status-bar">Listo para conectar</div>
+
+    </div>
+
+    <script>
+        // Cargar IP guardada o usar input por defecto
+        const ipInput = document.getElementById('ps3-ip');
+        const statusBar = document.getElementById('status-bar');
+
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) {
+                ipInput.value = savedIp;
+            } else {
+                ipInput.value = window.location.hostname || '';
+            }
+        };
+
+        function guardarIP() {
+            const ip = ipInput.value.trim();
+            if (ip) {
+                localStorage.setItem('ps3_ip', ip);
+                statusBar.textContent = "IP guardada correctamente: " + ip;
+                setTimeout(() => statusBar.textContent = "Listo", 2000);
+            } else {
+                statusBar.textContent = "Por favor ingresa una IP válida.";
+            }
+        }
+
+        function enviarComando(accion) {
+            const ip = ipInput.value.trim();
+            if (!ip) {
+                statusBar.textContent = "Error: Configura la IP de la PS3 primero.";
+                return;
+            }
+
+            // webMAN MOD soporta comandos HTTP remotos (ejemplo genérico o mapeo por peticiones URL personalizadas)
+            // Mapeo básico de comandos HTTP estándar de webMAN MOD
+            let endpoint = '';
+            switch(accion) {
+                case 'up': endpoint = '/rem.ps3?up'; break;
+                case 'down': endpoint = '/rem.ps3?down'; break;
+                case 'left': endpoint = '/rem.ps3?left'; break;
+                case 'right': endpoint = '/rem.ps3?right'; break;
+                case 'cross': endpoint = '/rem.ps3?cross'; break;
+                case 'circle': endpoint = '/rem.ps3?circle'; break;
+                case 'triangle': endpoint = '/rem.ps3?triangle'; break;
+                case 'square': endpoint = '/rem.ps3?square'; break;
+                case 'ps': endpoint = '/rem.ps3?ps'; break;
+                case 'select': endpoint = '/rem.ps3?select'; break;
+                case 'start': endpoint = '/rem.ps3?start'; break;
+                default: endpoint = '/index.ps3'; break;
+            }
+
+            const url = `http://${ip}${endpoint}`;
+            
+            statusBar.textContent = `Enviando: ${accion}...`;
+
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    statusBar.textContent = `Comando [${accion}] enviado con éxito.`;
+                })
+                .catch(err => {
+                    statusBar.textContent = `Error de red / IP inaccesible.`;
+                });
+        }
+
+        function abrirRuta(ruta) {
+            const ip = ipInput.value.trim();
+            if (!ip) {
+                statusBar.textContent = "Error: Configura la IP de la PS3 primero.";
+                return;
+            }
+            window.open(`http://${ip}${ruta}`, '_blank');
+        }
+    </script>
+</body>
+</html>
