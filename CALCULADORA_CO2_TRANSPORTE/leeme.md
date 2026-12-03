@@ -1,1 +1,0 @@
-Esta micro-utilidad calcula y compara de forma instantánea las emisiones de CO2 generadas en trayectos diarios o viajes según el medio de transporte seleccionado. Ayuda a visualizar la huella de carbono equivalente, comparar alternativas más ecológicas y calcular cuántos árboles se necesitarían para absorber las emisiones generadas.
