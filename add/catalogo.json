@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03 22:20:06 UTC",
+  "actualizado_en": "2026-12-03 22:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
@@ -11,8 +11,13 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 14,
+  "total_apps": 15,
   "apps": [
+    {
+      "nombre": "PS3_AUTO_TASK_SCHEDULER",
+      "archivoHtml": "PS3_AUTO_TASK_SCHEDULER.html",
+      "descripcion": "Qué hace: [PS3_AUTO_TASK_SCHEDULER permite programar tareas automáticas basadas en la hora del reloj para tu PS3 con webMAN MOD (ej. apagar a medianoche, enviar un aviso por OSD, cambiar la velocidad del ventilador o reiniciar). Funciona como un programador de tareas local desde el navegador.]\nCómo se usa: [1. Ingresá la IP y puerto de tu PS3 (ej. "
+    },
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
       "archivoHtml": "PS3_CONFIG_PRESET_SWITCHER.html",
