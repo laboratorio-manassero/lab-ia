@@ -1,1 +1,0 @@
-Esta herramienta permite a diseñadores y desarrolladores calcular y visualizar escalas tipográficas armónicas para proyectos web. Permite configurar un tamaño base y una proporción (como la Proporción Áurea o la Tercera Mayor) para generar una jerarquía visual equilibrada e importar los valores directamente mediante variables CSS.
