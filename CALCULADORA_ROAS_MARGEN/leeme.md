@@ -1,1 +1,0 @@
-Esta micro-utilidad web permite a e-commerces y especialistas en marketing digital calcular de forma inmediata el ROAS (Retorno de la Inversión Publicitaria), el punto de equilibrio (Break-even ROAS), la ganancia neta y el margen operativo real en pesos argentinos ($ ARS) tras descontar costos de mercadería, comisiones, envíos y presupuesto publicitario.
