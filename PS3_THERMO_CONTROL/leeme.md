@@ -1,7 +1,0 @@
-Qué hace: PS3 Thermo Control es una utilidad web ultra liviana diseñada para monitorear en tiempo real la temperatura del Cell (CPU) y el RSX (GPU) de tu PlayStation 3, así como ajustar la velocidad del ventilador (fan speed) y enviar comandos de energía (reinicio, apagado) aprovechando la API HTTP de webMAN MOD. Funciona tanto desde el navegador interno de la PS3 como desde cualquier celular o PC en la misma red local.
-Cómo se usa: 
-1. Ingresá la dirección IP de tu PS3 y el puerto de webMAN MOD (por defecto suele ser el puerto 80) en los ajustes de configuración de la app.
-2. Hacé clic en "Conectar / Actualizar" para leer las temperaturas actuales y el estado del ventilador.
-3. Usá los botones rápidos para fijar el modo del ventilador (SYSCON, Manual al 35%, 40%, 50%, etc.) según tus necesidades para evitar el overheating en sesiones largas con HEN.
-4. Podés usar el acceso directo para reiniciar la consola o apagarla de forma segura.
-Precauciones: No utilices configuraciones de ventilador extremadamente bajas en juegos exigentes para cuidar el RSX. Esta herramienta no modifica archivos críticos del sistema ni la flash (dev_blind), sólo envía comandos seguros a la API de webMAN MOD. Mantén una buena ventilación física en tu consola.
