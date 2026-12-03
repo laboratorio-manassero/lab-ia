@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Quick Commands - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #0070d1;
+            --accent-hover: #005fb8;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --danger-color: #d32f2f;
+            --danger-hover: #b71c1c;
+            --success-color: #2e7d32;
+            --success-hover: #1b5e20;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: var(--panel-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            margin: 0 0 5px 0;
+            color: var(--accent-color);
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+
+        .config-box {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            background: #161616;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: var(--text-color);
+            padding: 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .section-title {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 15px 0 8px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .btn-full {
+            grid-column: span 2;
+        }
+
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: var(--success-hover);
+        }
+
+        .console-output {
+            margin-top: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            height: 80px;
+            overflow-y: auto;
+            color: #00ff00;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            border-top: 1px solid #333;
+            padding-top: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>PS3 QUICK COMMANDS</h1>
+            <p class="subtitle">Panel liviano de control remoto para webMAN MOD</p>
+        </header>
+
+        <div class="config-box">
+            <input type="text" id="ps3Ip" placeholder="Ej: 192.168.1.50" value="127.0.0.1">
+            <button onclick="guardarIP()">Guardar IP</button>
+        </div>
+
+        <div class="section-title">Información y Estado</div>
+        <div class="grid-buttons">
+            <button onclick="ejecutarComando('/cpursx.ps3')">Temperaturas CPU/RSX</button>
+            <button onclick="ejecutarComando('/index.ps3?sysinfo')">Info del Sistema</button>
+        </div>
+
+        <div class="section-title">Control de Energía</div>
+        <div class="grid-buttons">
+            <button class="btn-danger" onclick="ejecutarComando('/restart.ps3')">Reiniciar PS3</button>
+            <button class="btn-danger" onclick="ejecutarComando('/shutdown.ps3')">Apagar PS3</button>
+        </div>
+
+        <div class="section-title">webMAN MOD / Juegos</div>
+        <div class="grid-buttons">
+            <button class="btn-success" onclick="ejecutarComando('/refresh.ps3')">Recargar XML Juegos</button>
+            <button class="btn-success" onclick="ejecutarComando('/unmount.ps3')">Desmontar Juego</button>
+            <button class="btn-full" onclick="ejecutarComando('/mount.ps3')">Abrir Explorador webMAN</button>
+        </div>
+
+        <div class="section-title">Log de Estado</div>
+        <div id="logOutput" class="console-output">Esperando comandos... Asegurate de configurar la IP correcta de la PS3.</div>
+
+        <footer>
+            Worker 3 &bull; Utilidad liviana sin dependencias para PS3 HEN
+        </footer>
+    </div>
+
+    <script>
+        function getIp() {
+            return document.getElementById('ps3Ip').value.trim();
+        }
+
+        function guardarIP() {
+            const ip = getIp();
+            localStorage.setItem('ps3_ip', ip);
+            log('IP guardada correctamente: ' + ip);
+        }
+
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) {
+                document.getElementById('ps3Ip').value = savedIp;
+            }
+        };
+
+        function log(mensaje) {
+            const output = document.getElementById('logOutput');
+            const timestamp = new Date().toLocaleTimeString('es-AR');
+            output.innerHTML = `[${timestamp}] ${mensaje}<br>` + output.innerHTML;
+        }
+
+        function ejecutarComando(endpoint) {
+            const ip = getIp();
+            if (!ip) {
+                alert('Por favor, ingresá una IP válida.');
+                return;
+            }
+
+            const url = `http://${ip}${endpoint}`;
+            log(`Enviando comando a: ${endpoint}`);
+
+            // Usamos un iframe oculto o fetch con modo no-cors para evitar bloqueos por CORS nativos del navegador de PS3
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    log(`Comando ejecutado con éxito: ${endpoint}`);
+                })
+                .catch(err => {
+                    log(`Error de conexión (verificar red/IP): ${endpoint}`);
+                });
+        }
+    </script>
+</body>
+</html>
