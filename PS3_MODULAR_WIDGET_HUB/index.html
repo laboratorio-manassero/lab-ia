@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Modular Widget Hub</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #007acc;
+            --accent-hover: #005999;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --danger-color: #cc3333;
+            --success-color: #33aa33;
+            --border-color: #333333;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 10px;
+        }
+        header {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 1.2rem;
+            margin: 0 0 8px 0;
+            color: var(--accent-color);
+        }
+        .config-box {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+        input[type="text"] {
+            background: #2a2a2a;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 5px;
+            border-radius: 3px;
+            width: 140px;
+        }
+        button, .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+        }
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+        .master-panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .master-panel h2 {
+            font-size: 1rem;
+            margin: 0 0 8px 0;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+        .switch-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .switch-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #252525;
+            padding: 6px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+        .switch-label input {
+            cursor: pointer;
+        }
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .widget-card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+        .widget-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        .btn-group {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        .btn-danger:hover {
+            background-color: #aa2222;
+        }
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        .btn-success:hover {
+            background-color: #228822;
+        }
+        #status-log {
+            font-family: monospace;
+            background: #0a0a0a;
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            font-size: 0.8rem;
+            color: #00ff00;
+            border-radius: 3px;
+            margin-top: 5px;
+            min-height: 30px;
+            max-height: 80px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 MODULAR WIDGET HUB</h1>
+        <div class="config-box">
+            <label for="ps3-ip">IP PS3:</label>
+            <input type="text" id="ps3-ip" value="192.168.1.50">
+            <button onclick="saveConfig()">Guardar IP</button>
+        </div>
+    </header>
+
+    <div class="master-panel">
+        <h2>Interruptores de Memoria (Gestión de Módulos)</h2>
+        <div class="switch-grid">
+            <label class="switch-label">
+                <input type="checkbox" id="mod-sys" checked onchange="toggleModule('sys')"> Módulo Sistema
+            </label>
+            <label class="switch-label">
+                <input type="checkbox" id="mod-quick" checked onchange="toggleModule('quick')"> Módulo Accesos Web
+            </label>
+            <label class="switch-label">
+                <input type="checkbox" id="mod-tools" checked onchange="toggleModule('tools')"> Módulo Herramientas
+            </label>
+        </div>
+    </div>
+
+    <div class="workspace" id="workspace">
+        <!-- MÓDULO SISTEMA -->
+        <div class="widget-card" id="card-sys">
+            <div class="widget-header">
+                <span class="widget-title">⚙️ Control del Sistema & Estado</span>
+            </div>
+            <div class="btn-group">
+                <button onclick="sendWebMan('/restart.ps3')">Reiniciar PS3</button>
+                <button class="btn-danger" onclick="sendWebMan('/shutdown.ps3')">Apagar PS3</button>
+                <button class="btn-success" onclick="sendWebMan('/mount.ps3')">Montar Último</button>
+                <button class="btn-danger" onclick="sendWebMan('/unmount.ps3')">Desmontar</button>
+            </div>
+        </div>
+
+        <!-- MÓDULO ACCESOS WEB -->
+        <div class="widget-card" id="card-quick">
+            <div class="widget-header">
+                <span class="widget-title">🌐 Accesos Rápidos WebMAN</span>
+            </div>
+            <div class="btn-group">
+                <button onclick="sendWebMan('/index.ps3')">XMB Web Viewer</button>
+                <button onclick="sendWebMan('/cpursx.ps3')">Temp / CPU-RSX</button>
+                <button onclick="sendWebMan('/game_plugin.sprx')">Recargar Plugin</button>
+                <button onclick="sendWebMan('/popup.ps3?text=Modular+Hub+Activo')">Test OSD</button>
+            </div>
+        </div>
+
+        <!-- MÓDULO HERRAMIENTAS -->
+        <div class="widget-card" id="card-tools">
+            <div class="widget-header">
+                <span class="widget-title">🛠️ Diagnóstico y Bitácora</span>
+            </div>
+            <div class="btn-group">
+                <button onclick="clearLog()">Limpiar Consola</button>
+            </div>
+            <div id="status-log">Sistema modular inicializado. Memoria optimizada para PS3.</div>
+        </div>
+    </div>
+
+<script>
+    function getIP() {
+        return document.getElementById('ps3-ip').value.trim();
+    }
+
+    function saveConfig() {
+        localStorage.setItem('ps3_ip_hub', getIP());
+        logMsg('IP guardada correctamente: ' + getIP());
+    }
+
+    window.onload = function() {
+        let savedIP = localStorage.getItem('ps3_ip_hub');
+        if (savedIP) {
+            document.getElementById('ps3-ip').value = savedIP;
+        }
+    }
+
+    function logMsg(msg) {
+        let log = document.getElementById('status-log');
+        if (log) {
+            log.innerHTML += '<br>&gt; ' + msg;
+            log.scrollTop = log.scrollHeight;
+        }
+    }
+
+    function clearLog() {
+        let log = document.getElementById('status-log');
+        if (log) {
+            log.innerHTML = '&gt; Consola limpia.';
+        }
+    }
+
+    function sendWebMan(uri) {
+        let ip = getIP();
+        if (!ip) {
+            alert('Por favor, configure la IP de la PS3 primero.');
+            return;
+        }
+        let url = 'http://' + ip + uri;
+        logMsg('Enviando: ' + uri);
+        
+        // Uso de fetch en modo no-cors para evitar bloqueos por origen cruzado en webMAN
+        fetch(url, { mode: 'no-cors' })
+            .then(() => {
+                logMsg('Comando enviado con éxito.');
+            })
+            .catch(err => {
+                logMsg('Error de red (posible bloqueo CORS, verificar IP).');
+            });
+    }
+
+    function toggleModule(modName) {
+        let checkbox = document.getElementById('mod-' + modName);
+        let card = document.getElementById('card-' + modName);
+        
+        if (!checkbox.checked) {
+            // Eliminar del DOM para liberar RAM en el navegador de la PS3
+            if (card) {
+                card.remove();
+                logMsg('Módulo [' + modName + '] descargado de la memoria.');
+            }
+        } else {
+            // Reconstruir o recargar el módulo si se vuelve a marcar
+            // Para mantener el código autocontenido simple, recargamos la sección o reinsertamos
+            location.reload(); // Recarga limpia para restaurar estado inicial y limpiar memoria de fragmentación
+        }
+    }
+</script>
+
+</body>
+</html>
