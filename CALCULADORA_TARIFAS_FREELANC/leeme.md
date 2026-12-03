@@ -1,1 +1,0 @@
-Calculadora práctica para profesionales independientes que permite determinar exactamente cuánto cobrar por hora o por proyecto en pesos argentinos (ARS). Permite ingresar sueldo deseado, gastos fijos mensualizados, horas facturables reales, margen de imprevistos e impuestos para calcular la tarifa por hora ideal y cotizar presupuestos con total precisión.
