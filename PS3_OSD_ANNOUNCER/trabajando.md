@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-03 19:20:33 UTC): PS3_OSD_ANNOUNCER, una utilidad web dedicada a enviar notificaciones y avisos emergentes (OSD popups) en tiempo real a la pantalla del TV donde se juega en la PS3 utilizando las capacidades HTTP de webMAN MOD. A diferencia de las utilidades existentes (Sleep Timer, Touch Pad, Macro Deck, Thermal Logbook, etc.), esta herramienta actúa como un centro de mensajes y avisos remotos para el hogar (ej. avisar que la comida está lista, solicitar guardado de partida, temporizadores de turno de juego). Incluye plantillas rápidas personalizables en es-AR, creador de notificaciones a medida, ráfaga de avisos y registro de mensajes enviados.
