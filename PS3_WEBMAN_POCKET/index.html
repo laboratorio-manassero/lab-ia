@@ -129,7 +129,7 @@
             border-radius: 6px;
             text-align: left;
             cursor: pointer;
-            font-size: 0.85srem;
+            font-size: 0.85rem;
             display: flex;
             flex-direction: column;
             gap: 2px;
@@ -240,33 +240,31 @@
                     <span>Expulsar ruta virtual activa</span>
                 </button>
                 <button class="btn-action" onclick="sendCmd('/index.ps3')">
-                    Explorar Juegos
-                    <span>Abrir XMB Web Menú principal</span>
+                    Abrir webMAN XMB
+                    <span>Interfaz completa estándar</span>
                 </button>
-                <button class="btn-action" onclick="sendCmd('/games.ps3')">
-                    Lista HTML
-                    <span>Ver catálogo completo webMAN</span>
+                <button class="btn-action" onclick="sendCmd('/net0.ps3')">
+                    Explorar NET0
+                    <span>Servidor de red local</span>
                 </button>
             </div>
         </div>
 
-        <div id="status-log">Listo. Configure la IP de su PS3 para comenzar.</div>
-    </div>
+        <iframe id="cmd-frame" name="cmd-frame"></iframe>
 
-    <!-- Iframe invisible para evitar bloqueos CORS y recargas de página -->
-    <iframe id="webman-frame" name="webman-frame"></iframe>
+        <div id="status-log">Estado: Esperando comando...</div>
+    </div>
 
     <script>
         const ipInput = document.getElementById('ps3-ip');
         const statusLog = document.getElementById('status-log');
-        const iframe = document.getElementById('webman-frame');
+        const iframe = document.getElementById('cmd-frame');
 
-        // Cargar IP guardada
         window.onload = function() {
             const savedIP = localStorage.getItem('ps3_ip');
             if (savedIP) {
                 ipInput.value = savedIP;
-                log('IP cargada: ' + savedIP);
+                statusLog.innerText = "IP cargada: " + savedIP;
             }
         };
 
@@ -274,9 +272,9 @@
             const ip = ipInput.value.trim();
             if (ip) {
                 localStorage.setItem('ps3_ip', ip);
-                log('IP guardada correctamente: ' + ip);
+                statusLog.innerText = "IP guardada correctamente: " + ip;
             } else {
-                log('Error: Ingrese una IP válida.');
+                statusLog.innerText = "Error: Ingrese una IP válida.";
             }
         }
 
@@ -288,23 +286,25 @@
             document.getElementById('panel-' + tabName).classList.add('active');
         }
 
-        function sendCmd(endpoint) {
-            const ip = localStorage.getItem('ps3_ip') || ipInput.value.trim();
+        function sendCmd(path) {
+            let ip = ipInput.value.trim();
             if (!ip) {
-                log('Error: Configure y guarde la IP de la PS3 primero.');
+                ip = localStorage.getItem('ps3_ip');
+            }
+            if (!ip) {
+                statusLog.innerText = "Error: Configure la IP de la PS3 primero.";
                 return;
             }
-            const url = 'http://' + ip + endpoint;
-            log('Enviando: ' + endpoint);
+            ip = ip.replace(/^https?:\/\//, '');
+            
+            const url = 'http://' + ip + path;
+            statusLog.innerText = "Enviando: " + path;
+            
             iframe.src = url;
+            
             setTimeout(() => {
-                log('Comando enviado a PS3.');
-            }, 500);
-        }
-
-        function log(msg) {
-            statusLog.innerText = '> ' + msg;
-            statusLog.scrollTop = statusLog.scrollHeight;
+                statusLog.innerText = "Comando ejecutado: " + path;
+            }, 1000);
         }
     </script>
 </body>
