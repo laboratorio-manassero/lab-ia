@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 22:00:06 UTC",
+  "actualizado_en": "2026-12-03 22:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #1 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #3 (gemini-3.5-flash-lite)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 13,
+  "total_apps": 14,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
@@ -32,6 +32,11 @@
       "nombre": "PS3_MOD_MENU_MANAGER",
       "archivoHtml": "PS3_MOD_MENU_MANAGER.html",
       "descripcion": "Qué hace: [Un gestor modular de paneles livianos para webMAN MOD en PS3. Permite activar o desactivar mediante interruptores independientes distintas secciones (Monitoreo térmico, Lanzador rápido de rutas, Comandos de energía del sistema) para evitar sobrecargar la memoria RAM del navegador web nativo de la PS3 durante sesiones largas.]\nCómo se usa"
+    },
+    {
+      "nombre": "PS3_MODULAR_WIDGET_HUB",
+      "archivoHtml": "PS3_MODULAR_WIDGET_HUB.html",
+      "descripcion": "Qué hace: [PS3_MODULAR_WIDGET_HUB permite armar un panel de control personalizado y dinámico para webMAN MOD donde cada sección (widget) cuenta con un interruptor de encendido y apagado. Al desactivar un módulo, este se elimina por completo del DOM y de la memoria activa, evitando bloqueos por falta de RAM en el navegador de la PS3.]\nCómo se usa: ["
     },
     {
       "nombre": "PS3_NET_ISO_LAUNCHER",
