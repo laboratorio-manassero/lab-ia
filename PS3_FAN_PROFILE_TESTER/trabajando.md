@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-03 20:20:33 UTC): PS3_FAN_PROFILE_TESTER. Una utilidad web interactiva y liviana para simular, calibrar y verificar la curva de ventilación / perfiles del cooler (Dynamic Fan Control) en webMAN MOD. A diferencia de un monitor estático o una bitácora pasiva, esta herramienta permite definir perfiles (Silencioso, Balanceado, Rendimiento, Directo) y enviar comandos de prueba de velocidad (% de ventilador) a webMAN MOD mediante AJAX/fetch con un clic, midiendo la respuesta acústica/térmica simulada y real sin recargar la página.
