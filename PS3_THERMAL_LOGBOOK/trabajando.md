@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-03 17:20:33 UTC): [Se creó PS3_THERMAL_LOGBOOK, una bitácora y analizador de sesiones térmicas y estabilidad para PS3 con webMAN MOD. A diferencia de los monitores de temperatura genéricos o paneles de apagado, esta herramienta permite registrar el historial por sesión de juego (temperatura CPU/RSX, velocidad de cooler, estado de estabilidad o cuelgues, notas del usuario), configurar umbrales de alerta personalizados y almacenar todo de manera local en el navegador mediante localStorage, ideal para evaluar el rendimiento térmico de la consola a lo largo del tiempo sin sobrecargar la RAM del XMB.]
