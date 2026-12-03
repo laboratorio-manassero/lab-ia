@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 QUICK FAV LAUNCHER - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #12161f;
+            --panel-bg: #1b2230;
+            --accent-color: #0070d1;
+            --accent-hover: #0088ff;
+            --text-color: #e1eaf5;
+            --text-dim: #8fa3c7;
+            --border-color: #2b3a55;
+            --danger-color: #d13438;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding: 15px; min-height: 100vh; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--accent-color); padding-bottom: 10px; margin-bottom: 15px; }
+        h1 { font-size: 1.3rem; color: var(--text-color); display: flex; align-items: center; gap: 8px; }
+        h1 span { color: var(--accent-color); font-size: 0.8rem; background: var(--panel-bg); padding: 3px 8px; border-radius: 4px; border: 1px solid var(--border-color); }
+        
+        .config-bar { background: var(--panel-bg); padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .config-bar label { font-size: 0.9rem; color: var(--text-dim); }
+        .config-bar input { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); padding: 6px 10px; border-radius: 4px; font-size: 0.9rem; flex: 1; min-width: 140px; }
+        
+        .section-title { font-size: 1rem; margin-bottom: 10px; color: var(--text-dim); display: flex; justify-content: space-between; align-items: center; }
+        
+        .form-panel { background: var(--panel-bg); padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 15px; }
+        .form-grid { display: grid; grid-template-columns: 2fr 1fr 2fr auto; gap: 8px; }
+        @media(max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+        
+        .form-grid input, .form-grid select { background: var(--bg-color); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px; border-radius: 4px; font-size: 0.9rem; }
+        
+        button { background: var(--accent-color); color: white; border: none; padding: 8px 14px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.9rem; transition: background 0.2s; }
+        button:hover { background: var(--accent-hover); }
+        button.danger { background: var(--danger-color); }
+        button.danger:hover { background: #e84d51; }
+        
+        .filter-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .tag-pill { background: var(--panel-bg); border: 1px solid var(--border-color); color: var(--text-dim); padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; cursor: pointer; }
+        .tag-pill.active { background: var(--accent-color); color: white; border-color: var(--accent-color); }
+        
+        .grid-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+        .game-card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.1s, border-color 0.2s; }
+        .game-card:hover { border-color: var(--accent-color); }
+        .game-info { margin-bottom: 10px; }
+        .game-title { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; word-break: break-word; }
+        .game-path { font-size: 0.75rem; color: var(--text-dim); word-break: break-all; font-family: monospace; margin-bottom: 6px; }
+        .game-badge { display: inline-block; font-size: 0.7rem; background: var(--bg-color); border: 1px solid var(--border-color); padding: 2px 6px; border-radius: 3px; color: var(--text-dim); }
+        
+        .card-actions { display: flex; gap: 6px; }
+        .card-actions button { flex: 1; padding: 6px; font-size: 0.8rem; }
+        
+        .status-msg { margin-top: 10px; font-size: 0.85rem; padding: 8px; border-radius: 4px; display: none; }
+        .status-msg.success { background: rgba(0, 112, 209, 0.2); border: 1px solid var(--accent-color); display: block; }
+        
+        footer { margin-top: 25px; text-align: center; font-size: 0.75rem; color: var(--text-dim); border-top: 1px solid var(--border-color); padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Quick Fav Launcher <span>webMAN MOD</span></h1>
+        <button onclick="testConnection()">Probar Conexión</button>
+    </header>
+
+    <div class="config-bar">
+        <label for="ipInput">IP de la PS3:</label>
+        <input type="text" id="ipInput" placeholder="Ej: 192.168.1.50" value="192.168.1.100" onchange="saveConfig()">
+    </div>
+
+    <div class="form-panel">
+        <div class="section-title" style="margin-bottom:8px;">Agregar Nuevo Juego Favorito</div>
+        <div class="form-grid">
+            <input type="text" id="newName" placeholder="Nombre del juego (Ej: Gran Turismo 6)">
+            <select id="newCat">
+                <option value="Acción">Acción</option>
+                <option value="Aventura">Aventura</option>
+                <option value="Deportes">Deportes</option>
+                <option value="RPG">RPG</option>
+                <option value="Clásico">Clásico</option>
+                <option value="Otro">Otro</option>
+            </select>
+            <input type="text" id="newPath" placeholder="Ruta webMAN (Ej: /dev_hdd0/PS3ISO/gt6.iso)">
+            <button onclick="addGame()">Agregar</button>
+        </div>
+    </div>
+
+    <div class="section-title">
+        <span>Tus Favoritos Guardados</span>
+        <span id="gameCount">0 juegos</span>
+    </div>
+
+    <div class="filter-tags" id="filterTags">
+        <div class="tag-pill active" onclick="filterCategory('Todos', this)">Todos</div>
+        <div class="tag-pill" onclick="filterCategory('Acción', this)">Acción</div>
+        <div class="tag-pill" onclick="filterCategory('Aventura', this)">Aventura</div>
+        <div class="tag-pill" onclick="filterCategory('Deportes', this)">Deportes</div>
+        <div class="tag-pill" onclick="filterCategory('RPG', this)">RPG</div>
+        <div class="tag-pill" onclick="filterCategory('Clásico', this)">Clásico</div>
+        <div class="tag-pill" onclick="filterCategory('Otro', this)">Otro</div>
+    </div>
+
+    <div class="grid-games" id="gamesGrid">
+        <!-- Generado dinámicamente -->
+    </div>
+
+    <div id="statusMsg" class="status-msg"></div>
+
+    <footer>
+        PS3_QUICK_FAV_LAUNCHER &bull; Worker 3 &bull; Utilidad liviana autocontenida para HEN + webMAN MOD
+    </footer>
+
+    <script>
+        let games = JSON.parse(localStorage.getItem('ps3_fav_games')) || [
+            { name: "Ejemplo: Gran Turismo 6", category: "Deportes", path: "/dev_hdd0/PS3ISO/GT6.iso" },
+            { name: "Ejemplo: Minecraft PS3 Edition", category: "Aventura", path: "/dev_hdd0/GAMES/BLES01976" }
+        ];
+        let currentFilter = 'Todos';
+
+        function init() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) document.getElementById('ipInput').value = savedIp;
+            renderGames();
+        }
+
+        function saveConfig() {
+            const ip = document.getElementById('ipInput').value.trim();
+            localStorage.setItem('ps3_ip', ip);
+            showStatus("IP guardada correctamente.", "success");
+        }
+
+        function addGame() {
+            const name = document.getElementById('newName').value.trim();
+            const category = document.getElementById('newCat').value;
+            const path = document.getElementById('newPath').value.trim();
+
+            if (!name || !path) {
+                alert("Por favor completa el nombre y la ruta del juego.");
+                return;
+            }
+
+            games.push({ name, category, path });
+            localStorage.setItem('ps3_fav_games', JSON.stringify(games));
+            
+            document.getElementById('newName').value = '';
+            document.getElementById('newPath').value = '';
+            renderGames();
+            showStatus("Juego agregado a favoritos.", "success");
+        }
+
+        function deleteGame(index) {
+            if (confirm("¿Eliminar este juego de tus favoritos?")) {
+                games.splice(index, 1);
+                localStorage.setItem('ps3_fav_games', JSON.stringify(games));
+                renderGames();
+            }
+        }
+
+        function launchGame(path) {
+            const ip = document.getElementById('ipInput').value.trim();
+            if (!ip) {
+                alert("Configura la IP de tu PS3 primero.");
+                return;
+            }
+            // Comando webMAN MOD para montar ISO / carpeta
+            const url = `http://${ip}/mount.ps3${path}`;
+            showStatus(`Enviando orden de montaje a PS3...`, "success");
+            
+            // Usamos un iframe o imagen invisible para disparar la petición HTTP GET sin bloquear el navegador de PS3
+            const iframe = document.createElement('iframe');
+            iframe.style.display = 'none';
+            iframe.src = url;
+            document.body.appendChild(iframe);
+            setTimeout(() => { document.body.removeChild(iframe); }, 3000);
+        }
+
+        function testConnection() {
+            const ip = document.getElementById('ipInput').value.trim();
+            if (!ip) {
+                alert("Ingresa una IP válida.");
+                return;
+            }
+            showStatus("Verificando conexión con webMAN MOD...", "success");
+            const img = new Image();
+            img.onload = () => { showStatus("¡Conexión exitosa con webMAN MOD en " + ip + "!", "success"); };
+            img.onerror = () => { showStatus("No se pudo contactar automáticamente (puede ser restricción CORS, probá lanzar un juego igual).", "success"); };
+            img.src = `http://${ip}/CPAPI.sprx?sub=sys_get_temperature`;
+        }
+
+        function filterCategory(cat, el) {
+            currentFilter = cat;
+            document.querySelectorAll('.tag-pill').forEach(p => p.classList.remove('active'));
+            el.classList.add('active');
+            renderGames();
+        }
+
+        function renderGames() {
+            const grid = document.getElementById('gamesGrid');
+            grid.innerHTML = '';
+
+            let filtered = games;
+            if (currentFilter !== 'Todos') {
+                filtered = games.filter(g => g.category === currentFilter);
+            }
+
+            document.getElementById('gameCount').innerText = `${filtered.length} juegos`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-dim); padding: 20px;">No hay juegos en esta categoría.</div>`;
+                return;
+            }
+
+            filtered.forEach((game, realIndex) => {
+                // Encontrar índice real en el array completo
+                const originalIndex = games.indexOf(game);
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <div class="game-info">
+                        <div class="game-title">${escapeHtml(game.name)}</div>
+                        <div class="game-path">${escapeHtml(game.path)}</div>
+                        <span class="game-badge">${escapeHtml(game.category)}</span>
+                    </div>
+                    <div class="card-actions">
+                        <button onclick="launchGame('${escapeHtml(game.path, true)}')">Montar / Lanzar</button>
+                        <button class="danger" onclick="deleteGame(${originalIndex})">X</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function showStatus(msg, type) {
+            const statusDiv = document.getElementById('statusMsg');
+            statusDiv.innerText = msg;
+            statusDiv.className = `status-msg ${type}`;
+            setTimeout(() => { statusDiv.style.display = 'none'; }, 4000);
+            statusDiv.style.display = 'block';
+        }
+
+        function escapeHtml(text, isArg = false) {
+            if (!text) return '';
+            if (isArg) return text.replace(/'/g, "\\'");
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
