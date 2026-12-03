@@ -1,8 +1,8 @@
 {
-  "actualizado_en": "2026-12-03 20:20:06 UTC",
+  "actualizado_en": "2026-12-03 20:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #2 (gemini-3.6-flash)",
+  "motor": "Llave #3 (gemini-3.5-flash-lite)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
@@ -11,12 +11,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 10,
+  "total_apps": 11,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
       "archivoHtml": "PS3_CONFIG_PRESET_SWITCHER.html",
       "descripcion": "Qué hace: [PS3_CONFIG_PRESET_SWITCHER permite crear, guardar y cambiar perfiles de configuración y comandos rápidos para webMAN MOD en tu PS3 con un solo toque, facilitando el cambio entre modos de uso (ej. refrigeración agresiva para juegos pesados, modo silencioso para multimedia o emuladores) y ahorrando memoria mediante un diseño modular con se"
+    },
+    {
+      "nombre": "PS3_FAN_PROFILE_TESTER",
+      "archivoHtml": "PS3_FAN_PROFILE_TESTER.html",
+      "descripcion": "Qué hace: PS3_FAN_PROFILE_TESTER permite probar, ajustar y aplicar perfiles de velocidad del cooler/ventilador (Dynamic Fan Control) en PS3 con webMAN MOD. Incluye perfiles predefinidos (Silencioso, Balanceado, Máximo Rendimiento, Velocidad Fija) y un dial interactivo para probar porcentajes específicos de ventilador (del 20% al 100%) enviando el c"
     },
     {
       "nombre": "PS3_FTP_SAVE_ASSISTANT",
