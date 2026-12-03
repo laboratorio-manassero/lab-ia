@@ -1,6 +1,0 @@
-Qué hace: PS3_SYS_DASHBOARD es un tablero web ultraliviano y 100% autocontenido para administrar una consola PlayStation 3 con HEN y webMAN MOD. Permite configurar la IP de la consola, consultar el estado del sistema (CPU/RSX), ajustar perfiles del ventilador y ejecutar comandos rápidos de energía (reinicio, apagado, soft reboot) sin instalar nada en el sistema.
-Cómo se usa: 
-1. Abrí el archivo `index.html` desde el navegador web de la PS3, un celular o una PC conectada a la misma red.
-2. Ingresá la dirección IP local de tu PS3 (por ejemplo: `192.168.1.15`) en el campo de configuración superior y hacé clic en "Guardar IP".
-3. Usá los botones de acceso directo del panel para consultar temperaturas, cambiar modos de ventilación o apagar/reiniciar la consola de forma remota.
-Precauciones: No modifica particiones críticas del sistema ni toca flash/dev_blind. Requiere que webMAN MOD esté corriendo en segundo plano en la PS3. Debido a las limitaciones del navegador nativo de PS3 (NetFront), los comandos de energía y control operan mediante peticiones web directas estándar.
