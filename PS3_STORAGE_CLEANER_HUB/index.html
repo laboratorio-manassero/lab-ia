@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Storage Cleaner & Maintenance Hub</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #e0e0e0;
+            --accent-color: #00ff66;
+            --accent-hover: #00cc52;
+            --danger-color: #ff4444;
+            --border-color: #333333;
+            --muted-color: #888888;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0 0 10px 0;
+            font-size: 20px;
+            color: var(--accent-color);
+        }
+        .config-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+        input, button, select {
+            background: #2a2a2a;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        input[type="text"] {
+            width: 140px;
+            text-align: center;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        @media(min-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .card h2 {
+            font-size: 16px;
+            margin-top: 0;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            color: var(--accent-color);
+        }
+        ul.checklist {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        ul.checklist li {
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+        ul.checklist li:last-child {
+            border-bottom: none;
+        }
+        .actions-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-action {
+            background: #2a2a2a;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .btn-action:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        .status-box {
+            margin-top: 10px;
+            padding: 8px;
+            background: #111;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--muted-color);
+            text-align: center;
+        }
+        textarea {
+            width: 100%;
+            height: 80px;
+            background: #2a2a2a;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 4px;
+            padding: 8px;
+            box-sizing: border-box;
+            resize: vertical;
+            font-size: 13px;
+        }
+        .footer-note {
+            text-align: center;
+            font-size: 11px;
+            color: var(--muted-color);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PS3 STORAGE & MAINTENANCE HUB</h1>
+            <div class="config-bar">
+                <label>IP PS3: <input type="text" id="ps3_ip" value="192.168.1.50"></label>
+                <label>Puerto: <input type="text" id="ps3_port" value="80" style="width: 60px;"></label>
+                <button onclick="saveConfig()">Guardar IP</button>
+            </div>
+            <div id="status_msg" class="status-box">Listo. Ingrese la IP de su consola con webMAN MOD activo.</div>
+        </header>
+
+        <div class="grid">
+            <!-- Checklist de Mantenimiento -->
+            <div class="card">
+                <h2>Checklist de Auditoría y Limpieza</h2>
+                <ul class="checklist" id="checklist">
+                    <li><input type="checkbox" class="chk" data-id="1"> Revisar juegos instalados en dev_hdd0/game</li>
+                    <li><input type="checkbox" class="chk" data-id="2"> Borrar temporales en dev_hdd0/tmp/</li>
+                    <li><input type="checkbox" class="chk" data-id="3"> Verificar paquetes .pkg huérfanos en dev_hdd0/packages</li>
+                    <li><input type="checkbox" class="chk" data-id="4"> Comprobar espacio libre disponible (Mín. 10% recomendado)</li>
+                    <li><input type="checkbox" class="chk" data-id="5"> Copiar partidas guardadas importantes por FTP</li>
+                    <li><input type="checkbox" class="chk" data-id="6"> Refrescar XML de webMAN MOD tras limpiar</li>
+                </ul>
+            </div>
+
+            <!-- Comandos Rápidos WebMAN -->
+            <div class="card">
+                <h2>Comandos WebMAN MOD</h2>
+                <div class="actions-grid">
+                    <button class="btn-action" onclick="sendWebManCmd('/restart.ps3')">Reiniciar Sistema</button>
+                    <button class="btn-action" onclick="sendWebManCmd('/shutdown.ps3')">Apagar Consola</button>
+                    <button class="btn-action" onclick="sendWebManCmd('/refresh.ps3')">Refrescar XML / Juegos</button>
+                    <button class="btn-action" onclick="sendWebManCmd('/cpursx.ps3')">Ver Estado / Temp</button>
+                </div>
+                <div style="margin-top: 15px;">
+                    <h2 style="font-size: 14px; border:none; margin-bottom:5px;">Notas Rápidas de Archivos</h2>
+                    <textarea id="storage_notes" placeholder="Anota aquí rutas de carpetas, juegos a respaldar o tareas pendientes..."></textarea>
+                    <button onclick="saveNotes()" style="margin-top: 5px; width: 100%;">Guardar Notas Localmente</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-note">
+            PS3_STORAGE_CLEANER_HUB • Utilidad liviana sin dependencias externas (HEN + webMAN MOD)
+        </div>
+    </div>
+
+    <script>
+        // Cargar configuración y notas guardadas
+        window.onload = function() {
+            var savedIp = localStorage.getItem('ps3_ip');
+            var savedPort = localStorage.getItem('ps3_port');
+            if (savedIp) document.getElementById('ps3_ip').value = savedIp;
+            if (savedPort) document.getElementById('ps3_port').value = savedPort;
+
+            var savedNotes = localStorage.getItem('ps3_storage_notes');
+            if (savedNotes) document.getElementById('storage_notes').value = savedNotes;
+
+            // Cargar estado de checkboxes
+            var checkboxes = document.querySelectorAll('.chk');
+            for (var i = 0; i < checkboxes.length; i++) {
+                var chk = checkboxes[i];
+                var val = localStorage.getItem('chk_' + chk.getAttribute('data-id'));
+                if (val === 'true') {
+                    chk.checked = true;
+                }
+                chk.addEventListener('change', function() {
+                    localStorage.setItem('chk_' + this.getAttribute('data-id'), this.checked);
+                });
+            }
+        };
+
+        function saveConfig() {
+            var ip = document.getElementById('ps3_ip').value;
+            var port = document.getElementById('ps3_port').value;
+            localStorage.setItem('ps3_ip', ip);
+            localStorage.setItem('ps3_port', port);
+            setStatus('Configuración guardada correctamente.');
+        }
+
+        function saveNotes() {
+            var notes = document.getElementById('storage_notes').value;
+            localStorage.setItem('ps3_storage_notes', notes);
+            setStatus('Notas guardadas en el navegador.');
+        }
+
+        function sendWebManCmd(endpoint) {
+            var ip = document.getElementById('ps3_ip').value;
+            var port = document.getElementById('ps3_port').value;
+            if (!ip) {
+                setStatus('Error: Ingrese una IP válida.');
+                return;
+            }
+            var url = 'http://' + ip + (port ? ':' + port : '') + endpoint;
+            setStatus('Enviando comando a webMAN...');
+            
+            // Usamos un iframe oculto o fetch con modo no-cors para evitar bloqueos por CORS comunes en webMAN
+            var iframe = document.getElementById('webman_frame');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'webman_frame';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+            iframe.src = url;
+            setTimeout(function() {
+                setStatus('Comando enviado: ' + endpoint);
+            }, 1000);
+        }
+
+        function setStatus(msg) {
+            document.getElementById('status_msg').innerText = msg;
+        }
+    </script>
+</body>
+</html>
