@@ -1,1 +1,0 @@
-Calculadora de Precio por Unidad que permite comparar 2 o más opciones de un mismo producto expresadas en distintas unidades (gramos, kilos, mililitros, litros o unidades). Determina de forma automática cuál ofrece la mejor relación calidad/precio, mostrando el costo estandarizado en pesos ($ / ARS) y el porcentaje exacto de ahorro.
