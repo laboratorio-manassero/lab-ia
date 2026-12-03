@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <title>PS3 Mod Menu Manager (webMAN MOD)</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #00ff66;
+            --text-color: #e0e0e0;
+            --text-dim: #888888;
+            --border-color: #333333;
+            --danger-color: #ff3333;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: sans-serif;
+            margin: 0;
+            padding: 10px;
+            font-size: 14px;
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        h1 {
+            margin: 0 0 5px 0;
+            font-size: 18px;
+            color: var(--accent-color);
+        }
+        .config-bar {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .config-bar input {
+            background: #000;
+            color: var(--accent-color);
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 3px;
+        }
+        .modules-toggle-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .modules-toggle-panel h3 {
+            margin: 0 0 8px 0;
+            font-size: 14px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+        .toggle-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .workspace {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .module-box {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px;
+            display: none;
+        }
+        .module-box.active {
+            display: block;
+        }
+        .module-box h2 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            color: var(--accent-color);
+        }
+        button {
+            background: #2a2a2a;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 4px 2px;
+            font-weight: bold;
+        }
+        button:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+        button.danger {
+            border-color: var(--danger-color);
+            color: var(--danger-color);
+        }
+        button.danger:hover {
+            background: var(--danger-color);
+            color: #fff;
+        }
+        .status-output {
+            background: #000;
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--accent-color);
+            margin-top: 8px;
+            min-height: 20px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PS3 MOD MENU MANAGER</h1>
+    <p style="margin:0; font-size:12px; color:var(--text-dim);">Gestor modular liviano para webMAN MOD / HEN</p>
+</header>
+
+<div class="config-bar">
+    <label>IP PS3: <input type="text" id="ps3_ip" value="192.168.1.50" style="width: 120px;"></label>
+    <label>Puerto: <input type="text" id="ps3_port" value="80" style="width: 50px;"></label>
+    <button onclick="guardarConfig()">Guardar IP</button>
+</div>
+
+<div class="modules-toggle-panel">
+    <h3>Selector de Módulos (Ahorro de Memoria RAM)</h3>
+    <div class="toggle-group">
+        <label class="toggle-label"><input type="checkbox" id="mod_termico" checked onchange="toggleModule('box_termico', this.checked)"> Monitoreo Térmico</label>
+        <label class="toggle-label"><input type="checkbox" id="mod_juegos" checked onchange="toggleModule('box_juegos', this.checked)"> Control y Montaje</label>
+        <label class="toggle-label"><input type="checkbox" id="mod_sistema" checked onchange="toggleModule('box_sistema', this.checked)"> Energía y Sistema</label>
+    </div>
+</div>
+
+<div class="workspace">
+    <!-- MÓDULO 1: Monitoreo Térmico -->
+    <div id="box_termico" class="module-box active">
+        <h2>Monitoreo Térmico y Ventilador</h2>
+        <button onclick="ejecutarComando('/cpureport.ps3')">Ver Reporte CPU/RSX</button>
+        <button onclick="ejecutarComando('/restart.ps3')">Reiniciar webMAN</button>
+        <div id="out_termico" class="status-output">Esperando acción...</div>
+    </div>
+
+    <!-- MÓDULO 2: Control y Montaje -->
+    <div id="box_juegos" class="module-box active">
+        <h2>Control de Juegos y Unidades</h2>
+        <button onclick="ejecutarComando('/mount.ps3/dev_hdd0/PS3ISO')">Listar PS3ISO (HDD0)</button>
+        <button onclick="ejecutarComando('/unmount.ps3')">Expulsar / Desmontar Juego</button>
+        <button onclick="ejecutarComando('/refresh.ps3')">Actualizar XML / Juegos</button>
+        <div id="out_juegos" class="status-output">Esperando acción...</div>
+    </div>
+
+    <!-- MÓDULO 3: Energía y Sistema -->
+    <div id="box_sistema" class="module-box active">
+        <h2>Energía y Control del Sistema</h2>
+        <button class="danger" onclick="ejecutarComando('/shutdown.ps3')">Apagar Sistema</button>
+        <button class="danger" onclick="ejecutarComando('/softreset.ps3')">Reinicio Rápido</button>
+        <div id="out_sistema" class="status-output">Esperando acción...</div>
+    </div>
+</div>
+
+<script>
+    function getBaseUrl() {
+        const ip = document.getElementById('ps3_ip').value;
+        const port = document.getElementById('ps3_port').value;
+        return `http://${ip}:${port}`;
+    }
+
+    function guardarConfig() {
+        localStorage.setItem('ps3_ip', document.getElementById('ps3_ip').value);
+        localStorage.setItem('ps3_port', document.getElementById('ps3_port').value);
+        alert('Configuración guardada localmente.');
+    }
+
+    window.onload = function() {
+        if(localStorage.getItem('ps3_ip')) {
+            document.getElementById('ps3_ip').value = localStorage.getItem('ps3_ip');
+        }
+        if(localStorage.getItem('ps3_port')) {
+            document.getElementById('ps3_port').value = localStorage.getItem('ps3_port');
+        }
+    }
+
+    function toggleModule(boxId, isVisible) {
+        const box = document.getElementById(boxId);
+        if (isVisible) {
+            box.classList.add('active');
+        } else {
+            box.classList.remove('active');
+            // Limpiar contenido al ocultar para liberar DOM/Memoria
+            const out = box.querySelector('.status-output');
+            if(out) out.innerText = "Módulo desactivado (Ahorrando RAM).";
+        }
+    }
+
+    function ejecutarComando(endpoint) {
+        const url = getBaseUrl() + endpoint;
+        // Asignar salida según el módulo activo
+        let targetOut = document.getElementById('out_termico');
+        if (endpoint.includes('mount') || endpoint.includes('unmount') || endpoint.includes('refresh')) {
+            targetOut = document.getElementById('out_juegos');
+        } else if (endpoint.includes('shutdown') || endpoint.includes('softreset')) {
+            targetOut = document.getElementById('out_sistema');
+        }
+
+        targetOut.innerText = "Enviando comando a webMAN MOD...\n" + url;
+        
+        // Uso de fetch en modo no-cors o directo según respuesta de webMAN
+        fetch(url, { mode: 'no-cors' })
+            .then(() => {
+                targetOut.innerText = "Comando ejecutado correctamente:\n" + endpoint;
+            })
+            .catch(err => {
+                targetOut.innerText = "Aviso / Error de red (comprobar IP):\n" + err;
+            });
+    }
+</script>
+
+</body>
+</html>
