@@ -197,9 +197,9 @@
                         <th>Acción</th>
                     </tr>
                 </thead>
-                <table id="log-table-body">
+                <tbody id="log-table-body">
                     <!-- Dinámico -->
-                </table>
+                </tbody>
             </table>
             <div id="no-data" style="text-align: center; color: var(--text-dim); padding: 20px; font-size: 0.85rem;">
                 No hay registros guardados todavía.
@@ -208,7 +208,7 @@
     </div>
 
     <footer>
-        PS3_THERMAL_LOGBOOK &bull; Worker 3 &bull; Utilidades Livianas PS3 HEN + webMAN MOD
+        PS3_THERMAL_LOGBOOK &bull; Worker 5 &bull; Utilidades Livianas PS3 HEN + webMAN MOD
     </footer>
 
     <script>
@@ -326,18 +326,12 @@
             }
             localStorage.setItem(IP_KEY, ip);
             
-            // webMAN MOD JSON status endpoint or HTML scraping simulation via CORS/proxy. 
-            // Since browsers block raw cross-origin to PS3 without extension/CORS, we attempt fetch or instruct standard webman XML/JSON endpoint.
             try {
-                // webMAN temp.ps3 or cpursx.ps3 endpoint
                 const url = `http://${ip}/cpursx.ps3`;
                 document.getElementById('live-cpu').innerText = '...';
                 document.getElementById('live-rsx').innerText = '...';
                 
-                // Note: Direct fetch might fail on strict CORS if not using specific webman format, 
-                // but standard webman serves plain text or html. Let's do a safe fallback fetch or prompt manual entry if blocked.
                 const response = await fetch(url, { mode: 'no-cors' });
-                // Since no-cors hides response, we provide a helper prompt or simulate success if reachable:
                 alert('Consulta enviada a webMAN MOD. Si el navegador bloquea la respuesta por CORS, podés ver los valores en pantalla de tu PS3 y cargarlos manualmente.');
             } catch (err) {
                 alert('No se pudo conectar automáticamente con webMAN MOD (revisá la IP o restricciones de red/CORS). Podés ingresar los valores manualmente.');
