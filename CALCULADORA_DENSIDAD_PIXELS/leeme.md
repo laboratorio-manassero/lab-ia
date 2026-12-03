@@ -1,2 +1,0 @@
-Calculadora técnica de densidad de píxeles (PPI/DPI) e información de pantallas.
-Permite a diseñadores, desarrolladores y fotógrafos calcular la densidad de píxeles por pulgada, la relación de aspecto, el total de megapíxeles y la distancia mínima recomendada de visión según la resolución y el tamaño en pulgadas de cualquier pantalla.
