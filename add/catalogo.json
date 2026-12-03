@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 19:00:06 UTC",
+  "actualizado_en": "2026-12-03 19:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,8 +11,13 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 7,
+  "total_apps": 8,
   "apps": [
+    {
+      "nombre": "PS3_CONFIG_PRESET_SWITCHER",
+      "archivoHtml": "PS3_CONFIG_PRESET_SWITCHER.html",
+      "descripcion": "Qué hace: [PS3_CONFIG_PRESET_SWITCHER permite crear, guardar y cambiar perfiles de configuración y comandos rápidos para webMAN MOD en tu PS3 con un solo toque, facilitando el cambio entre modos de uso (ej. refrigeración agresiva para juegos pesados, modo silencioso para multimedia o emuladores) y ahorrando memoria mediante un diseño modular con se"
+    },
     {
       "nombre": "PS3_FTP_SAVE_ASSISTANT",
       "archivoHtml": "PS3_FTP_SAVE_ASSISTANT.html",
