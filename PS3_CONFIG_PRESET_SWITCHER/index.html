@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Config Preset Switcher</title>
+    <style>
+        :root {
+            --bg-color: #12161f;
+            --card-bg: #1a202c;
+            --accent: #00e5ff;
+            --accent-hover: #00b8d4;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #2d3748;
+            --success: #48bb78;
+            --danger: #f56565;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+        header h1 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .config-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .config-bar label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .config-bar input {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 6px 10px;
+            border-radius: 4px;
+            flex: 1;
+            min-width: 140px;
+        }
+        .btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 8px 14px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: var(--accent-hover);
+        }
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+        }
+        .memory-saver-panel {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        .memory-saver-panel h3 {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+        .toggles-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background: var(--bg-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+        .module-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .module-section.hidden {
+            display: none;
+        }
+        .module-title {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .presets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+        .preset-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .preset-card h4 {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+        .preset-card p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        #status-log {
+            background: #0b0e14;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--success);
+            max-height: 80px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Config Preset Switcher</h1>
+        <p>Gestor modular de perfiles y comandos webMAN MOD para PS3 HEN</p>
+    </header>
+
+    <div class="config-bar">
+        <label for="ps3-ip">IP PS3:</label>
+        <input type="text" id="ps3-ip" value="192.168.1.50" placeholder="Ej: 192.168.1.50">
+        <button class="btn" onclick="guardarIP()">Guardar</button>
+    </div>
+
+    <!-- Panel de Ahorro de Memoria (Interruptores de Módulos) -->
+    <div class="memory-saver-panel">
+        <h3>Optimizador de RAM (Activar/Desactivar Módulos)</h3>
+        <div class="toggles-grid">
+            <label class="toggle-label">
+                <input type="checkbox" id="mod-cooling" checked onchange="toggleModule('cooling-section', this.checked)"> Refrigeración
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="mod-system" checked onchange="toggleModule('system-section', this.checked)"> Sistema y Red
+            </label>
+            <label class="toggle-label">
+                <input type="checkbox" id="mod-custom" checked onchange="toggleModule('custom-section', this.checked)"> Comandos Libres
+            </label>
+        </div>
+    </div>
+
+    <!-- Módulo 1: Refrigeración -->
+    <div id="cooling-section" class="module-section">
+        <div class="module-title">Perfiles de Refrigeración</div>
+        <div class="presets-grid">
+            <div class="preset-card">
+                <div>
+                    <h4>Modo Silencioso</h4>
+                    <p>Ventilador al 35% (Ideal Menú/Pelis)</p>
+                </div>
+                <button class="btn" onclick="ejecutarComando('/currex.ps3?mode=2&man=35')">Aplicar</button>
+            </div>
+            <div class="preset-card">
+                <div>
+                    <h4>Modo Juego Pesado</h4>
+                    <p>Ventilador al 50% (Control Térmico)</p>
+                </div>
+                <button class="btn" onclick="ejecutarComando('/currex.ps3?mode=2&man=50')">Aplicar</button>
+            </div>
+            <div class="preset-card">
+                <div>
+                    <h4>Modo Dinámico</h4>
+                    <p>Velocidad automática a 68°C</p>
+                </div>
+                <button class="btn" onclick="ejecutarComando('/currex.ps3?mode=1&max=68')">Aplicar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo 2: Sistema y Red -->
+    <div id="system-section" class="module-section">
+        <div class="module-title">Estado del Sistema y Red</div>
+        <div class="presets-grid">
+            <div class="preset-card">
+                <div>
+                    <h4>Info del Sistema</h4>
+                    <p>Mostrar temperatura y RAM en pantalla</p>
+                </div>
+                <button class="btn" onclick="ejecutarComando('/cpursum.ps3')">Ver Info</button>
+            </div>
+            <div class="preset-card">
+                <div>
+                    <h4>Reiniciar webMAN</h4>
+                    <p>Reiniciar plugin webMAN MOD</p>
+                </div>
+                <button class="btn" onclick="ejecutarComando('/restart.ps3')">Reiniciar</button>
+            </div>
+            <div class="preset-card">
+                <div>
+                    <h4>Apagado Seguro</h4>
+                    <p>Apagar consola de forma limpia</p>
+                </div>
+                <button class="btn btn-danger" onclick="ejecutarComando('/shutdown.ps3')">Apagar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo 3: Comandos Personalizados -->
+    <div id="custom-section" class="module-section">
+        <div class="module-title">Comando Personalizado rápido</div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <input type="text" id="custom-endpoint" placeholder="Ej: /popup.ps3?text=Hola+PS3" style="background: var(--bg-color); border: 1px solid var(--border); color: var(--text-main); padding: 6px 10px; border-radius: 4px; flex: 1;">
+            <button class="btn" onclick="ejecutarCustom()">Enviar Endpoint</button>
+        </div>
+    </div>
+
+    <!-- Registro de Actividad -->
+    <div class="module-section">
+        <div class="module-title">Consola de Estado</div>
+        <div id="status-log">> Sistema listo. Configurá tu IP y seleccioná un preset.</div>
+    </div>
+
+    <script>
+        // Cargar IP guardada
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) {
+                document.getElementById('ps3-ip').value = savedIp;
+            }
+        };
+
+        function guardarIP() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            if (ip) {
+                localStorage.setItem('ps3_ip', ip);
+                logMessage('IP guardada correctamente: ' + ip);
+            }
+        }
+
+        function toggleModule(sectionId, isVisible) {
+            const section = document.getElementById(sectionId);
+            if (isVisible) {
+                section.classList.remove('hidden');
+            } else {
+                section.classList.add('hidden');
+            }
+        }
+
+        function logMessage(msg) {
+            const log = document.getElementById('status-log');
+            log.innerHTML = '> ' + msg + '<br>' + log.innerHTML;
+        }
+
+        function ejecutarComando(endpoint) {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                alert('Por favor, ingresá la IP de tu PS3.');
+                return;
+            }
+            const url = 'http://' + ip + endpoint;
+            logMessage('Enviando: ' + endpoint);
+            
+            // Usamos fetch con no-cors para evitar bloqueos por políticas del navegador de la PS3 o CORS de webMAN
+            fetch(url, { method: 'GET', mode: 'no-cors' })
+                .then(() => {
+                    logMessage('Comando enviado con éxito a ' + ip);
+                })
+                .catch(err => {
+                    logMessage('Aviso: Petición enviada (verificar consola física).');
+                });
+        }
+
+        function ejecutarCustom() {
+            const endpoint = document.getElementById('custom-endpoint').value.trim();
+            if (endpoint) {
+                ejecutarComando(endpoint.startsWith('/') ? endpoint : '/' + endpoint);
+            }
+        }
+    </script>
+</body>
+</html>
