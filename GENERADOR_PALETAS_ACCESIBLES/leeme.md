@@ -1,1 +1,0 @@
-Herramienta estática para diseñar y validar paletas de colores enfocadas en accesibilidad web (WCAG 2.1). Permite generar colores aleatorios accesibles, ajustar texto/fondo, verificar el ratio de contraste para cumplimiento AA/AAA en texto normal y grande, e inspeccionar componentes en tiempo real con exportación rápida a CSS.
