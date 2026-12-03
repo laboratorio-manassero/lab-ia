@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Sleep Timer - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: #151c2e;
+            --accent: #0070d1;
+            --accent-hover: #005aab;
+            --danger: #d13438;
+            --danger-hover: #a8272a;
+            --success: #107c10;
+            --text-main: #f3f3f3;
+            --text-muted: #a0a0a0;
+            --border: #2a344e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+        }
+
+        h1 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .section {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"], input[type="number"] {
+            flex: 1;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.95rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: var(--accent-hover);
+        }
+
+        button.btn-danger {
+            background: var(--danger);
+        }
+
+        button.btn-danger:hover {
+            background: var(--danger-hover);
+        }
+
+        button.btn-secondary {
+            background: #333c56;
+        }
+
+        button.btn-secondary:hover {
+            background: #445070;
+        }
+
+        .presets {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .presets button {
+            padding: 8px;
+            font-size: 0.8rem;
+            background: #1e2942;
+            border: 1px solid var(--border);
+        }
+
+        .presets button:hover {
+            background: var(--accent);
+        }
+
+        .timer-display {
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            font-family: monospace;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .time-status {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .actions button {
+            flex: 1;
+        }
+
+        .session-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            background: rgba(0,0,0,0.2);
+            padding: 8px 12px;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+
+        .toast {
+            margin-top: 12px;
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            text-align: center;
+            display: none;
+        }
+
+        .toast.success { background: rgba(16, 124, 16, 0.2); border: 1px solid var(--success); color: #6ecc6e; }
+        .toast.error { background: rgba(209, 52, 56, 0.2); border: 1px solid var(--danger); color: #ff8b8e; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>PS3 Sleep Timer</h1>
+            <div class="subtitle">Planificador de apagado para webMAN MOD</div>
+        </header>
+
+        <!-- Configuración de IP -->
+        <div class="section">
+            <label for="ps3-ip">Dirección IP de la PS3:</label>
+            <div class="input-group">
+                <input type="text" id="ps3-ip" placeholder="Ej: 192.168.1.50">
+                <button onclick="saveIP()" class="btn-secondary">Guardar</button>
+            </div>
+        </div>
+
+        <!-- Ajuste de tiempo -->
+        <div class="section" id="config-section">
+            <label for="custom-minutes">Tiempo de cuenta regresiva (minutos):</label>
+            <div class="input-group">
+                <input type="number" id="custom-minutes" value="60" min="1" max="1440">
+                <button onclick="startTimer()">Iniciar</button>
+            </div>
+            <div class="presets">
+                <button onclick="setPreset(15)">15m</button>
+                <button onclick="setPreset(30)">30m</button>
+                <button onclick="setPreset(60)">1h</button>
+                <button onclick="setPreset(120)">2h</button>
+            </div>
+        </div>
+
+        <!-- Pantalla del Temporizador -->
+        <div class="timer-display">
+            <div class="time-value" id="timer-clock">00:00:00</div>
+            <div class="time-status" id="timer-status">Temporizador inactivo</div>
+        </div>
+
+        <!-- Botones de Control Activo -->
+        <div class="actions" id="active-actions" style="display: none;">
+            <button onclick="pauseTimer()" class="btn-secondary" id="btn-pause">Pausar</button>
+            <button onclick="cancelTimer()" class="btn-danger">Cancelar</button>
+        </div>
+
+        <div class="actions" id="manual-actions" style="margin-top: 10px;">
+            <button onclick="triggerShutdown()" class="btn-danger" style="width: 100%;">Apagar PS3 Ahora</button>
+        </div>
+
+        <!-- Información de Sesión -->
+        <div class="session-info">
+            <span>Sesión abierta: <strong id="session-time">00:00:00</strong></span>
+            <span>worker 3 - 2026</span>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script>
+        let countdownInterval = null;
+        let sessionInterval = null;
+        let totalSecondsRemaining = 0;
+        let sessionSeconds = 0;
+        let isPaused = false;
+
+        // Cargar IP guardada
+        window.onload = function() {
+            const savedIP = localStorage.getItem('ps3_ip');
+            if (savedIP) {
+                document.getElementById('ps3-ip').value = savedIP;
+            }
+            startSessionTimer();
+        };
+
+        function saveIP() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            if (ip) {
+                localStorage.setItem('ps3_ip', ip);
+                showToast("IP guardada correctamente.", "success");
+            } else {
+                showToast("Ingresá una IP válida.", "error");
+            }
+        }
+
+        function setPreset(mins) {
+            document.getElementById('custom-minutes').value = mins;
+        }
+
+        function startTimer() {
+            const minsInput = document.getElementById('custom-minutes').value;
+            const mins = parseInt(minsInput);
+            if (isNaN(mins) || mins <= 0) {
+                showToast("Ingresá un valor en minutos válido.", "error");
+                return;
+            }
+
+            totalSecondsRemaining = mins * 60;
+            isPaused = false;
+            document.getElementById('config-section').style.display = 'none';
+            document.getElementById('active-actions').style.display = 'flex';
+            document.getElementById('btn-pause').innerText = 'Pausar';
+            document.getElementById('timer-status').innerText = 'Cuenta regresiva en curso...';
+
+            if (countdownInterval) clearInterval(countdownInterval);
+
+            updateClockDisplay();
+            countdownInterval = setInterval(() => {
+                if (!isPaused) {
+                    totalSecondsRemaining--;
+                    updateClockDisplay();
+
+                    if (totalSecondsRemaining <= 0) {
+                        clearInterval(countdownInterval);
+                        triggerShutdown();
+                    }
+                }
+            }, 1000);
+
+            showToast("Temporizador iniciado.", "success");
+        }
+
+        function pauseTimer() {
+            isPaused = !isPaused;
+            const btn = document.getElementById('btn-pause');
+            if (isPaused) {
+                btn.innerText = 'Reanudar';
+                document.getElementById('timer-status').innerText = 'Temporizador pausado';
+            } else {
+                btn.innerText = 'Pausar';
+                document.getElementById('timer-status').innerText = 'Cuenta regresiva en curso...';
+            }
+        }
+
+        function cancelTimer() {
+            clearInterval(countdownInterval);
+            totalSecondsRemaining = 0;
+            isPaused = false;
+            document.getElementById('timer-clock').innerText = "00:00:00";
+            document.getElementById('timer-status').innerText = "Temporizador inactivo";
+            document.getElementById('config-section').style.display = 'block';
+            document.getElementById('active-actions').style.display = 'none';
+            showToast("Temporizador cancelado.", "error");
+        }
+
+        function updateClockDisplay() {
+            const hrs = Math.floor(totalSecondsRemaining / 3600);
+            const mins = Math.floor((totalSecondsRemaining % 3600) / 60);
+            const secs = totalSecondsRemaining % 60;
+
+            document.getElementById('timer-clock').innerText = 
+                String(hrs).padStart(2, '0') + ":" + 
+                String(mins).padStart(2, '0') + ":" + 
+                String(secs).padStart(2, '0');
+        }
+
+        function startSessionTimer() {
+            setInterval(() => {
+                sessionSeconds++;
+                const hrs = Math.floor(sessionSeconds / 3600);
+                const mins = Math.floor((sessionSeconds % 3600) / 60);
+                const secs = sessionSeconds % 60;
+                document.getElementById('session-time').innerText = 
+                    String(hrs).padStart(2, '0') + ":" + 
+                    String(mins).padStart(2, '0') + ":" + 
+                    String(secs).padStart(2, '0');
+            }, 1000);
+        }
+
+        function triggerShutdown() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                showToast("Configurá la IP de la PS3 primero.", "error");
+                return;
+            }
+
+            document.getElementById('timer-status').innerText = '¡Enviando orden de apagado a la PS3...!';
+            showToast("Apagando consola vía webMAN...", "success");
+
+            // Método liviano compatible con webMAN MOD (petición GET mediante imagen o fetch)
+            const shutdownUrl = 'http://' + ip + '/shutdown.ps3';
+            
+            // Usamos un truco con Image para evitar problemas de CORS en navegadores antiguos de PS3
+            const img = new Image();
+            img.src = shutdownUrl;
+
+            // Como fallback intentamos con fetch
+            fetch(shutdownUrl, { mode: 'no-cors' }).catch(() => {});
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.className = 'toast ' + type;
+            toast.style.display = 'block';
+            setTimeout(() => {
+                toast.style.display = 'none';
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
