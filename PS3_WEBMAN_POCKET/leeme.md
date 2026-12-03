@@ -1,0 +1,6 @@
+Qué hace: PS3_WEBMAN_POCKET es un panel de control de bolsillo diseñado para operar webMAN MOD de forma fluida tanto desde el navegador interno de la PS3 como desde un celular o PC en la misma red local. Permite configurar la IP de la consola, ejecutar comandos de apagado/reinicio, ajustar la velocidad del ventilador, montar/expulsar unidades y verificar el estado general sin consumir recursos pesados del XMB.
+Cómo se usa: 
+1. Abrir el archivo `index.html` en el navegador (ya sea desde la PS3 o un dispositivo externo).
+2. Ingresar la dirección IP de tu PS3 (ej: `192.168.1.50`) en la barra de configuración superior y hacer clic en "Guardar IP".
+3. Utilizar las solapas y botones táctiles/clic para disparar comandos instantáneos a webMAN MOD (como temperatura, reinicio rápido o perfiles de ventilador).
+Precauciones: Asegurate de que tu PS3 tenga webMAN MOD activo y esté conectada a la misma red local. Los comandos se ejecutan mediante peticiones seguras de bajo impacto compatibles con el navegador nativo de PS3. No requiere conexión a internet ni dependencias externas.
