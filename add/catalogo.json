@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 17:00:06 UTC",
+  "actualizado_en": "2026-12-03 17:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #1 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #3 (gemini-3.5-flash-lite)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,12 +11,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 3,
+  "total_apps": 4,
   "apps": [
     {
       "nombre": "PS3_MOD_MENU_MANAGER",
       "archivoHtml": "PS3_MOD_MENU_MANAGER.html",
       "descripcion": "Qué hace: [Un gestor modular de paneles livianos para webMAN MOD en PS3. Permite activar o desactivar mediante interruptores independientes distintas secciones (Monitoreo térmico, Lanzador rápido de rutas, Comandos de energía del sistema) para evitar sobrecargar la memoria RAM del navegador web nativo de la PS3 durante sesiones largas.]\nCómo se usa"
+    },
+    {
+      "nombre": "PS3_NET_ISO_LAUNCHER",
+      "archivoHtml": "PS3_NET_ISO_LAUNCHER.html",
+      "descripcion": "Qué hace: [PS3_NET_ISO_LAUNCHER permite gestionar, buscar y lanzar juegos en formato ISO o carpetas desde la red (net0/net1) o dispositivos USB conectados a la PS3 mediante peticiones HTTP directas a webMAN MOD, ofreciendo una interfaz ágil, liviana y optimizada para el navegador de la consola o un celular.]\nCómo se usa: [1. Ingresá la dirección IP"
     },
     {
       "nombre": "PS3_SLEEP_TIMER",
