@@ -1,6 +1,0 @@
-Qué hace: PS3 webMAN Pocket es una utilidad web ultraliviana y modular diseñada para controlar de forma remota una PlayStation 3 con HEN y webMAN MOD instalado. Permite gestionar funciones del sistema, perfiles de temperatura/ventilador y accesos rápidos a unidades desde el navegador de la propia consola o desde un celular/PC conectado a la misma red local.
-Cómo se usa: 
-1. Abrir la utilidad desde el navegador web (ya sea en la PS3 o un celular).
-2. Ingresar la dirección IP local asignada a tu PS3 (ej: `192.168.1.50`) en el campo superior y presionar "Guardar" (la IP se recordará automáticamente en el dispositivo).
-3. Navegar entre las pestañas (Sistema, Ventilador, Unidades) y hacer clic sobre el comando deseado para ejecutarlo al instante mediante peticiones HTTP a webMAN MOD.
-Precauciones: Herramienta 100% segura que no accede ni modifica particiones críticas del sistema (como flash o `dev_blind`). Requiere que webMAN MOD esté activo en la PS3. Diseñada con un consumo mínimo de recursos para evitar sobrecargar la memoria del navegador de la PS3.
