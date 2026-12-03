@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Remote Content Explorer - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #0284c7;
+            --accent-hover: #0369a1;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --success: #16a34a;
+            --warning: #ca8a04;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            padding: 15px;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: #38bdf8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ip-config {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .ip-config label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px 12px;
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        input[type="text"]:focus, select:focus {
+            border-color: var(--accent);
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        @media (min-width: 640px) {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #f1f5f9;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 6px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+        .btn-success:hover {
+            background-color: #15803d;
+        }
+
+        .btn-secondary {
+            background-color: #475569;
+        }
+        .btn-secondary:hover {
+            background-color: #334155;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .path-preview {
+            background-color: #0f172a;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            word-break: break-all;
+            margin-bottom: 12px;
+        }
+
+        .recent-list {
+            list-style: none;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .recent-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+
+        .recent-item:last-child {
+            border-bottom: none;
+        }
+
+        .recent-name {
+            color: var(--text);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 180px;
+        }
+
+        .status-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            background-color: #0f172a;
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎮 PS3 Content Explorer</h1>
+        <div class="ip-config">
+            <label for="ps3-ip">IP Consola:</label>
+            <input type="text" id="ps3-ip" value="127.0.0.1" placeholder="Ej: 192.168.1.15">
+        </div>
+    </header>
+
+    <div class="main-grid">
+        <!-- Navegador de Directorio y Montaje -->
+        <div class="card">
+            <div class="card-title">📁 Explorador de Unidades & Categorías</div>
+
+            <div class="form-group">
+                <label for="storage-dev">Unidad de Almacenamiento</label>
+                <select id="storage-dev" onchange="updatePath()">
+                    <option value="dev_hdd0">Disco Interno (dev_hdd0)</option>
+                    <option value="dev_usb000">USB 0 (dev_usb000)</option>
+                    <option value="dev_usb001">USB 1 (dev_usb001)</option>
+                    <option value="dev_usb002">USB 2 (dev_usb002)</option>
+                    <option value="dev_usb003">USB 3 (dev_usb003)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="category-folder">Carpeta / Categoría</label>
+                <select id="category-folder" onchange="updatePath()">
+                    <option value="PS3ISO">Juegos PS3 (PS3ISO)</option>
+                    <option value="PS2ISO">Juegos PS2 (PS2ISO)</option>
+                    <option value="PSXISO">Juegos PSX (PSXISO)</option>
+                    <option value="PSPISO">Juegos PSP (PSPISO)</option>
+                    <option value="GAMES">Juegos en Formato Carpeta (GAMES)</option>
+                    <option value="packages">Paquetes / Instala (packages)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="file-name">Nombre exacto del Archivo ISO / Carpeta</label>
+                <input type="text" id="file-name" placeholder="Ej: Gran_Turismo_6.iso" oninput="updatePath()">
+            </div>
+
+            <div class="form-group">
+                <label>Ruta webMAN MOD a ejecutar:</label>
+                <div class="path-preview" id="path-preview">/mount.ps3/dev_hdd0/PS3ISO/</div>
+            </div>
+
+            <button class="btn btn-success" onclick="mountContent()">🚀 Montar / Lanzar Juego</button>
+        </div>
+
+        <!-- Historial y Controles Rápidos -->
+        <div class="card">
+            <div class="card-title">⚡ Controles de Sistema & Historial</div>
+
+            <div class="quick-actions">
+                <button class="btn btn-secondary" onclick="sendWebmanCmd('/unmount.ps3')">⏏️ Desmontar</button>
+                <button class="btn btn-secondary" onclick="sendWebmanCmd('/cpursx.ps3')">🌡️ Temp / Estado</button>
+                <button class="btn btn-secondary" onclick="sendWebmanCmd('/restart.ps3')">🔄 Reiniciar</button>
+                <button class="btn btn-secondary" onclick="sendWebmanCmd('/shutdown.ps3')">🛑 Apagar</button>
+            </div>
+
+            <div style="margin-top: 15px;">
+                <label style="font-size: 0.8rem; color: var(--text-muted); display: block; margin-bottom: 6px;">
+                    Montajes Recientes (Guardados localmente)
+                </label>
+                <ul class="recent-list" id="recent-list">
+                    <!-- Items agregados con JS -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="status-box" id="status-box">
+        Estado: Listo. Configura la IP de la PS3 y selecciona el juego para montar.
+    </div>
+</div>
+
+<script>
+    function getIp() {
+        return document.getElementById('ps3-ip').value.trim() || '127.0.0.1';
+    }
+
+    function getSelectedPath() {
+        const dev = document.getElementById('storage-dev').value;
+        const cat = document.getElementById('category-folder').value;
+        const file = document.getElementById('file-name').value.trim();
+        return `/${dev}/${cat}${file ? '/' + file : ''}`;
+    }
+
+    function updatePath() {
+        const path = getSelectedPath();
+        document.getElementById('path-preview').innerText = `/mount.ps3${path}`;
+    }
+
+    function updateStatus(msg) {
+        const box = document.getElementById('status-box');
+        const time = new Date().toLocaleTimeString('es-AR');
+        box.innerText = `[${time}] ${msg}`;
+    }
+
+    function sendWebmanCmd(endpoint) {
+        const ip = getIp();
+        const url = `http://${ip}${endpoint}`;
+        updateStatus(`Enviando comando a ${url}...`);
+
+        // Disparo mediante Image tag / fetch para evitar bloqueos CORS en navegadores locales
+        const img = new Image();
+        img.src = url;
+        
+        fetch(url, { mode: 'no-cors' })
+            .then(() => updateStatus(`Comando enviado con éxito: ${endpoint}`))
+            .catch(() => updateStatus(`Comando emitido hacia: ${endpoint}`));
+    }
+
+    function mountContent() {
+        const path = getSelectedPath();
+        const fileName = document.getElementById('file-name').value.trim() || 'Directorio Raíz';
+        const mountEndpoint = `/mount.ps3${path}`;
+
+        sendWebmanCmd(mountEndpoint);
+        saveRecent(fileName, mountEndpoint);
+    }
+
+    function saveRecent(name, endpoint) {
+        let recents = JSON.parse(localStorage.getItem('ps3_explorer_recents') || '[]');
+        recents = recents.filter(item => item.endpoint !== endpoint);
+        recents.unshift({ name, endpoint });
+        if (recents.length > 5) recents.pop();
+        localStorage.setItem('ps3_explorer_recents', JSON.stringify(recents));
+        renderRecents();
+    }
+
+    function renderRecents() {
+        const list = document.getElementById('recent-list');
+        const recents = JSON.parse(localStorage.getItem('ps3_explorer_recents') || '[]');
+        list.innerHTML = '';
+
+        if (recents.length === 0) {
+            list.innerHTML = '<li class="recent-item" style="color:var(--text-muted)">Sin montajes recientes</li>';
+            return;
+        }
+
+        recents.forEach(item => {
+            const li = document.createElement('li');
+            li.className = 'recent-item';
+            li.innerHTML = `
+                <span class="recent-name" title="${item.endpoint}">${item.name}</span>
+                <button class="btn btn-secondary" style="width: auto; padding: 4px 8px; font-size: 0.75rem;" 
+                        onclick="sendWebmanCmd('${item.endpoint}')">▶️ Cargar</button>
+            `;
+            list.appendChild(li);
+        });
+    }
+
+    // Inicialización
+    updatePath();
+    renderRecents();
+</script>
+</body>
+</html>
