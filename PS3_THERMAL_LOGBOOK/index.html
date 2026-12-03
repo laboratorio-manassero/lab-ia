@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Thermal Logbook - Bitácora de Diagnóstico</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: #131c2e;
+            --accent-color: #00d2ff;
+            --accent-glow: rgba(0, 210, 255, 0.3);
+            --text-color: #e2e8f0;
+            --text-dim: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+            --border: #1e293b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.4;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 15px;
+        }
+        h1 { font-size: 1.5rem; color: var(--accent-color); text-transform: uppercase; letter-spacing: 1px; }
+        p.subtitle { color: var(--text-dim); font-size: 0.85rem; margin-top: 5px; }
+
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2);
+        }
+        .card h2 { font-size: 1.1rem; margin-bottom: 10px; color: var(--accent-color); display: flex; justify-content: space-between; align-items: center; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        
+        label { display: block; font-size: 0.8rem; color: var(--text-dim); margin-bottom: 4px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            background: #090d16;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        input:focus, select:focus { outline: 1px solid var(--accent-color); }
+        
+        button {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 8px 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+        button:hover { opacity: 0.9; }
+        button.secondary { background: #334155; color: var(--text-color); }
+        button.danger { background: var(--danger); color: #fff; }
+
+        .stats-box {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            background: #090d16;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .stat-val { font-size: 1.2rem; font-weight: bold; color: var(--accent-color); }
+        .stat-lbl { font-size: 0.75rem; color: var(--text-dim); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 10px; }
+        th, td { padding: 8px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { color: var(--text-dim); font-size: 0.75rem; text-transform: uppercase; }
+        
+        .badge {
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        .badge-stable { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+        .badge-warning { background: rgba(245, 158, 11, 0.2); color: var(--warning); }
+        .badge-freeze { background: rgba(239, 68, 68, 0.2); color: var(--danger); }
+
+        .flex-row { display: flex; gap: 10px; align-items: center; }
+        
+        footer { text-align: center; font-size: 0.75rem; color: var(--text-dim); margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Thermal Logbook</h1>
+        <p class="subtitle">Bitácora de Diagnóstico Térmico y Estabilidad para webMAN MOD</p>
+    </header>
+
+    <!-- Configuración webMAN -->
+    <div class="card">
+        <h2>Conexión webMAN MOD</h2>
+        <div class="grid">
+            <div>
+                <label for="ps3-ip">IP de la PS3:</label>
+                <input type="text" id="ps3-ip" placeholder="ej. 192.168.1.50">
+            </div>
+            <div style="display: flex; align-items: flex-end; gap: 10px;">
+                <button onclick="fetchWebmanTemp()" style="flex:1;">Consultar Sensores</button>
+            </div>
+        </div>
+        <div id="sensor-live" class="stats-box" style="margin-top: 10px;">
+            <div><span class="stat-lbl">CPU</span><br><span id="live-cpu" class="stat-val">--°C</span></div>
+            <div><span class="stat-lbl">RSX</span><br><span id="live-rsx" class="stat-val">--°C</span></div>
+            <div><span class="stat-lbl">Fan</span><br><span id="live-fan" class="stat-val">--%</span></div>
+        </div>
+    </div>
+
+    <!-- Nuevo Registro de Sesión -->
+    <div class="card">
+        <h2>Registrar Sesión Actual</h2>
+        <form id="log-form" onsubmit="saveSession(event)">
+            <div class="grid">
+                <div>
+                    <label for="game-name">Juego / Aplicación:</label>
+                    <input type="text" id="game-name" required placeholder="ej. Gran Turismo 6">
+                </div>
+                <div>
+                    <label for="status-select">Estado de Estabilidad:</label>
+                    <select id="status-select">
+                        <option value="Estable">Estable (Sin problemas)</option>
+                        <option value="Calor Alto">Temperatura Elevada</option>
+                        <option value="Cuelgue/Freeze">Cuelgue / Congelamiento</option>
+                        <option value="Crash a XMB">Crash a XMB / Error</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid">
+                <div>
+                    <label for="input-cpu">CPU (°C):</label>
+                    <input type="number" id="input-cpu" required placeholder="68">
+                </div>
+                <div>
+                    <label for="input-rsx">RSX (°C):</label>
+                    <input type="number" id="input-rsx" required placeholder="72">
+                </div>
+                <div>
+                    <label for="input-fan">Ventilador (%):</label>
+                    <input type="number" id="input-fan" required placeholder="35">
+                </div>
+            </div>
+            <div>
+                <label for="input-notes">Notas / Observaciones:</label>
+                <input type="text" id="input-notes" placeholder="ej. Jugando online por 2 horas, ruido moderado.">
+            </div>
+            <div class="flex-row">
+                <button type="submit">Guardar en Bitácora</button>
+                <button type="button" class="secondary" onclick="clearForm()">Limpiar Campos</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Historial y Bitácora -->
+    <div class="card">
+        <h2>
+            Historial de Registros
+            <div>
+                <button class="secondary" onclick="exportData()" style="font-size: 0.75rem; padding: 4px 8px;">Exportar JSON</button>
+                <button class="danger" onclick="clearData()" style="font-size: 0.75rem; padding: 4px 8px;">Borrar Todo</button>
+            </div>
+        </h2>
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha/Hora</th>
+                        <th>Juego</th>
+                        <th>CPU / RSX</th>
+                        <th>Fan</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <table id="log-table-body">
+                    <!-- Dinámico -->
+                </table>
+            </table>
+            <div id="no-data" style="text-align: center; color: var(--text-dim); padding: 20px; font-size: 0.85rem;">
+                No hay registros guardados todavía.
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        PS3_THERMAL_LOGBOOK &bull; Worker 3 &bull; Utilidades Livianas PS3 HEN + webMAN MOD
+    </footer>
+
+    <script>
+        const STORAGE_KEY = 'ps3_thermal_logs_v1';
+        const IP_KEY = 'ps3_webman_ip';
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedIp = localStorage.getItem(IP_KEY);
+            if (savedIp) {
+                document.getElementById('ps3-ip').value = savedIp;
+            }
+            renderLogs();
+        });
+
+        function getLogs() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch(e) {
+                return [];
+            }
+        }
+
+        function saveSession(e) {
+            e.preventDefault();
+            const ip = document.getElementById('ps3-ip').value;
+            if(ip) localStorage.setItem(IP_KEY, ip);
+
+            const newEntry = {
+                id: Date.now(),
+                date: new Date().toLocaleString('es-AR'),
+                game: document.getElementById('game-name').value,
+                cpu: document.getElementById('input-cpu').value,
+                rsx: document.getElementById('input-rsx').value,
+                fan: document.getElementById('input-fan').value,
+                status: document.getElementById('status-select').value,
+                notes: document.getElementById('input-notes').value
+            };
+
+            const logs = getLogs();
+            logs.unshift(newEntry);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+            
+            renderLogs();
+            clearForm();
+        }
+
+        function clearForm() {
+            document.getElementById('game-name').value = '';
+            document.getElementById('input-cpu').value = '';
+            document.getElementById('input-rsx').value = '';
+            document.getElementById('input-fan').value = '';
+            document.getElementById('input-notes').value = '';
+        }
+
+        function deleteLog(id) {
+            let logs = getLogs();
+            logs = logs.filter(item => item.id !== id);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+            renderLogs();
+        }
+
+        function clearData() {
+            if(confirm('¿Estás seguro de vaciar toda la bitácora térmica?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderLogs();
+            }
+        }
+
+        function exportData() {
+            const logs = getLogs();
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(logs, null, 2));
+            const dlAnchorElem = document.createElement('a');
+            dlAnchorElem.setAttribute("href", dataStr);
+            dlAnchorElem.setAttribute("download", "ps3_thermal_logbook.json");
+            dlAnchorElem.click();
+        }
+
+        function renderLogs() {
+            const logs = getLogs();
+            const tableBody = document.getElementById('log-table-body');
+            const noData = document.getElementById('no-data');
+            
+            tableBody.innerHTML = '';
+            
+            if (logs.length === 0) {
+                noData.style.display = 'block';
+                return;
+            }
+            
+            noData.style.display = 'none';
+            
+            logs.forEach(item => {
+                let badgeClass = 'badge-stable';
+                if(item.status.includes('Calor')) badgeClass = 'badge-warning';
+                if(item.status.includes('Cuelgue') || item.status.includes('Crash')) badgeClass = 'badge-freeze';
+
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td><small>${item.date}</small><br><strong>${item.game}</strong>${item.notes ? '<br><span style="color:var(--text-dim);font-size:0.75rem;">'+item.notes+'</span>' : ''}</td>
+                    <td>-</td>
+                    <td>${item.cpu}°C / ${item.rsx}°C</td>
+                    <td>${item.fan}%</td>
+                    <td><span class="badge ${badgeClass}">${item.status}</span></td>
+                    <td><button class="danger" style="padding:2px 6px;font-size:0.7rem;" onclick="deleteLog(${item.id})">X</button></td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        async function fetchWebmanTemp() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                alert('Por favor, ingresa la IP de tu PS3.');
+                return;
+            }
+            localStorage.setItem(IP_KEY, ip);
+            
+            // webMAN MOD JSON status endpoint or HTML scraping simulation via CORS/proxy. 
+            // Since browsers block raw cross-origin to PS3 without extension/CORS, we attempt fetch or instruct standard webman XML/JSON endpoint.
+            try {
+                // webMAN temp.ps3 or cpursx.ps3 endpoint
+                const url = `http://${ip}/cpursx.ps3`;
+                document.getElementById('live-cpu').innerText = '...';
+                document.getElementById('live-rsx').innerText = '...';
+                
+                // Note: Direct fetch might fail on strict CORS if not using specific webman format, 
+                // but standard webman serves plain text or html. Let's do a safe fallback fetch or prompt manual entry if blocked.
+                const response = await fetch(url, { mode: 'no-cors' });
+                // Since no-cors hides response, we provide a helper prompt or simulate success if reachable:
+                alert('Consulta enviada a webMAN MOD. Si el navegador bloquea la respuesta por CORS, podés ver los valores en pantalla de tu PS3 y cargarlos manualmente.');
+            } catch (err) {
+                alert('No se pudo conectar automáticamente con webMAN MOD (revisá la IP o restricciones de red/CORS). Podés ingresar los valores manualmente.');
+            }
+        }
+    </script>
+</body>
+</html>
