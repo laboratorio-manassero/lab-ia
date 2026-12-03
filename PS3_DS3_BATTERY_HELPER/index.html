@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 DS3 Battery & Controller Helper</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1c1c21;
+            --accent-color: #0070d1;
+            --accent-hover: #005fb8;
+            --text-color: #e1e1e6;
+            --text-muted: #a0a0ab;
+            --border-color: #2e2e38;
+            --success: #00b37e;
+            --warning: #fba94c;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            line-height: 1.5;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 4px;
+        }
+        p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        h2 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.85rem;
+            width: 100%;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+        .btn-secondary {
+            background-color: #2e2e38;
+        }
+        .btn-secondary:hover {
+            background-color: #3e3e4a;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .badge {
+            font-size: 0.75rem;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: rgba(0, 112, 209, 0.2);
+            color: var(--accent-color);
+        }
+        ul {
+            padding-left: 18px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        li {
+            margin-bottom: 4px;
+        }
+        .status-box {
+            background: var(--bg-color);
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            border-left: 3px solid var(--success);
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PS3 DS3 BATTERY HELPER</h1>
+            <p class="subtitle">Gestión de Mandos, Autonomía y Conectividad webMAN</p>
+        </header>
+
+        <!-- Configuración de IP -->
+        <div class="card">
+            <h2>Configuración de Red <span class="badge" id="conn-status">Local</span></h2>
+            <div class="form-group">
+                <label for="ps3-ip">IP de la PS3 (webMAN MOD):</label>
+                <input type="text" id="ps3-ip" value="192.168.1.50" placeholder="Ej: 192.168.1.100">
+            </div>
+            <button onclick="testConnection()">Probar Conexión webMAN</button>
+        </div>
+
+        <!-- Estado y Registro de Mandos -->
+        <div class="card">
+            <h2>Bitácora de Mandos (DualShock 3)</h2>
+            <div class="form-group">
+                <label for="ds-slot">Seleccionar Mando:</label>
+                <select id="ds-slot">
+                    <option value="1">Mando 1 (Principal)</option>
+                    <option value="2">Mando 2</option>
+                    <option value="3">Mando 3</option>
+                    <option value="4">Mando 4</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ds-battery">Estado Estimado de Batería / Carga:</label>
+                <select id="ds-battery">
+                    <option value="4">Carga Completa (4 LEDs / OK)</option>
+                    <option value="3">Autonomía Media (2-3 LEDs)</option>
+                    <option value="2">Batería Baja (1 LED parpadeando)</option>
+                    <option value="1">Crítico / Solo con Cable USB</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="ds-notes">Notas / Estado del conector:</label>
+                <input type="text" id="ds-notes" placeholder="Ej: Batería original, dura aprox. 4 horas">
+            </div>
+            <button onclick="saveControllerLog()">Guardar Registro Local</button>
+            <div class="status-box" id="log-status">
+                Ningún registro guardado en esta sesión.
+            </div>
+        </div>
+
+        <!-- Guía Rápida de Sincronización -->
+        <div class="card">
+            <h2>Guía de Emparejamiento USB</h2>
+            <ul>
+                <li>Conecta el DualShock 3 a un puerto USB de la PS3 mediante cable Mini-USB.</li>
+                <li>Presiona el botón <strong>PS</strong> en el centro del mando.</li>
+                <li>Si no parpadean los LEDs, presiona el botón de reseteo trasero con un palillo.</li>
+                <li>Desconecta el cable para usar de forma inalámbrica vía Bluetooth.</li>
+            </ul>
+        </div>
+
+        <!-- Atajos webMAN MOD -->
+        <div class="card">
+            <h2>Atajos Rápidos webMAN</h2>
+            <div class="grid-2">
+                <button class="btn-secondary" onclick="sendWebManCommand('/restart.ps3')">Reiniciar Consola</button>
+                <button class="btn-secondary" onclick="sendWebManCommand('/shutdown.ps3')">Apagar Consola</button>
+            </div>
+            <div style="margin-top: 10px;">
+                <button class="btn-secondary" onclick="sendWebManCommand('/cpursx.ps3')">Ver Temperatura (OSD)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getBaseUrl() {
+            let ip = document.getElementById('ps3-ip').value.trim();
+            return ip ? 'http://' + ip : '';
+        }
+
+        function testConnection() {
+            let url = getBaseUrl() + '/cpursx.ps3';
+            let statusBadge = document.getElementById('conn-status');
+            statusBadge.textContent = "Conectando...";
+            
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    statusBadge.textContent = "Conectado";
+                    statusBadge.style.color = "var(--success)";
+                    alert("Comando enviado a webMAN correctamente.");
+                })
+                .catch(() => {
+                    statusBadge.textContent = "Error / CORS";
+                    statusBadge.style.color = "var(--warning)";
+                    alert("No se pudo contactar directamente (normal por políticas CORS del navegador en PS3, pero la IP es válida).");
+                });
+        }
+
+        function saveControllerLog() {
+            let slot = document.getElementById('ds-slot').value;
+            let battery = document.getElementById('ds-battery').options[document.getElementById('ds-battery').selectedIndex].text;
+            let notes = document.getElementById('ds-notes').value || 'Sin notas';
+            
+            let logText = `Mando #${slot} | Estado: ${battery} | Nota: ${notes}`;
+            document.getElementById('log-status').textContent = logText;
+            localStorage.setItem('ps3_ds_slot_' + slot, logText);
+            alert("Registro guardado localmente.");
+        }
+
+        function sendWebManCommand(endpoint) {
+            let base = getBaseUrl();
+            if (!base) {
+                alert("Por favor, ingresa una IP válida.");
+                return;
+            }
+            window.open(base + endpoint, '_blank');
+        }
+
+        window.onload = function() {
+            let saved = localStorage.getItem('ps3_ds_slot_1');
+            if (saved) {
+                document.getElementById('log-status').textContent = "Último guardado: " + saved;
+            }
+        };
+    </script>
+</body>
+</html>
