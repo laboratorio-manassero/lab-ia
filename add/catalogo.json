@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-03 16:00:06 UTC",
+  "actualizado_en": "2026-12-03 16:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,12 +11,17 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 2,
+  "total_apps": 3,
   "apps": [
     {
       "nombre": "PS3_MOD_MENU_MANAGER",
       "archivoHtml": "PS3_MOD_MENU_MANAGER.html",
       "descripcion": "Qué hace: [Un gestor modular de paneles livianos para webMAN MOD en PS3. Permite activar o desactivar mediante interruptores independientes distintas secciones (Monitoreo térmico, Lanzador rápido de rutas, Comandos de energía del sistema) para evitar sobrecargar la memoria RAM del navegador web nativo de la PS3 durante sesiones largas.]\nCómo se usa"
+    },
+    {
+      "nombre": "PS3_SLEEP_TIMER",
+      "archivoHtml": "PS3_SLEEP_TIMER.html",
+      "descripcion": "Qué hace: Permite programar un temporizador de apagado automático o cuenta regresiva para tu PS3 con webMAN MOD. Es ideal para dejar la consola descargando contenido pesado, reproduciendo música o películas, y asegurarse de que se apague sola de forma segura tras cumplirse el tiempo estipulado, ahorrando energía y evitando desgaste innecesario.\nCóm"
     },
     {
       "nombre": "PS3_TOUCH_PAD",
