@@ -1,39 +1,33 @@
-/* style.css - Catálogo PS3 HEN + webMAN MOD (Me Mata Limón Aesthetic) */
+/* style.css */
 :root {
   --pr: #a88cd7;
   --pd: #8e66cf;
   --ink: #2d2a33;
   --soft: #f3eef9;
-  --b: rgba(168, 140, 215, .22);
+  --b: rgba(168,140,215,.22);
   --m: #6b7280;
-  --sh: 0 8px 28px rgba(115, 90, 160, .12);
-  --bg-gradient: linear-gradient(135deg, #f8f5fc 0%, #efe8f8 50%, #f5f0fa 100%);
+  --sh: 0 8px 28px rgba(115,90,160,.12);
+  --bg-grad: linear-gradient(135deg, #f8f5fc 0%, #efe8f8 50%, #f5f0fa 100%);
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-grad);
   color: var(--ink);
-  background: var(--bg-gradient);
   min-height: 100vh;
-  padding: 24px 16px;
-  line-height: 1.5;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
 }
 
 header {
+  width: 100%;
+  max-width: 900px;
   text-align: center;
-  margin-bottom: 32px;
-  padding: 0 12px;
+  margin-bottom: 2rem;
 }
 
 .emblem {
@@ -45,110 +39,99 @@ header {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 1.8rem;
+  color: var(--pd);
   box-shadow: var(--sh);
-  margin-bottom: 14px;
+  margin-bottom: 1rem;
 }
 
 h1 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 2.2rem;
-  font-weight: 700;
   color: var(--ink);
-  margin-bottom: 8px;
-  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
 }
 
-.subtitle {
-  font-size: 1rem;
+p.subtitle {
   color: var(--m);
-  max-width: 600px;
-  margin: 0 auto 24px auto;
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.search-bar-container {
+.search-container {
   position: relative;
+  width: 100%;
   max-width: 500px;
-  margin: 0 auto 28px auto;
-  display: flex;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid var(--b);
-  border-radius: 999px;
-  padding: 6px 16px;
-  box-shadow: var(--sh);
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.search-bar-container:focus-within {
-  border-color: var(--pr);
-  box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.2);
+  margin: 0 auto;
 }
 
 #searchInput {
-  flex: 1;
-  border: none;
-  background: transparent;
-  font-size: 0.95rem;
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 1rem;
+  border: 1px solid var(--b);
+  border-radius: 9999px;
+  background: #ffffff;
   color: var(--ink);
+  font-size: 1rem;
   outline: none;
-  padding: 6px 0;
+  box-shadow: var(--sh);
+  transition: border-color 0.2s;
 }
 
-#searchInput::placeholder {
-  color: var(--m);
-}
-
-.search-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+#searchInput:focus {
+  border-color: var(--pr);
 }
 
 #shortcutHint {
-  font-size: 0.75rem;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   background: var(--soft);
-  color: var(--pd);
+  color: var(--m);
+  font-size: 0.75rem;
   padding: 2px 6px;
   border-radius: 4px;
-  font-weight: 600;
+  border: 1px solid var(--b);
 }
 
 #btnClear {
-  background: transparent;
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
   border: none;
   color: var(--m);
   cursor: pointer;
-  font-size: 1.1rem;
+  font-size: 1rem;
   display: none;
-  padding: 2px 6px;
-  border-radius: 50%;
-}
-
-#btnClear:hover {
-  background: var(--soft);
-  color: var(--ink);
 }
 
 #searchStatus {
   text-align: center;
-  font-size: 0.85rem;
+  font-size: 0.875rem;
   color: var(--m);
-  margin-bottom: 16px;
-  min-height: 20px;
+  margin: 0.75rem 0 0 0;
+}
+
+main {
+  width: 100%;
+  max-width: 1000px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
 }
 
 .card {
   background: #ffffff;
   border: 1px solid var(--b);
-  border-radius: 14px;
-  padding: 20px;
+  border-radius: 12px;
+  padding: 1.5rem;
   box-shadow: var(--sh);
   display: flex;
   flex-direction: column;
@@ -157,98 +140,76 @@ h1 {
 }
 
 .card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(115, 90, 160, 0.16);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(115,90,160,.18);
 }
 
 .card h3 {
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.3rem;
   color: var(--ink);
-  margin-bottom: 8px;
+  margin-bottom: 0.5rem;
 }
 
 .card p {
-  font-size: 0.9rem;
   color: var(--m);
-  margin-bottom: 16px;
+  font-size: 0.925rem;
+  margin-bottom: 1rem;
+  line-height: 1.4;
 }
 
-.card-footer {
+.card-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  gap: 0.5rem;
   margin-top: auto;
-  gap: 10px;
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--pr);
-  color: #ffffff;
-  padding: 8px 16px;
+  padding: 0.5rem 1rem;
   border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
-  font-size: 0.85rem;
-  font-weight: 600;
+  cursor: pointer;
   transition: background 0.2s;
-  flex: 1;
 }
 
-.btn:hover {
+.btn-primary {
   background: var(--pd);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--pr);
 }
 
 .btn-secondary {
   background: var(--soft);
-  color: var(--pd);
-}
-
-.btn-secondary:hover {
-  background: #e4d8f2;
   color: var(--ink);
+  border: 1px solid var(--b);
 }
 
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 40px 20px;
+  padding: 3rem;
   background: #ffffff;
-  border: 1px dashed var(--b);
   border-radius: 12px;
-  color: var(--m);
-  font-size: 0.95rem;
-}
-
-footer {
-  text-align: center;
-  margin-top: 48px;
-  font-size: 0.8rem;
+  border: 1px solid var(--b);
   color: var(--m);
 }
 
-/* Vista Celular / Responsive */
 @media (max-width: 640px) {
   body {
-    padding: 16px 12px;
+    padding: 1rem 0.5rem;
   }
-  
   h1 {
     font-size: 1.8rem;
   }
-
   .grid {
     grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .search-bar-container {
-    padding: 8px 12px;
   }
 }
