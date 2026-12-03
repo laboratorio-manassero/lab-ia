@@ -1,1 +1,0 @@
-Calculadora de Tiempo de Recuperación de Inversión (Payback) en Pesos Argentinos ($ ARS). Permite calcular el tiempo exacto (en años y meses) para recuperar una inversión con flujos de caja constantes o variables, contemplando además la tasa de descuento anual (Payback Descontado) y el ROI total.
