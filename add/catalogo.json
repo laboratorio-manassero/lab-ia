@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03 19:20:06 UTC",
+  "actualizado_en": "2026-12-03 19:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 8,
+  "total_apps": 9,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
@@ -32,6 +32,11 @@
       "nombre": "PS3_NET_ISO_LAUNCHER",
       "archivoHtml": "PS3_NET_ISO_LAUNCHER.html",
       "descripcion": "Qué hace: [PS3_NET_ISO_LAUNCHER permite gestionar, buscar y lanzar juegos en formato ISO o carpetas desde la red (net0/net1) o dispositivos USB conectados a la PS3 mediante peticiones HTTP directas a webMAN MOD, ofreciendo una interfaz ágil, liviana y optimizada para el navegador de la consola o un celular.]\nCómo se usa: [1. Ingresá la dirección IP"
+    },
+    {
+      "nombre": "PS3_OSD_ANNOUNCER",
+      "archivoHtml": "PS3_OSD_ANNOUNCER.html",
+      "descripcion": "Qué hace:\nPS3_OSD_ANNOUNCER permite enviar notificaciones emergentes (popups en pantalla / OSD) directamente a la televisión donde se está usando la PS3 con webMAN MOD, controlado desde cualquier dispositivo con navegador (celular, tablet o PC) dentro de la misma red local.\n\nCómo se usa:\n1. Abrí `index.html` en el navegador de tu celular, tablet o "
     },
     {
       "nombre": "PS3_QUICK_MACRO_DECK",
