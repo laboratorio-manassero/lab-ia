@@ -4,41 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo PS3 HEN + webMAN MOD</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="emblem" aria-hidden="true">🎮</div>
-      <h1>Catálogo PS3 HEN</h1>
-      <p class="subtitle">Utilidades web livianas, paneles remotos y herramientas de apoyo optimizadas para webMAN MOD en navegador de PS3, celular o PC.</p>
-      
-      <div class="search-bar-container" role="search">
-        <input type="text" id="searchInput" placeholder="Buscá herramientas (ej. webMAN, temperatura...)" aria-label="Buscar utilidades">
-        <div class="search-actions">
-          <span id="shortcutHint">/</span>
-          <button id="btnClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
-        </div>
+  <header>
+    <div class="emblem" aria-hidden="true">🎮</div>
+    <h1>Utilidades PS3 HEN</h1>
+    <p class="subtitle">Herramientas web livianas y paneles remotos optimizados para webMAN MOD</p>
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="Buscar utilidades..." autocomplete="off">
+      <button id="btnClear" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">✕</button>
+      <span id="shortcutHint">/</span>
+    </div>
+    <div id="searchStatus" aria-live="polite"></div>
+  </header>
+
+  <main>
+    <div class="grid" id="appsGrid">
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <p>No se encontraron utilidades PS3 / webMAN que coincidan con tu búsqueda.</p>
       </div>
-      <div id="searchStatus" aria-live="polite"></div>
-    </header>
+    </div>
+  </main>
 
-    <main>
-      <div class="grid" id="appsGrid">
-        <div class="empty-state" id="emptyState" style="display:none;">
-          <p>No se encontraron utilidades PS3 / webMAN que coincidan con tu búsqueda.</p>
-        </div>
-      </div>
-    </main>
-
-    <footer>
-      <p>Fábrica Autónoma de Utilidades Web — PS3 HEN + webMAN MOD (es-AR)</p>
-    </footer>
-  </div>
-
-  <script src="./add/catalogo.js" defer></script>
+  <script src="./add/catalogo.js"></script>
 </body>
 </html>
