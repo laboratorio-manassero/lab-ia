@@ -1,1 +1,0 @@
-Calculadora práctica para autónomos y freelancers orientada a Argentina que determina cuánto cobrar por hora y por proyecto para alcanzar el sueldo neto mensual deseado en pesos argentinos ($ / ARS). Incluye desglose de impuestos estimados, gastos fijos mensuales operativos, días no laborables o vacaciones y porcentaje de horas facturables.
