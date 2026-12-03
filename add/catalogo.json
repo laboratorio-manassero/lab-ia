@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03 21:20:06 UTC",
+  "actualizado_en": "2026-12-03 21:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 12,
+  "total_apps": 13,
   "apps": [
     {
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
@@ -42,6 +42,11 @@
       "nombre": "PS3_OSD_ANNOUNCER",
       "archivoHtml": "PS3_OSD_ANNOUNCER.html",
       "descripcion": "Qué hace:\nPS3_OSD_ANNOUNCER permite enviar notificaciones emergentes (popups en pantalla / OSD) directamente a la televisión donde se está usando la PS3 con webMAN MOD, controlado desde cualquier dispositivo con navegador (celular, tablet o PC) dentro de la misma red local.\n\nCómo se usa:\n1. Abrí `index.html` en el navegador de tu celular, tablet o "
+    },
+    {
+      "nombre": "PS3_QUICK_DISC_MANAGER",
+      "archivoHtml": "PS3_QUICK_DISC_MANAGER.html",
+      "descripcion": "Qué hace: [Permite controlar de forma rápida, táctil y visual la bandeja virtual y física de tu PS3 con webMAN MOD. Incluye botones de acceso directo para expulsar disco, insertar, desmontar juegos virtuales (ISO), verificar el estado actual del lector y refrescar la información del sistema en tiempo real.]\nCómo se usa: [1. Abrir la utilidad desde "
     },
     {
       "nombre": "PS3_QUICK_FAV_LAUNCHER",
