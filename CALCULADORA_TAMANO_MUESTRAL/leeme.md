@@ -1,1 +1,0 @@
-Esta utilidad estadística calcula el tamaño de muestra ideal para encuestas, investigaciones de mercado o experimentos cuantitativos según el tamaño de la población, nivel de confianza y margen de error deseado. También permite calcular el margen de error real si ya se cuenta con una muestra determinada.
