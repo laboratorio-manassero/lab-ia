@@ -1,0 +1,8 @@
+ESTILO_FIJADO: SI
+- Enfoque del catálogo: Utilidades web livianas, paneles remotos y herramientas de apoyo pensadas para PS3 con HEN + webMAN MOD (navegador de PS3, celular o PC), diseñadas para no sobrecargar la RAM del XMB, con menús/submenús modulares y guías claras de uso en leeme.md.
+- Idioma y localización: Español claro y natural para Argentina (es-AR). Si en algún texto o utilidad aparece moneda, usar formato argentino ($ / ARS, punto de miles y coma decimal) y evitar euros (€) por defecto.
+- Identidad y paleta: Estilo limpio, cálido y editorial inspirado en "Me Mata Limón". Fondo claro con degradado suave lila/lavanda (#f8f5fc hacia #efe8f8 y #f5f0fa), tarjetas y paneles en blanco (#ffffff) con borde sutil (rgba(168,140,215,.22)) y sombra suave (0 8px 28px rgba(115,90,160,.12)). Texto principal #2d2a33, texto secundario #6b7280, y acentos en violeta/lila (#a88cd7 y #8e66cf).
+- Tipografía: Títulos con serif elegante (Playfair Display, con fallback a Georgia/serif) y textos/controles con sans-serif limpia (Inter, system-ui, sans-serif).
+- Estructura y tarjetas: Las tarjetas se cargan dinámicamente desde ./add/catalogo.json mediante ./add/catalogo.js dentro de #appsGrid para mantener index.html liviano. Encabezado superior sobrio con emblema circular, título del catálogo, subtítulo breve y buscador con opción de limpiar y atajo "/".
+- Vista PC y celular: En PC, contenedor amplio centrado y grilla multi-columna equilibrada. En celular, una sola columna cómoda, áreas táctiles amplias y cero desborde horizontal.
+- Regla de evolución y fusión: Mantener esta estética, variables CSS y estructura limpia en corridas incrementales.
