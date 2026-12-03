@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Net & USB ISO Launcher - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #00e676;
+            --accent-hover: #00c853;
+            --text-color: #e0e0e0;
+            --text-dim: #9e9e9e;
+            --border-color: #333333;
+            --danger-color: #ff5252;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+        .card {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 4px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px;
+            background-color: #2c2c2c;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+        .row .form-group {
+            flex: 1;
+        }
+        button {
+            background-color: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 10px 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+        button.danger {
+            background-color: var(--danger-color);
+            color: #fff;
+        }
+        button.danger:hover {
+            background-color: #ff1744;
+        }
+        .game-list {
+            max-height: 250px;
+            overflow-y: auto;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            background: #161616;
+        }
+        .game-item {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+        .game-item:last-child {
+            border-bottom: none;
+        }
+        .game-info {
+            flex: 1;
+            margin-right: 10px;
+            word-break: break-all;
+        }
+        .game-path {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            width: auto;
+        }
+        #status-bar {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #111;
+            border-left: 4px solid var(--accent-color);
+            font-size: 0.85rem;
+            color: var(--text-dim);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 NET & USB ISO LAUNCHER</h1>
+        <p class="subtitle">Utilidad web liviana para webMAN MOD (HEN)</p>
+    </header>
+
+    <div class="card">
+        <h2>Configuración de Conexión</h2>
+        <div class="row">
+            <div class="form-group">
+                <label for="ps3-ip">IP de la PS3</label>
+                <input type="text" id="ps3-ip" value="192.168.1.100" placeholder="Ej: 192.168.1.50">
+            </div>
+            <div class="form-group">
+                <label for="ps3-port">Puerto</label>
+                <input type="text" id="ps3-port" value="80" placeholder="80">
+            </div>
+        </div>
+        <button onclick="guardarConfig()">Guardar Configuración</button>
+    </div>
+
+    <div class="card">
+        <h2>Lanzador Rápido por Ruta WebMAN</h2>
+        <div class="form-group">
+            <label for="iso-path">Ruta completa del ISO o Carpeta (ej: /dev_usb000/PS3ISO/juego.iso o /net0/PS3ISO/...)</label>
+            <input type="text" id="iso-path" placeholder="/dev_usb000/PS3ISO/JUEGO.ISO">
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <button onclick="montarISOManual()">Montar ISO</button>
+            </div>
+            <div class="form-group">
+                <button class="danger" onclick="ejectISO()">Expulsar / Desmontar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Biblioteca Rápida / Accesos Directos</h2>
+        <div class="form-group">
+            <label for="filtro-juegos">Filtrar juegos precargados:</label>
+            <input type="text" id="filtro-juegos" placeholder="Escribí para buscar..." oninput="filtrarJuegos()">
+        </div>
+        <div class="game-list" id="lista-juegos">
+            <!-- Items de ejemplo precargados editables -->
+            <div class="game-item" data-name="gran turismo 6">
+                <div class="game-info">
+                    <strong>Gran Turismo 6</strong>
+                    <div class="game-path">/dev_usb000/PS3ISO/Gran_Turismo_6.iso</div>
+                </div>
+                <button class="btn-sm" onclick="montarDirecto('/dev_usb000/PS3ISO/Gran_Turismo_6.iso')">Montar</button>
+            </div>
+            <div class="game-item" data-name="the last of us">
+                <div class="game-info">
+                    <strong>The Last of Us</strong>
+                    <div class="game-path">/dev_usb001/PS3ISO/TLOU.iso</div>
+                </div>
+                <button class="btn-sm" onclick="montarDirecto('/dev_usb001/PS3ISO/TLOU.iso')">Montar</button>
+            </div>
+            <div class="game-item" data-name="god of war ascension net">
+                <div class="game-info">
+                    <strong>God of War Ascension (Net)</strong>
+                    <div class="game-path">/net0/PS3ISO/GOW_Ascension.iso</div>
+                </div>
+                <button class="btn-sm" onclick="montarDirecto('/net0/PS3ISO/GOW_Ascension.iso')">Montar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="status-bar">Estado: Listo para conectar con webMAN MOD.</div>
+
+    <script>
+        function getBaseUrl() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            const port = document.getElementById('ps3-port').value.trim() || '80';
+            return `http://${ip}:${port}`;
+        }
+
+        function actualizarEstado(texto, esError = false) {
+            const bar = document.getElementById('status-bar');
+            bar.textContent = "Estado: " + texto;
+            bar.style.borderLeftColor = esError ? "var(--danger-color)" : "var(--accent-color)";
+        }
+
+        function guardarConfig() {
+            const ip = document.getElementById('ps3-ip').value;
+            localStorage.setItem('ps3_ip', ip);
+            actualizarEstado("Configuración guardada correctamente.");
+        }
+
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) {
+                document.getElementById('ps3-ip').value = savedIp;
+            }
+        }
+
+        function montarISOManual() {
+            const path = document.getElementById('iso-path').value.trim();
+            if (!path) {
+                actualizarEstado("Error: Ingresá una ruta válida.", true);
+                return;
+            }
+            montarDirecto(path);
+        }
+
+        function montarDirecto(path) {
+            const baseUrl = getBaseUrl();
+            // webMAN MOD mount command format: /mount.ps3<path>
+            const url = `${baseUrl}/mount.ps3${path}`;
+            actualizarEstado("Enviando orden de montaje a webMAN...");
+
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    actualizarEstado(`¡Orden enviada! Juego montado: ${path}`);
+                })
+                .catch(err => {
+                    actualizarEstado(`Error de red al conectar con webMAN: ${err.message}`, true);
+                });
+        }
+
+        function ejectISO() {
+            const baseUrl = getBaseUrl();
+            const url = `${baseUrl}/eject.ps3`;
+            actualizarEstado("Enviando orden de expulsión...");
+
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    actualizarEstado("¡Disco/Juego desmontado con éxito!");
+                })
+                .catch(err => {
+                    actualizarEstado(`Error al expulsar: ${err.message}`, true);
+                });
+        }
+
+        function filtrarJuegos() {
+            const filtro = document.getElementById('filtro-juegos').value.toLowerCase();
+            const items = document.querySelectorAll('.game-item');
+            
+            items.forEach(item => {
+                const nombre = item.getAttribute('data-name');
+                if (nombre.includes(filtro)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
