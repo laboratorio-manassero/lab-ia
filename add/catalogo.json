@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-03 23:20:06 UTC",
+  "actualizado_en": "2026-12-03 23:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 16,
+  "total_apps": 17,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -22,6 +22,11 @@
       "nombre": "PS3_CONFIG_PRESET_SWITCHER",
       "archivoHtml": "PS3_CONFIG_PRESET_SWITCHER.html",
       "descripcion": "Qué hace: [PS3_CONFIG_PRESET_SWITCHER permite crear, guardar y cambiar perfiles de configuración y comandos rápidos para webMAN MOD en tu PS3 con un solo toque, facilitando el cambio entre modos de uso (ej. refrigeración agresiva para juegos pesados, modo silencioso para multimedia o emuladores) y ahorrando memoria mediante un diseño modular con se"
+    },
+    {
+      "nombre": "PS3_DS3_BATTERY_HELPER",
+      "archivoHtml": "PS3_DS3_BATTERY_HELPER.html",
+      "descripcion": "Qué hace: [PS3_DS3_BATTERY_HELPER es una utilidad web liviana diseñada para asistir en el mantenimiento, registro de estado de batería, solución de problemas de emparejamiento y control remoto de la PS3 con webMAN MOD, enfocándose en los mandos DualShock 3.]\nCómo se usa: [1. Abrir la utilidad desde el navegador de la PS3 o cualquier dispositivo en "
     },
     {
       "nombre": "PS3_FAN_PROFILE_TESTER",
