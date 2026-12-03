@@ -1,1 +1,0 @@
-Simula la cuota mensual de una hipoteca mediante el sistema de amortización francés. Permite ajustar capital, tipo de interés y plazo de años, además de simular el impacto de hacer amortizaciones parciales anticipadas (reduciendo cuota o plazo) y visualizando el ahorro total de intereses.
