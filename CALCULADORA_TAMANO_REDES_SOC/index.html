@@ -411,7 +411,7 @@
         function updateInfo() {
             const platform = platformSelect.value;
             const idx = formatSelect.value;
-            const preset = PRESETS[platform][idx];
+            const preset = PRESETS[platform] ? PRESETS[platform][idx] : null;
 
             if (!preset) return;
 
@@ -478,36 +478,41 @@
         formatSelect.addEventListener('change', updateInfo);
 
         function fallbackCopy(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.select();
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
             try {
                 document.execCommand('copy');
-                showToast('¡Ficha técnica copiada!');
+                showToast('¡Ficha técnica copiada al portapapeles!');
             } catch (err) {
-                showToast('Error al copiar ficha técnica');
+                showToast('No se pudo copiar automáticamente');
             }
-            document.body.removeChild(textarea);
+            document.body.removeChild(textArea);
         }
 
         downloadSpecsBtn.addEventListener('click', () => {
             const platformName = platformSelect.options[platformSelect.selectedIndex].text;
             const formatName = formatSelect.options[formatSelect.selectedIndex].text;
-            const platformKey = platformSelect.value;
             const idx = formatSelect.value;
-            const preset = PRESETS[platformKey][idx];
+            const preset = PRESETS[platformSelect.value][idx];
 
-            if (!preset) return;
-
-            const specs = `FICHA TÉCNICA DE IMAGEN\n--------------------------\nPlataforma: ${platformName}\nFormato: ${formatName}\nDimensiones: ${preset.width} x ${preset.height} px\nRelación de Aspecto: ${preset.ratio}\nArchivos Recomendados: ${preset.type}`;
+            const specs = `Ficha Técnica - Redes Sociales\n` +
+                          `Plataforma: ${platformName}\n` +
+                          `Formato: ${formatName}\n` +
+                          `Dimensiones: ${preset.width} x ${preset.height} px\n` +
+                          `Relación de Aspecto: ${preset.ratio}\n` +
+                          `Formatos recomendados: ${preset.type}`;
 
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(specs)
-                    .then(() => showToast('¡Ficha técnica copiada!'))
-                    .catch(() => fallbackCopy(specs));
+                navigator.clipboard.writeText(specs).then(() => {
+                    showToast('¡Ficha técnica copiada al portapapeles!');
+                }).catch(() => {
+                    fallbackCopy(specs);
+                });
             } else {
                 fallbackCopy(specs);
             }
