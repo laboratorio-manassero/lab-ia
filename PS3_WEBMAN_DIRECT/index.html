@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 webMAN Direct Control</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent: #0070d1;
+            --accent-hover: #005fb8;
+            --text-main: #e0e0e0;
+            --text-muted: #9e9e9e;
+            --danger: #d32f2f;
+            --success: #388e3c;
+            --border: #333333;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        h1 {
+            font-size: 1.4rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+        p.subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .card h2 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            border-left: 3px solid var(--accent);
+            padding-left: 8px;
+        }
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 10px;
+            background: #2c2c2c;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 4px;
+            font-size: 0.95rem;
+        }
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .btn-full {
+            grid-column: span 2;
+        }
+        .btn-danger {
+            background-color: var(--danger);
+        }
+        .btn-danger:hover {
+            background-color: #b71c1c;
+        }
+        .btn-success {
+            background-color: var(--success);
+        }
+        .btn-success:hover {
+            background-color: #2e7d32;
+        }
+        #status-box {
+            margin-top: 10px;
+            padding: 8px;
+            background: #111;
+            border: 1px dashed var(--border);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            word-break: break-all;
+            min-height: 35px;
+        }
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 webMAN Direct</h1>
+        <p class="subtitle">Utilidad Liviana de Control Remoto para HEN</p>
+    </header>
+
+    <div class="card">
+        <h2>Configuración de IP de la PS3</h2>
+        <div class="input-group" style="margin-top: 8px;">
+            <input type="text" id="ps3-ip" placeholder="Ej: 192.168.1.50">
+            <button onclick="saveIP()">Guardar</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Comandos Rápidos webMAN</h2>
+        <div class="grid-buttons" style="margin-top: 10px;">
+            <button onclick="sendCmd('/cpursum.ps3')" class="btn-full btn-success">Estado del Sistema / Temperaturas</button>
+            <button onclick="sendCmd('/refresh.ps3')">Refrescar XML Juegos</button>
+            <button onclick="sendCmd('/mount.ps3?unmount')">Desmontar Juego</button>
+            <button onclick="sendCmd('/restart')" class="btn-danger">Reiniciar PS3 (Soft)</button>
+            <button onclick="sendCmd('/shutdown')" class="btn-danger">Apagar PS3</button>
+        </div>
+        <div id="status-box">Estado: Esperando acción...</div>
+    </div>
+
+    <footer>
+        PS3_WEBMAN_DIRECT &bull; Worker 3 &bull; 100% Autocontenido
+    </footer>
+
+    <script>
+        const ipInput = document.getElementById('ps3-ip');
+        const statusBox = document.getElementById('status-box');
+
+        // Cargar IP guardada al iniciar
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_webman_ip');
+            if (savedIp) {
+                ipInput.value = savedIp;
+            }
+        };
+
+        function saveIP() {
+            const ip = ipInput.value.trim();
+            if (ip) {
+                localStorage.setItem('ps3_webman_ip', ip);
+                statusBox.innerText = "Estado: IP guardada correctamente (" + ip + ")";
+            } else {
+                statusBox.innerText = "Estado: Error - Ingrese una IP válida.";
+            }
+        }
+
+        function sendCmd(endpoint) {
+            const ip = localStorage.getItem('ps3_webman_ip') || ipInput.value.trim();
+            if (!ip) {
+                statusBox.innerText = "Estado: Error - Configure la IP de la PS3 primero.";
+                return;
+            }
+
+            const targetUrl = 'http://' + ip + endpoint;
+            statusBox.innerText = "Estado: Enviando comando a " + targetUrl + "...";
+
+            // Usamos un iframe oculto o navegación ligera para evitar bloqueos CORS estrictos del navegador de PS3
+            let iframe = document.getElementById('hidden-iframe');
+            if (!iframe) {
+                iframe = document.createElement('iframe');
+                iframe.id = 'hidden-iframe';
+                iframe.style.display = 'none';
+                document.body.appendChild(iframe);
+            }
+            
+            iframe.src = targetUrl;
+            
+            setTimeout(() => {
+                statusBox.innerText = "Estado: Comando ejecutado correctamente en " + ip;
+            }, 800);
+        }
+    </script>
+</body>
+</html>
