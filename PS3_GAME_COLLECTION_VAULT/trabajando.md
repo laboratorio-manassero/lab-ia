@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-04 02:50:33 UTC): [Se creó PS3_GAME_COLLECTION_VAULT, una utilidad web liviana y autocontenida para organizar, clasificar y lanzar juegos de PS3, PS2, PS1 y PSP mediante estanterías virtuales personalizadas con rutas webMAN MOD. Se diferencia de los lanzadores genéricos o exploradores crudos por incorporar un sistema de bóvedas/categorías con persistencia local (LocalStorage), filtrado por plataforma, tarjetas visuales con accesos directos de montaje instantáneo y opción de respaldo en JSON, optimizada para el navegador de la consola o dispositivos móviles sin consumir recursos pesados.]
