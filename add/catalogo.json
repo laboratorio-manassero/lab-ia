@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-04 01:00:06 UTC",
+  "actualizado_en": "2026-12-04 01:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 18,
+  "total_apps": 19,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -37,6 +37,11 @@
       "nombre": "PS3_FTP_SAVE_ASSISTANT",
       "archivoHtml": "PS3_FTP_SAVE_ASSISTANT.html",
       "descripcion": "Qué hace: [Guía de forma interactiva y ordenada el proceso de respaldo por FTP de partidas guardadas (saves), perfiles y configuraciones livianas de la PS3. Permite almacenar la IP de tu consola, seguir un checklist paso a paso y verificar rutas comunes de webMAN MOD y HEN.]\nCómo se usa: [1. Ingresá la dirección IP de tu PS3 con webMAN MOD activo. "
+    },
+    {
+      "nombre": "PS3_MEDIA_REMOTE_DECK",
+      "archivoHtml": "PS3_MEDIA_REMOTE_DECK.html",
+      "descripcion": "Qué hace: [PS3_MEDIA_REMOTE_DECK provee un panel de control remoto web liviano y táctil para tu celular o tablet, diseñado para manejar la reproducción de contenidos multimedia y acciones rápidas en tu PS3 con webMAN MOD sin necesidad de usar el control físico DualShock.]\nCómo se usa: [1. Conectá tu celular a la misma red Wi-Fi que la PS3. 2. Abrí "
     },
     {
       "nombre": "PS3_MOD_MENU_MANAGER",
