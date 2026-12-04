@@ -290,7 +290,7 @@
     </div>
 
     <nav id="nav-tabs">
-        <button class="tab-btn active" onclick="switchTab('config-mod')">Ajustes RAM</button>
+        <button class="tab-btn active" id="tab-config" onclick="switchTab('config-mod')">Ajustes RAM</button>
         <button class="tab-btn" id="tab-disc" onclick="switchTab('disc-mod')">Discos / ISOs</button>
         <button class="tab-btn" id="tab-sys" onclick="switchTab('sys-mod')">Sistema</button>
         <button class="tab-btn" id="tab-osd" onclick="switchTab('osd-mod')">OSD / Avisos</button>
@@ -343,14 +343,14 @@
         </div>
     </div>
 
-    <!-- MÓDULO 2: SISTEMA Y ENERGA -->
+    <!-- MÓDULO 2: SISTEMA Y ENERGÍA -->
     <div id="sys-mod" class="module-section">
         <div class="section-title">Control de Sistema</div>
         <div class="grid-buttons">
             <button class="cmd-btn" onclick="sendCmd('/cpursx.ps3')">Ver Temp CPU/RSX</button>
             <button class="cmd-btn" onclick="sendCmd('/restart.ps3')">Reiniciar Soft</button>
             <button class="cmd-btn" onclick="sendCmd('/restart.ps3$vsh')">Reiniciar VSH</button>
-            <button class="cmd-btn class=btn-danger" style="color:#ff8a80;" onclick="sendCmd('/shutdown.ps3')">Apagar Consola</button>
+            <button class="cmd-btn btn-danger" style="color:#ff8a80;" onclick="sendCmd('/shutdown.ps3')">Apagar Consola</button>
         </div>
     </div>
 
@@ -387,6 +387,23 @@
             osd: localStorage.getItem('mod_osd') !== 'false'
         };
 
+        function log(msg, isErr) {
+            var logConsole = document.getElementById('log-console');
+            if (!logConsole) return;
+            var entry = document.createElement('div');
+            entry.className = 'log-entry' + (isErr ? ' err' : '');
+            var now = new Date();
+            var timeStr = now.toTimeString().split(' ')[0];
+            entry.innerText = '[' + timeStr + '] ' + msg;
+            logConsole.appendChild(entry);
+            logConsole.scrollTop = logConsole.scrollHeight;
+        }
+
+        function clearLog() {
+            var logConsole = document.getElementById('log-console');
+            if (logConsole) logConsole.innerHTML = '';
+        }
+
         function applyModuleSettingsUI() {
             document.getElementById('mod-disc-check').checked = modulesState.disc;
             document.getElementById('mod-sys-check').checked = modulesState.sys;
@@ -402,7 +419,7 @@
             var modSec = document.getElementById(modId);
             if (!isEnabled) {
                 tabBtn.classList.add('disabled-tab');
-                if (modSec.classList.contains('active')) {
+                if (modSec && modSec.classList.contains('active')) {
                     switchTab('config-mod');
                 }
             } else {
@@ -412,7 +429,7 @@
 
         function saveIP() {
             var ip = document.getElementById('ps3-ip').value.trim();
-            if(ip) {
+            if (ip) {
                 localStorage.setItem('ps3_ip', ip);
                 currentIP = ip;
                 log('IP guardada correctamente: ' + currentIP);
@@ -445,18 +462,20 @@
                 tabs[j].classList.remove('active');
             }
 
-            document.getElementById(tabId).classList.add('active');
+            var targetSec = document.getElementById(tabId);
+            if (targetSec) targetSec.classList.add('active');
 
-            // Resaltar botón activo
-            for (var k = 0; k < tabs.length; k++) {
-                if (tabs[k].getAttribute('onclick').indexOf(tabId) !== -1) {
-                    tabs[k].classList.add('active');
-                }
-            }
+            var tabMap = {
+                'config-mod': 'tab-config',
+                'disc-mod': 'tab-disc',
+                'sys-mod': 'tab-sys',
+                'osd-mod': 'tab-osd'
+            };
+            var activeTabBtn = document.getElementById(tabMap[tabId]);
+            if (activeTabBtn) activeTabBtn.classList.add('active');
         }
 
         function purgeDOMAndRAM() {
-            // Forzar recolección de basura visual y vaciado de registro
             clearLog();
             log('Iniciando purga de módulos inactivos...');
             applyModuleSettingsUI();
@@ -471,7 +490,7 @@
 
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
-            xhr.timeout = 4000;
+            xhr.timeout = 5000;
 
             xhr.onload = function() {
                 if (xhr.status === 200 || xhr.status === 0) {
@@ -482,45 +501,39 @@
             };
 
             xhr.onerror = function() {
-                log('Solicitud enviada (Comando ejecutado en webMAN)', false);
+                log('Comando enviado a webMAN MOD (Solicitud HTTP finalizada).');
             };
 
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado (Consola procesando)', false);
+                log('Tiempo de espera agotado al conectar con ' + targetIP, true);
             };
 
-            xhr.send();
+            try {
+                xhr.send();
+            } catch (e) {
+                log('Error de envío: ' + e.message, true);
+            }
         }
 
         function sendOSD() {
-            var txt = document.getElementById('osd-text').value.trim();
-            if(!txt) return;
-            var encoded = encodeURIComponent(txt);
-            sendCmd('/popup.ps3/' + encoded);
-            document.getElementById('osd-text').value = '';
+            var txtInput = document.getElementById('osd-text');
+            var text = txtInput ? txtInput.value.trim() : '';
+            if (!text) {
+                log('Escribí un mensaje OSD antes de enviar.', true);
+                return;
+            }
+            var encodedText = encodeURIComponent(text);
+            sendCmd('/popup.ps3/' + encodedText);
         }
 
         function testConnection() {
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
             sendCmd('/cpursx.ps3');
         }
 
-        function log(msg, isErr) {
-            var consoleEl = document.getElementById('log-console');
-            var entry = document.createElement('div');
-            entry.className = 'log-entry' + (isErr ? ' err' : '');
-            var time = new Date().toLocaleTimeString();
-            entry.innerText = '[' + time + '] ' + msg;
-            consoleEl.appendChild(entry);
-            consoleEl.scrollTop = consoleEl.scrollHeight;
-        }
-
-        function clearLog() {
-            document.getElementById('log-console').innerHTML = '';
-        }
-
-        // Carga inicial
+        // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
+        log('PS3 Browser RAM Saver iniciado. Listo.');
     </script>
 </body>
 </html>
