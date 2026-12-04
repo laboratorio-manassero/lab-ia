@@ -14,3 +14,4 @@ Precauciones:
 - Se recomienda instalar siempre las actualizaciones de un juego en orden numérico ascendente (ej. 1.01 -> 1.02 -> 1.03) a menos que la actualización sea acumulativa.
 - Asegurate de que el Title ID ingresado coincida exactamente con la región de tu copia del juego.
 - Los paquetes descargados deben ser colocados en `/dev_hdd0/packages` o en la raíz de un pendrive USB (FAT32/exFAT) para ser instalados correctamente mediante el Administrador de Archivos PKG (Package Manager) del XMB.
+- Mantené el uso libre de scripts o bucles pesados en el navegador web de la consola para evitar cierres por falta de memoria RAM.
