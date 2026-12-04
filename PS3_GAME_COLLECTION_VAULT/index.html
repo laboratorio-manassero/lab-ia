@@ -191,14 +191,16 @@
             }
         }
 
-        function mountGame(path) {
+        function mountGame(index) {
             const ip = document.getElementById('ps3Ip').value.trim();
             if(!ip) {
                 showAlert("Configura primero la IP de tu PS3 arriba.", "error");
                 return;
             }
-            const url = `http://${ip}${path}`;
-            showAlert(`Montando: ${path}...`, "success");
+            const g = games[index];
+            if(!g) return;
+            const url = `http://${ip}${g.path}`;
+            showAlert(`Montando: ${g.title}...`, "success");
             document.getElementById('execFrame').src = url;
         }
 
@@ -236,7 +238,7 @@
                     </div>
                     <div class="card-path">${escapeHtml(g.path)}</div>
                     <div class="card-actions">
-                        <button class="success" onclick="mountGame('${g.path}')">🚀 Montar</button>
+                        <button class="success" onclick="mountGame(${realIndex})">🚀 Montar</button>
                         <button onclick="editGame(${realIndex})">✏️</button>
                         <button class="danger" onclick="deleteGame(${realIndex})">🗑️</button>
                     </div>
