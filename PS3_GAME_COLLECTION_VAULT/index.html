@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Game Collection Vault</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent: #1f6feb;
+            --accent-hover: #388bfd;
+            --danger: #da3633;
+            --success: #238636;
+            --ps3-blue: #003087;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); padding: 12px; line-height: 1.4; }
+        header { display: flex; flex-direction: column; gap: 8px; background: var(--panel-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; margin-bottom: 12px; }
+        h1 { font-size: 1.2rem; color: #fff; display: flex; align-items: center; gap: 8px; }
+        .config-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        input, select, button { background: #0d1117; border: 1px solid var(--border-color); color: var(--text-main); padding: 8px 10px; border-radius: 6px; font-size: 0.9rem; }
+        input[type="text"] { flex: 1; min-width: 150px; }
+        button { background: var(--accent); color: white; border: none; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        button:hover { background: var(--accent-hover); }
+        button.danger { background: var(--danger); }
+        button.success { background: var(--success); }
+        .vault-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+        .filter-btn { background: var(--panel-bg); border: 1px solid var(--border-color); color: var(--text-muted); }
+        .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+        .card { background: var(--panel-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; gap: 8px; position: relative; }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+        .card-title { font-size: 1rem; font-weight: bold; color: #fff; word-break: break-word; }
+        .badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: #30363d; font-weight: bold; text-transform: uppercase; }
+        .badge.ps3 { background: #003087; color: #fff; }
+        .badge.ps2 { background: #238636; color: #fff; }
+        .badge.ps1 { background: #8957e5; color: #fff; }
+        .badge.psp { background: #da3633; color: #fff; }
+        .card-path { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; background: #0d1117; padding: 6px; border-radius: 4px; border: 1px solid var(--border-color); }
+        .card-actions { display: flex; gap: 6px; margin-top: auto; }
+        .card-actions button { flex: 1; padding: 6px; font-size: 0.85rem; }
+        .modal-form { background: var(--panel-bg); border: 1px solid var(--border-color); padding: 12px; border-radius: 8px; margin-bottom: 12px; display: none; }
+        .modal-form.open { display: block; }
+        .form-group { margin-bottom: 8px; }
+        .form-group label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 4px; }
+        .status-msg { font-size: 0.85rem; padding: 6px; border-radius: 4px; margin-top: 8px; display: none; }
+        .status-msg.success { background: rgba(35, 134, 54, 0.2); border: 1px solid var(--success); color: #3fb950; display: block; }
+        .status-msg.error { background: rgba(218, 54, 51, 0.2); border: 1px solid var(--danger); color: #f85149; display: block; }
+        iframe#execFrame { display: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎮 PS3 Game Collection Vault</h1>
+        <div class="config-row">
+            <input type="text" id="ps3Ip" placeholder="IP de la PS3 (ej. 192.168.1.50)">
+            <button onclick="saveConfig()">Guardar IP</button>
+            <button class="success" onclick="toggleForm()">+ Nuevo Juego</button>
+            <button onclick="exportJSON()">Exportar</button>
+            <input type="file" id="importFile" style="display:none" onchange="importJSON(event)">
+            <button onclick="document.getElementById('importFile').click()">Importar</button>
+        </div>
+    </header>
+
+    <div id="gameForm" class="modal-form">
+        <h3 id="formHeading" style="font-size: 1rem; margin-bottom: 8px;">Añadir Juego a la Bóveda</h3>
+        <input type="hidden" id="editIndex" value="-1">
+        <div class="form-group">
+            <label>Título del Juego</label>
+            <input type="text" id="gameTitle" placeholder="Ej: Gran Turismo 6">
+        </div>
+        <div class="form-group">
+            <label>Plataforma</label>
+            <select id="gamePlatform">
+                <option value="ps3">PS3 ISO / Carpeta</option>
+                <option value="ps2">PS2 Classic</option>
+                <option value="ps1">PS1 Classic</option>
+                <option value="psp">PSP Remasters / ISO</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Ruta webMAN MOD (ej. /mount.ps3/dev_hdd0/PS3_ISO/juego.iso)</label>
+            <input type="text" id="gamePath" placeholder="/mount.ps3/dev_hdd0/PS3_ISO/...">
+        </div>
+        <div style="display: flex; gap: 6px;">
+            <button class="success" onclick="saveGame()">Guardar en la Bóveda</button>
+            <button class="danger" onclick="toggleForm()">Cancelar</button>
+        </div>
+    </div>
+
+    <div class="vault-controls">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Todos</button>
+        <button class="filter-btn" onclick="setFilter('ps3', this)">PS3</button>
+        <button class="filter-btn" onclick="setFilter('ps2', this)">PS2</button>
+        <button class="filter-btn" onclick="setFilter('ps1', this)">PS1</button>
+        <button class="filter-btn" onclick="setFilter('psp', this)">PSP</button>
+        <input type="text" id="searchBox" placeholder="Buscar en la bóveda..." oninput="renderVault()" style="flex: 1; min-width: 140px;">
+    </div>
+
+    <div id="statusAlert" class="status-msg"></div>
+
+    <div id="vaultGrid" class="grid">
+        <!-- Las tarjetas se generan dinámicamente -->
+    </div>
+
+    <iframe id="execFrame"></iframe>
+
+    <script>
+        let games = JSON.parse(localStorage.getItem('ps3_vault_games')) || [
+            { title: "Gran Turismo 6", platform: "ps3", path: "/mount.ps3/dev_hdd0/PS3_ISO/GT6.iso" },
+            { title: "God of War II", platform: "ps2", path: "/mount.ps3/dev_hdd0/PS2ISO/GOW2.iso" },
+            { title: "Silent Hill", platform: "ps1", path: "/mount.ps3/dev_hdd0/PSXISO/SH1.bin" }
+        ];
+        let currentFilter = 'all';
+
+        document.getElementById('ps3Ip').value = localStorage.getItem('ps3_vault_ip') || '';
+
+        function saveConfig() {
+            const ip = document.getElementById('ps3Ip').value.trim();
+            localStorage.setItem('ps3_vault_ip', ip);
+            showAlert("IP de PS3 guardada correctamente.", "success");
+        }
+
+        function showAlert(msg, type) {
+            const alert = document.getElementById('statusAlert');
+            alert.className = `status-msg ${type}`;
+            alert.textContent = msg;
+            setTimeout(() => { alert.className = 'status-msg'; }, 3500);
+        }
+
+        function toggleForm() {
+            const form = document.getElementById('gameForm');
+            form.classList.toggle('open');
+            if(!form.classList.contains('open')) resetForm();
+        }
+
+        function resetForm() {
+            document.getElementById('editIndex').value = '-1';
+            document.getElementById('gameTitle').value = '';
+            document.getElementById('gamePath').value = '';
+            document.getElementById('formHeading').textContent = 'Añadir Juego a la Bóveda';
+        }
+
+        function saveGame() {
+            const title = document.getElementById('gameTitle').value.trim();
+            const platform = document.getElementById('gamePlatform').value;
+            const path = document.getElementById('gamePath').value.trim();
+            const editIndex = parseInt(document.getElementById('editIndex').value);
+
+            if(!title || !path) {
+                showAlert("Completá el título y la ruta webMAN.", "error");
+                return;
+            }
+
+            if(editIndex >= 0) {
+                games[editIndex] = { title, platform, path };
+            } else {
+                games.push({ title, platform, path });
+            }
+
+            localStorage.setItem('ps3_vault_games', JSON.stringify(games));
+            toggleForm();
+            renderVault();
+            showAlert("Bóveda actualizada con éxito.", "success");
+        }
+
+        function editGame(index) {
+            const g = games[index];
+            document.getElementById('editIndex').value = index;
+            document.getElementById('gameTitle').value = g.title;
+            document.getElementById('gamePlatform').value = g.platform;
+            document.getElementById('gamePath').value = g.path;
+            document.getElementById('formHeading').textContent = 'Editar Juego';
+            document.getElementById('gameForm').classList.add('open');
+        }
+
+        function deleteGame(index) {
+            if(confirm("¿Eliminar este juego de la bóveda?")) {
+                games.splice(index, 1);
+                localStorage.setItem('ps3_vault_games', JSON.stringify(games));
+                renderVault();
+                showAlert("Juego eliminado.", "success");
+            }
+        }
+
+        function mountGame(path) {
+            const ip = document.getElementById('ps3Ip').value.trim();
+            if(!ip) {
+                showAlert("Configurá primero la IP de la PS3.", "error");
+                return;
+            }
+            let fullUrl = path.startsWith('http') ? path : `http://${ip}${path}`;
+            document.getElementById('execFrame').src = fullUrl;
+            showAlert(`Enviando comando de montaje a PS3...`, "success");
+        }
+
+        function setFilter(filter, btn) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            renderVault();
+        }
+
+        function renderVault() {
+            const grid = document.getElementById('vaultGrid');
+            const search = document.getElementById('searchBox').value.toLowerCase();
+            grid.innerHTML = '';
+
+            const filtered = games.map((g, idx) => ({ ...g, originalIndex: idx })).filter(g => {
+                const matchesFilter = currentFilter === 'all' || g.platform === currentFilter;
+                const matchesSearch = g.title.toLowerCase().includes(search) || g.path.toLowerCase().includes(search);
+                return matchesFilter && matchesSearch;
+            });
+
+            if(filtered.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">No se encontraron juegos en esta categoría.</div>`;
+                return;
+            }
+
+            filtered.forEach(g => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="card-title">${escapeHtml(g.title)}</span>
+                        <span class="badge ${g.platform}">${g.platform}</span>
+                    </div>
+                    <div class="card-path">${escapeHtml(g.path)}</div>
+                    <div class="card-actions">
+                        <button class="success" onclick="mountGame('${g.path}')">Montar</button>
+                        <button onclick="editGame(${g.originalIndex})">Editar</button>
+                        <button class="danger" onclick="deleteGame(${g.originalIndex})">Borrar</button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        function exportJSON() {
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(games, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", "ps3_vault_backup.json");
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        }
+
+        function importJSON(event) {
+            const file = event.target.files[0];
+            if(!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if(Array.isArray(imported)) {
+                        games = imported;
+                        localStorage.setItem('ps3_vault_games', JSON.stringify(games));
+                        renderVault();
+                        showAlert("Bóveda importada con éxito.", "success");
+                    } else {
+                        showAlert("Formato JSON inválido.", "error");
+                    }
+                } catch(err) {
+                    showAlert("Error al leer el archivo JSON.", "error");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        renderVault();
+    </script>
+</body>
+</html>
