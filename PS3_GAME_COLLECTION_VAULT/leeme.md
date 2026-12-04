@@ -1,4 +1,4 @@
-Qué hace: PS3 Game Collection Vault es una utilidad web liviana y autocontenida diseñada para organizar, clasificar y lanzar rápidamente tus juegos de PS3, PS2, PS1 y PSP mediante estanterías virtuales con comandos webMAN MOD. Permite centralizar tu biblioteca en un panel limpio y accesible desde el navegador de la consola o cualquier dispositivo en red local.
+Qué hace: PS3 Game Collection Vault es una utilidad web liviana y autocontenida diseñada para organizar, clasificar y lanzar rápidamente tus juegos de PS3, PS2, PS1 y PSP mediante estanterías virtuales con comandos webMAN MOD. Permite centralizar tu biblioteca en un panel limpio y accesible desde el navegador de la consola o cualquier dispositivo en la red local.
 Cómo se usa: 
 1. Abre `index.html` desde el navegador web de tu PS3 (con HEN activo) o desde un celular o PC conectado a la misma red local.
 2. Ingresa la dirección IP local de tu consola PS3 en el campo superior (ej. 192.168.1.50) y presiona "Guardar IP".
