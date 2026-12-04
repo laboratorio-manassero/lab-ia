@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-04 08:00:06 UTC",
+  "actualizado_en": "2026-12-04 08:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.6-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 22,
+  "total_apps": 23,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -97,6 +97,11 @@
       "nombre": "PS3_REMOTE_CONTENT_EXPLORER",
       "archivoHtml": "PS3_REMOTE_CONTENT_EXPLORER.html",
       "descripcion": "Qué hace: PS3_REMOTE_CONTENT_EXPLORER es un explorador dinámico y visual de rutas de almacenamiento para consola PS3 con HEN y webMAN MOD. Permite navegar visualmente entre distintas unidades de almacenamiento (Disco Interno `dev_hdd0` o puertos USB `dev_usb000` al `dev_usb007`) y subdirectorios de juegos (`PS3ISO`, `PS2ISO`, `PSXISO`, `PSPISO`, `G"
+    },
+    {
+      "nombre": "PS3_SESSION_HEALTH_AUDITOR",
+      "archivoHtml": "PS3_SESSION_HEALTH_AUDITOR.html",
+      "descripcion": "Qué hace: PS3 Session Health Auditor es una utilidad web liviana y autocontenida diseñada para registrar y correlacionar el rendimiento térmico (CELL y RSX), velocidad del cooler (fan) y estabilidad percibida (fluidez, tirones o artefactos) durante sesiones de juego en consolas PlayStation 3 con HEN y webMAN MOD. Permite auditar si la consola sufre"
     },
     {
       "nombre": "PS3_SESSION_REST_GUARDIAN",
