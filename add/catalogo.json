@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-04 07:00:06 UTC",
+  "actualizado_en": "2026-12-04 07:20:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #1 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #3 (gemini-3.5-flash-lite)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 21,
+  "total_apps": 22,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -37,6 +37,11 @@
       "nombre": "PS3_FTP_SAVE_ASSISTANT",
       "archivoHtml": "PS3_FTP_SAVE_ASSISTANT.html",
       "descripcion": "Qué hace: [Guía de forma interactiva y ordenada el proceso de respaldo por FTP de partidas guardadas (saves), perfiles y configuraciones livianas de la PS3. Permite almacenar la IP de tu consola, seguir un checklist paso a paso y verificar rutas comunes de webMAN MOD y HEN.]\nCómo se usa: [1. Ingresá la dirección IP de tu PS3 con webMAN MOD activo. "
+    },
+    {
+      "nombre": "PS3_GAME_COLLECTION_VAULT",
+      "archivoHtml": "PS3_GAME_COLLECTION_VAULT.html",
+      "descripcion": "Qué hace: PS3 Game Collection Vault es una utilidad web liviana y autocontenida diseñada para organizar, clasificar y lanzar rápidamente tus juegos de PS3, PS2, PS1 y PSP mediante estanterías virtuales con comandos webMAN MOD. Permite centralizar tu biblioteca en un panel limpio y accesible desde el navegador de la consola o cualquier dispositivo e"
     },
     {
       "nombre": "PS3_LIGHTWEIGHT_PANEL_DOCK",
