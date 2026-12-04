@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-04 09:50:33 UTC): PS3_VIRTUAL_PAD_CONTROLLER. Mando táctil virtual interactivo para celular o tablet que simula un mando DualShock 3 inalámbrico para controlar la PlayStation 3 a distancia mediante los comandos de pad nativos de webMAN MOD (/pad.ps3?...). Incluye D-Pad direccionador, botones de acción (Cruz, Círculo, Cuadrado, Triángulo), gatillos/hombros (L1, R1, L2, R2), Select, Start, botón PS (Guía XMB), feedback háptico por vibración (Vibration API), selector de sensibilidad de pulsación continua, modo bloqueo de orientación y consola de estado de conexión. No colisiona con PS3_TOUCH_PAD (que actuaba como trackpad/media pad) ya que este recrea la disposición y latencia ergonómica de un joystick físico completo para navegar XMB, reproducir contenido o ingresar a juegos sin prender el mando físico.
