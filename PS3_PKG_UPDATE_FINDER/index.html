@@ -462,6 +462,16 @@
     return packages;
   }
 
+  function formatSize(bytes) {
+    var b = parseInt(bytes, 10);
+    if (isNaN(b) || b === 0) return "Tamaño desconocido";
+    var mb = b / (1024 * 1024);
+    if (mb >= 1024) {
+      return (mb / 1024).toFixed(2) + " GB";
+    }
+    return mb.toFixed(2) + " MB";
+  }
+
   function lookupUpdates() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
@@ -470,10 +480,10 @@
     }
     var sonyUrl = getSonyXmlUrl(tid);
     logMessage("Consultando feed oficial para " + tid + "...");
-    
+
     var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
     document.getElementById("resultsSection").style.display = "none";
-    
+
     fetch(proxyUrl)
       .then(function(response) {
         if (!response.ok) throw new Error("No se pudo obtener el feed (HTTP " + response.status + ")");
@@ -495,91 +505,59 @@
       });
   }
 
-  function formatSize(bytes) {
-    var b = parseInt(bytes, 10);
-    if (isNaN(b) || b === 0) return "Tamaño desconocido";
-    var mb = b / (1024 * 1024);
-    if (mb >= 1024) {
-      return (mb / 1024).toFixed(2) + " GB";
-    }
-    return mb.toFixed(2) + " MB";
-  }
-
   function displayResults(pkgs, tid) {
     var container = document.getElementById("updatesContainer");
+    var scriptArea = document.getElementById("downloadScript");
+    var badge = document.getElementById("patchCountBadge");
+
     container.innerHTML = "";
+    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
+
     var scriptLines = [];
 
-    pkgs.forEach(function(p, idx) {
-      scriptLines.push(p.url);
+    pkgs.forEach(function(pkg, index) {
+      var num = index + 1;
+      var formattedSize = formatSize(pkg.size);
 
-      var item = document.createElement("div");
-      item.className = "update-item";
+      var itemDiv = document.createElement("div");
+      itemDiv.className = "update-item";
 
-      var header = document.createElement("div");
-      header.className = "header-item";
+      itemDiv.innerHTML =
+        '<div class="header-item">' +
+          '<span class="version">Parche ' + num + ' - Versión ' + pkg.version + '</span>' +
+          '<span class="size">' + formattedSize + '</span>' +
+        '</div>' +
+        '<div class="url-text">' + pkg.url + '</div>' +
+        '<div class="btn-group" style="margin-top:4px;">' +
+          '<button type="button" onclick="window.open(\'' + pkg.url + '\', \'_blank\')">Descargar PKG</button>' +
+          '<button type="button" onclick="copyText(\'' + pkg.url + '\')">Copiar enlace</button>' +
+        '</div>';
 
-      var verSpan = document.createElement("span");
-      verSpan.className = "version";
-      verSpan.textContent = "Parche v" + (p.version || "1.00") + " (#" + (idx + 1) + ")";
-
-      var sizeSpan = document.createElement("span");
-      sizeSpan.className = "size";
-      sizeSpan.textContent = formatSize(p.size);
-
-      header.appendChild(verSpan);
-      header.appendChild(sizeSpan);
-
-      var urlDiv = document.createElement("div");
-      urlDiv.className = "url-text";
-      urlDiv.textContent = p.url;
-
-      var btnGrp = document.createElement("div");
-      btnGrp.className = "btn-group";
-
-      var copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.textContent = "Copiar enlace PKG";
-      copyBtn.onclick = function() { copyText(p.url); };
-
-      var openBtn = document.createElement("button");
-      openBtn.type = "button";
-      openBtn.textContent = "Descargar directamente";
-      openBtn.onclick = function() { window.open(p.url, "_blank"); };
-
-      btnGrp.appendChild(copyBtn);
-      btnGrp.appendChild(openBtn);
-
-      item.appendChild(header);
-      item.appendChild(urlDiv);
-      item.appendChild(btnGrp);
-
-      container.appendChild(item);
+      container.appendChild(itemDiv);
+      scriptLines.push(pkg.url);
     });
 
-    document.getElementById("patchCountBadge").textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
-    document.getElementById("downloadScript").value = scriptLines.join("\n");
+    scriptArea.value = scriptLines.join("\n");
     document.getElementById("resultsSection").style.display = "block";
-  }
-
-  function copyDownloadScript() {
-    var txt = document.getElementById("downloadScript").value;
-    if (!txt) return;
-    copyText(txt);
-  }
-
-  function notifyPS3UpdateQueued() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    var count = document.getElementById("patchCountBadge").textContent;
-    notifyOSD("PKGs encontrados para " + tid + ": " + count);
   }
 
   function clearResults() {
     document.getElementById("resultsSection").style.display = "none";
     document.getElementById("updatesContainer").innerHTML = "";
     document.getElementById("downloadScript").value = "";
-    document.getElementById("titleId").value = "";
-    logMessage("Resultados e historial limpiados.");
+    logMessage("Resultados limpiados.");
+  }
+
+  function copyDownloadScript() {
+    var scriptArea = document.getElementById("downloadScript");
+    if (!scriptArea.value) return;
+    copyText(scriptArea.value);
+  }
+
+  function notifyPS3UpdateQueued() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase();
+    notifyOSD("Actualizaciones disponibles listadas para " + tid);
+    logMessage("Notificación OSD enviada a la PS3.");
   }
 </script>
 </body>
