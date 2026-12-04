@@ -299,7 +299,7 @@
             const ip = document.getElementById('ps3-ip').value.trim();
             const statusDiv = document.getElementById('webman-status');
             if (!ip) {
-                statusDiv.textContent = 'Estado: Ingresa una IP válida';
+                statusDiv.textContent = 'Estado: Ingresá una IP válida';
                 statusDiv.style.color = 'var(--danger)';
                 return;
             }
@@ -313,7 +313,7 @@
                     statusDiv.style.color = 'var(--success)';
                 })
                 .catch(() => {
-                    statusDiv.textContent = 'Estado: No se pudo contactar (revisa la IP o CORS)';
+                    statusDiv.textContent = 'Estado: No se pudo contactar (revisá la IP o red)';
                     statusDiv.style.color = 'var(--danger)';
                 });
         }
@@ -329,7 +329,7 @@
 
             const newEntry = {
                 id: Date.now(),
-                date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                date: new Date().toLocaleDateString('es-AR') + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
                 game,
                 time,
                 cpu: parseInt(cpu),
@@ -344,13 +344,12 @@
 
             renderLogs();
             document.getElementById('audit-form').reset();
-            // Restaurar IP guardada si el form reset la borró
             const savedIp = localStorage.getItem('ps3_ip');
             if (savedIp) document.getElementById('ps3-ip').value = savedIp;
         }
 
         function clearLogs() {
-            if (confirm('¿Seguro que deseas borrar toda la bitácora de auditoría?')) {
+            if (confirm('¿Seguro que deseás borrar toda la bitácora de auditoría?')) {
                 localStorage.removeItem(STORAGE_KEY);
                 renderLogs();
             }
@@ -413,7 +412,7 @@
                 '"': '&quot;',
                 "'": '&#039;'
             };
-            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
+            return String(text).replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>
