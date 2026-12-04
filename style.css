@@ -253,7 +253,6 @@ header p {
   border: 0;
 }
 
-/* Reducción de movimiento accesible */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -263,7 +262,6 @@ header p {
   }
 }
 
-/* Vista celular */
 @media (max-width: 640px) {
   body {
     padding: 1.5rem 0.85rem;
