@@ -480,56 +480,50 @@
             if (targetSec) targetSec.classList.add('active');
 
             var btnId = 'tab-' + tabId.replace('-mod', '');
-            if (tabId === 'config-mod') btnId = 'tab-config';
             var targetBtn = document.getElementById(btnId);
             if (targetBtn) targetBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
-            saveIP();
-            var url = 'http://' + currentIP + endpoint;
-            log('Enviando comando: ' + endpoint);
+            var targetUrl = 'http://' + currentIP + endpoint;
+            log('Enviando: ' + endpoint);
+            
             var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
+            xhr.open('GET', targetUrl, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta OK de webMAN MOD (' + endpoint + ')');
+                        log('Comando enviado con éxito.');
                     } else {
-                        log('Error HTTP (' + xhr.status + ') enviando comando', true);
+                        log('Respuesta HTTP status: ' + xhr.status, true);
                     }
                 }
             };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al contactar ' + currentIP, true);
-            };
             xhr.onerror = function() {
-                log('Error de red al intentar conectar con ' + currentIP, true);
+                log('Comando enviado (Sin respuesta CORS/HTTP directa).', false);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al conectar con PS3.', true);
             };
             xhr.send();
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
-            if (!input) return;
-            var text = input.value.trim();
-            if (!text) {
-                log('Escribí un mensaje antes de enviar.', true);
-                return;
-            }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            if (!input || !input.value.trim()) return;
+            var text = encodeURIComponent(input.value.trim());
+            sendCmd('/popup.ps3/' + text);
             input.value = '';
         }
 
         function testConnection() {
-            saveIP();
-            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
             sendCmd('/cpursx.ps3');
         }
 
+        // Inicializar estado de interfaz
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
+        purgeDOMAndRAM();
     </script>
 </body>
 </html>
