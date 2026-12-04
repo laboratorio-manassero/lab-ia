@@ -466,85 +466,91 @@
     resultsDiv.appendChild(item);
 
     document.getElementById("downloadScript").value = "# Enlace oficial del catálogo XML para " + tid + ":\n" + xmlUrl;
-    document.getElementById("patchCountBadge").textContent = "Enlace listo";
+    document.getElementById("patchCountBadge").textContent = "Feed Directo";
     document.getElementById("resultsSection").style.display = "block";
-  }
-
-  function clearResults() {
-    document.getElementById("updatesContainer").innerHTML = "";
-    document.getElementById("downloadScript").value = "";
-    document.getElementById("resultsSection").style.display = "none";
-    logMessage("Resultados limpiados.");
   }
 
   function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function() {
         alert("Enlace copiado al portapapeles.");
-      }).catch(function() {
-        prompt("Copiá el enlace manualmente:", text);
       });
     } else {
-      prompt("Copiá el enlace manualmente:", text);
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      alert("Enlace copiado al portapapeles.");
     }
   }
 
   function copyDownloadScript() {
-    var txt = document.getElementById("downloadScript").value;
-    if (!txt) {
+    var content = document.getElementById("downloadScript").value;
+    if (!content) {
       alert("No hay enlaces para copiar.");
       return;
     }
-    copyText(txt);
+    copyText(content);
   }
 
-  // Interacción liviana con webMAN MOD vía HTTP (GET)
-  function sendWebmanCommand(endpoint, successMsg) {
-    var base = getPs3BaseUrl();
-    if (!base) {
-      alert("Por favor ingresá la IP de tu PS3.");
+  function clearResults() {
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    document.getElementById("titleId").value = "";
+    logMessage("Resultados limpiados.");
+  }
+
+  // Interacción con webMAN MOD (HTTP GET comandos)
+  function sendWebmanCommand(path) {
+    var baseUrl = getPs3BaseUrl();
+    if (!baseUrl) {
+      alert("Por favor indicá la IP de tu PS3.");
       return;
     }
-    var fullUrl = base + endpoint;
-    var img = new Image();
-    img.onload = function() {
-      if (successMsg) logMessage(successMsg);
-      document.getElementById("connIndicator").innerHTML = "● Online";
-      document.getElementById("connIndicator").style.color = "var(--success)";
-    };
-    img.onerror = function() {
-      if (successMsg) logMessage(successMsg + " (Comando enviado a webMAN)");
-      document.getElementById("connIndicator").innerHTML = "● Enviado";
-      document.getElementById("connIndicator").style.color = "var(--accent)";
-    };
-    img.src = fullUrl + (fullUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
-  }
+    var fullUrl = baseUrl + path;
+    logMessage("Enviando comando a webMAN: " + fullUrl);
 
-  function notifyOSD(message) {
-    var encoded = encodeURIComponent(message);
-    sendWebmanCommand("/popup.ps3?" + encoded, "Notificación enviada: " + message);
+    var img = new Image();
+    img.src = fullUrl + (fullUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
+    var conn = document.getElementById("connIndicator");
+    conn.textContent = "● Enviado";
+    conn.style.color = "var(--accent)";
   }
 
   function testWebmanConnection() {
-    logMessage("Probando conexión con webMAN MOD...");
-    sendWebmanCommand("/popup.ps3?Conexi%C3%B3n+OK+con+PKG+Finder", "webMAN respondió correctamente.");
+    var baseUrl = getPs3BaseUrl();
+    if (!baseUrl) {
+      alert("Ingresá la IP de tu PS3.");
+      return;
+    }
+    sendWebmanCommand("/popup.ps3?webMAN%20MOD%20conectado%20con%20Update%20Finder");
+    logMessage("Prueba de conexión enviada a " + baseUrl);
+  }
+
+  function notifyOSD(msg) {
+    if (!msg) return;
+    var encoded = encodeURIComponent(msg);
+    sendWebmanCommand("/popup.ps3?" + encoded);
   }
 
   function openPackagesFolder() {
-    var base = getPs3BaseUrl();
-    if (!base) {
-      alert("Ingresá la IP de tu consola primero.");
+    var baseUrl = getPs3BaseUrl();
+    if (!baseUrl) {
+      alert("Ingresá la IP de tu PS3.");
       return;
     }
-    window.open(base + "/dev_hdd0/packages", "_blank");
-    logMessage("Abriendo explorador de paquetes en /dev_hdd0/packages");
+    window.open(baseUrl + "/dev_hdd0/packages", "_blank");
   }
 
   function notifyPS3UpdateQueued() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase();
     if (!tid) tid = "Juego";
-    notifyOSD("PKG Update Finder: Preparando actualizacion para " + tid);
+    notifyOSD("Descarga en curso: Parches para " + tid);
   }
 </script>
+
 </body>
 </html>
