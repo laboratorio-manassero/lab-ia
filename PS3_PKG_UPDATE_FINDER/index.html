@@ -510,20 +510,91 @@
     var tagPackages = xmlDoc.getElementsByTagName("package");
     for (var i = 0; i < tagPackages.length; i++) {
       var pkg = tagPackages[i];
-      var url = pkg.getAttribute("url");
-      var version = pkg.getAttribute("version") || "v1.00";
+      var version = pkg.getAttribute("version") || "1.00";
       var size = pkg.getAttribute("size") || "0";
-      var ps3systemver = pkg.getAttribute("ps3_system_ver") || "";
+      var url = pkg.getAttribute("url") || "";
+      var sysVer = pkg.getAttribute("ps3_system_ver") || "N/A";
       if (url) {
         packages.push({
-          url: url,
           version: version,
           size: size,
-          ps3systemver: ps3systemver
+          url: url,
+          sysVer: sysVer
         });
       }
     }
     return packages;
+  }
+
+  function displayPackages(packages, tid) {
+    var container = document.getElementById("updatesContainer");
+    var scriptArea = document.getElementById("downloadScript");
+    var countBadge = document.getElementById("patchCountBadge");
+    var resultsSection = document.getElementById("resultsSection");
+
+    container.innerHTML = "";
+    scriptArea.value = "";
+    
+    if (!packages || packages.length === 0) {
+      countBadge.textContent = "0 parches";
+      container.innerHTML = "<p style='color:var(--warning); font-size:12px;'>No se encontraron paquetes de actualización para este Title ID o el archivo XML no contiene parches.</p>";
+      resultsSection.style.display = "block";
+      return;
+    }
+
+    countBadge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
+    var urlsList = [];
+
+    packages.forEach(function(pkg) {
+      urlsList.push(pkg.url);
+      var itemDiv = document.createElement("div");
+      itemDiv.className = "update-item";
+
+      var headerDiv = document.createElement("div");
+      headerDiv.className = "header-item";
+      
+      var verSpan = document.createElement("span");
+      verSpan.className = "version";
+      verSpan.textContent = "Parche v" + pkg.version + " (PS3 System FW " + pkg.sysVer + ")";
+
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatBytes(pkg.size);
+
+      headerDiv.appendChild(verSpan);
+      headerDiv.appendChild(sizeSpan);
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = pkg.url;
+
+      var btnGroup = document.createElement("div");
+      btnGroup.className = "btn-group";
+      btnGroup.style.marginTop = "6px";
+
+      var btnDownload = document.createElement("button");
+      btnDownload.type = "button";
+      btnDownload.className = "primary";
+      btnDownload.textContent = "Descargar PKG";
+      btnDownload.onclick = function() { window.open(pkg.url, "_blank"); };
+
+      var btnCopyUrl = document.createElement("button");
+      btnCopyUrl.type = "button";
+      btnCopyUrl.textContent = "Copiar Enlace";
+      btnCopyUrl.onclick = function() { copyText(pkg.url); };
+
+      btnGroup.appendChild(btnDownload);
+      btnGroup.appendChild(btnCopyUrl);
+
+      itemDiv.appendChild(headerDiv);
+      itemDiv.appendChild(urlDiv);
+      itemDiv.appendChild(btnGroup);
+
+      container.appendChild(itemDiv);
+    });
+
+    scriptArea.value = urlsList.join("\n");
+    resultsSection.style.display = "block";
   }
 
   function lookupUpdates() {
@@ -534,73 +605,34 @@
     }
 
     var xmlUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando actualizaciones para " + tid + "...");
+    logMessage("Consultando servidores oficiales de PSN para " + tid + "...");
 
-    // Utilizar Fetch API local o bien sugerir apertura si ocurre CORS fuera del navegador PS3
-    fetch(xmlUrl)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP error " + response.status);
-        }
-        return response.text();
+    var corsProxy = "https://corsproxy.io/?" + encodeURIComponent(xmlUrl);
+    
+    fetch(corsProxy)
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP Status " + res.status);
+        return res.text();
       })
       .then(function(xmlText) {
         var pkgs = parseXmlData(xmlText);
-        renderPackages(tid, pkgs);
+        logMessage("Se obtuvieron " + pkgs.length + " parches para " + tid + ".");
+        displayPackages(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Nota CORS/Red: No se pudo leer directo vía JavaScript (" + err.message + ").");
-        logMessage("Si estás en PC/Celular, usá el botón 'Ver URL oficial XML' para descargarlo directamente o ejecutá la app en la PS3.");
+        logMessage("Intentando consulta directa (red local/sin CORS)...");
+        fetch(xmlUrl)
+          .then(function(r) { return r.text(); })
+          .then(function(xml) {
+            var pkgs = parseXmlData(xml);
+            logMessage("Consulta directa exitosa: " + pkgs.length + " parches encontrados.");
+            displayPackages(pkgs, tid);
+          })
+          .catch(function() {
+            logMessage("Atención: El navegador bloqueó la solicitud CORS o no hay conexión directa. Podés hacer clic en 'Ver URL oficial XML' para abrir el archivo directamente.");
+            alert("No se pudo obtener el XML automáticamente debido a restricciones de CORS del navegador. Tocá el botón 'Ver URL oficial XML' para abrirlo.");
+          });
       });
-  }
-
-  function renderPackages(tid, pkgs) {
-    var container = document.getElementById("updatesContainer");
-    var badge = document.getElementById("patchCountBadge");
-    var scriptBox = document.getElementById("downloadScript");
-    var resultsSec = document.getElementById("resultsSection");
-
-    container.innerHTML = "";
-    resultsSec.style.display = "block";
-
-    if (!pkgs || pkgs.length === 0) {
-      badge.textContent = "0 parches";
-      badge.style.color = "var(--warning)";
-      container.innerHTML = "<p style='font-size:12px; color:var(--text-muted);'>No se encontraron actualizaciones oficiales para este Title ID (" + escapeHtml(tid) + ").</p>";
-      scriptBox.value = "";
-      logMessage("Consulta finalizada: 0 actualizaciones disponibles.");
-      return;
-    }
-
-    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
-    badge.style.color = "var(--accent)";
-
-    var scriptLines = [];
-    pkgs.forEach(function(p, index) {
-      scriptLines.push(p.url);
-
-      var item = document.createElement("div");
-      item.className = "update-item";
-
-      var sizeFormatted = formatBytes(p.size);
-      var sysVer = p.ps3systemver ? " (FW requerido: " + escapeHtml(p.ps3systemver) + ")" : "";
-
-      item.innerHTML = 
-        '<div class="header-item">' +
-          '<span class="version">Parche #' + (index + 1) + ' - Versión ' + escapeHtml(p.version) + sysVer + '</span>' +
-          '<span class="size">' + escapeHtml(sizeFormatted) + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + escapeHtml(p.url) + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
-          '<button type="button" onclick="window.open(\'' + escapeHtml(p.url) + '\', \'_blank\')">Descargar PKG</button>' +
-          '<button type="button" onclick="copyText(\'' + escapeHtml(p.url) + '\')">Copiar Enlace</button>' +
-        '</div>';
-
-      container.appendChild(item);
-    });
-
-    scriptBox.value = scriptLines.join("\n");
-    logMessage("Se encontraron " + pkgs.length + " parche(s) para " + tid + ".");
   }
 </script>
 </body>
