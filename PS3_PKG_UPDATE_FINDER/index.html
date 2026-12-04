@@ -495,7 +495,7 @@
   }
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str || "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -511,97 +511,103 @@
     for (var i = 0; i < tagPackages.length; i++) {
       var pkg = tagPackages[i];
       var url = pkg.getAttribute("url") || "";
-      var version = pkg.getAttribute("version") || "1.00";
+      var version = pkg.getAttribute("version") || ("1.0" + i);
       var size = pkg.getAttribute("size") || "0";
-      packages.push({ url: url, version: version, size: size });
+      var sha1 = pkg.getAttribute("sha1sum") || "";
+      if (url) {
+        packages.push({
+          version: version,
+          size: size,
+          url: url,
+          sha1: sha1
+        });
+      }
     }
     return packages;
+  }
+
+  function renderPackages(pkgs) {
+    var container = document.getElementById("updatesContainer");
+    var scriptBox = document.getElementById("downloadScript");
+    var badge = document.getElementById("patchCountBadge");
+    var resultsSection = document.getElementById("resultsSection");
+
+    container.innerHTML = "";
+    scriptBox.value = "";
+    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
+
+    if (pkgs.length === 0) {
+      container.innerHTML = "<p style='font-size:12px; color:var(--text-muted);'>No se encontraron paquetes o parches de actualización registrados para este Title ID.</p>";
+      resultsSection.style.display = "block";
+      return;
+    }
+
+    var scriptLines = [];
+
+    for (var i = 0; i < pkgs.length; i++) {
+      var item = pkgs[i];
+      scriptLines.push(item.url);
+
+      var div = document.createElement("div");
+      div.className = "update-item";
+      div.innerHTML = 
+        '<div class="header-item">' +
+          '<span class="version">Parche v' + escapeHtml(item.version) + '</span>' +
+          '<span class="size">' + escapeHtml(formatBytes(item.size)) + '</span>' +
+        '</div>' +
+        '<div class="url-text">' + escapeHtml(item.url) + '</div>' +
+        '<div class="btn-group" style="margin-top:4px;">' +
+          '<button type="button" class="primary" onclick="window.open(\'' + escapeHtml(item.url) + '\', \'_blank\')">Descargar PKG</button>' +
+          '<button type="button" onclick="copyText(\'' + escapeHtml(item.url) + '\')">Copiar Enlace</button>' +
+        '</div>';
+      container.appendChild(div);
+    }
+
+    scriptBox.value = scriptLines.join("\n");
+    resultsSection.style.display = "block";
   }
 
   function lookupUpdates() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      alert("Ingresá un Title ID válido de 9 caracteres (Ej. BLUS31156).");
       return;
     }
-    var xmlUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando feed XML para: " + tid + "...");
 
-    fetch(xmlUrl)
-      .then(function(response) {
-        if (!response.ok) throw new Error("No se encontró el archivo XML o el Title ID no existe.");
-        return response.text();
+    var xmlUrl = getSonyXmlUrl(tid);
+    logMessage("Consultando actualizaciones para: " + tid + "...");
+
+    // Intentamos consulta mediante Fetch / Proxy si es necesario
+    var proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(xmlUrl);
+
+    fetch(xmlUrl, { mode: 'cors' })
+      .then(function(res) {
+        if (!res.ok) throw new Error("HTTP Status " + res.status);
+        return res.text();
       })
       .then(function(text) {
+        logMessage("Respuesta directa obtenida de PSN.");
         var pkgs = parseXmlData(text);
-        renderResults(tid, pkgs);
+        renderPackages(pkgs);
       })
-      .catch(function(err) {
-        logMessage("Aviso: El navegador bloqueó la consulta directa por CORS o el servidor no respondió (" + err.message + ").");
-        renderFallbackResults(tid, xmlUrl);
+      .catch(function(errDirect) {
+        logMessage("Consulta directa bloqueada por CORS (" + errDirect.message + "). Probando proxy CORS...");
+        fetch(proxyUrl)
+          .then(function(resProxy) {
+            if (!resProxy.ok) throw new Error("HTTP Proxy Status " + resProxy.status);
+            return resProxy.text();
+          })
+          .then(function(textProxy) {
+            logMessage("Respuesta obtenida a través de proxy.");
+            var pkgs = parseXmlData(textProxy);
+            renderPackages(pkgs);
+          })
+          .catch(function(errProxy) {
+            logMessage("Error al obtener XML mediante proxy: " + errProxy.message);
+            logMessage("Podés hacer clic en 'Ver URL oficial XML' para abrir el archivo directamente en el navegador.");
+            alert("No se pudo obtener el XML automáticamente debido a restricciones de CORS. Tocá 'Ver URL oficial XML' para abrir el feed directo.");
+          });
       });
-  }
-
-  function renderResults(tid, packages) {
-    var container = document.getElementById("updatesContainer");
-    container.innerHTML = "";
-    var scriptArea = document.getElementById("downloadScript");
-    var scriptLines = [];
-
-    if (!packages || packages.length === 0) {
-      container.innerHTML = '<div style="color:var(--warning); font-size:12px;">No se encontraron paquetes de actualización para ' + escapeHtml(tid) + '.</div>';
-      document.getElementById("patchCountBadge").textContent = "0 parches";
-      document.getElementById("resultsSection").style.display = "block";
-      scriptArea.value = "";
-      return;
-    }
-
-    document.getElementById("patchCountBadge").textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
-    
-    var html = "";
-    for (var i = 0; i < packages.length; i++) {
-      var p = packages[i];
-      var sizeFormatted = formatBytes(p.size);
-      html += '<div class="update-item">';
-      html += '<div class="header-item">';
-      html += '<span class="version">Versión ' + escapeHtml(p.version) + '</span>';
-      html += '<span class="size">' + escapeHtml(sizeFormatted) + '</span>';
-      html += '</div>';
-      html += '<div class="url-text">' + escapeHtml(p.url) + '</div>';
-      html += '<div class="btn-group" style="margin-top:4px;">';
-      html += '<button type="button" onclick="window.open(\'' + escapeHtml(p.url) + '\', \'_blank\')">Descargar PKG</button>';
-      html += '<button type="button" onclick="copyText(\'' + escapeHtml(p.url) + '\')">Copiar Enlace</button>';
-      html += '</div>';
-      html += '</div>';
-
-      scriptLines.push("curl -O \"" + p.url + "\"");
-    }
-
-    container.innerHTML = html;
-    scriptArea.value = scriptLines.join("\n");
-    document.getElementById("resultsSection").style.display = "block";
-    logMessage("Se encontraron " + packages.length + " actualización(es) para " + tid + ".");
-  }
-
-  function renderFallbackResults(tid, xmlUrl) {
-    var container = document.getElementById("updatesContainer");
-    container.innerHTML = '';
-    document.getElementById("patchCountBadge").textContent = "Consulta directa";
-    
-    var html = '<div class="update-item">';
-    html += '<div class="header-item"><span class="version">Feed XML Oficial para ' + escapeHtml(tid) + '</span></div>';
-    html += '<div class="url-text">' + escapeHtml(xmlUrl) + '</div>';
-    html += '<p style="font-size:11px; color:var(--text-muted); margin-top:4px;">Debido a restricciones de seguridad del navegador (CORS), abrí el XML o descargalo directamente:</p>';
-    html += '<div class="btn-group" style="margin-top:6px;">';
-    html += '<button type="button" class="primary" onclick="window.open(\'' + escapeHtml(xmlUrl) + '\', \'_blank\')">Abrir XML en pestaña</button>';
-    html += '<button type="button" onclick="copyText(\'' + escapeHtml(xmlUrl) + '\')">Copiar URL XML</button>';
-    html += '</div>';
-    html += '</div>';
-
-    container.innerHTML = html;
-    document.getElementById("downloadScript").value = "curl -O \"" + xmlUrl + "\"";
-    document.getElementById("resultsSection").style.display = "block";
-    logMessage("Mostrando opción de acceso directo a XML por restricción de red/CORS.");
   }
 </script>
 </body>
