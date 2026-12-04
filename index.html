@@ -18,9 +18,11 @@
         </header>
 
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="Buscar utilidad (ej. webMAN, temperatura, HEN)..." aria-label="Buscar utilidades">
+            <div class="search-input-wrapper">
+                <input type="text" id="searchInput" placeholder="Buscar utilidad (ej. webMAN, temperatura, HEN)..." aria-label="Buscar utilidades">
+                <span id="shortcutHint" class="shortcut-badge" title="Presiona / para buscar">/</span>
+            </div>
             <button id="btnClear" style="display:none;" type="button">Limpiar</button>
-            <span id="shortcutHint" class="sr-only">Presiona / para buscar</span>
         </div>
 
         <div id="searchStatus" class="sr-only" aria-live="polite"></div>
