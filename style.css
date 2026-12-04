@@ -253,7 +253,7 @@ header p {
   border: 0;
 }
 
-/* Accessible reduced motion */
+/* Reducción de movimiento accesible */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
