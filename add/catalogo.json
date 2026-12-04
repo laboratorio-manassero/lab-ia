@@ -1,8 +1,8 @@
 {
-  "actualizado_en": "2026-12-04 01:20:06 UTC",
+  "actualizado_en": "2026-12-04 01:40:07 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #3 (gemini-3.5-flash-lite)",
+  "motor": "Llave #3 (gemini-3.6-flash)",
   "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 19,
+  "total_apps": 20,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -37,6 +37,11 @@
       "nombre": "PS3_FTP_SAVE_ASSISTANT",
       "archivoHtml": "PS3_FTP_SAVE_ASSISTANT.html",
       "descripcion": "Qué hace: [Guía de forma interactiva y ordenada el proceso de respaldo por FTP de partidas guardadas (saves), perfiles y configuraciones livianas de la PS3. Permite almacenar la IP de tu consola, seguir un checklist paso a paso y verificar rutas comunes de webMAN MOD y HEN.]\nCómo se usa: [1. Ingresá la dirección IP de tu PS3 con webMAN MOD activo. "
+    },
+    {
+      "nombre": "PS3_LIGHTWEIGHT_PANEL_DOCK",
+      "archivoHtml": "PS3_LIGHTWEIGHT_PANEL_DOCK.html",
+      "descripcion": "Qué hace: [PS3_LIGHTWEIGHT_PANEL_DOCK permite armar un panel de control web totalmente modular para webMAN MOD donde cada submenú o sección cuenta con un interruptor de encendido/apagado. Al apagar un módulo, este se elimina del DOM y de la ejecución de scripts, liberando memoria RAM para evitar cuelgues o cierres inesperados en el navegador web de"
     },
     {
       "nombre": "PS3_MEDIA_REMOTE_DECK",
