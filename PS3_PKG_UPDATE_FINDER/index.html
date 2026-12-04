@@ -506,8 +506,8 @@
 
     if (!packages || packages.length === 0) {
       badge.textContent = "0 parches";
-      container.innerHTML = "<p style='color:var(--text-muted); font-size:12px;'>No se encontraron actualizaciones oficiales para el juego " + escapeHtml(tid) + ".</p>";
-      scriptBox.value = "# No hay paquetes de actualización para " + tid;
+      container.innerHTML = "<p style='color:var(--text-muted); font-size:12px;'>No se encontraron actualizaciones para este Title ID en los servidores de PlayStation Network.</p>";
+      scriptBox.value = "";
       section.style.display = "block";
       return;
     }
@@ -516,27 +516,60 @@
 
     for (var i = 0; i < packages.length; i++) {
       var pkg = packages[i];
-      var div = document.createElement("div");
-      div.className = "update-item";
+      scriptLines.push(pkg.url);
 
-      var verText = pkg.version ? "v" + pkg.version : "Parche #" + (i + 1);
-      var sizeText = formatBytes(pkg.size);
-      var pkgUrl = pkg.url || "";
+      var itemDiv = document.createElement("div");
+      itemDiv.className = "update-item";
 
-      scriptLines.push(pkgUrl);
+      var headerDiv = document.createElement("div");
+      headerDiv.className = "header-item";
 
-      div.innerHTML =
-        '<div class="header-item">' +
-          '<span class="version">' + escapeHtml(verText) + '</span>' +
-          '<span class="size">' + escapeHtml(sizeText) + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + escapeHtml(pkgUrl) + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
-          '<a href="' + escapeHtml(pkgUrl) + '" target="_blank" style="text-decoration:none;"><button type="button" class="primary">Descargar PKG</button></a>' +
-          '<button type="button" onclick="copyText(\'' + escapeHtml(pkgUrl) + '\')">Copiar Enlace</button>' +
-        '</div>';
+      var titleSpan = document.createElement("span");
+      titleSpan.className = "version";
+      titleSpan.textContent = "v" + pkg.version + (pkg.sysVer ? " (FW " + pkg.sysVer + ")" : "");
 
-      container.appendChild(div);
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatBytes(pkg.size);
+
+      headerDiv.appendChild(titleSpan);
+      headerDiv.appendChild(sizeSpan);
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = pkg.url;
+
+      var btnRow = document.createElement("div");
+      btnRow.className = "btn-group";
+      btnRow.style.marginTop = "4px";
+
+      var downloadBtn = document.createElement("button");
+      downloadBtn.type = "button";
+      downloadBtn.className = "primary";
+      downloadBtn.style.padding = "3px 8px";
+      downloadBtn.style.fontSize = "11px";
+      downloadBtn.textContent = "Descargar PKG";
+      (function(linkUrl) {
+        downloadBtn.onclick = function() { window.open(linkUrl, "_blank"); };
+      })(pkg.url);
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.style.padding = "3px 8px";
+      copyBtn.style.fontSize = "11px";
+      copyBtn.textContent = "Copiar Enlace";
+      (function(linkUrl) {
+        copyBtn.onclick = function() { copyText(linkUrl); };
+      })(pkg.url);
+
+      btnRow.appendChild(downloadBtn);
+      btnRow.appendChild(copyBtn);
+
+      itemDiv.appendChild(headerDiv);
+      itemDiv.appendChild(urlDiv);
+      itemDiv.appendChild(btnRow);
+
+      container.appendChild(itemDiv);
     }
 
     scriptBox.value = scriptLines.join("\n");
@@ -544,59 +577,67 @@
   }
 
   function parseSonyXml(xmlString) {
-    var parser = new DOMParser();
-    var xmlDoc = parser.parseFromString(xmlString, "text/xml");
     var packages = [];
-    var packageNodes = xmlDoc.getElementsByTagName("package");
+    try {
+      var parser = new DOMParser();
+      var xmlDoc = parser.parseFromString(xmlString, "text/xml");
+      var packageNodes = xmlDoc.getElementsByTagName("package");
 
-    for (var i = 0; i < packageNodes.length; i++) {
-      var node = packageNodes[i];
-      var url = node.getAttribute("url");
-      var version = node.getAttribute("version");
-      var size = node.getAttribute("size");
+      for (var i = 0; i < packageNodes.length; i++) {
+        var node = packageNodes[i];
+        var url = node.getAttribute("url");
+        var version = node.getAttribute("version") || "1.00";
+        var size = node.getAttribute("size") || "0";
+        var sysVer = node.getAttribute("ps3_system_ver") || "";
 
-      if (url) {
-        packages.push({
-          url: url,
-          version: version || "",
-          size: size || "0"
-        });
+        if (url) {
+          packages.push({
+            url: url,
+            version: version,
+            size: size,
+            sysVer: sysVer
+          });
+        }
       }
+    } catch (e) {
+      logMessage("Error interpretando el XML de Sony: " + e.message);
     }
     return packages;
   }
 
   function lookupUpdates() {
-    var rawTid = document.getElementById("titleId").value.trim().toUpperCase();
-    var cleanTid = rawTid.replace(/[^A-Z0-9]/g, "");
+    var rawId = document.getElementById("titleId").value.trim().toUpperCase();
+    var cleanId = rawId.replace(/[^A-Z0-9]/g, "");
 
-    if (!cleanTid || cleanTid.length !== 9) {
-      alert("Ingresá un Title ID válido de PS3 (ej. BLUS31156, BLES01807).");
+    if (!cleanId || cleanId.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156, BLES01807).");
       return;
     }
 
-    logMessage("Consultando actualizaciones para: " + cleanTid + "...");
-    var xmlUrl = getSonyXmlUrl(cleanTid);
-    
-    // Intento con proxy de CORS para navegadores de PC/móvil
-    var proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(xmlUrl);
+    var xmlUrl = getSonyXmlUrl(cleanId);
+    logMessage("Consultando servidores PSN para " + cleanId + "...");
 
-    fetch(proxyUrl)
-      .then(function(res) {
-        if (!res.ok) throw new Error("Respuesta de red no válida");
-        return res.text();
+    // Utilizar un proxy CORS público para poder leer el XML directamente en navegador
+    var corsProxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
+
+    fetch(corsProxyUrl)
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("HTTP Status " + response.status);
+        }
+        return response.text();
       })
       .then(function(xmlText) {
-        var pkgs = parseSonyXml(xmlText);
-        logMessage("Consulta exitosa. Se encontraron " + pkgs.length + " paquetes de actualización.");
-        renderPackagesList(pkgs, cleanTid);
+        logMessage("Respuesta XML recibida de Sony. Procesando paquetes...");
+        var packages = parseSonyXml(xmlText);
+        renderPackagesList(packages, cleanId);
+        logMessage("Se encontraron " + packages.length + " paquete(s) de actualización.");
       })
       .catch(function(err) {
-        logMessage("Nota sobre CORS/Red: Si estás usando el navegador de PC/Móvil directamente a PSN, usá 'Ver URL oficial XML' o realizá la consulta sin restricciones.");
-        renderPackagesList([], cleanTid);
+        logMessage("No se pudo obtener el XML mediante consulta directa CORS (" + err.message + ").");
+        logMessage("Podés usar el botón 'Ver URL oficial XML' para abrir el feed oficial directamente.");
       });
   }
 </script>
-
 </body>
 </html>
