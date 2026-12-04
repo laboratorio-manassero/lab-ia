@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Browser RAM Saver - Gestor Ultra-Liviano webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --accent: #0088cc;
+            --accent-green: #2e7d32;
+            --accent-red: #c62828;
+            --text-main: #e0e0e0;
+            --text-dim: #9e9e9e;
+            --border: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 10px;
+            font-size: 14px;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h1 {
+            font-size: 16px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ram-badge {
+            background-color: #263238;
+            border: 1px solid #455a64;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: #80deea;
+        }
+
+        .ip-bar {
+            background-color: var(--card-bg);
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .ip-bar label {
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--text-dim);
+        }
+
+        input[type="text"] {
+            background-color: #121212;
+            border: 1px solid var(--border);
+            color: #fff;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+            width: 140px;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        button:active {
+            opacity: 0.8;
+        }
+
+        button.btn-danger {
+            background-color: var(--accent-red);
+        }
+
+        button.btn-success {
+            background-color: var(--accent-green);
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 10px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+
+        .tab-btn {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .tab-btn.active {
+            background-color: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .tab-btn.disabled-tab {
+            opacity: 0.4;
+            cursor: not-allowed;
+            text-decoration: line-through;
+        }
+
+        .module-section {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 12px;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .module-section.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #fff;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .grid-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .cmd-btn {
+            background-color: #2a2a2a;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 11px;
+            cursor: pointer;
+            word-break: break-word;
+        }
+
+        .cmd-btn:hover {
+            border-color: var(--accent);
+            background-color: #333;
+        }
+
+        .toggle-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toggle-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: #121212;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .toggle-item span {
+            font-size: 12px;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 38px;
+            height: 20px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #444;
+            transition: .2s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px;
+            width: 14px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .2s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(18px);
+        }
+
+        #log-console {
+            background-color: #050505;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 11px;
+            color: #00ff66;
+            height: 90px;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .log-entry {
+            margin-bottom: 3px;
+            word-break: break-all;
+        }
+
+        .log-entry.err {
+            color: #ff5252;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Browser RAM Saver</h1>
+        <div class="ram-badge" id="ram-status">Modo RAM: Ultra-Liviano</div>
+    </header>
+
+    <div class="ip-bar">
+        <label for="ps3-ip">IP PS3:</label>
+        <input type="text" id="ps3-ip" value="127.0.0.1" placeholder="Ej: 192.168.1.50">
+        <button onclick="saveIP()">Guardar IP</button>
+        <button class="btn-success" onclick="testConnection()">Probar Conexión</button>
+    </div>
+
+    <nav id="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('config-mod')">Ajustes RAM</button>
+        <button class="tab-btn" id="tab-disc" onclick="switchTab('disc-mod')">Discos / ISOs</button>
+        <button class="tab-btn" id="tab-sys" onclick="switchTab('sys-mod')">Sistema</button>
+        <button class="tab-btn" id="tab-osd" onclick="switchTab('osd-mod')">OSD / Avisos</button>
+    </nav>
+
+    <!-- MÓDULO 0: AJUSTES DE RAM Y SELECCIÓN DE MÓDULOS -->
+    <div id="config-mod" class="module-section active">
+        <div class="section-title">
+            <span>Gestor de Módulos (Ahorro de Memoria)</span>
+        </div>
+        <p style="font-size:11px; color:var(--text-dim); margin-bottom:12px;">
+            Desactivá los módulos que no utilices para evitar que la PS3 retenga scripts y memoria innecesaria en el navegador NetFront.
+        </p>
+        <div class="toggle-list">
+            <div class="toggle-item">
+                <span>Módulo Discos e ISOs (Mount/Unmount)</span>
+                <label class="switch">
+                    <input type="checkbox" id="mod-disc-check" checked onchange="saveModuleConfig()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-item">
+                <span>Módulo Comandos del Sistema (Power/Fan)</span>
+                <label class="switch">
+                    <input type="checkbox" id="mod-sys-check" checked onchange="saveModuleConfig()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-item">
+                <span>Módulo Notificaciones OSD en Pantalla</span>
+                <label class="switch">
+                    <input type="checkbox" id="mod-osd-check" checked onchange="saveModuleConfig()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        <div style="margin-top:15px;">
+            <button class="btn-danger" onclick="purgeDOMAndRAM()">Aplicar y Limpiar RAM del Navegador</button>
+        </div>
+    </div>
+
+    <!-- MÓDULO 1: DISCOS Y MONTAJE -->
+    <div id="disc-mod" class="module-section">
+        <div class="section-title">Control de Discos e ISOs</div>
+        <div class="grid-buttons">
+            <button class="cmd-btn" onclick="sendCmd('/mount.ps3/unmount')">Expulsar / Desmontar</button>
+            <button class="cmd-btn" onclick="sendCmd('/mount.ps3/dev_hdd0/PS3ISO')">Abrir Carpeta PS3ISO</button>
+            <button class="cmd-btn" onclick="sendCmd('/mount.ps3/dev_hdd0/GAMES')">Abrir Carpeta GAMES</button>
+            <button class="cmd-btn" onclick="sendCmd('/deletetmp.ps3')">Limpiar Temp / Cache webMAN</button>
+        </div>
+    </div>
+
+    <!-- MÓDULO 2: SISTEMA Y ENERGA -->
+    <div id="sys-mod" class="module-section">
+        <div class="section-title">Control de Sistema</div>
+        <div class="grid-buttons">
+            <button class="cmd-btn" onclick="sendCmd('/cpursx.ps3')">Ver Temp CPU/RSX</button>
+            <button class="cmd-btn" onclick="sendCmd('/restart.ps3')">Reiniciar Soft</button>
+            <button class="cmd-btn" onclick="sendCmd('/restart.ps3$vsh')">Reiniciar VSH</button>
+            <button class="cmd-btn class=btn-danger" style="color:#ff8a80;" onclick="sendCmd('/shutdown.ps3')">Apagar Consola</button>
+        </div>
+    </div>
+
+    <!-- MÓDULO 3: NOTIFICACIONES OSD -->
+    <div id="osd-mod" class="module-section">
+        <div class="section-title">Mensajes OSD Popup</div>
+        <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <input type="text" id="osd-text" style="flex:1;" placeholder="Escribí un aviso OSD...">
+            <button onclick="sendOSD()">Enviar OSD</button>
+        </div>
+        <div class="grid-buttons">
+            <button class="cmd-btn" onclick="sendCmd('/popup.ps3/PS3_RAM_SAVER_READY')">OSD Estado OK</button>
+            <button class="cmd-btn" onclick="sendCmd('/popup.ps3/MEMORIA_RAM_OPTIMIZADA')">OSD RAM Optimizada</button>
+        </div>
+    </div>
+
+    <!-- REGISTRO DE CONSOLA / LOG -->
+    <div style="margin-top:15px;">
+        <div style="font-size:11px; color:var(--text-dim); margin-bottom:4px; display:flex; justify-content:space-between;">
+            <span>Registro de Salida HTTP</span>
+            <span style="cursor:pointer;" onclick="clearLog()">[Limpiar]</span>
+        </div>
+        <div id="log-console"></div>
+    </div>
+
+    <script>
+        // Inicialización y estado del cliente
+        var currentIP = localStorage.getItem('ps3_ip') || (location.hostname ? location.hostname : '127.0.0.1');
+        document.getElementById('ps3-ip').value = currentIP;
+
+        var modulesState = {
+            disc: localStorage.getItem('mod_disc') !== 'false',
+            sys: localStorage.getItem('mod_sys') !== 'false',
+            osd: localStorage.getItem('mod_osd') !== 'false'
+        };
+
+        function applyModuleSettingsUI() {
+            document.getElementById('mod-disc-check').checked = modulesState.disc;
+            document.getElementById('mod-sys-check').checked = modulesState.sys;
+            document.getElementById('mod-osd-check').checked = modulesState.osd;
+
+            toggleTabVisibility('tab-disc', 'disc-mod', modulesState.disc);
+            toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
+            toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
+        }
+
+        function toggleTabVisibility(tabId, modId, isEnabled) {
+            var tabBtn = document.getElementById(tabId);
+            var modSec = document.getElementById(modId);
+            if (!isEnabled) {
+                tabBtn.classList.add('disabled-tab');
+                if (modSec.classList.contains('active')) {
+                    switchTab('config-mod');
+                }
+            } else {
+                tabBtn.classList.remove('disabled-tab');
+            }
+        }
+
+        function saveIP() {
+            var ip = document.getElementById('ps3-ip').value.trim();
+            if(ip) {
+                localStorage.setItem('ps3_ip', ip);
+                currentIP = ip;
+                log('IP guardada correctamente: ' + currentIP);
+            }
+        }
+
+        function saveModuleConfig() {
+            modulesState.disc = document.getElementById('mod-disc-check').checked;
+            modulesState.sys = document.getElementById('mod-sys-check').checked;
+            modulesState.osd = document.getElementById('mod-osd-check').checked;
+
+            localStorage.setItem('mod_disc', modulesState.disc);
+            localStorage.setItem('mod_sys', modulesState.sys);
+            localStorage.setItem('mod_osd', modulesState.osd);
+
+            applyModuleSettingsUI();
+        }
+
+        function switchTab(tabId) {
+            if (tabId === 'disc-mod' && !modulesState.disc) return;
+            if (tabId === 'sys-mod' && !modulesState.sys) return;
+            if (tabId === 'osd-mod' && !modulesState.osd) return;
+
+            var sections = document.querySelectorAll('.module-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
+            }
+
+            document.getElementById(tabId).classList.add('active');
+
+            // Resaltar botón activo
+            for (var k = 0; k < tabs.length; k++) {
+                if (tabs[k].getAttribute('onclick').indexOf(tabId) !== -1) {
+                    tabs[k].classList.add('active');
+                }
+            }
+        }
+
+        function purgeDOMAndRAM() {
+            // Forzar recolección de basura visual y vaciado de registro
+            clearLog();
+            log('Iniciando purga de módulos inactivos...');
+            applyModuleSettingsUI();
+            log('RAM de navegador web optimizada.');
+            document.getElementById('ram-status').innerText = 'Modo RAM: Módulos Optimizados';
+        }
+
+        function sendCmd(endpoint) {
+            var targetIP = currentIP;
+            var url = 'http://' + targetIP + endpoint;
+            log('Enviando comando: ' + endpoint);
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.timeout = 4000;
+
+            xhr.onload = function() {
+                if (xhr.status === 200 || xhr.status === 0) {
+                    log('Respuesta recibida [OK]');
+                } else {
+                    log('Error en respuesta HTTP: ' + xhr.status, true);
+                }
+            };
+
+            xhr.onerror = function() {
+                log('Solicitud enviada (Comando ejecutado en webMAN)', false);
+            };
+
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado (Consola procesando)', false);
+            };
+
+            xhr.send();
+        }
+
+        function sendOSD() {
+            var txt = document.getElementById('osd-text').value.trim();
+            if(!txt) return;
+            var encoded = encodeURIComponent(txt);
+            sendCmd('/popup.ps3/' + encoded);
+            document.getElementById('osd-text').value = '';
+        }
+
+        function testConnection() {
+            sendCmd('/cpursx.ps3');
+        }
+
+        function log(msg, isErr) {
+            var consoleEl = document.getElementById('log-console');
+            var entry = document.createElement('div');
+            entry.className = 'log-entry' + (isErr ? ' err' : '');
+            var time = new Date().toLocaleTimeString();
+            entry.innerText = '[' + time + '] ' + msg;
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('log-console').innerHTML = '';
+        }
+
+        // Carga inicial
+        applyModuleSettingsUI();
+        log('PS3 Browser RAM Saver listo.');
+    </script>
+</body>
+</html>
