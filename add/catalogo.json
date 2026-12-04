@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-04 11:20:06 UTC",
+  "actualizado_en": "2026-12-04 11:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #3 (gemini-3.6-flash)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #1 (gemini-3.6-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 23,
+  "total_apps": 24,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -127,6 +127,11 @@
       "nombre": "PS3_TOUCH_PAD",
       "archivoHtml": "PS3_TOUCH_PAD.html",
       "descripcion": "Qué hace: [Permite usar la pantalla táctil de tu celular o tablet como un pad de control remoto para interactuar con la PS3 a través de webMAN MOD, enviando comandos de navegación por el XMB, combinaciones y atajos rápidos sin necesidad de tocar el pad físico.]\nCómo se usa: [1. Abrir la aplicación desde el celular estando conectado a la misma red W"
+    },
+    {
+      "nombre": "PS3_VIRTUAL_PAD_CONTROLLER",
+      "archivoHtml": "PS3_VIRTUAL_PAD_CONTROLLER.html",
+      "descripcion": "Qué hace:\nPS3 Virtual Pad Controller convierte cualquier teléfono celular, tablet o navegador en un mando físico virtual DualShock 3 completo para controlar tu consola PlayStation 3 con webMAN MOD y HEN. Permite enviar pulsaciones directas e instantáneas de todos los botones de la consola: D-Pad (Arriba, Abajo, Izquierda, Derecha), Botones de Acció"
     }
   ]
 }
