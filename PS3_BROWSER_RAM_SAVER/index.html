@@ -476,63 +476,68 @@
                 tabs[j].classList.remove('active');
             }
 
-            var targetSection = document.getElementById(tabId);
-            if (targetSection) {
-                targetSection.classList.add('active');
-            }
+            var targetSec = document.getElementById(tabId);
+            if (targetSec) targetSec.classList.add('active');
 
-            var activeTabBtn = document.querySelector('[onclick="switchTab(\'' + tabId + '\')"]');
-            if (activeTabBtn) {
-                activeTabBtn.classList.add('active');
-            }
+            if (tabId === 'config-mod') document.getElementById('tab-config').classList.add('active');
+            if (tabId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
+            if (tabId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
+            if (tabId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
         }
 
-        function sendCmd(path) {
+        function sendCmd(endpoint) {
             saveIP();
-            var url = 'http://' + currentIP + path;
-            log('Enviando comando: ' + path);
-
+            var url = 'http://' + currentIP + endpoint;
+            log('Enviando comando: ' + endpoint);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta OK (' + xhr.status + ') para: ' + path);
-                    } else {
-                        log('Error HTTP ' + xhr.status + ' al conectar con webMAN MOD', true);
-                    }
+            xhr.onload = function() {
+                if (xhr.status === 200 || xhr.status === 0) {
+                    log('Comando ejecutado correctamente.');
+                } else {
+                    log('Error HTTP: ' + xhr.status, true);
                 }
             };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar a ' + currentIP, true);
-            };
             xhr.onerror = function() {
-                log('Error de red al conectar a ' + currentIP, true);
+                log('Error de red al conectar con webMAN MOD en ' + currentIP, true);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al enviar comando a ' + currentIP, true);
             };
             xhr.send();
         }
 
         function sendOSD() {
-            var input = document.getElementById('osd-text');
-            if (!input) return;
-            var val = input.value.trim();
-            if (!val) {
-                log('Ingresá un texto para enviar el OSD', true);
+            var txt = document.getElementById('osd-text').value.trim();
+            if (!txt) {
+                log('Escribí un texto para el aviso OSD.', true);
                 return;
             }
-            var encoded = encodeURIComponent(val);
-            sendCmd('/popup.ps3/' + encoded);
-            input.value = '';
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
         }
 
         function testConnection() {
-            sendCmd('/cpursx.ps3');
+            saveIP();
+            log('Probando conexión con PS3 (' + currentIP + ')...');
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'http://' + currentIP + '/cpursx.ps3', true);
+            xhr.timeout = 4000;
+            xhr.onload = function() {
+                log('¡Conexión exitosa con webMAN MOD!');
+            };
+            xhr.onerror = function() {
+                log('Error al conectar con ' + currentIP + '. Verificá que webMAN MOD esté activo.', true);
+            };
+            xhr.ontimeout = function() {
+                log('Sin respuesta de ' + currentIP + ' (Timeout).', true);
+            };
+            xhr.send();
         }
 
         // Inicialización
         applyModuleSettingsUI();
-        purgeDOMAndRAM();
+        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
