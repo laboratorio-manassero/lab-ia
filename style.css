@@ -4,9 +4,9 @@
   --pd: #8e66cf;
   --ink: #2d2a33;
   --soft: #f3eef9;
-  --b: rgba(168, 140, 215, .22);
+  --b: rgba(168, 140, 215, 0.22);
   --m: #6b7280;
-  --sh: 0 8px 28px rgba(115, 90, 160, .12);
+  --sh: 0 8px 28px rgba(115, 90, 160, 0.12);
   --bg-grad: linear-gradient(135deg, #f8f5fc 0%, #efe8f8 50%, #f5f0fa 100%);
   --card-bg: #ffffff;
 }
@@ -122,7 +122,7 @@ header p {
 }
 
 .search-bar button:hover {
-  background: rgba(168, 140, 215, 0.15);
+  background: rgba(168, 140, 215, 0.2);
 }
 
 .grid {
@@ -187,7 +187,7 @@ header p {
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;
-  padding: 3rem;
+  padding: 3rem 1.5rem;
   color: var(--m);
   background: var(--card-bg);
   border: 1px solid var(--b);
