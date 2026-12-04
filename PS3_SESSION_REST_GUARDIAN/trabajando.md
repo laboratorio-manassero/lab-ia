@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-04 01:50:33 UTC): [Se creó PS3_SESSION_REST_GUARDIAN, una utilidad web liviana y autocontenida para gestionar el tiempo de juego continuo, programar recordatorios de descanso saludables y alertas automáticas (vía OSD y bips de webMAN MOD) para cuidar la salud del jugador y prevenir el sobrecalentamiento de la PS3. Se diferencia del temporizador de apagado tradicional (PS3_SLEEP_TIMER) por enfocarse en ciclos de juego/descanso, control de fatiga, registro de sesiones en localStorage y notificaciones preventivas intermitentes.]
