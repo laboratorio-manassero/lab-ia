@@ -495,83 +495,91 @@
       });
   }
 
+  function formatSize(bytes) {
+    var b = parseInt(bytes, 10);
+    if (isNaN(b) || b === 0) return "Tamaño desconocido";
+    var mb = b / (1024 * 1024);
+    if (mb >= 1024) {
+      return (mb / 1024).toFixed(2) + " GB";
+    }
+    return mb.toFixed(2) + " MB";
+  }
+
   function displayResults(pkgs, tid) {
     var container = document.getElementById("updatesContainer");
     container.innerHTML = "";
     var scriptLines = [];
-    
+
     pkgs.forEach(function(p, idx) {
+      scriptLines.push(p.url);
+
       var item = document.createElement("div");
       item.className = "update-item";
-      item.innerHTML = 
-        '<div class="header-item">' +
-          '<span class="version">Versión ' + escapeHtml(p.version || ("v1.0" + idx)) + '</span>' +
-          '<span class="size">' + formatBytes(p.size) + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + escapeHtml(p.url) + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
-          '<button type="button" onclick="copyText(\'' + escapeHtml(p.url) + '\')">Copiar enlace PKG</button>' +
-          '<button type="button" onclick="window.open(\'' + escapeHtml(p.url) + '\', \'_blank\')">Descargar PKG</button>' +
-        '</div>';
+
+      var header = document.createElement("div");
+      header.className = "header-item";
+
+      var verSpan = document.createElement("span");
+      verSpan.className = "version";
+      verSpan.textContent = "Parche v" + (p.version || "1.00") + " (#" + (idx + 1) + ")";
+
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatSize(p.size);
+
+      header.appendChild(verSpan);
+      header.appendChild(sizeSpan);
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = p.url;
+
+      var btnGrp = document.createElement("div");
+      btnGrp.className = "btn-group";
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copiar enlace PKG";
+      copyBtn.onclick = function() { copyText(p.url); };
+
+      var openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.textContent = "Descargar directamente";
+      openBtn.onclick = function() { window.open(p.url, "_blank"); };
+
+      btnGrp.appendChild(copyBtn);
+      btnGrp.appendChild(openBtn);
+
+      item.appendChild(header);
+      item.appendChild(urlDiv);
+      item.appendChild(btnGrp);
+
       container.appendChild(item);
-      scriptLines.push(p.url);
     });
-    
-    document.getElementById("patchCountBadge").textContent = pkgs.length + " parches";
+
+    document.getElementById("patchCountBadge").textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
     document.getElementById("downloadScript").value = scriptLines.join("\n");
     document.getElementById("resultsSection").style.display = "block";
-    notifyOSD("Encontrados " + pkgs.length + " parches para " + tid);
-  }
-
-  function clearResults() {
-    document.getElementById("updatesContainer").innerHTML = "";
-    document.getElementById("downloadScript").value = "";
-    document.getElementById("resultsSection").style.display = "none";
-    logMessage("Resultados limpiados.");
   }
 
   function copyDownloadScript() {
-    var scriptText = document.getElementById("downloadScript").value;
-    if (!scriptText) {
-      alert("No hay enlaces para copiar.");
-      return;
-    }
-    copyText(scriptText);
+    var txt = document.getElementById("downloadScript").value;
+    if (!txt) return;
+    copyText(txt);
   }
 
   function notifyPS3UpdateQueued() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    if (!tid) {
-      notifyOSD("Descarga de paquetes lista para instalar.");
-      return;
-    }
-    notifyOSD("Parche encontrado para " + tid + ". Recordar instalar en orden.");
+    var count = document.getElementById("patchCountBadge").textContent;
+    notifyOSD("PKGs encontrados para " + tid + ": " + count);
   }
 
-  function formatBytes(bytes) {
-    if (!bytes || isNaN(bytes)) return "Tamaño no especificado";
-    var num = parseInt(bytes, 10);
-    var formattedNum = "";
-    if (num < 1024) return num + " B";
-    if (num < 1024 * 1024) {
-      formattedNum = (num / 1024).toFixed(2).replace(".", ",");
-      return formattedNum + " KB";
-    }
-    if (num < 1024 * 1024 * 1024) {
-      formattedNum = (num / (1024 * 1024)).toFixed(2).replace(".", ",");
-      return formattedNum + " MB";
-    }
-    formattedNum = (num / (1024 * 1024 * 1024)).toFixed(2).replace(".", ",");
-    return formattedNum + " GB";
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#039;");
+  function clearResults() {
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    document.getElementById("titleId").value = "";
+    logMessage("Resultados e historial limpiados.");
   }
 </script>
 </body>
