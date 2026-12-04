@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Session Rest Guardian - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --warn: #f59e0b;
+            --danger: #ef4444;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text); min-height: 100vh; padding: 16px; display: flex; justify-content: center; align-items: center; }
+        .container { width: 100%; max-width: 480px; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.5); }
+        h1 { font-size: 1.25rem; text-align: center; margin-bottom: 4px; color: var(--accent); }
+        .subtitle { font-size: 0.8rem; text-align: center; color: var(--text-muted); margin-bottom: 20px; }
+        
+        .section { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 14px; }
+        .section-title { font-size: 0.85rem; font-weight: bold; margin-bottom: 8px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.8rem; margin-bottom: 4px; }
+        input[type="text"], input[type="number"], select { width: 100%; padding: 8px; background: var(--bg-color); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 0.9rem; }
+        
+        .row { display: flex; gap: 8px; }
+        .row .form-group { flex: 1; }
+
+        .btn { width: 100%; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 0.9rem; transition: background 0.2s; }
+        .btn-primary { background: var(--accent); color: #000; }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-danger { background: var(--danger); color: #fff; }
+        .btn-secondary { background: #475569; color: #fff; margin-top: 6px; }
+        .btn-secondary:hover { background: #334155; }
+
+        .timer-display { text-align: center; font-size: 2.5rem; font-weight: 800; letter-spacing: 1px; margin: 10px 0; color: var(--text); font-variant-numeric: tabular-nums; }
+        .status-badge { display: inline-block; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+        .status-idle { background: #334155; color: var(--text-muted); }
+        .status-running { background: rgba(16, 185, 129, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+        .status-break { background: rgba(245, 158, 11, 0.2); color: var(--warn); border: 1px solid var(--warn); }
+
+        .logs-box { max-height: 100px; overflow-y: auto; font-size: 0.75rem; color: var(--text-muted); background: var(--bg-color); padding: 8px; border-radius: 6px; border: 1px solid var(--border); }
+        .log-item { margin-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 2px; }
+
+        .flex-actions { display: flex; gap: 8px; }
+        
+        #console-status { font-size: 0.75rem; text-align: center; margin-top: 6px; min-height: 16px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>PS3 SESSION GUARDIAN</h1>
+    <div class="subtitle">Control de sesiones y alertas de descanso para webMAN MOD</div>
+
+    <!-- Configuración IP -->
+    <div class="section">
+        <div class="section-title">Configuración PS3</div>
+        <div class="form-group" style="margin-bottom:0;">
+            <label for="ps3-ip">IP de la PS3 / webMAN:</label>
+            <div class="row">
+                <input type="text" id="ps3-ip" placeholder="192.168.1.50">
+                <button class="btn btn-secondary" style="width: auto; padding: 0 12px; margin-top:0;" onclick="saveIP()">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de Temporizador -->
+    <div class="section" style="text-align: center;">
+        <div class="section-title" style="text-align: left;">Estado de Sesión</div>
+        <div><span id="session-status" class="status-badge status-idle">Inactivo</span></div>
+        <div class="timer-display" id="time-display">00:00:00</div>
+        
+        <div class="row" style="margin-bottom: 8px;">
+            <div class="form-group">
+                <label>Sesión (min)</label>
+                <input type="number" id="setting-session-time" value="60" min="10" max="300">
+            </div>
+            <div class="form-group">
+                <label>Alerta cada (min)</label>
+                <input type="number" id="setting-alert-interval" value="30" min="5" max="120">
+            </div>
+        </div>
+
+        <div class="flex-actions">
+            <button class="btn btn-primary" id="btn-toggle" onclick="toggleSession()">Iniciar Sesión</button>
+            <button class="btn btn-danger" onclick="resetSession()" style="width: 80px;">Reset</button>
+        </div>
+        <div id="console-status"></div>
+    </div>
+
+    <!-- Acciones WebMAN Rápidas -->
+    <div class="section">
+        <div class="section-title">Comandos de Emergencia / Descanso</div>
+        <div class="flex-actions">
+            <button class="btn btn-secondary" onclick="sendWebManCommand('/popup.ps3?msg=Hora%20de%20un%20descanso!')">Enviar OSD</button>
+            <button class="btn btn-secondary" onclick="sendWebManCommand('/buzzer.ps3?3')">Beep Alerta</button>
+            <button class="btn btn-secondary" onclick="sendWebManCommand('/restart.ps3')" style="color: var(--warn);">Reiniciar</button>
+        </div>
+    </div>
+
+    <!-- Historial Local -->
+    <div class="section" style="margin-bottom: 0;">
+        <div class="section-title">Historial de Sesiones Recientes</div>
+        <div class="logs-box" id="logs-container">
+            <div class="log-item">Sin registros recientes.</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let timerInterval = null;
+    let secondsElapsed = 0;
+    let isRunning = false;
+    let targetSessionSeconds = 60 * 60;
+    let alertIntervalSeconds = 30 * 60;
+    let nextAlertAt = 30 * 60;
+
+    const ipInput = document.getElementById('ps3-ip');
+    const timeDisplay = document.getElementById('time-display');
+    const statusBadge = document.getElementById('session-status');
+    const btnToggle = document.getElementById('btn-toggle');
+    const consoleStatus = document.getElementById('console-status');
+    const logsContainer = document.getElementById('logs-container');
+    const sessionTimeInput = document.getElementById('setting-session-time');
+    const alertIntervalInput = document.getElementById('setting-alert-interval');
+
+    window.onload = function() {
+        const savedIP = localStorage.getItem('ps3_ip');
+        if (savedIP) ipInput.value = savedIP;
+        const savedLogs = localStorage.getItem('ps3_session_logs');
+        if (savedLogs) logsContainer.innerHTML = savedLogs;
+        
+        targetSessionSeconds = parseInt(sessionTimeInput.value) * 60;
+        alertIntervalSeconds = parseInt(alertIntervalInput.value) * 60;
+        nextAlertAt = alertIntervalSeconds;
+    }
+
+    function saveIP() {
+        const ip = ipInput.value.trim();
+        if(ip) {
+            localStorage.setItem('ps3_ip', ip);
+            showFeedback('IP guardada correctamente', 'var(--accent)');
+        }
+    }
+
+    function showFeedback(msg, color) {
+        consoleStatus.style.color = color;
+        consoleStatus.textContent = msg;
+        setTimeout(() => { consoleStatus.textContent = ''; }, 3000);
+    }
+
+    function toggleSession() {
+        if (!isRunning) {
+            targetSessionSeconds = parseInt(sessionTimeInput.value) * 60;
+            alertIntervalSeconds = parseInt(alertIntervalInput.value) * 60;
+            if(secondsElapsed === 0) nextAlertAt = alertIntervalSeconds;
+
+            isRunning = true;
+            statusBadge.className = 'status-badge status-running';
+            statusBadge.textContent = 'En Sesión';
+            btnToggle.textContent = 'Pausar';
+            btnToggle.className = 'btn btn-secondary';
+
+            timerInterval = setInterval(updateTimer, 1000);
+            addLog("Sesión iniciada.");
+        } else {
+            isRunning = false;
+            clearInterval(timerInterval);
+            statusBadge.className = 'status-badge status-idle';
+            statusBadge.textContent = 'Pausado';
+            btnToggle.textContent = 'Reanudar';
+            btnToggle.className = 'btn btn-primary';
+            addLog("Sesión pausada en " + timeDisplay.textContent);
+        }
+    }
+
+    function resetSession() {
+        isRunning = false;
+        clearInterval(timerInterval);
+        secondsElapsed = 0;
+        timeDisplay.textContent = "00:00:00";
+        statusBadge.className = 'status-badge status-idle';
+        statusBadge.textContent = 'Inactivo';
+        btnToggle.textContent = 'Iniciar Sesión';
+        btnToggle.className = 'btn btn-primary';
+        addLog("Sesión reiniciada.");
+    }
+
+    function updateTimer() {
+        secondsElapsed++;
+        
+        // Formatear HH:MM:SS
+        let h = Math.floor(secondsElapsed / 3600);
+        let m = Math.floor((secondsElapsed % 3600) / 60);
+        let s = secondsElapsed % 60;
+        timeDisplay.textContent = 
+            (h < 10 ? "0" + h : h) + ":" + 
+            (m < 10 ? "0" + m : m) + ":" + 
+            (s < 10 ? "0" + s : s);
+
+        // Chequear alertas por intervalo de descanso
+        if (secondsElapsed >= nextAlertAt) {
+            triggerRestAlert("¡Recordatorio! Llevas " + Math.floor(nextAlertAt/60) + " min jugados. Estira las piernas.");
+            nextAlertAt += alertIntervalSeconds;
+        }
+
+        // Chequear fin de sesión meta
+        if (secondsElapsed >= targetSessionSeconds) {
+            triggerRestAlert("¡Meta de sesión cumplida! Considera apagar o descansar la PS3.");
+            toggleSession();
+        }
+    }
+
+    function triggerRestAlert(message) {
+        addLog(message);
+        sendWebManCommand('/popup.ps3?msg=' + encodeURIComponent(message));
+        sendWebManCommand('/buzzer.ps3?2');
+    }
+
+    function sendWebManCommand(endpoint) {
+        const ip = ipInput.value.trim();
+        if(!ip) {
+            showFeedback('Configura la IP de la PS3 primero', 'var(--danger)');
+            return;
+        }
+
+        const url = 'http://' + ip + endpoint;
+        fetch(url, { mode: 'no-cors' })
+            .then(() => {
+                showFeedback('Comando enviado a PS3', 'var(--accent)');
+            })
+            .catch(err => {
+                showFeedback('Error de red al conectar con PS3', 'var(--danger)');
+                console.error(err);
+            });
+    }
+
+    function addLog(text) {
+        const time = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+        const logItem = document.createElement('div');
+        logItem.className = 'log-item';
+        logItem.textContent = '[' + time + '] ' + text;
+        
+        if(logsContainer.children.length === 1 && logsContainer.children[0].textContent.includes("Sin registros")) {
+            logsContainer.innerHTML = '';
+        }
+        
+        logsContainer.prepend(logItem);
+        if(logsContainer.children.length > 10) {
+            logsContainer.removeChild(logsContainer.lastChild);
+        }
+        localStorage.setItem('ps3_session_logs', logsContainer.innerHTML);
+    }
+</script>
+
+</body>
+</html>
