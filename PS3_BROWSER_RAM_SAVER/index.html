@@ -377,7 +377,6 @@
     </div>
 
     <script>
-        // Inicialización y estado del cliente
         var currentIP = localStorage.getItem('ps3_ip') || (location.hostname ? location.hostname : '127.0.0.1');
         document.getElementById('ps3-ip').value = currentIP;
 
@@ -404,16 +403,6 @@
             if (logConsole) logConsole.innerHTML = '';
         }
 
-        function applyModuleSettingsUI() {
-            document.getElementById('mod-disc-check').checked = modulesState.disc;
-            document.getElementById('mod-sys-check').checked = modulesState.sys;
-            document.getElementById('mod-osd-check').checked = modulesState.osd;
-
-            toggleTabVisibility('tab-disc', 'disc-mod', modulesState.disc);
-            toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
-            toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
-        }
-
         function toggleTabVisibility(tabId, modId, isEnabled) {
             var tabBtn = document.getElementById(tabId);
             var modSec = document.getElementById(modId);
@@ -425,6 +414,16 @@
             } else {
                 if (tabBtn) tabBtn.classList.remove('disabled-tab');
             }
+        }
+
+        function applyModuleSettingsUI() {
+            document.getElementById('mod-disc-check').checked = modulesState.disc;
+            document.getElementById('mod-sys-check').checked = modulesState.sys;
+            document.getElementById('mod-osd-check').checked = modulesState.osd;
+
+            toggleTabVisibility('tab-disc', 'disc-mod', modulesState.disc);
+            toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
+            toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
         }
 
         function saveIP() {
@@ -446,6 +445,21 @@
             localStorage.setItem('mod_osd', modulesState.osd);
 
             applyModuleSettingsUI();
+        }
+
+        function purgeDOMAndRAM() {
+            saveModuleConfig();
+            clearLog();
+            log('Optimizando RAM del navegador... Módulos ajustados.');
+            var activeCount = 0;
+            if (modulesState.disc) activeCount++;
+            if (modulesState.sys) activeCount++;
+            if (modulesState.osd) activeCount++;
+            
+            var ramStatus = document.getElementById('ram-status');
+            if (ramStatus) {
+                ramStatus.innerText = 'Modo RAM: ' + (activeCount <= 1 ? 'Ultra-Bajo' : (activeCount === 2 ? 'Moderado' : 'Estándar'));
+            }
         }
 
         function switchTab(tabId) {
@@ -476,56 +490,53 @@
         }
 
         function sendCmd(endpoint) {
-            var targetIP = currentIP || '127.0.0.1';
+            var targetIP = currentIP;
+            if (!targetIP) {
+                log('Error: IP de PS3 no configurada.', true);
+                return;
+            }
             var url = 'http://' + targetIP + endpoint;
-            log('Enviando: ' + endpoint);
+            log('Enviando comando: ' + endpoint);
 
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
-            xhr.timeout = 5000;
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Comando ejecutado con éxito (' + endpoint + ')');
-                    } else {
-                        log('Respuesta HTTP ' + xhr.status + ' al enviar comando', true);
-                    }
+            xhr.timeout = 4000;
+            xhr.onload = function() {
+                if (xhr.status === 200 || xhr.status === 0) {
+                    log('Respuesta OK de webMAN MOD (' + endpoint + ')');
+                } else {
+                    log('Respuesta estado HTTP ' + xhr.status, true);
                 }
             };
             xhr.onerror = function() {
-                log('Error de red al intentar conectar con ' + targetIP, true);
+                log('Error de conexión con webMAN MOD en ' + targetIP, true);
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado (timeout) en ' + endpoint, true);
+                log('Tiempo de espera agotado al conectar a ' + targetIP, true);
             };
             xhr.send();
         }
 
         function sendOSD() {
-            var textInput = document.getElementById('osd-text');
-            if (!textInput) return;
-            var msg = textInput.value.trim();
-            if (!msg) {
-                log('Escribí un texto para enviar como OSD', true);
+            var input = document.getElementById('osd-text');
+            if (!input) return;
+            var text = input.value.trim();
+            if (!text) {
+                log('Escribí un texto para enviar como OSD.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(msg));
-            textInput.value = '';
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            input.value = '';
         }
 
         function testConnection() {
             log('Probando conexión con PS3 (' + currentIP + ')...');
-            sendCmd('/index.ps3');
+            sendCmd('/cpursx.ps3');
         }
 
-        function purgeDOMAndRAM() {
-            saveModuleConfig();
-            log('RAM del navegador optimizada. Módulos aplicados.');
-        }
-
-        // Inicializar interfaz
+        // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
+        log('PS3 Browser RAM Saver inicializado. IP: ' + currentIP);
     </script>
 </body>
 </html>
