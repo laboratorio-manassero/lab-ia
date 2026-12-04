@@ -1,11 +1,11 @@
 Qué hace:
-PS3_PKG_UPDATE_FINDER es una utilidad web liviana, portable y 100% autocontenida que facilita la búsqueda, consulta y descarga de actualizaciones oficiales de títulos (Title Updates / PKG) para cualquier juego de PlayStation 3 a partir de su Game ID (ej. BLUS31156, BLES01807, NPUB31419). Permite generar enlaces directos al feed XML oficial de PlayStation Network, procesar la lista de parches con sus respectivas versiones y tamaños, exportar listas para gestores de descargas y enviar notificaciones OSD a la pantalla de la consola a través de webMAN MOD.
+PS3_PKG_UPDATE_FINDER es una utilidad web liviana, portable y 100% autocontenida que facilita la búsqueda, consulta y descarga de actualizaciones oficiales de títulos (Title Updates / PKG) para cualquier juego de PlayStation 3 a partir de su Game ID (ej. BLUS31156, BLES01807, NPUB31419). Permite consultar el feed XML oficial de PlayStation Network, procesar la lista de parches con sus respectivas versiones y tamaños, exportar listas para gestores de descargas y enviar notificaciones OSD a la pantalla de la consola a través de webMAN MOD.
 
 Cómo se usa:
 1. Abrí la aplicación en el navegador web de tu PC, celular, tablet o directamente desde el navegador de la PS3.
 2. Ingresá la dirección IP local de tu consola PS3 (ej. 192.168.1.50) para habilitar la interacción con webMAN MOD (notificaciones OSD y apertura de carpetas).
 3. Ingresá el Title ID del juego (ej: BLUS31156) o seleccioná uno de los accesos rápidos preconfigurados.
-4. Hacé clic en "Consultar Actualizaciones" o "Ver URL oficial XML" para consultar los servidores de Sony.
+4. Hacé clic en "Consultar Actualizaciones" o "Ver URL oficial XML" para consultar los servidores oficiales.
 5. Descargá los archivos PKG encontrados o copiá la lista de enlaces para usarlos en tu gestor de descargas preferido.
 6. Podés notificar al OSD de tu PS3 enviando un mensaje emergente en pantalla antes de transferir e instalar los archivos.
 
