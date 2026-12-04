@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>PS3 MEDIA REMOTE DECK</title>
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --panel-bg: #131b2e;
+            --accent: #0070d1;
+            --accent-hover: #005fb8;
+            --text-main: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        header {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            font-size: 1.1rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .ip-config {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .ip-config input {
+            flex: 1;
+            background: #080c14;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .ip-config input:focus {
+            border-color: var(--accent);
+        }
+
+        .btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn:active {
+            background: var(--accent-hover);
+            transform: scale(0.97);
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        .deck-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .transport-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .remote-btn {
+            background: #1a233a;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            border-radius: 10px;
+            padding: 16px 0;
+            font-size: 1.1rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+        }
+
+        .remote-btn span {
+            font-size: 0.65rem;
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+
+        .remote-btn:active {
+            background: #253354;
+            border-color: var(--accent);
+            transform: scale(0.96);
+        }
+
+        .remote-btn.primary {
+            background: #0e2a4a;
+            border-color: #1d4ed8;
+        }
+
+        .remote-btn.danger {
+            background: #3b1111;
+            border-color: #7f1d1d;
+        }
+
+        .xmb-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+
+        .xmb-grid .remote-btn {
+            padding: 12px 0;
+            font-size: 0.95rem;
+        }
+
+        #statusMsg {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #statusMsg.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>PS3 MEDIA REMOTE DECK</h1>
+            <div class="subtitle">Control táctil multimedia para webMAN MOD</div>
+        </header>
+
+        <div class="ip-config">
+            <input type="text" id="ps3Ip" placeholder="IP de la PS3 (ej: 192.168.1.50)">
+            <button class="btn" onclick="saveIp()">Guardar</button>
+        </div>
+
+        <div class="deck-panel">
+            <div class="section-title">Reproducción y Transporte</div>
+            <div class="transport-grid">
+                <button class="remote-btn" onclick="sendCmd('/restart.ps3')">⏮️<span>Previo</span></button>
+                <button class="remote-btn primary" onclick="sendCmd('/mount.ps3')">▶️ / ⏸️<span>Play/Pause</span></button>
+                <button class="remote-btn" onclick="sendCmd('/restart.ps3')">⏭️<span>Siguiente</span></button>
+                <button class="remote-btn" onclick="sendCmd('/restart.ps3')">⏪<span>Rewind</span></button>
+                <button class="remote-btn danger" onclick="sendCmd('/popup.ps3?text=Stop+Multimedia')">⏹️<span>Stop</span></button>
+                <button class="remote-btn" onclick="sendCmd('/restart.ps3')">⏩<span>Fast Forward</span></button>
+            </div>
+        </div>
+
+        <div class="deck-panel">
+            <div class="section-title">Controles de Sistema y XMB</div>
+            <div class="xmb-grid">
+                <button class="remote-btn" onclick="sendCmd('/popup.ps3?text=XMB+Home')">🏠<span>Home</span></button>
+                <button class="remote-btn" onclick="sendCmd('/popup.ps3?text=Menu+Options')">⚙️<span>Menú</span></button>
+                <button class="remote-btn" onclick="sendCmd('/restart.ps3')">🔄<span>Reiniciar</span></button>
+                <button class="remote-btn danger" onclick="sendCmd('/shutdown.ps3')">⏻<span>Apagar</span></button>
+            </div>
+        </div>
+
+        <div class="deck-panel">
+            <div class="section-title">Acciones Rápidas OSD</div>
+            <div class="transport-grid" style="grid-template-columns: repeat(2, 1fr);">
+                <button class="remote-btn" onclick="sendCmd('/popup.ps3?text=Estado+OK')">💬<span>Notificación</span></button>
+                <button class="remote-btn" onclick="sendCmd('/cpurs.ps3')">📊<span>Temp CPU/RSX</span></button>
+            </div>
+        </div>
+    </div>
+
+    <div id="statusMsg">Comando enviado</div>
+
+    <script>
+        const ipInput = document.getElementById('ps3Ip');
+        const statusMsg = document.getElementById('statusMsg');
+
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedIp = localStorage.getItem('ps3_media_ip');
+            if (savedIp) {
+                ipInput.value = savedIp;
+            }
+        });
+
+        function saveIp() {
+            const ip = ipInput.value.trim();
+            if (ip) {
+                localStorage.setItem('ps3_media_ip', ip);
+                showNotification('IP guardada correctamente');
+            } else {
+                showNotification('Ingresá una IP válida');
+            }
+        }
+
+        function sendCmd(endpoint) {
+            const ip = ipInput.value.trim();
+            if (!ip) {
+                showNotification('¡Configura la IP de la PS3 primero!');
+                return;
+            }
+
+            const url = `http://${ip}${endpoint}`;
+            
+            // Usamos no-cors para evitar bloqueos por políticas de origen cruzado de webMAN
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    showNotification('Comando ejecutado');
+                })
+                .catch(err => {
+                    console.error(err);
+                    showNotification('Error al enviar comando');
+                });
+        }
+
+        function showNotification(text) {
+            statusMsg.textContent = text;
+            statusMsg.classList.add('show');
+            setTimeout(() => {
+                statusMsg.classList.remove('show');
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
