@@ -485,60 +485,54 @@
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
-            var targetBtn = document.getElementById(btnMap[tabId]);
-            if (targetBtn) targetBtn.classList.add('active');
+            var activeTabBtn = document.getElementById(btnMap[tabId]);
+            if (activeTabBtn) activeTabBtn.classList.add('active');
         }
 
-        function sendCmd(cmd) {
-            var targetIP = currentIP || '127.0.0.1';
-            var url = 'http://' + targetIP + cmd;
-            log('Enviando: ' + cmd);
-
+        function sendCmd(endpoint) {
+            saveIP();
+            var url = 'http://' + currentIP + endpoint;
+            log('Enviando comando: ' + endpoint);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta recibida correctamente de webMAN MOD.');
+                        log('Respuesta recibida para ' + endpoint);
                     } else {
-                        log('Estado HTTP: ' + xhr.status + ' al ejecutar ' + cmd, true);
+                        log('Error HTTP ' + xhr.status + ' al ejecutar ' + endpoint, true);
                     }
                 }
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con webMAN MOD.', true);
+                log('Tiempo de espera agotado en ' + endpoint, true);
             };
             xhr.onerror = function() {
-                log('Error de red o CORS al contactar webMAN MOD.', true);
+                log('Error de red al conectar con ' + currentIP, true);
             };
-            try {
-                xhr.send();
-            } catch (e) {
-                log('Excepción al enviar solicitud: ' + e.message, true);
-            }
+            xhr.send();
         }
 
         function testConnection() {
             saveIP();
-            log('Probando conexión con PS3 (' + currentIP + ')...');
-            sendCmd('/cpursx.ps3');
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
+            sendCmd('/index.ps3');
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
             if (!input) return;
-            var txt = input.value.trim();
-            if (!txt) {
-                log('Escribí un mensaje antes de enviar OSD.', true);
+            var text = input.value.trim();
+            if (!text) {
+                log('Escribí un mensaje antes de enviar.', true);
                 return;
             }
-            var encoded = encodeURIComponent(txt);
-            sendCmd('/popup.ps3/' + encoded);
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
             input.value = '';
         }
 
-        // Inicialización de la interfaz según configuración guardada
+        // Inicialización al cargar la página
         applyModuleSettingsUI();
         purgeDOMAndRAM();
     </script>
