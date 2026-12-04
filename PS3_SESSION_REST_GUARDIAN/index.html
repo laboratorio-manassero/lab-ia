@@ -120,7 +120,6 @@
     let isRunning = false;
     let targetSessionSeconds = 60 * 60;
     let alertIntervalSeconds = 30 * 60;
-    let nextAlertAt = 30 * 60;
 
     const ipInput = document.getElementById('ps3-ip');
     const timeDisplay = document.getElementById('time-display');
@@ -139,7 +138,6 @@
         
         targetSessionSeconds = parseInt(sessionTimeInput.value) * 60;
         alertIntervalSeconds = parseInt(alertIntervalInput.value) * 60;
-        nextAlertAt = alertIntervalSeconds;
     }
 
     function saveIP() {
@@ -160,105 +158,99 @@
         if (!isRunning) {
             targetSessionSeconds = parseInt(sessionTimeInput.value) * 60;
             alertIntervalSeconds = parseInt(alertIntervalInput.value) * 60;
-            if(secondsElapsed === 0) nextAlertAt = alertIntervalSeconds;
-
+            
             isRunning = true;
-            statusBadge.className = 'status-badge status-running';
-            statusBadge.textContent = 'En Sesión';
-            btnToggle.textContent = 'Pausar';
-            btnToggle.className = 'btn btn-secondary';
-
+            btnToggle.textContent = "Pausar Sesión";
+            btnToggle.className = "btn btn-danger";
+            statusBadge.className = "status-badge status-running";
+            statusBadge.textContent = "Activa";
+            
             timerInterval = setInterval(updateTimer, 1000);
-            addLog("Sesión iniciada.");
+            showFeedback("Sesión iniciada", "var(--accent)");
+            addLog("Sesión iniciada (" + Math.floor(targetSessionSeconds/60) + " min).");
         } else {
             isRunning = false;
+            btnToggle.textContent = "Reanudar Sesión";
+            btnToggle.className = "btn btn-primary";
+            statusBadge.className = "status-badge status-idle";
+            statusBadge.textContent = "Pausada";
             clearInterval(timerInterval);
-            statusBadge.className = 'status-badge status-idle';
-            statusBadge.textContent = 'Pausado';
-            btnToggle.textContent = 'Reanudar';
-            btnToggle.className = 'btn btn-primary';
-            addLog("Sesión pausada en " + timeDisplay.textContent);
+            showFeedback("Sesión pausada", "var(--warn)");
+            addLog("Sesión pausada en " + timeDisplay.textContent + ".");
         }
-    }
-
-    function resetSession() {
-        isRunning = false;
-        clearInterval(timerInterval);
-        secondsElapsed = 0;
-        timeDisplay.textContent = "00:00:00";
-        statusBadge.className = 'status-badge status-idle';
-        statusBadge.textContent = 'Inactivo';
-        btnToggle.textContent = 'Iniciar Sesión';
-        btnToggle.className = 'btn btn-primary';
-        addLog("Sesión reiniciada.");
     }
 
     function updateTimer() {
         secondsElapsed++;
         
-        // Formatear HH:MM:SS
-        let h = Math.floor(secondsElapsed / 3600);
-        let m = Math.floor((secondsElapsed % 3600) / 60);
-        let s = secondsElapsed % 60;
+        let hrs = Math.floor(secondsElapsed / 3600);
+        let mins = Math.floor((secondsElapsed % 3600) / 60);
+        let secs = secondsElapsed % 60;
         timeDisplay.textContent = 
-            (h < 10 ? "0" + h : h) + ":" + 
-            (m < 10 ? "0" + m : m) + ":" + 
-            (s < 10 ? "0" + s : s);
-
-        // Chequear alertas por intervalo de descanso
-        if (secondsElapsed >= nextAlertAt) {
-            triggerRestAlert("¡Recordatorio! Llevas " + Math.floor(nextAlertAt/60) + " min jugados. Estira las piernas.");
-            nextAlertAt += alertIntervalSeconds;
+            (hrs < 10 ? "0" + hrs : hrs) + ":" +
+            (mins < 10 ? "0" + mins : mins) + ":" +
+            (secs < 10 ? "0" + secs : secs);
+            
+        if (secondsElapsed > 0 && secondsElapsed % alertIntervalSeconds === 0) {
+            triggerAlert("¡Alerta de descanso! Llevas " + Math.floor(secondsElapsed/60) + " min jugando.");
         }
 
-        // Chequear fin de sesión meta
         if (secondsElapsed >= targetSessionSeconds) {
-            triggerRestAlert("¡Meta de sesión cumplida! Considera apagar o descansar la PS3.");
-            toggleSession();
+            triggerAlert("¡Tiempo de sesión cumplido! Se recomienda descansar la PS3.");
+            addLog("Sesión completada exitosamente.");
+            resetSession();
         }
     }
 
-    function triggerRestAlert(message) {
-        addLog(message);
-        sendWebManCommand('/popup.ps3?msg=' + encodeURIComponent(message));
-        sendWebManCommand('/buzzer.ps3?2');
+    function triggerAlert(msg) {
+        sendWebManCommand('/popup.ps3?msg=' + encodeURIComponent(msg));
+        sendWebManCommand('/buzzer.ps3?3');
+        showFeedback(msg, "var(--warn)");
+        addLog(msg);
     }
 
-    function sendWebManCommand(endpoint) {
+    function resetSession() {
+        clearInterval(timerInterval);
+        isRunning = false;
+        secondsElapsed = 0;
+        timeDisplay.textContent = "00:00:00";
+        btnToggle.textContent = "Iniciar Sesión";
+        btnToggle.className = "btn btn-primary";
+        statusBadge.className = "status-badge status-idle";
+        statusBadge.textContent = "Inactivo";
+        showFeedback("Temporizador reiniciado", "var(--text-muted)");
+    }
+
+    function sendWebManCommand(path) {
         const ip = ipInput.value.trim();
-        if(!ip) {
-            showFeedback('Configura la IP de la PS3 primero', 'var(--danger)');
+        if (!ip) {
+            showFeedback("Configurá la IP de la PS3 primero", "var(--danger)");
             return;
         }
-
-        const url = 'http://' + ip + endpoint;
+        const url = 'http://' + ip + path;
         fetch(url, { mode: 'no-cors' })
             .then(() => {
-                showFeedback('Comando enviado a PS3', 'var(--accent)');
+                showFeedback("Comando enviado a webMAN", "var(--accent)");
             })
-            .catch(err => {
-                showFeedback('Error de red al conectar con PS3', 'var(--danger)');
-                console.error(err);
+            .catch(() => {
+                showFeedback("Error al conectar con webMAN", "var(--danger)");
             });
     }
 
     function addLog(text) {
-        const time = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-        const logItem = document.createElement('div');
-        logItem.className = 'log-item';
-        logItem.textContent = '[' + time + '] ' + text;
-        
+        const now = new Date().toLocaleTimeString();
         if(logsContainer.children.length === 1 && logsContainer.children[0].textContent.includes("Sin registros")) {
-            logsContainer.innerHTML = '';
+            logsContainer.innerHTML = "";
         }
-        
-        logsContainer.prepend(logItem);
-        if(logsContainer.children.length > 10) {
+        const item = document.createElement('div');
+        item.className = 'log-item';
+        item.textContent = `[${now}] ${text}`;
+        logsContainer.prepend(item);
+        if(logsContainer.children.length > 5) {
             logsContainer.removeChild(logsContainer.lastChild);
         }
         localStorage.setItem('ps3_session_logs', logsContainer.innerHTML);
     }
 </script>
-
 </body>
 </html>
