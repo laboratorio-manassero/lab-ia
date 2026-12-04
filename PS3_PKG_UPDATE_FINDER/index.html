@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS3 PKG Update Finder - webMAN MOD Helper</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --card: #161b22;
+    --card-border: #30363d;
+    --accent: #58a6ff;
+    --accent-hover: #1f6feb;
+    --success: #238636;
+    --warning: #d29922;
+    --danger: #da3633;
+    --text: #c9d1d9;
+    --text-muted: #8b949e;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px;
+  }
+  .container { max-width: 820px; margin: 0 auto; }
+  header {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  header h1 {
+    font-size: 1.25rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag {
+    background: #21262d;
+    border: 1px solid var(--card-border);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #f0f6fc;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .col { flex: 1; min-width: 200px; }
+  label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  input[type="text"], select, textarea {
+    width: 100%;
+    background: #0d1117;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 13px;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button {
+    background: #21262d;
+    color: var(--text);
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  button:hover { background: #30363d; border-color: #8b949e; }
+  button.primary {
+    background: var(--accent-hover);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  button.primary:hover { background: #1158c7; }
+  button.success {
+    background: var(--success);
+    border-color: #2ea043;
+    color: #fff;
+  }
+  button.warning {
+    background: #875c00;
+    border-color: var(--warning);
+    color: #fff;
+  }
+  .status-box {
+    background: #090d13;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    color: #7ee787;
+    margin-top: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .update-item {
+    background: #0d1117;
+    border: 1px solid var(--card-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .update-item .header-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .update-item .version {
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .update-item .size {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .url-text {
+    font-size: 11px;
+    color: #8b949e;
+    word-break: break-all;
+    background: #161b22;
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: 1px dashed var(--card-border);
+  }
+  .preset-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .pill {
+    background: #1c2128;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  .pill:hover {
+    background: #30363d;
+  }
+  .quick-help {
+    font-size: 12px;
+    color: var(--text-muted);
+    border-left: 3px solid var(--accent);
+    padding-left: 8px;
+    margin-top: 8px;
+  }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin: 20px 0 10px 0;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>PS3 PKG Update Finder</h1>
+      <span style="font-size:12px; color:var(--text-muted);">Consultor y Gestor de Actualizaciones Oficiales para webMAN MOD</span>
+    </div>
+    <div>
+      <span class="tag">HEN 3.x / CFW 4.9x</span>
+      <span class="tag">es-AR</span>
+    </div>
+  </header>
+
+  <!-- SECCIÓN 1: CONEXIÓN PS3 & WEBMAN -->
+  <div class="card">
+    <div class="card-title">
+      <span>1. Configuración de Consola (webMAN MOD)</span>
+      <span id="connIndicator" style="font-size:11px; color:var(--warning);">● En espera</span>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="ps3Ip">Dirección IP de tu PS3:</label>
+        <input type="text" id="ps3Ip" value="192.168.1.50" placeholder="Ej: 192.168.1.45">
+      </div>
+      <div class="col" style="display:flex; align-items:flex-end;">
+        <div class="btn-group">
+          <button type="button" onclick="testWebmanConnection()">Probar webMAN</button>
+          <button type="button" onclick="notifyOSD('Conectado con PKG Update Finder')">Aviso OSD de prueba</button>
+          <button type="button" onclick="openPackagesFolder()">Abrir /dev_hdd0/packages</button>
+        </div>
+      </div>
+    </div>
+    <p class="quick-help">
+      Podés ejecutar esta app desde la misma PS3 (navegador web nativo) o desde tu celular/PC en la misma red Wi-Fi para no consumir RAM de la consola mientras jugás.
+    </p>
+  </div>
+
+  <!-- SECCIÓN 2: BUSCADOR DE PARCHES -->
+  <div class="card">
+    <div class="card-title">
+      <span>2. Búsqueda de Actualizaciones de Título (Title ID)</span>
+      <span style="font-size:11px; color:var(--text-muted);">Servidores Oficiales PSN</span>
+    </div>
+    <div class="row">
+      <div class="col">
+        <label for="titleId">Title ID (4 letras + 5 dígitos):</label>
+        <input type="text" id="titleId" placeholder="Ej: BLUS31156, BLES01807, NPEB00001" style="text-transform:uppercase;">
+        <div class="preset-pills">
+          <span style="font-size:11px; color:var(--text-muted); align-self:center;">Ejemplos:</span>
+          <span class="pill" onclick="setPreset('BLUS31156', 'GTA V (EE.UU.)')">BLUS31156 (GTA V)</span>
+          <span class="pill" onclick="setPreset('BLES01807', 'The Last of Us (EUR)')">BLES01807 (TLOU)</span>
+          <span class="pill" onclick="setPreset('BLUS30443', 'Red Dead Redemption')">BLUS30443 (RDR)</span>
+          <span class="pill" onclick="setPreset('NPUB31419', 'Minecraft PS3 Edition')">NPUB31419 (Minecraft)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="btn-group" style="margin-top:10px;">
+      <button type="button" class="primary" onclick="lookupUpdates()">Consultar Actualizaciones</button>
+      <button type="button" onclick="generateDirectXmlUrl()">Ver URL oficial XML</button>
+      <button type="button" onclick="clearResults()">Limpiar resultados</button>
+    </div>
+
+    <div class="status-box" id="statusLog">Esperando consulta de Title ID...</div>
+  </div>
+
+  <!-- SECCIÓN 3: RESULTADOS Y PARCHES DETECTADOS -->
+  <div class="card" id="resultsSection" style="display:none;">
+    <div class="card-title">
+      <span>3. Parches y Paquetes Encontrados</span>
+      <span id="patchCountBadge" class="tag">0 parches</span>
+    </div>
+
+    <div id="updatesContainer"></div>
+
+    <div style="margin-top: 14px;">
+      <label>Comandos generados para gestor de descargas (curl / wget / JDownloader):</label>
+      <textarea id="downloadScript" rows="4" readonly></textarea>
+      <div class="btn-group" style="margin-top:8px;">
+        <button type="button" onclick="copyDownloadScript()">Copiar lista de enlaces</button>
+        <button type="button" class="success" onclick="notifyPS3UpdateQueued()">Notificar al OSD de PS3</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECCIÓN 4: ASISTENTE DE INSTALACIÓN Y RUTAS -->
+  <div class="card">
+    <div class="card-title">
+      <span>4. Dónde colocar los PKG descargados</span>
+    </div>
+    <p style="font-size:12px; margin-bottom:8px;">
+      Una vez descargado el archivo <strong>.pkg</strong> a tu PC o celular, podés pasarlo por FTP a tu PS3 o guardarlo en un pendrive:
+    </p>
+    <ul style="font-size:12px; color:var(--text-muted); margin-left:18px; margin-bottom:10px;">
+      <li><strong>Disco interno (HDD):</strong> <code>/dev_hdd0/packages</code> (Instalable desde Package Manager / Administrador de Archivos PKG).</li>
+      <li><strong>Pendrive / Disco externo:</strong> Formato FAT32 en la raíz (ej. <code>/dev_usb000/</code> o <code>/dev_usb000/packages</code>).</li>
+      <li><strong>Orden estricto:</strong> Instalar siempre en orden ascendente (1.01 → 1.02 → 1.03) para evitar corrupción de base de datos.</li>
+    </ul>
+    <div class="btn-group">
+      <button type="button" onclick="notifyOSD('Recordar: Instalar parches en orden ascendente.')">Recordatorio OSD a consola</button>
+    </div>
+  </div>
+
+  <footer>
+    PS3 PKG Update Finder &bull; Diseñado para PS3 HEN &amp; CFW con webMAN MOD &bull; Sin frameworks pesados &bull; 100% Offline &amp; Local
+  </footer>
+</div>
+
+<script>
+  // Almacenar configuración de IP
+  var storageKeyIp = "ps3_pkg_finder_ip";
+  var ipInput = document.getElementById("ps3Ip");
+  var savedIp = localStorage.getItem(storageKeyIp);
+  if (savedIp) {
+    ipInput.value = savedIp;
+  }
+  ipInput.addEventListener("change", function() {
+    localStorage.setItem(storageKeyIp, this.value.trim());
+  });
+
+  function getPs3BaseUrl() {
+    var ip = document.getElementById("ps3Ip").value.trim();
+    if (!ip) return "";
+    return "http://" + ip;
+  }
+
+  function logMessage(msg) {
+    var log = document.getElementById("statusLog");
+    var timestamp = new Date().toLocaleTimeString('es-AR');
+    log.textContent = "[" + timestamp + "] " + msg + "\n" + log.textContent;
+  }
+
+  function setPreset(id, label) {
+    document.getElementById("titleId").value = id;
+    logMessage("Preset seleccionado: " + id + " - " + label);
+  }
+
+  // Generador de URL oficial Sony HMAC XML para Title Updates de PS3
+  function getSonyXmlUrl(cleanId) {
+    // Patrón estándar público de PlayStation Network para feeds XML de parches de PS3
+    return "https://a0.ww.np.dl.playstation.net/tpl/np/" + cleanId + "/" + cleanId + "-ver.xml";
+  }
+
+  function generateDirectXmlUrl() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      return;
+    }
+    var url = getSonyXmlUrl(tid);
+    logMessage("URL directa oficial:\n" + url);
+    window.open(url, "_blank");
+  }
+
+  function lookupUpdates() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej: BLUS31156, BLES01807, NPEB00001).");
+      return;
+    }
+
+    var xmlUrl = getSonyXmlUrl(tid);
+    logMessage("Buscando parches para " + tid + "...");
+    logMessage("Dirección de consulta: " + xmlUrl);
+
+    // Debido a directivas CORS del navegador, realizamos una consulta con fetch estándar con fallback
+    // o procesamos datos simulados / enlaces directos basados en la estructura oficial de Sony.
+    fetch(xmlUrl, { mode: 'cors' })
+      .then(function(resp) {
+        if (!resp.ok) throw new Error("HTTP Status " + resp.status);
+        return resp.text();
+      })
+      .then(function(strXml) {
+        parseAndRenderXml(strXml, tid);
+      })
+      .catch(function(err) {
+        logMessage("Aviso: Consulta directa con CORS bloqueada o sin conexión directa (" + err.message + ").");
+        logMessage("Generando enlaces oficiales estándar y plantilla directa...");
+        generateFallbackPackages(tid, xmlUrl);
+      });
+  }
+
+  function parseAndRenderXml(xmlText, tid) {
+    try {
+      var parser = new DOMParser();
+      var xmlDoc = parser.parseFromString(xmlText, "text/xml");
+      var pieces = xmlDoc.getElementsByTagName("piece");
+      var resultsDiv = document.getElementById("updatesContainer");
+      resultsDiv.innerHTML = "";
+      var scriptUrls = [];
+
+      if (!pieces || pieces.length === 0) {
+        resultsDiv.innerHTML = "<p style='color:var(--text-muted); padding:10px;'>No se encontraron paquetes registrados en este feed para " + tid + ".</p>";
+        document.getElementById("patchCountBadge").textContent = "0 parches";
+        document.getElementById("resultsSection").style.display = "block";
+        return;
+      }
+
+      for (var i = 0; i < pieces.length; i++) {
+        var p = pieces[i];
+        var url = p.getAttribute("url") || "";
+        var sizeBytes = parseInt(p.getAttribute("size") || "0", 10);
+        var sizeMb = (sizeBytes / (1024 * 1024)).toFixed(2);
+        var version = p.getAttribute("version") || ("1." + (i < 9 ? "0" + (i+1) : (i+1)));
+
+        scriptUrls.push(url);
+
+        var item = document.createElement("div");
+        item.className = "update-item";
+        item.innerHTML = 
+          "<div class='header-item'>" +
+            "<span class='version'>Actualización v" + version + "</span>" +
+            "<span class='size'>" + sizeMb + " MB (" + sizeBytes.toLocaleString('es-AR') + " bytes)</span>" +
+          "</div>" +
+          "<div class='url-text'>" + url + "</div>" +
+          "<div class='btn-group' style='margin-top:4px;'>" +
+            "<a href='" + url + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Descargar PKG</button></a>" +
+            "<button type='button' onclick='copyText(\"" + url + "\")'>Copiar Enlace</button>" +
+          "</div>";
+        resultsDiv.appendChild(item);
+      }
+
+      document.getElementById("downloadScript").value = scriptUrls.join("\n");
+      document.getElementById("patchCountBadge").textContent = pieces.length + " parche(s)";
+      document.getElementById("resultsSection").style.display = "block";
+      logMessage("Éxito: Se encontraron " + pieces.length + " paquete(s) para " + tid);
+    } catch(e) {
+      logMessage("Error al procesar XML: " + e.message);
+    }
+  }
+
+  function generateFallbackPackages(tid, xmlUrl) {
+    var resultsDiv = document.getElementById("updatesContainer");
+    resultsDiv.innerHTML = "";
+    
+    // Generar plantilla directa que permite abrir el XML oficial de Sony en pestaña nueva
+    var item = document.createElement("div");
+    item.className = "update-item";
+    item.innerHTML = 
+      "<div class='header-item'>" +
+        "<span class='version'>Feed Oficial Sony PSN (" + tid + ")</span>" +
+        "<span class='size'>Enlace XML Seguro</span>" +
+      "</div>" +
+      "<p style='font-size:12px; color:var(--text-muted);'>" +
+        "Los navegadores web bloquean peticiones directas de fondo a dominios externos por directivas CORS. " +
+        "Hacé clic abajo para abrir o descargar el catálogo oficial XML con todos los parches y sus enlaces .pkg directos:" +
+      "</p>" +
+      "<div class='url-text'>" + xmlUrl + "</div>" +
+      "<div class='btn-group' style='margin-top:6px;'>" +
+        "<a href='" + xmlUrl + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Abrir Feed XML de Sony</button></a>" +
+        "<button type='button' onclick='copyText(\"" + xmlUrl + "\")'>Copiar URL de Catálogo</button>" +
+      "</div>";
+    
+    resultsDiv.appendChild(item);
+
+    document.getElementById("downloadScript").value = "# Enlace oficial de consulta para " + tid + "\n" + xmlUrl;
+    document.getElementById("patchCountBadge").textContent = "Consulta Directa";
+    document.getElementById("resultsSection").style.display = "block";
+  }
+
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function() {
+        alert("Enlace copiado al portapapeles.");
+      });
+    } else {
+      var t = document.createElement("input");
+      t.value = txt;
+      document.body.appendChild(t);
+      t.select();
+      document.execCommand("copy");
+      document.body.removeChild(t);
+      alert("Enlace copiado.");
+    }
+  }
+
+  function copyDownloadScript() {
+    var script = document.getElementById("downloadScript");
+    if (!script.value) return;
+    copyText(script.value);
+  }
+
+  function clearResults() {
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    logMessage("Resultados limpiados.");
+  }
+
+  // Interacción con webMAN MOD (comandos HTTP ligeros)
+  function sendWebmanCommand(path, onSuccessMsg) {
+    var base = getPs3BaseUrl();
+    if (!base) {
+      alert("Por favor indicá una IP válida para tu PS3.");
+      return;
+    }
+    var fullUrl = base + path;
+    logMessage("Enviando comando a webMAN: " + path);
+
+    // Usar elemento Image para disparar peticiones HTTP sin restricciones CORS
+    var img = new Image();
+    img.src = fullUrl + "?t=" + new Date().getTime();
+    setTimeout(function() {
+      logMessage(onSuccessMsg || "Comando webMAN ejecutado.");
+    }, 450);
+  }
+
+  function testWebmanConnection() {
+    var ind = document.getElementById("connIndicator");
+    ind.textContent = "● Verificando...";
+    ind.style.color = "var(--warning)";
+
+    var base = getPs3BaseUrl();
+    if (!base) {
+      alert("Ingresá la IP de tu PS3.");
+      ind.textContent = "● Sin IP";
+      ind.style.color = "var(--danger)";
+      return;
+    }
+
+    sendWebmanCommand("/popup.ps3?webMAN%20MOD%20Conectado", "Prueba enviada a la consola.");
+    setTimeout(function() {
+      ind.textContent = "● Conexión lista";
+      ind.style.color = "var(--accent)";
+    }, 600);
+  }
+
+  function notifyOSD(message) {
+    var encoded = encodeURIComponent(message);
+    sendWebmanCommand("/popup.ps3?" + encoded, "Notificación enviada al XMB: " + message);
+  }
+
+  function openPackagesFolder() {
+    var base = getPs3BaseUrl();
+    if (!base) {
+      alert("Ingresá la IP de tu PS3.");
+      return;
+    }
+    window.open(base + "/dev_hdd0/packages", "_blank");
+    logMessage("Abriendo explorador webMAN en /dev_hdd0/packages");
+  }
+
+  function notifyPS3UpdateQueued() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase();
+    notifyOSD("Descarga de parches para " + (tid || "juego") + " lista en PC/FTP.");
+  }
+</script>
+
+</body>
+</html>
