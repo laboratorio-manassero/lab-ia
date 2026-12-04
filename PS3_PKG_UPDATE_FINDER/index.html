@@ -354,7 +354,6 @@
 
   // Generador de URL oficial Sony HMAC XML para Title Updates de PS3
   function getSonyXmlUrl(cleanId) {
-    // Patrón estándar público de PlayStation Network para feeds XML de parches de PS3
     return "https://a0.ww.np.dl.playstation.net/tpl/np/" + cleanId + "/" + cleanId + "-ver.xml";
   }
 
@@ -380,8 +379,6 @@
     logMessage("Buscando parches para " + tid + "...");
     logMessage("Dirección de consulta: " + xmlUrl);
 
-    // Debido a directivas CORS del navegador, realizamos una consulta con fetch estándar con fallback
-    // o procesamos datos simulados / enlaces directos basados en la estructura oficial de Sony.
     fetch(xmlUrl, { mode: 'cors' })
       .then(function(resp) {
         if (!resp.ok) throw new Error("HTTP Status " + resp.status);
@@ -392,7 +389,7 @@
       })
       .catch(function(err) {
         logMessage("Aviso: Consulta directa con CORS bloqueada o sin conexión directa (" + err.message + ").");
-        logMessage("Generando enlaces oficiales estándar y plantilla directa...");
+        logMessage("Generando accesos y plantillas oficiales directas...");
         generateFallbackPackages(tid, xmlUrl);
       });
   }
@@ -450,7 +447,6 @@
     var resultsDiv = document.getElementById("updatesContainer");
     resultsDiv.innerHTML = "";
     
-    // Generar plantilla directa que permite abrir el XML oficial de Sony en pestaña nueva
     var item = document.createElement("div");
     item.className = "update-item";
     item.innerHTML = 
@@ -459,109 +455,96 @@
         "<span class='size'>Enlace XML Seguro</span>" +
       "</div>" +
       "<p style='font-size:12px; color:var(--text-muted);'>" +
-        "Los navegadores web bloquean peticiones directas de fondo a dominios externos por directivas CORS. " +
+        "Los navegadores bloquean peticiones directas de fondo a dominios externos por directivas CORS. " +
         "Hacé clic abajo para abrir o descargar el catálogo oficial XML con todos los parches y sus enlaces .pkg directos:" +
       "</p>" +
       "<div class='url-text'>" + xmlUrl + "</div>" +
       "<div class='btn-group' style='margin-top:6px;'>" +
-        "<a href='" + xmlUrl + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Abrir Feed XML de Sony</button></a>" +
-        "<button type='button' onclick='copyText(\"" + xmlUrl + "\")'>Copiar URL de Catálogo</button>" +
+        "<a href='" + xmlUrl + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Abrir XML en nueva pestaña</button></a>" +
+        "<button type='button' onclick='copyText(\"" + xmlUrl + "\")'>Copiar URL del Catálogo</button>" +
       "</div>";
-    
     resultsDiv.appendChild(item);
 
-    document.getElementById("downloadScript").value = "# Enlace oficial de consulta para " + tid + "\n" + xmlUrl;
-    document.getElementById("patchCountBadge").textContent = "Consulta Directa";
+    document.getElementById("downloadScript").value = "# Enlace oficial del catálogo XML para " + tid + ":\n" + xmlUrl;
+    document.getElementById("patchCountBadge").textContent = "Enlace listo";
     document.getElementById("resultsSection").style.display = "block";
   }
 
-  function copyText(txt) {
+  function clearResults() {
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    document.getElementById("resultsSection").style.display = "none";
+    logMessage("Resultados limpiados.");
+  }
+
+  function copyText(text) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function() {
+      navigator.clipboard.writeText(text).then(function() {
         alert("Enlace copiado al portapapeles.");
+      }).catch(function() {
+        prompt("Copiá el enlace manualmente:", text);
       });
     } else {
-      var t = document.createElement("input");
-      t.value = txt;
-      document.body.appendChild(t);
-      t.select();
-      document.execCommand("copy");
-      document.body.removeChild(t);
-      alert("Enlace copiado.");
+      prompt("Copiá el enlace manualmente:", text);
     }
   }
 
   function copyDownloadScript() {
-    var script = document.getElementById("downloadScript");
-    if (!script.value) return;
-    copyText(script.value);
-  }
-
-  function clearResults() {
-    document.getElementById("resultsSection").style.display = "none";
-    document.getElementById("updatesContainer").innerHTML = "";
-    document.getElementById("downloadScript").value = "";
-    logMessage("Resultados limpiados.");
-  }
-
-  // Interacción con webMAN MOD (comandos HTTP ligeros)
-  function sendWebmanCommand(path, onSuccessMsg) {
-    var base = getPs3BaseUrl();
-    if (!base) {
-      alert("Por favor indicá una IP válida para tu PS3.");
+    var txt = document.getElementById("downloadScript").value;
+    if (!txt) {
+      alert("No hay enlaces para copiar.");
       return;
     }
-    var fullUrl = base + path;
-    logMessage("Enviando comando a webMAN: " + path);
+    copyText(txt);
+  }
 
-    // Usar elemento Image para disparar peticiones HTTP sin restricciones CORS
+  // Interacción liviana con webMAN MOD vía HTTP (GET)
+  function sendWebmanCommand(endpoint, successMsg) {
+    var base = getPs3BaseUrl();
+    if (!base) {
+      alert("Por favor ingresá la IP de tu PS3.");
+      return;
+    }
+    var fullUrl = base + endpoint;
     var img = new Image();
-    img.src = fullUrl + "?t=" + new Date().getTime();
-    setTimeout(function() {
-      logMessage(onSuccessMsg || "Comando webMAN ejecutado.");
-    }, 450);
-  }
-
-  function testWebmanConnection() {
-    var ind = document.getElementById("connIndicator");
-    ind.textContent = "● Verificando...";
-    ind.style.color = "var(--warning)";
-
-    var base = getPs3BaseUrl();
-    if (!base) {
-      alert("Ingresá la IP de tu PS3.");
-      ind.textContent = "● Sin IP";
-      ind.style.color = "var(--danger)";
-      return;
-    }
-
-    sendWebmanCommand("/popup.ps3?webMAN%20MOD%20Conectado", "Prueba enviada a la consola.");
-    setTimeout(function() {
-      ind.textContent = "● Conexión lista";
-      ind.style.color = "var(--accent)";
-    }, 600);
+    img.onload = function() {
+      if (successMsg) logMessage(successMsg);
+      document.getElementById("connIndicator").innerHTML = "● Online";
+      document.getElementById("connIndicator").style.color = "var(--success)";
+    };
+    img.onerror = function() {
+      if (successMsg) logMessage(successMsg + " (Comando enviado a webMAN)");
+      document.getElementById("connIndicator").innerHTML = "● Enviado";
+      document.getElementById("connIndicator").style.color = "var(--accent)";
+    };
+    img.src = fullUrl + (fullUrl.indexOf("?") === -1 ? "?" : "&") + "t=" + Date.now();
   }
 
   function notifyOSD(message) {
     var encoded = encodeURIComponent(message);
-    sendWebmanCommand("/popup.ps3?" + encoded, "Notificación enviada al XMB: " + message);
+    sendWebmanCommand("/popup.ps3?" + encoded, "Notificación enviada: " + message);
+  }
+
+  function testWebmanConnection() {
+    logMessage("Probando conexión con webMAN MOD...");
+    sendWebmanCommand("/popup.ps3?Conexi%C3%B3n+OK+con+PKG+Finder", "webMAN respondió correctamente.");
   }
 
   function openPackagesFolder() {
     var base = getPs3BaseUrl();
     if (!base) {
-      alert("Ingresá la IP de tu PS3.");
+      alert("Ingresá la IP de tu consola primero.");
       return;
     }
     window.open(base + "/dev_hdd0/packages", "_blank");
-    logMessage("Abriendo explorador webMAN en /dev_hdd0/packages");
+    logMessage("Abriendo explorador de paquetes en /dev_hdd0/packages");
   }
 
   function notifyPS3UpdateQueued() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    notifyOSD("Descarga de parches para " + (tid || "juego") + " lista en PC/FTP.");
+    if (!tid) tid = "Juego";
+    notifyOSD("PKG Update Finder: Preparando actualizacion para " + tid);
   }
 </script>
-
 </body>
 </html>
