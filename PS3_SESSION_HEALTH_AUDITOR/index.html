@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Session Health Auditor</title>
+    <style>
+        :root {
+            --bg-color: #121214;
+            --card-bg: #1f1f23;
+            --text-color: #e1e1e6;
+            --text-muted: #a0a0ab;
+            --accent: #0070f3;
+            --accent-hover: #3291ff;
+            --danger: #ff4d4f;
+            --warning: #faad14;
+            --success: #52c41a;
+            --border: #33333d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 15px;
+        }
+
+        header h1 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            background-color: #141416;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row .form-group {
+            flex: 1;
+        }
+
+        button {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button.secondary {
+            background-color: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+        }
+
+        button.secondary:hover {
+            background-color: var(--border);
+            color: var(--text-color);
+        }
+
+        .log-list {
+            max-height: 250px;
+            overflow-y: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+        }
+
+        .log-item {
+            background-color: #141416;
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-info strong {
+            color: var(--accent);
+        }
+
+        .badge {
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .badge-normal { background: rgba(82, 196, 26, 0.2); color: var(--success); }
+        .badge-warning { background: rgba(250, 173, 20, 0.2); color: var(--warning); }
+        .badge-danger { background: rgba(255, 77, 79, 0.2); color: var(--danger); }
+
+        .actions-bar {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .stat-box {
+            background: #141416;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .stat-box strong {
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 SESSION HEALTH AUDITOR</h1>
+        <p>Bitácora de diagnóstico térmico y estabilidad de sesiones para webMAN MOD</p>
+    </header>
+
+    <!-- Conexión webMAN -->
+    <div class="card">
+        <h2>Conexión rápida webMAN MOD</h2>
+        <div class="row">
+            <div class="form-group">
+                <label for="ps3-ip">IP de la PS3</label>
+                <input type="text" id="ps3-ip" placeholder="192.168.1.50">
+            </div>
+            <div class="form-group" style="flex: 0.5;">
+                <label>&nbsp;</label>
+                <button type="button" onclick="testConnection()">Consultar WebMAN</button>
+            </div>
+        </div>
+        <div id="webman-status" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Estado: Sin verificar</div>
+    </div>
+
+    <!-- Panel de Registro de Sesión -->
+    <div class="card">
+        <h2>Registrar Lectura de Sesión</h2>
+        <form id="audit-form" onsubmit="addLog(event)">
+            <div class="row">
+                <div class="form-group">
+                    <label for="game-name">Juego / Aplicación</label>
+                    <input type="text" id="game-name" required placeholder="Ej. Gran Turismo 6">
+                </div>
+                <div class="form-group">
+                    <label for="session-time">Minutos Jugados</label>
+                    <input type="number" id="session-time" required min="1" value="30">
+                </div>
+            </div>
+            <div class="row">
+                <div class="form-group">
+                    <label for="temp-cpu">Temp. CELL (°C)</label>
+                    <input type="number" id="temp-cpu" required min="30" max="95" value="60">
+                </div>
+                <div class="form-group">
+                    <label for="temp-rsx">Temp. RSX (°C)</label>
+                    <input type="number" id="temp-rsx" required min="30" max="95" value="62">
+                </div>
+                <div class="form-group">
+                    <label for="fan-speed">Velocidad Fan (%)</label>
+                    <input type="number" id="fan-speed" required min="20" max="100" value="35">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="stability">Estabilidad percibida</label>
+                <select id="stability">
+                    <option value="normal">Fluido / Normal</option>
+                    <option value="warning">Ligeros tirones / Caliente</option>
+                    <option value="danger">Artefactos / Cuelgue cercano / Ruido excesivo</option>
+                </select>
+            </div>
+            <button type="submit">Guardar Registro en Bitácora</button>
+        </form>
+    </div>
+
+    <!-- Resumen y Bitácora -->
+    <div class="card">
+        <h2>
+            Bitácora de Auditoría
+            <button class="secondary" style="width: auto; padding: 4px 8px; font-size: 0.75rem;" onclick="clearLogs()">Borrar Todo</button>
+        </h2>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span>Registros</span>
+                <strong id="stat-total">0</strong>
+            </div>
+            <div class="stat-box">
+                <span>Prom. CELL</span>
+                <strong id="stat-cpu">0 °C</strong>
+            </div>
+            <div class="stat-box">
+                <span>Prom. RSX</span>
+                <strong id="stat-rsx">0 °C</strong>
+            </div>
+        </div>
+
+        <div class="log-list" id="log-list">
+            <div style="text-align: center; color: var(--text-muted); padding: 20px;">No hay registros guardados todavía.</div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'ps3_session_health_logs';
+        const IP_KEY = 'ps3_last_ip';
+
+        window.onload = function() {
+            const savedIp = localStorage.getItem(IP_KEY);
+            if (savedIp) {
+                document.getElementById('ps3-ip').value = savedIp;
+            }
+            renderLogs();
+        };
+
+        function testConnection() {
+            const ip = document.getElementById('ps3-ip').value.trim();
+            const statusEl = document.getElementById('webman-status');
+            if (!ip) {
+                statusEl.innerText = 'Estado: Ingresá una IP válida.';
+                return;
+            }
+            localStorage.setItem(IP_KEY, ip);
+            statusEl.innerText = 'Estado: Intentando conectar con webMAN MOD...';
+            
+            // Intentar consultar endpoint de temperatura de webMAN
+            fetch(`http://${ip}/cpureport.ps3`, { mode: 'no-cors' })
+                .then(() => {
+                    statusEl.innerText = 'Estado: Conexión enviada (Verificá si webMAN responde)';
+                })
+                .catch(() => {
+                    statusEl.innerText = 'Estado: Error de red o CORS bloqueado (Normal en navegador de PS3)';
+                });
+        }
+
+        function addLog(e) {
+            e.preventDefault();
+            const game = document.getElementById('game-name').value;
+            const time = document.getElementById('session-time').value;
+            const cpu = parseInt(document.getElementById('temp-cpu').value);
+            const rsx = parseInt(document.getElementById('temp-rsx').value);
+            const fan = document.getElementById('fan-speed').value;
+            const stability = document.getElementById('stability').value;
+
+            const newLog = {
+                id: Date.now(),
+                date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
+                game,
+                time,
+                cpu,
+                rsx,
+                fan,
+                stability
+            };
+
+            let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            logs.unshift(newLog);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+
+            renderLogs();
+            document.getElementById('audit-form').reset();
+            document.getElementById('session-time').value = '30';
+        }
+
+        function clearLogs() {
+            if (confirm('¿Seguro querés borrar toda la bitácora de auditoría?')) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderLogs();
+            }
+        }
+
+        function renderLogs() {
+            const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            const container = document.getElementById('log-list');
+            
+            document.getElementById('stat-total').innerText = logs.length;
+
+            if (logs.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px;">No hay registros guardados todavía.</div>';
+                document.getElementById('stat-cpu').innerText = '0 °C';
+                document.getElementById('stat-rsx').innerText = '0 °C';
+                return;
+            }
+
+            let totalCpu = 0;
+            let totalRsx = 0;
+
+            container.innerHTML = logs.map(log => {
+                totalCpu += log.cpu;
+                totalRsx += log.rsx;
+
+                let badgeClass = 'badge-normal';
+                let badgeText = 'Normal';
+                if (log.stability === 'warning') {
+                    badgeClass = 'badge-warning';
+                    badgeText = 'Atención';
+                } else if (log.stability === 'danger') {
+                    badgeClass = 'badge-danger';
+                    badgeText = 'Crítico';
+                }
+
+                return `
+                    <div class="log-item">
+                        <div class="log-info">
+                            <strong>${log.game}</strong> (${log.time} min)<br>
+                            <span style="color: var(--text-muted);">${log.date} — CELL: ${log.cpu}°C | RSX: ${log.rsx}°C | Fan: ${log.fan}%</span>
+                        </div>
+                        <div>
+                            <span class="badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('stat-cpu').innerText = Math.round(totalCpu / logs.length) + ' °C';
+            document.getElementById('stat-rsx').innerText = Math.round(totalRsx / logs.length) + ' °C';
+        }
+    </script>
+</body>
+</html>
