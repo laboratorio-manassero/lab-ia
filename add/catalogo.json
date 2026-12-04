@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-04 00:20:06 UTC",
+  "actualizado_en": "2026-12-04 00:40:07 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.5-flash-lite)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 17,
+  "total_apps": 18,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -72,6 +72,11 @@
       "nombre": "PS3_QUICK_MACRO_DECK",
       "archivoHtml": "PS3_QUICK_MACRO_DECK.html",
       "descripcion": "Qué hace: [Permite crear, organizar y disparar botones de acceso rápido (macros) para controlar tu PS3 con webMAN MOD mediante peticiones HTTP directas desde el navegador de tu celular, tablet o PC, sin instalar aplicaciones pesadas.]\nCómo se usa: [1. Ingresá la dirección IP de tu PS3 en la barra de configuración superior. 2. Usá los botones predet"
+    },
+    {
+      "nombre": "PS3_QUICK_SHORTCUT_BUILDER",
+      "archivoHtml": "PS3_QUICK_SHORTCUT_BUILDER.html",
+      "descripcion": "Qué hace: Permite armar, probar y guardar una botonera personalizada con accesos directos y comandos HTTP frecuentes de webMAN MOD (como reinicio, apagado, estado, montaje y herramientas del sistema) para dispararlos rápidamente desde el celular o el navegador de la PS3.\nCómo se usa: \n1. Ingresá la dirección IP de tu PS3 en la configuración superio"
     },
     {
       "nombre": "PS3_REMOTE_CONTENT_EXPLORER",
