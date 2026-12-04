@@ -65,6 +65,12 @@ header {
   font-size: 1.5rem;
   box-shadow: var(--sh);
   user-select: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.emblem:hover {
+  transform: scale(1.05) rotate(-3deg);
+  box-shadow: var(--sh-hover);
 }
 
 header h1 {
@@ -72,6 +78,7 @@ header h1 {
   color: var(--ink);
   margin-bottom: 0.5rem;
   letter-spacing: -0.01em;
+  font-weight: 700;
 }
 
 header p {
@@ -131,6 +138,7 @@ header p {
   border-radius: 6px;
   pointer-events: none;
   font-family: inherit;
+  font-weight: 600;
 }
 
 .search-bar button {
