@@ -475,92 +475,55 @@
             for (var j = 0; j < tabs.length; j++) {
                 tabs[j].classList.remove('active');
             }
+            var targetSec = document.getElementById(tabId);
+            if (targetSec) targetSec.classList.add('active');
 
-            var activeSec = document.getElementById(tabId);
-            if (activeSec) activeSec.classList.add('active');
-
-            var tabMapping = {
+            var btnMap = {
                 'config-mod': 'tab-config',
                 'disc-mod': 'tab-disc',
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
-            var activeTabBtn = document.getElementById(tabMapping[tabId]);
-            if (activeTabBtn) activeTabBtn.classList.add('active');
+            var targetBtn = document.getElementById(btnMap[tabId]);
+            if (targetBtn) targetBtn.classList.add('active');
         }
 
-        function sendCmd(endpoint) {
-            var ip = currentIP || '127.0.0.1';
-            var url = 'http://' + ip + endpoint;
-            log('Enviando comando: ' + endpoint);
-
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
-            xhr.timeout = 5000;
-
-            xhr.onload = function() {
-                if (xhr.status >= 200 && xhr.status < 400) {
-                    log('Respuesta OK (' + xhr.status + '): ' + endpoint);
-                } else {
-                    log('Error HTTP: ' + xhr.status + ' al ejecutar ' + endpoint, true);
-                }
-            };
-
-            xhr.onerror = function() {
-                log('Comando enviado a: ' + endpoint + ' (Sin CORS o consola no alcanzable)');
-            };
-
-            xhr.ontimeout = function() {
-                log('Timeout esperando respuesta de ' + endpoint, true);
-            };
-
-            try {
-                xhr.send();
-            } catch (err) {
-                log('Fallo al despachar petición: ' + err.message, true);
-            }
-        }
-
-        function sendOSD() {
-            var textInput = document.getElementById('osd-text');
-            var msg = textInput.value.trim();
-            if (!msg) {
-                log('Ingresá un mensaje para enviar por OSD.', true);
+        function sendCmd(path) {
+            var ip = currentIP;
+            if (!ip) {
+                log('Error: IP no configurada.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(msg));
-            textInput.value = '';
+            log('Enviando comando: ' + path);
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'http://' + ip + path, true);
+            xhr.timeout = 5000;
+            xhr.onload = function() {
+                log('Respuesta OK (' + xhr.status + ')');
+            };
+            xhr.onerror = function() {
+                log('Error de red al conectar con ' + ip, true);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado (Timeout) al conectar con ' + ip, true);
+            };
+            xhr.send();
         }
 
         function testConnection() {
-            saveIP();
-            var ip = currentIP || '127.0.0.1';
-            log('Probando conexión con webMAN MOD en http://' + ip + ' ...');
-            
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', 'http://' + ip + '/cpursx.ps3', true);
-            xhr.timeout = 4000;
-
-            xhr.onload = function() {
-                log('¡Conexión establecida exitosamente con ' + ip + '! Estado HTTP: ' + xhr.status);
-            };
-
-            xhr.onerror = function() {
-                log('No se pudo verificar respuesta directa de ' + ip + ' (Verificá la IP y que webMAN MOD esté corriendo).', true);
-            };
-
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con ' + ip, true);
-            };
-
-            try {
-                xhr.send();
-            } catch (err) {
-                log('Error de red al conectar: ' + err.message, true);
-            }
+            sendCmd('/cpursx.ps3');
         }
 
-        // Inicializar interfaz y estados
+        function sendOSD() {
+            var txt = document.getElementById('osd-text').value.trim();
+            if (!txt) {
+                log('Ingresá un texto para el aviso OSD.', true);
+                return;
+            }
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+        }
+
+        // Inicialización
         applyModuleSettingsUI();
         purgeDOMAndRAM();
     </script>
