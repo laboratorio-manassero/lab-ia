@@ -503,19 +503,19 @@
       btnDownload.type = "button";
       btnDownload.className = "primary";
       btnDownload.textContent = "Abrir Enlace PKG";
-      btnDownload.onclick = function() {
-        window.open(item.url, "_blank");
-      };
+      btnDownload.onclick = (function(u) {
+        return function() { window.open(u, "_blank"); };
+      })(item.url);
 
-      var btnCopyUrl = document.createElement("button");
-      btnCopyUrl.type = "button";
-      btnCopyUrl.textContent = "Copiar URL";
-      btnCopyUrl.onclick = function() {
-        copyText(item.url);
-      };
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "Copiar URL";
+      btnCopy.onclick = (function(u) {
+        return function() { copyText(u); };
+      })(item.url);
 
       actionGroup.appendChild(btnDownload);
-      actionGroup.appendChild(btnCopyUrl);
+      actionGroup.appendChild(btnCopy);
 
       div.appendChild(headerDiv);
       div.appendChild(urlDiv);
@@ -527,72 +527,60 @@
 
     scriptTextarea.value = scriptLines.join("\n");
     document.getElementById("resultsSection").style.display = "block";
-    logMessage("Resultados mostrados para " + tid + ": " + pkgs.length + " archivo(s) PKG.");
-  }
-
-  function lookupUpdates() {
-    var rawId = document.getElementById("titleId").value.trim().toUpperCase();
-    var cleanId = rawId.replace(/[^A-Z0-9]/g, "");
-
-    if (cleanId.length !== 9) {
-      alert("El Title ID debe tener 9 caracteres alfanuméricos (ej. BLUS31156 o BLES01807).");
-      return;
-    }
-
-    logMessage("Consultando parches para Title ID: " + cleanId + "...");
-    var xmlUrl = getSonyXmlUrl(cleanId);
-    
-    // Intento 1: Fetch directo
-    fetch(xmlUrl)
-      .then(function(res) {
-        if (!res.ok) throw new Error("HTTP Status " + res.status);
-        return res.text();
-      })
-      .then(function(text) {
-        processXmlText(text, cleanId);
-      })
-      .catch(function(err) {
-        logMessage("Consulta directa restringida por CORS o red. Probando proxy corsproxy.io...");
-        var proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(xmlUrl);
-        fetch(proxyUrl)
-          .then(function(res) { return res.text(); })
-          .then(function(text) {
-            processXmlText(text, cleanId);
-          })
-          .catch(function(err2) {
-            logMessage("Error al consultar feed oficial XML: " + err2.message);
-            logMessage("Podés usar 'Ver URL oficial XML' para abrir el enlace directamente.");
-          });
-      });
-  }
-
-  function processXmlText(text, cleanId) {
-    var pkgs = parseXmlData(text);
-    if (pkgs.length === 0) {
-      logMessage("No se encontraron parches de actualización para " + cleanId + " (El juego puede no tener actualizaciones o el Title ID es inválido).");
-      document.getElementById("resultsSection").style.display = "none";
-    } else {
-      displayResults(pkgs, cleanId);
-      notifyOSD("PKGs encontrados para " + cleanId + ": " + pkgs.length + " parches.");
-    }
   }
 
   function copyDownloadScript() {
-    var scriptTextarea = document.getElementById("downloadScript");
-    if (!scriptTextarea.value.trim()) return;
-    copyText(scriptTextarea.value);
+    var ta = document.getElementById("downloadScript");
+    if (!ta.value) {
+      alert("No hay enlaces para copiar.");
+      return;
+    }
+    copyText(ta.value);
   }
 
   function notifyPS3UpdateQueued() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    notifyOSD("Lista de parches lista para " + tid + ". Recordá instalarlos en orden.");
+    notifyOSD("Enlaces de actualización listos para descargar.");
   }
 
   function clearResults() {
-    document.getElementById("resultsSection").style.display = "none";
     document.getElementById("updatesContainer").innerHTML = "";
     document.getElementById("downloadScript").value = "";
-    logMessage("Resultados limpiados.");
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("statusLog").textContent = "Resultados limpiados.";
+  }
+
+  function lookupUpdates() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      return;
+    }
+    var url = getSonyXmlUrl(tid);
+    logMessage("Consultando servidor oficial para: " + tid + "...");
+
+    fetch(url)
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("HTTP error " + response.status);
+        }
+        return response.text();
+      })
+      .then(function(text) {
+        var pkgs = parseXmlData(text);
+        if (pkgs.length === 0) {
+          logMessage("No se encontraron parches o el XML está vacío para " + tid);
+          alert("No se encontraron actualizaciones para este Title ID o el juego no posee parches publicados.");
+          document.getElementById("resultsSection").style.display = "none";
+        } else {
+          logMessage("¡Se encontraron " + pkgs.length + " parches con éxito!");
+          displayResults(pkgs, tid);
+          notifyOSD("Actualizaciones encontradas para " + tid);
+        }
+      })
+      .catch(function(err) {
+        logMessage("Error al consultar XML: " + err.message + ". Nota: Algunos navegadores bloquean CORS con Sony. Probá usando el botón 'Ver URL oficial XML'.");
+        alert("Error de red o CORS al consultar el servidor de Sony. Hacé clic en 'Ver URL oficial XML' para consultarlo manualmente.");
+      });
   }
 </script>
 </body>
