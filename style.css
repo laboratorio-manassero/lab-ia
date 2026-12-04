@@ -7,6 +7,7 @@
   --b: rgba(168, 140, 215, 0.22);
   --m: #6b7280;
   --sh: 0 8px 28px rgba(115, 90, 160, 0.12);
+  --sh-hover: 0 14px 36px rgba(115, 90, 160, 0.18);
   --bg-grad: linear-gradient(135deg, #f8f5fc 0%, #efe8f8 50%, #f5f0fa 100%);
   --card-bg: #ffffff;
 }
@@ -32,6 +33,7 @@ body {
   padding: 2.5rem 1rem;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, .serif-title {
@@ -75,9 +77,9 @@ header h1 {
 header p {
   color: var(--m);
   font-size: 1rem;
-  max-width: 600px;
+  max-width: 620px;
   margin: 0 auto;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .search-bar {
@@ -85,11 +87,9 @@ header p {
   justify-content: center;
   align-items: center;
   gap: 0.5rem;
-  margin-bottom: 2.5rem;
+  margin: 0 auto 2.5rem;
   position: relative;
   max-width: 600px;
-  margin-left: auto;
-  margin-right: auto;
   width: 100%;
 }
 
@@ -127,7 +127,7 @@ header p {
 }
 
 .search-bar button:hover {
-  background: rgba(168, 140, 215, 0.2);
+  background: rgba(168, 140, 215, 0.25);
 }
 
 .search-bar button:active {
@@ -155,7 +155,7 @@ header p {
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 32px rgba(115, 90, 160, 0.18);
+  box-shadow: var(--sh-hover);
   border-color: var(--pr);
 }
 
@@ -163,13 +163,15 @@ header p {
   font-size: 1.25rem;
   color: var(--ink);
   margin-bottom: 0.75rem;
+  line-height: 1.3;
 }
 
 .card p {
   color: var(--m);
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.55;
   margin-bottom: 1.25rem;
+  flex-grow: 1;
 }
 
 .card a {
@@ -179,7 +181,7 @@ header p {
   padding: 0.75rem 1.25rem;
   border-radius: 8px;
   font-weight: 500;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   border: 1px solid var(--b);
   text-align: center;
   min-height: 44px;
@@ -221,9 +223,13 @@ header p {
   border: 0;
 }
 
+/* Vista móvil / Celular */
 @media (max-width: 640px) {
   body {
     padding: 1.5rem 0.85rem;
+  }
+  header {
+    margin-bottom: 1.75rem;
   }
   header h1 {
     font-size: 1.85rem;
@@ -233,11 +239,16 @@ header p {
   }
   .grid {
     grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+  .card {
+    padding: 1.35rem;
   }
   .search-bar {
     flex-direction: column;
     width: 100%;
     gap: 0.75rem;
+    margin-bottom: 1.75rem;
   }
   .search-bar input {
     padding: 0.9rem 1rem;
