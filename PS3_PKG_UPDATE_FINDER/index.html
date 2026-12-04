@@ -472,6 +472,63 @@
     return mb.toFixed(2) + " MB";
   }
 
+  function displayResults(pkgs, tid) {
+    var container = document.getElementById("updatesContainer");
+    var scriptTextarea = document.getElementById("downloadScript");
+    var badge = document.getElementById("patchCountBadge");
+    
+    container.innerHTML = "";
+    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
+
+    var scriptLines = [];
+
+    pkgs.forEach(function(item, index) {
+      var div = document.createElement("div");
+      div.className = "update-item";
+      
+      var headerDiv = document.createElement("div");
+      headerDiv.className = "header-item";
+      headerDiv.innerHTML = '<span class="version">Parche v' + (item.version || ('1.0' + (index + 1))) + '</span>' +
+                            '<span class="size">' + formatSize(item.size) + '</span>';
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = item.url;
+
+      var actionGroup = document.createElement("div");
+      actionGroup.className = "btn-group";
+      actionGroup.style.marginTop = "4px";
+
+      var btnDownload = document.createElement("button");
+      btnDownload.type = "button";
+      btnDownload.className = "primary";
+      btnDownload.textContent = "Descargar PKG";
+      btnDownload.onclick = function() {
+        window.open(item.url, "_blank");
+      };
+
+      var btnCopyUrl = document.createElement("button");
+      btnCopyUrl.type = "button";
+      btnCopyUrl.textContent = "Copiar enlace";
+      btnCopyUrl.onclick = function() {
+        copyText(item.url);
+      };
+
+      actionGroup.appendChild(btnDownload);
+      actionGroup.appendChild(btnCopyUrl);
+
+      div.appendChild(headerDiv);
+      div.appendChild(urlDiv);
+      div.appendChild(actionGroup);
+
+      container.appendChild(div);
+      scriptLines.push(item.url);
+    });
+
+    scriptTextarea.value = scriptLines.join("\n");
+    document.getElementById("resultsSection").style.display = "block";
+  }
+
   function lookupUpdates() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
@@ -500,45 +557,11 @@
         displayResults(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: Error de red o CORS (" + err.message + "). Abriendo enlace directo alternativo...");
-        generateDirectXmlUrl();
+        logMessage("Aviso: Error de red o CORS (" + err.message + "). Podés abrir la URL directa oficial.");
+        if (confirm("No se pudo consultar automáticamente vía CORS. ¿Deseás abrir la URL oficial XML de Sony en una nueva pestaña?")) {
+          window.open(sonyUrl, "_blank");
+        }
       });
-  }
-
-  function displayResults(pkgs, tid) {
-    var container = document.getElementById("updatesContainer");
-    var scriptArea = document.getElementById("downloadScript");
-    var badge = document.getElementById("patchCountBadge");
-
-    container.innerHTML = "";
-    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
-
-    var scriptLines = [];
-
-    pkgs.forEach(function(pkg, index) {
-      var num = index + 1;
-      var formattedSize = formatSize(pkg.size);
-
-      var itemDiv = document.createElement("div");
-      itemDiv.className = "update-item";
-
-      itemDiv.innerHTML =
-        '<div class="header-item">' +
-          '<span class="version">Parche ' + num + ' - Versión ' + pkg.version + '</span>' +
-          '<span class="size">' + formattedSize + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + pkg.url + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
-          '<button type="button" onclick="window.open(\'' + pkg.url + '\', \'_blank\')">Descargar PKG</button>' +
-          '<button type="button" onclick="copyText(\'' + pkg.url + '\')">Copiar enlace</button>' +
-        '</div>';
-
-      container.appendChild(itemDiv);
-      scriptLines.push(pkg.url);
-    });
-
-    scriptArea.value = scriptLines.join("\n");
-    document.getElementById("resultsSection").style.display = "block";
   }
 
   function clearResults() {
@@ -549,15 +572,19 @@
   }
 
   function copyDownloadScript() {
-    var scriptArea = document.getElementById("downloadScript");
-    if (!scriptArea.value) return;
-    copyText(scriptArea.value);
+    var text = document.getElementById("downloadScript").value;
+    if (!text) {
+      alert("No hay enlaces para copiar.");
+      return;
+    }
+    copyText(text);
   }
 
   function notifyPS3UpdateQueued() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    notifyOSD("Actualizaciones disponibles listadas para " + tid);
-    logMessage("Notificación OSD enviada a la PS3.");
+    if (!tid) tid = "Juego";
+    notifyOSD("Consulta realizada para " + tid + ". Recordá guardar los PKG en /dev_hdd0/packages.");
+    logMessage("Notificación OSD enviada a la consola.");
   }
 </script>
 </body>
