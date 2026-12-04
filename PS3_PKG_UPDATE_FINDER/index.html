@@ -506,7 +506,7 @@
 
     if (!packages || packages.length === 0) {
       badge.textContent = "0 parches";
-      container.innerHTML = "<p style='color:var(--text-muted); font-size:12px;'>No se encontraron actualizaciones oficiales para el Title ID " + escapeHtml(tid) + " (el juego puede no tener parches o el ID es incorrecto).</p>";
+      container.innerHTML = "<p style='color:var(--text-muted); font-size:13px;'>No se encontraron parches o el juego no requiere actualizaciones.</p>";
       scriptBox.value = "";
       section.style.display = "block";
       return;
@@ -514,131 +514,115 @@
 
     badge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
 
-    packages.forEach(function(pkg, index) {
-      var item = document.createElement("div");
-      item.className = "update-item";
+    packages.forEach(function(pkg, idx) {
+      var itemDiv = document.createElement("div");
+      itemDiv.className = "update-item";
 
-      var header = document.createElement("div");
-      header.className = "header-item";
-      header.innerHTML = "<span class='version'>#" + (index + 1) + " - Versión " + escapeHtml(pkg.version || "1.00") + "</span>" +
-                          "<span class='size'>" + escapeHtml(formatBytes(pkg.size)) + "</span>";
+      var headerDiv = document.createElement("div");
+      headerDiv.className = "header-item";
+
+      var verSpan = document.createElement("span");
+      verSpan.className = "version";
+      verSpan.textContent = "v" + (pkg.version || "1.00") + " (Parche #" + (idx + 1) + ")";
+
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatBytes(pkg.size);
+
+      headerDiv.appendChild(verSpan);
+      headerDiv.appendChild(sizeSpan);
 
       var urlDiv = document.createElement("div");
       urlDiv.className = "url-text";
       urlDiv.textContent = pkg.url;
 
-      var actionsDiv = document.createElement("div");
-      actionsDiv.className = "btn-group";
+      var btnGroup = document.createElement("div");
+      btnGroup.className = "btn-group";
+      btnGroup.style.marginTop = "4px";
 
-      var dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "primary";
-      dlBtn.textContent = "Descargar PKG";
-      dlBtn.onclick = function() { window.open(pkg.url, "_blank"); };
+      var downloadBtn = document.createElement("button");
+      downloadBtn.type = "button";
+      downloadBtn.className = "primary";
+      downloadBtn.textContent = "Descargar PKG";
+      downloadBtn.onclick = function() {
+        window.open(pkg.url, "_blank");
+      };
 
       var copyBtn = document.createElement("button");
       copyBtn.type = "button";
-      copyBtn.textContent = "Copiar Link";
-      copyBtn.onclick = function() { copyText(pkg.url); };
+      copyBtn.textContent = "Copiar Enlace";
+      copyBtn.onclick = function() {
+        copyText(pkg.url);
+      };
 
-      actionsDiv.appendChild(dlBtn);
-      actionsDiv.appendChild(copyBtn);
+      btnGroup.appendChild(downloadBtn);
+      btnGroup.appendChild(copyBtn);
 
-      if (pkg.sha1) {
-        var hashDiv = document.createElement("div");
-        hashDiv.style.fontSize = "11px";
-        hashDiv.style.color = "var(--text-muted)";
-        hashDiv.textContent = "SHA-1: " + pkg.sha1;
-        item.appendChild(header);
-        item.appendChild(urlDiv);
-        item.appendChild(hashDiv);
-      } else {
-        item.appendChild(header);
-        item.appendChild(urlDiv);
-      }
+      itemDiv.appendChild(headerDiv);
+      itemDiv.appendChild(urlDiv);
+      itemDiv.appendChild(btnGroup);
 
-      item.appendChild(actionsDiv);
-      container.appendChild(item);
+      container.appendChild(itemDiv);
 
       scriptLines.push(pkg.url);
     });
 
     scriptBox.value = scriptLines.join("\n");
     section.style.display = "block";
-    logMessage("Se procesaron " + packages.length + " paquetes para " + tid + ".");
   }
 
-  function parseXmlPackages(xmlString) {
+  function parseSonyXml(xmlText) {
     var parser = new DOMParser();
-    var xmlDoc = parser.parseFromString(xmlString, "application/xml");
-    
-    // Validar posibles errores de parseo
-    var parseError = xmlDoc.getElementsByTagName("parsererror");
-    if (parseError.length > 0) {
-      throw new Error("El archivo XML devuelto no tiene un formato válido.");
-    }
+    var xmlDoc = parser.parseFromString(xmlText, "text/xml");
+    var packages = [];
 
-    var packageTags = xmlDoc.getElementsByTagName("package");
-    var list = [];
-    for (var i = 0; i < packageTags.length; i++) {
-      var p = packageTags[i];
-      var url = p.getAttribute("url") || "";
-      var version = p.getAttribute("version") || "";
-      var size = p.getAttribute("size") || "0";
-      var sha1 = p.getAttribute("sha1sum") || "";
+    var packageNodes = xmlDoc.getElementsByTagName("package");
+    for (var i = 0; i < packageNodes.length; i++) {
+      var node = packageNodes[i];
+      var url = node.getAttribute("url");
+      var version = node.getAttribute("version");
+      var size = node.getAttribute("size");
       if (url) {
-        list.push({
+        packages.push({
           url: url,
-          version: version,
-          size: size,
-          sha1: sha1
+          version: version || "1.00",
+          size: size || 0
         });
       }
     }
-    return list;
+    return packages;
   }
 
   function lookupUpdates() {
-    var rawId = document.getElementById("titleId").value.trim().toUpperCase();
-    var tid = rawId.replace(/[^A-Z0-9]/g, "");
-
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156, BLES01807).");
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
       return;
     }
 
-    logMessage("Consultando servidores de PSN para " + tid + "...");
     var xmlUrl = getSonyXmlUrl(tid);
+    logMessage("Consultando actualizaciones para " + tid + "...");
 
-    // Intentar consulta a través de proxy CORS liviano para navegadores externos
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
+    // Utilizar proxy CORS público o consultar directo
+    var corsProxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
 
-    fetch(proxyUrl)
-      .then(function(res) {
-        if (!res.ok) {
-          throw new Error("HTTP " + res.status);
+    fetch(corsProxyUrl)
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("HTTP Status " + response.status);
         }
-        return res.text();
+        return response.text();
       })
-      .then(function(data) {
-        if (!data || data.trim() === "" || data.indexOf("<titlepatch") === -1) {
-          logMessage("Servidor PSN respondió sin registros de parches para " + tid + ".");
-          renderPackagesList([], tid);
-          return;
-        }
-        var pkgs = parseXmlPackages(data);
+      .then(function(xmlText) {
+        var pkgs = parseSonyXml(xmlText);
+        logMessage("Consulta finalizada. Se encontraron " + pkgs.length + " paquetes.");
         renderPackagesList(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: Consulta directa vía proxy falló (" + err.message + "). Ofreciendo apertura directa.");
-        // Si falla por CORS o conectividad, abrir XML directo y permitir al usuario examinarlo
-        var directChoice = confirm("No se pudo obtener el XML automáticamente debido a restricciones de red o CORS.\n\n¿Deseás abrir directamente la URL oficial de PlayStation Network en una pestaña nueva?\n" + xmlUrl);
-        if (directChoice) {
-          window.open(xmlUrl, "_blank");
-        }
+        logMessage("Aviso: No se pudo parsear el XML directamente vía CORS (" + err.message + "). Podés abrir la URL XML oficial con el botón 'Ver URL oficial XML'.");
+        renderPackagesList([], tid);
       });
   }
 </script>
-
 </body>
 </html>
