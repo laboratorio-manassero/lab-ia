@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-04 08:20:33 UTC): Se creó PS3_PKG_UPDATE_FINDER, una herramienta web liviana y especializada para consultar el catálogo oficial de parches y actualizaciones de títulos de PlayStation 3 por Title ID (NPUB, BLUS, BLES, NPEB, BCUS, BCES, etc.). Genera enlaces directos a los PKG oficiales de Sony, calcula el peso de descarga acumulado, genera listas de descarga para gestores (curl/wget/PC) e integra disparadores webMAN MOD para montar dev_hdd0/packages o enviar notificaciones OSD a la consola indicando qué actualización está en curso. Se diferencia totalmente de las apps previas al enfocarse en la gestión e inspección de updates de juegos sin tocar flash ni sobrecargar la consola.
