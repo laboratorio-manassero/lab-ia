@@ -476,59 +476,65 @@
         }
 
         function sendCmd(endpoint) {
-            var ip = currentIP;
+            var ip = currentIP || '127.0.0.1';
             var url = 'http://' + ip + endpoint;
-            log('Enviando: ' + endpoint);
+            log('Enviando comando: ' + endpoint);
 
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Comando ejecutado con éxito.');
+                    if (xhr.status >= 200 && xhr.status < 400) {
+                        log('Respuesta OK (' + xhr.status + ') de ' + endpoint);
+                    } else if (xhr.status === 0) {
+                        log('Comando enviado a ' + endpoint + ' (Sin respuesta directa por CORS/webMAN)');
                     } else {
-                        log('Error de respuesta HTTP (' + xhr.status + ').', true);
+                        log('Error HTTP: ' + xhr.status, true);
                     }
                 }
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con webMAN MOD.', true);
+                log('Tiempo de espera agotado al conectar con ' + ip, true);
             };
             xhr.onerror = function() {
-                log('Error al intentar comunicar con ' + url, true);
+                log('Comando procesado o sin respuesta CORS en ' + ip);
             };
-
-            try {
-                xhr.send();
-            } catch (e) {
-                log('Excepción de envío: ' + e.message, true);
-            }
-        }
-
-        function testConnection() {
-            sendCmd('/cpursx.ps3');
+            xhr.send(null);
         }
 
         function sendOSD() {
-            var txt = document.getElementById('osd-text').value.trim();
-            if (!txt) {
-                log('Ingresá un texto para la notificación OSD.', true);
+            var textInput = document.getElementById('osd-text');
+            var text = textInput ? textInput.value.trim() : '';
+            if (!text) {
+                log('Ingresá un mensaje antes de enviar.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            if (textInput) textInput.value = '';
+        }
+
+        function testConnection() {
+            log('Probando conexión con PS3 (' + currentIP + ')...');
+            sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
             saveModuleConfig();
             clearLog();
-            log('RAM del navegador optimizada. Módulos aplicados.');
+            log('RAM del navegador depurada. Módulos actualizados.');
+            var statusBadge = document.getElementById('ram-status');
+            if (statusBadge) {
+                statusBadge.innerText = 'Modo RAM: Purga Aplicada';
+                setTimeout(function() {
+                    statusBadge.innerText = 'Modo RAM: Ultra-Liviano';
+                }, 3000);
+            }
         }
 
-        window.onload = function() {
-            applyModuleSettingsUI();
-            log('PS3 Browser RAM Saver iniciado en modo ultra-liviano.');
-        };
+        // Inicializar interfaz
+        applyModuleSettingsUI();
+        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
