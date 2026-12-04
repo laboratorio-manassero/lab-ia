@@ -510,107 +510,106 @@
     var tagPackages = xmlDoc.getElementsByTagName("package");
     for (var i = 0; i < tagPackages.length; i++) {
       var pkg = tagPackages[i];
-      var url = pkg.getAttribute("url");
-      var version = pkg.getAttribute("version") || ("1." + (i < 9 ? "0" : "") + (i + 1));
-      var size = pkg.getAttribute("size") || "";
-      var sha1 = pkg.getAttribute("sha1sum") || "";
-      var ps3SysVer = pkg.getAttribute("ps3_system_ver") || "";
+      var url = pkg.getAttribute("url") || "";
+      var version = pkg.getAttribute("version") || "1.00";
+      var size = pkg.getAttribute("size") || "0";
       if (url) {
         packages.push({
-          url: url,
           version: version,
           size: size,
-          sha1: sha1,
-          ps3SysVer: ps3SysVer
+          url: url
         });
       }
     }
     return packages;
   }
 
-  function renderPackages(tid, packages) {
+  function lookupUpdates() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      return;
+    }
+
+    logMessage("Consultando actualizaciones para " + tid + "...");
+    var directUrl = getSonyXmlUrl(tid);
+
+    var proxies = [
+      directUrl,
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(directUrl),
+      "https://corsproxy.io/?" + encodeURIComponent(directUrl)
+    ];
+
+    function tryFetch(index) {
+      if (index >= proxies.length) {
+        logMessage("No se pudo obtener el XML automáticamente (bloqueo CORS o sin conexión). Hacé clic en 'Ver URL oficial XML' para consultar directamente.");
+        return;
+      }
+
+      var targetUrl = proxies[index];
+      fetch(targetUrl)
+        .then(function(res) {
+          if (!res.ok) throw new Error("Status " + res.status);
+          return res.text();
+        })
+        .then(function(xmlText) {
+          if (!xmlText || xmlText.indexOf("<package") === -1) {
+            throw new Error("Respuesta no contiene datos de parches.");
+          }
+          var packages = parseXmlData(xmlText);
+          renderResults(tid, packages);
+        })
+        .catch(function() {
+          tryFetch(index + 1);
+        });
+    }
+
+    tryFetch(0);
+  }
+
+  function renderResults(tid, packages) {
     var container = document.getElementById("updatesContainer");
     var scriptBox = document.getElementById("downloadScript");
     var badge = document.getElementById("patchCountBadge");
     var section = document.getElementById("resultsSection");
 
     container.innerHTML = "";
-    if (packages.length === 0) {
+    scriptBox.value = "";
+
+    if (!packages || packages.length === 0) {
+      logMessage("No se encontraron parches disponibles para " + tid + ".");
       badge.textContent = "0 parches";
-      container.innerHTML = '<div style="padding:10px; color:var(--text-muted); font-size:12px;">No se encontraron actualizaciones oficiales para este Title ID en los servidores de PSN. Es posible que el juego no posea parches o que sea una versión digital base sin updates adicionales.</div>';
-      scriptBox.value = "# No se encontraron parches para " + tid;
       section.style.display = "block";
       return;
     }
 
-    badge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
+    badge.textContent = packages.length + " parche(s)";
+    logMessage("Se encontraron " + packages.length + " parche(s) para " + tid + ".");
 
-    var linksList = [];
-    for (var i = 0; i < packages.length; i++) {
-      var item = packages[i];
-      linksList.push(item.url);
+    var scriptLines = [];
 
-      var div = document.createElement("div");
-      div.className = "update-item";
-      div.innerHTML = 
+    packages.forEach(function(pkg) {
+      scriptLines.push(pkg.url);
+
+      var item = document.createElement("div");
+      item.className = "update-item";
+      item.innerHTML = 
         '<div class="header-item">' +
-          '<span class="version">Versión ' + escapeHtml(item.version) + '</span>' +
-          '<span class="size">' + escapeHtml(formatBytes(item.size)) + (item.ps3SysVer ? ' &bull; OFW mínimo: ' + escapeHtml(item.ps3SysVer) : '') + '</span>' +
+          '<span class="version">Versión ' + escapeHtml(pkg.version) + '</span>' +
+          '<span class="size">' + formatBytes(pkg.size) + '</span>' +
         '</div>' +
-        '<div class="url-text">' + escapeHtml(item.url) + '</div>' +
+        '<div class="url-text">' + escapeHtml(pkg.url) + '</div>' +
         '<div class="btn-group" style="margin-top:4px;">' +
-          '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><button type="button" class="primary">Descargar PKG</button></a>' +
-          '<button type="button" onclick="copyText(\'' + escapeHtml(item.url) + '\')">Copiar enlace</button>' +
+          '<button type="button" class="primary" onclick="window.open(\'' + escapeHtml(pkg.url) + '\', \'_blank\')">Descargar PKG</button>' +
+          '<button type="button" onclick="copyText(\'' + escapeHtml(pkg.url) + '\')">Copiar enlace</button>' +
         '</div>';
-      container.appendChild(div);
-    }
+      container.appendChild(item);
+    });
 
-    scriptBox.value = linksList.join("\n");
+    scriptBox.value = scriptLines.join("\n");
     section.style.display = "block";
-    logMessage("Se encontraron " + packages.length + " actualización(es) para " + tid + ".");
-  }
-
-  function lookupUpdates() {
-    var tidInput = document.getElementById("titleId");
-    var cleanId = tidInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-
-    if (!cleanId || cleanId.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156, BLES01807).");
-      return;
-    }
-
-    var xmlUrl = getSonyXmlUrl(cleanId);
-    logMessage("Consultando servidor oficial PSN para: " + cleanId + "...");
-
-    // Utilizar proxy CORS público liviano para consultar el XML desde el navegador sin bloqueo de orígenes
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
-
-    fetch(proxyUrl)
-      .then(function(res) {
-        if (!res.ok) {
-          throw new Error("HTTP " + res.status);
-        }
-        return res.text();
-      })
-      .then(function(xmlText) {
-        if (!xmlText || xmlText.indexOf("<titlepatch") === -1) {
-          // Si el archivo no existe o no tiene parches
-          logMessage("Servidor respondió sin actualizaciones para " + cleanId + ".");
-          renderPackages(cleanId, []);
-          return;
-        }
-        var pkgs = parseXmlData(xmlText);
-        renderPackages(cleanId, pkgs);
-      })
-      .catch(function(err) {
-        logMessage("Aviso: Consulta directa con proxy limitada (" + err.message + "). Abriendo método alternativo.");
-        // Fallback: Si el proxy falla, ofrecemos abrir la URL oficial directamente
-        var directUrl = getSonyXmlUrl(cleanId);
-        logMessage("Podés visualizar el XML oficial directamente haciendo clic en 'Ver URL oficial XML'.");
-        renderPackages(cleanId, []);
-        window.open(directUrl, "_blank");
-      });
   }
 </script>
+
 </body>
 </html>
