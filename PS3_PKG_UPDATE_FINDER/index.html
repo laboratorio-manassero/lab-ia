@@ -472,6 +472,67 @@
     return mb.toFixed(2) + " MB";
   }
 
+  function lookupUpdates() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      return;
+    }
+    var url = getSonyXmlUrl(tid);
+    logMessage("Consultando servidor oficial para: " + tid + "...");
+    
+    var container = document.getElementById("updatesContainer");
+    container.innerHTML = "<div style='color:var(--text-muted); text-align:center; padding:10px;'>Cargando XML de actualización...</div>";
+    document.getElementById("resultsSection").style.display = "block";
+
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
+
+    fetch(proxyUrl)
+      .then(function(response) {
+        if (!response.ok) throw new Error("No se pudo conectar al feed de actualización.");
+        return response.text();
+      })
+      .then(function(xmlText) {
+        var pkgs = parseXmlData(xmlText);
+        if (pkgs.length === 0) {
+          logMessage("No se encontraron parches o el Title ID no existe / no tiene actualizaciones.");
+          container.innerHTML = "<div style='color:var(--warning); padding:8px;'>No se hallaron parches oficiales para este Title ID.</div>";
+          document.getElementById("patchCountBadge").textContent = "0 parches";
+          document.getElementById("downloadScript").value = "";
+        } else {
+          logMessage("¡Se encontraron " + pkgs.length + " parches con éxito!");
+          displayResults(pkgs, tid);
+        }
+      })
+      .catch(function(err) {
+        logMessage("Aviso: Error de red o CORS al consultar XML. Intentá usar 'Ver URL oficial XML'.");
+        container.innerHTML = "<div style='color:var(--danger); padding:8px;'>Error al obtener el feed XML. Verificá tu red o consultá la URL directa.</div>";
+        document.getElementById("patchCountBadge").textContent = "0 parches";
+      });
+  }
+
+  function clearResults() {
+    document.getElementById("titleId").value = "";
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    logMessage("Resultados limpiados.");
+  }
+
+  function copyDownloadScript() {
+    var scriptVal = document.getElementById("downloadScript").value;
+    if (!scriptVal) {
+      alert("No hay enlaces para copiar.");
+      return;
+    }
+    copyText(scriptVal);
+  }
+
+  function notifyPS3UpdateQueued() {
+    notifyOSD("Actualizaciones procesadas y listas para descargar.");
+    logMessage("Notificación enviada a la PS3.");
+  }
+
   function displayResults(pkgs, tid) {
     var container = document.getElementById("updatesContainer");
     var scriptTextarea = document.getElementById("downloadScript");
@@ -503,84 +564,31 @@
       btnDownload.type = "button";
       btnDownload.className = "primary";
       btnDownload.textContent = "Abrir Enlace PKG";
-      btnDownload.onclick = (function(u) {
-        return function() { window.open(u, "_blank"); };
+      (function(u) {
+        btnDownload.onclick = function() { window.open(u, "_blank"); };
       })(item.url);
 
-      var btnCopy = document.createElement("button");
-      btnCopy.type = "button";
-      btnCopy.textContent = "Copiar URL";
-      btnCopy.onclick = (function(u) {
-        return function() { copyText(u); };
+      var btnCopyUrl = document.createElement("button");
+      btnCopyUrl.type = "button";
+      btnCopyUrl.textContent = "Copiar URL";
+      (function(u) {
+        btnCopyUrl.onclick = function() { copyText(u); };
       })(item.url);
 
       actionGroup.appendChild(btnDownload);
-      actionGroup.appendChild(btnCopy);
+      actionGroup.appendChild(btnCopyUrl);
 
       div.appendChild(headerDiv);
       div.appendChild(urlDiv);
       div.appendChild(actionGroup);
 
       container.appendChild(div);
+
       scriptLines.push(item.url);
     });
 
     scriptTextarea.value = scriptLines.join("\n");
     document.getElementById("resultsSection").style.display = "block";
-  }
-
-  function copyDownloadScript() {
-    var ta = document.getElementById("downloadScript");
-    if (!ta.value) {
-      alert("No hay enlaces para copiar.");
-      return;
-    }
-    copyText(ta.value);
-  }
-
-  function notifyPS3UpdateQueued() {
-    notifyOSD("Enlaces de actualización listos para descargar.");
-  }
-
-  function clearResults() {
-    document.getElementById("updatesContainer").innerHTML = "";
-    document.getElementById("downloadScript").value = "";
-    document.getElementById("resultsSection").style.display = "none";
-    document.getElementById("statusLog").textContent = "Resultados limpiados.";
-  }
-
-  function lookupUpdates() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
-      return;
-    }
-    var url = getSonyXmlUrl(tid);
-    logMessage("Consultando servidor oficial para: " + tid + "...");
-
-    fetch(url)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP error " + response.status);
-        }
-        return response.text();
-      })
-      .then(function(text) {
-        var pkgs = parseXmlData(text);
-        if (pkgs.length === 0) {
-          logMessage("No se encontraron parches o el XML está vacío para " + tid);
-          alert("No se encontraron actualizaciones para este Title ID o el juego no posee parches publicados.");
-          document.getElementById("resultsSection").style.display = "none";
-        } else {
-          logMessage("¡Se encontraron " + pkgs.length + " parches con éxito!");
-          displayResults(pkgs, tid);
-          notifyOSD("Actualizaciones encontradas para " + tid);
-        }
-      })
-      .catch(function(err) {
-        logMessage("Error al consultar XML: " + err.message + ". Nota: Algunos navegadores bloquean CORS con Sony. Probá usando el botón 'Ver URL oficial XML'.");
-        alert("Error de red o CORS al consultar el servidor de Sony. Hacé clic en 'Ver URL oficial XML' para consultarlo manualmente.");
-      });
   }
 </script>
 </body>
