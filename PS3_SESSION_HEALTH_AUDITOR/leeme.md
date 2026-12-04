@@ -1,7 +1,7 @@
-Qué hace: PS3 Session Health Auditor es una utilidad web liviana y autocontenida diseñada para registrar y correlacionar de manera manual o semiautomatizada el rendimiento térmico (CELL y RSX), la velocidad del ventilador y la estabilidad percibida (fluidez, tirones o artefactos) en relación con la duración de las sesiones de juego en PlayStation 3 con HEN y webMAN MOD. Permite auditar si el equipo sufre degradación térmica progresiva tras varias horas de uso.
-Cómo se usa: 
-1. Abre el archivo `index.html` desde el navegador de la PS3, una PC o un celular conectado a la misma red local.
-2. Ingresa la dirección IP de tu PS3 (la misma que usa webMAN MOD) en el panel de configuración rápida y haz clic en "Consultar WebMAN" para verificar la comunicación y leer las temperaturas actuales si el navegador lo permite.
-3. Al finalizar o durante tus sesiones de juego, completa el formulario con el nombre del juego, los minutos transcurridos, las temperaturas de CELL/RSX, el porcentaje del ventilador y la estabilidad percibida.
-4. Haz clic en "Guardar Registro en Bitácora" para almacenar el evento localmente en el navegador. Revisa las estadísticas acumuladas para detectar patrones de calentamiento.
-Precauciones: Utiliza esta herramienta únicamente para diagnóstico y control de sesiones. No modifica archivos del sistema ni interactúa con la memoria flash (dev_flash / dev_blind). Los datos se guardan en el almacenamiento local del navegador (localStorage).
+Qué hace: PS3 Session Health Auditor es una utilidad web liviana y autocontenida diseñada para registrar y correlacionar el rendimiento térmico (CELL y RSX), velocidad del cooler (fan) y estabilidad percibida (fluidez, tirones o artefactos) durante sesiones de juego en consolas PlayStation 3 con HEN y webMAN MOD. Permite auditar si la consola sufre degradación térmica progresiva tras varias horas de uso.
+Cómo se usa:
+1. Abrí el archivo `index.html` desde el navegador de la PS3, o desde una PC/celular en la misma red Wi-Fi o cableada.
+2. Ingresá la dirección IP de tu PS3 (la asignada en tu red local para webMAN MOD) y tocá "Consultar WebMAN" para verificar la conectividad rápida.
+3. Al finalizar o durante tus partidas, completá los minutos jugados, las temperaturas de CELL/RSX y el porcentaje del cooler observados en el OSD de webMAN MOD (teclas SELECT+START en PS3).
+4. Tocá "Guardar Registro en Bitácora" para almacenar la auditoría en el navegador y revisar picos de temperatura máxima histórica.
+Precauciones: Herramienta de auditoría y diagnóstico pasivo. No modifica archivos de sistema ni toca memorias sensibles (dev_flash / dev_blind). Los registros se almacenan de forma local en el navegador (localStorage).
