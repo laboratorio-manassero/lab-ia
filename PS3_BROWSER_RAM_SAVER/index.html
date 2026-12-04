@@ -479,34 +479,33 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var btnMap = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
-            var targetBtn = document.getElementById(btnMap[tabId]);
+            var btnId = 'tab-' + tabId.replace('-mod', '');
+            if (tabId === 'config-mod') btnId = 'tab-config';
+            var targetBtn = document.getElementById(btnId);
             if (targetBtn) targetBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
+            saveIP();
             var url = 'http://' + currentIP + endpoint;
-            log('Enviando: ' + endpoint);
+            log('Enviando comando: ' + endpoint);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
-            xhr.timeout = 4000;
-            xhr.onload = function () {
-                if (xhr.status >= 200 && xhr.status < 400) {
-                    log('Respuesta OK (' + xhr.status + ')');
-                } else {
-                    log('Error HTTP: ' + xhr.status, true);
+            xhr.timeout = 5000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('Respuesta OK de webMAN MOD (' + endpoint + ')');
+                    } else {
+                        log('Error HTTP (' + xhr.status + ') enviando comando', true);
+                    }
                 }
             };
-            xhr.onerror = function () {
-                log('Error de red/conector con webMAN MOD en ' + currentIP, true);
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al contactar ' + currentIP, true);
             };
-            xhr.ontimeout = function () {
-                log('Tiempo de espera agotado al conectar a ' + currentIP, true);
+            xhr.onerror = function() {
+                log('Error de red al intentar conectar con ' + currentIP, true);
             };
             xhr.send();
         }
@@ -514,22 +513,23 @@
         function sendOSD() {
             var input = document.getElementById('osd-text');
             if (!input) return;
-            var val = input.value.trim();
-            if (val) {
-                sendCmd('/popup.ps3/' + encodeURIComponent(val));
-                input.value = '';
+            var text = input.value.trim();
+            if (!text) {
+                log('Escribí un mensaje antes de enviar.', true);
+                return;
             }
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            input.value = '';
         }
 
         function testConnection() {
             saveIP();
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
             sendCmd('/cpursx.ps3');
         }
 
-        // Inicializar UI al cargar
         applyModuleSettingsUI();
-        purgeDOMAndRAM();
-        log('Aplicación lista. IP actual: ' + currentIP);
+        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
