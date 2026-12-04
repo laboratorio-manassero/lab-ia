@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-04 12:20:33 UTC): PS3_BROWSER_RAM_SAVER es una utilidad web ultra-liviana orientada a la optimización directa de la memoria RAM consumida por el propio navegador de la PS3 (NetFront) al conectarse a webMAN MOD. A diferencia de otros paneles o hubs visuales, este sistema implementa un cargador de módulos hiper-modular por demanda (Lazy Loading modular): permite al usuario activar únicamente las pestañas/submenús estrictamente necesarios (ej. Solamente Control Térmico, o Solamente Comandos Rápidos, o Solamente Control Disc/ISO), eliminando del DOM e ignorando scripts de los módulos desactivados para reducir drásticamente las fugas de memoria y los cuelgues típicos del navegador de PS3 HEN.
