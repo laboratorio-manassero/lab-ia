@@ -10,6 +10,7 @@
   --sh-hover: 0 14px 36px rgba(115, 90, 160, 0.18);
   --bg-grad: linear-gradient(135deg, #f8f5fc 0%, #efe8f8 50%, #f5f0fa 100%);
   --card-bg: #ffffff;
+  --focus-ring: 0 0 0 3px rgba(168, 140, 215, 0.35);
 }
 
 * {
@@ -125,7 +126,7 @@ header p {
 
 .search-bar input:focus {
   border-color: var(--pr);
-  box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.25);
+  box-shadow: var(--focus-ring);
 }
 
 .shortcut-badge {
@@ -158,6 +159,11 @@ header p {
 
 .search-bar button:hover {
   background: rgba(168, 140, 215, 0.25);
+}
+
+.search-bar button:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .search-bar button:active {
@@ -218,7 +224,7 @@ header p {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card a:hover,
@@ -227,6 +233,7 @@ header p {
   color: #ffffff;
   border-color: var(--pd);
   outline: none;
+  box-shadow: var(--focus-ring);
 }
 
 .empty-state {
