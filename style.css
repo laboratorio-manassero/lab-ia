@@ -252,7 +252,7 @@ header p {
   border: 0;
 }
 
-/* Vista móvil / Celular */
+/* Vista celular */
 @media (max-width: 640px) {
   body {
     padding: 1.5rem 0.85rem;
