@@ -1,0 +1,7 @@
+Qué hace: PS3 Session Health Auditor es una utilidad web liviana y autocontenida diseñada para registrar y correlacionar de manera manual o semiautomatizada el rendimiento térmico (CELL y RSX), la velocidad del ventilador y la estabilidad percibida (fluidez, tirones o artefactos) en relación con la duración de las sesiones de juego en PlayStation 3 con HEN y webMAN MOD. Permite auditar si el equipo sufre degradación térmica progresiva tras varias horas de uso.
+Cómo se usa: 
+1. Abre el archivo `index.html` desde el navegador de la PS3, una PC o un celular conectado a la misma red local.
+2. Ingresa la dirección IP de tu PS3 (la misma que usa webMAN MOD) en el panel de configuración rápida y haz clic en "Consultar WebMAN" para verificar la comunicación y leer las temperaturas actuales si el navegador lo permite.
+3. Al finalizar o durante tus sesiones de juego, completa el formulario con el nombre del juego, los minutos transcurridos, las temperaturas de CELL/RSX, el porcentaje del ventilador y la estabilidad percibida.
+4. Haz clic en "Guardar Registro en Bitácora" para almacenar el evento localmente en el navegador. Revisa las estadísticas acumuladas para detectar patrones de calentamiento.
+Precauciones: Utiliza esta herramienta únicamente para diagnóstico y control de sesiones. No modifica archivos del sistema ni interactúa con la memoria flash (dev_flash / dev_blind). Los datos se guardan en el almacenamiento local del navegador (localStorage).
