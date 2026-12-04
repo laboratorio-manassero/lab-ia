@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PS3 LIGHTWEIGHT PANEL DOCK</title>
+    <style>
+        :root {
+            --bg-color: #121212;
+            --panel-bg: #1e1e1e;
+            --accent-color: #00d2ff;
+            --accent-hover: #0088ff;
+            --text-color: #e0e0e0;
+            --text-muted: #888888;
+            --danger-color: #ff4444;
+            --success-color: #00C851;
+            --border-color: #333333;
+        }
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: sans-serif;
+            margin: 0;
+            padding: 10px;
+            font-size: 14px;
+        }
+        header {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        h1 {
+            font-size: 16px;
+            margin: 0 0 8px 0;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+        .config-row {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 5px;
+            flex-wrap: wrap;
+        }
+        input[type="text"] {
+            background: #000;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 6px;
+            border-radius: 3px;
+            flex: 1;
+            min-width: 120px;
+        }
+        button {
+            background: var(--accent-color);
+            color: #000;
+            border: none;
+            padding: 6px 12px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        button:hover {
+            background: var(--accent-hover);
+            color: #fff;
+        }
+        .dock-manager {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .dock-manager h2 {
+            font-size: 14px;
+            margin: 0 0 8px 0;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+        .switch-grid {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .switch-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #252525;
+            padding: 5px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+        .switch-label input {
+            cursor: pointer;
+        }
+        .module-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .module-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            border-radius: 4px;
+        }
+        .module-panel h3 {
+            font-size: 14px;
+            margin: 0 0 8px 0;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 4px;
+        }
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 6px;
+        }
+        .btn-grid button {
+            background: #2a2a2a;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px;
+            text-align: center;
+        }
+        .btn-grid button:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+        .status-box {
+            background: #000;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 80px;
+            overflow-y: auto;
+            color: var(--success-color);
+        }
+        .footer {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>PS3 Lightweight Panel Dock</h1>
+        <div class="config-row">
+            <input type="text" id="ps3Ip" placeholder="IP de PS3 (ej: 192.168.1.50)">
+            <button onclick="saveConfig()">Guardar IP</button>
+        </div>
+    </header>
+
+    <div class="dock-manager">
+        <h2>Administrador de Memoria (Interruptores de Módulos)</h2>
+        <div class="switch-grid">
+            <label class="switch-label">
+                <input type="checkbox" id="mod-status" checked onchange="toggleModule('status')"> Estado & Temp
+            </label>
+            <label class="switch-label">
+                <input type="checkbox" id="mod-quick" checked onchange="toggleModule('quick')"> Comandos Rápidos
+            </label>
+            <label class="switch-label">
+                <input type="checkbox" id="mod-power" checked onchange="toggleModule('power')"> Energía & XMB
+            </label>
+            <label class="switch-label">
+                <input type="checkbox" id="mod-audio" checked onchange="toggleModule('audio')"> Sonido / Discos
+            </label>
+        </div>
+    </div>
+
+    <div class="module-container" id="moduleContainer">
+        <!-- Status Module -->
+        <div class="module-panel" id="panel-status">
+            <h3>Estado del Sistema y Sensores</h3>
+            <div style="display:flex; gap:5px; margin-bottom:8px;">
+                <button onclick="fetchStatus()" style="flex:1;">Actualizar Datos</button>
+            </div>
+            <div id="statusOutput" class="status-box">Presioná 'Actualizar Datos' para consultar webMAN...</div>
+        </div>
+
+        <!-- Quick Commands Module -->
+        <div class="module-panel" id="panel-quick">
+            <h3>Montaje y Explorador WebMAN</h3>
+            <div class="btn-grid">
+                <button onclick="sendWebMan('/mount.ps3/dev_hdd0/GAMES')">Ver Juegos HDD</button>
+                <button onclick="sendWebMan('/mount.ps3/dev_usb000')">Ver USB 0</button>
+                <button onclick="sendWebMan('/index.ps3')">Recargar webMAN</button>
+                <button onclick="sendWebMan('/refresh.ps3')">Refrescar XML</button>
+            </div>
+        </div>
+
+        <!-- Power Module -->
+        <div class="module-panel" id="panel-power">
+            <h3>Control de Energía</h3>
+            <div class="btn-grid">
+                <button onclick="sendWebMan('/restart.ps3')" style="border-color: #ffaa00;">Reiniciar PS3</button>
+                <button onclick="sendWebMan('/shutdown.ps3')" style="border-color: var(--danger-color);">Apagar PS3</button>
+                <button onclick="sendWebMan('/softreset.ps3')">Soft Reset</button>
+                <button onclick="sendWebMan('/popup.ps3?text=Worker3+Dock+OK')">Test PopUp OSD</button>
+            </div>
+        </div>
+
+        <!-- Audio/Disc Module -->
+        <div class="module-panel" id="panel-audio">
+            <h3>Bandeja y Utilidades</h3>
+            <div class="btn-grid">
+                <button onclick="sendWebMan('/eject.ps3')">Expulsar Disco</button>
+                <button onclick="sendWebMan('/insert.ps3')">Cargar Disco</button>
+                <button onclick="sendWebMan('/buzzer.ps3?snd=2')">Pitido Doble</button>
+                <button onclick="sendWebMan('/cpursx.ps3')">Info CPU/RSX Web</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Worker 3 - Utilidad Liviana autocontenida para PS3 HEN + webMAN MOD
+    </div>
+
+    <script>
+        // Cargar configuración guardada
+        window.onload = function() {
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) {
+                document.getElementById('ps3Ip').value = savedIp;
+            }
+            loadModuleStates();
+        };
+
+        function saveConfig() {
+            const ip = document.getElementById('ps3Ip').value.trim();
+            localStorage.setItem('ps3_ip', ip);
+            alert('IP guardada correctamente.');
+        }
+
+        function getBaseUrl() {
+            const ip = document.getElementById('ps3Ip').value.trim();
+            return ip ? 'http://' + ip : '';
+        }
+
+        function sendWebMan(endpoint) {
+            const base = getBaseUrl();
+            if (!base) {
+                alert('Por favor, ingresa y guarda la IP de tu PS3 primero.');
+                return;
+            }
+            // Usamos un iframe invisible o imagen para disparar el comando HTTP GET sin romper la UI liviana
+            const iframeId = 'wm_frame_helper';
+            let frame = document.getElementById(iframeId);
+            if (!frame) {
+                frame = document.createElement('iframe');
+                frame.id = iframeId;
+                frame.style.display = 'none';
+                document.body.appendChild(frame);
+            }
+            frame.src = base + endpoint;
+        }
+
+        function fetchStatus() {
+            const base = getBaseUrl();
+            const out = document.getElementById('statusOutput');
+            if (!base) {
+                out.innerText = 'Error: IP de PS3 no configurada.';
+                return;
+            }
+            out.innerText = 'Consultando estado a ' + base + '...';
+            
+            // Petición fetch liviana simulada/intentada con CORS o modo no-cors
+            fetch(base + '/cpursx.ps3', { mode: 'no-cors' })
+                .then(() => {
+                    out.innerText = 'Comando enviado correctamente a ' + base + '\n(Verificá el OSD en la pantalla de tu PS3)';
+                })
+                .catch(err => {
+                    out.innerText = 'Error de conexión con webMAN MOD: ' + err;
+                });
+        }
+
+        function toggleModule(modName) {
+            const checkbox = document.getElementById('mod-' + modName);
+            const panel = document.getElementById('panel-' + modName);
+            if (checkbox.checked) {
+                panel.style.display = 'block';
+            } else {
+                panel.style.display = 'none';
+            }
+            saveModuleStates();
+        }
+
+        function saveModuleStates() {
+            const mods = ['status', 'quick', 'power', 'audio'];
+            mods.forEach(m => {
+                const checked = document.getElementById('mod-' + m).checked;
+                localStorage.setItem('mod_' + m, checked);
+            });
+        }
+
+        function loadModuleStates() {
+            const mods = ['status', 'quick', 'power', 'audio'];
+            mods.forEach(m => {
+                const val = localStorage.getItem('mod_' + m);
+                if (val !== null) {
+                    const isChecked = val === 'true';
+                    document.getElementById('mod-' + m).checked = isChecked;
+                    document.getElementById('panel-' + m).style.display = isChecked ? 'block' : 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
