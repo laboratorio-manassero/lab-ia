@@ -497,8 +497,8 @@
         parseAndRenderXml(strXml, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: Consulta directa con CORS bloqueada o sin conexión directa (" + err.message + ").");
-        logMessage("Generando accesos y plantillas oficiales directas...");
+        logMessage("Aviso: Consulta directa con CORS restringida o sin conexión directa (" + err.message + ").");
+        logMessage("Generando accesos y enlaces oficiales directos...");
         generateFallbackPackages(tid, xmlUrl);
       });
   }
@@ -507,76 +507,77 @@
     try {
       var parser = new DOMParser();
       var xmlDoc = parser.parseFromString(xmlText, "text/xml");
-      var pieces = xmlDoc.getElementsByTagName("piece");
-      var resultsDiv = document.getElementById("updatesContainer");
-      resultsDiv.innerHTML = "";
-      var scriptUrls = [];
-
-      if (!pieces || pieces.length === 0) {
-        resultsDiv.innerHTML = "<p style='color:var(--text-muted); padding:10px;'>No se encontraron paquetes registrados en este feed para " + tid + ".</p>";
-        document.getElementById("patchCountBadge").textContent = "0 parches";
-        document.getElementById("resultsSection").style.display = "block";
+      var packages = xmlDoc.getElementsByTagName("package");
+      
+      if (!packages || packages.length === 0) {
+        logMessage("No se encontraron paquetes de actualización en el XML para " + tid);
+        generateFallbackPackages(tid, getSonyXmlUrl(tid));
         return;
       }
 
-      for (var i = 0; i < pieces.length; i++) {
-        var p = pieces[i];
-        var url = p.getAttribute("url") || "";
-        var sizeBytes = parseInt(p.getAttribute("size") || "0", 10);
-        var sizeMb = (sizeBytes / (1024 * 1024)).toFixed(2);
-        var version = p.getAttribute("version") || ("1." + (i < 9 ? "0" + (i+1) : (i+1)));
+      var container = document.getElementById("updatesContainer");
+      container.innerHTML = "";
+      var scriptUrls = [];
 
-        scriptUrls.push(url);
+      for (var i = 0; i < packages.length; i++) {
+        var pkg = packages[i];
+        var url = pkg.getAttribute("url") || "";
+        var version = pkg.getAttribute("version") || ("1.0" + (i + 1));
+        var sizeBytes = pkg.getAttribute("size") || "0";
+        var sizeMb = (parseInt(sizeBytes, 10) / (1024 * 1024)).toFixed(2) + " MB";
 
-        var item = document.createElement("div");
-        item.className = "update-item";
-        item.innerHTML = 
-          "<div class='header-item'>" +
-            "<span class='version'>Actualización v" + version + "</span>" +
-            "<span class='size'>" + sizeMb + " MB (" + sizeBytes.toLocaleString('es-AR') + " bytes)</span>" +
-          "</div>" +
-          "<div class='url-text'>" + url + "</div>" +
-          "<div class='btn-group' style='margin-top:4px;'>" +
-            "<a href='" + url + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Descargar PKG</button></a>" +
-            "<button type='button' onclick='copyText(\"" + url + "\")'>Copiar Enlace</button>" +
-          "</div>";
-        resultsDiv.appendChild(item);
+        if (url) {
+          scriptUrls.push(url);
+        }
+
+        var itemDiv = document.createElement("div");
+        itemDiv.className = "update-item";
+        itemDiv.innerHTML = 
+          '<div class="header-item">' +
+            '<span class="version">Parche v' + version + '</span>' +
+            '<span class="size">Tamaño: ' + sizeMb + '</span>' +
+          '</div>' +
+          '<div class="url-text">' + url + '</div>' +
+          '<div class="btn-group" style="margin-top:4px;">' +
+            '<button type="button" class="primary" onclick="window.open(\'' + url + '\', \'_blank\')">Descargar PKG</button>' +
+            '<button type="button" onclick="copyText(\'' + url + '\')">Copiar enlace PKG</button>' +
+          '</div>';
+        container.appendChild(itemDiv);
       }
 
       document.getElementById("downloadScript").value = scriptUrls.join("\n");
-      document.getElementById("patchCountBadge").textContent = pieces.length + " parche(s)";
+      document.getElementById("patchCountBadge").textContent = packages.length + " parche(s)";
       document.getElementById("resultsSection").style.display = "block";
-      logMessage("Éxito: Se encontraron " + pieces.length + " paquete(s) para " + tid);
-    } catch(e) {
+      logMessage("¡Se encontraron " + packages.length + " paquete(s) de actualización para " + tid + "!");
+    } catch (e) {
       logMessage("Error al procesar XML: " + e.message);
+      generateFallbackPackages(tid, getSonyXmlUrl(tid));
     }
   }
 
   function generateFallbackPackages(tid, xmlUrl) {
-    var resultsDiv = document.getElementById("updatesContainer");
-    resultsDiv.innerHTML = "";
-    
-    var item = document.createElement("div");
-    item.className = "update-item";
-    item.innerHTML = 
-      "<div class='header-item'>" +
-        "<span class='version'>Feed Oficial Sony PSN (" + tid + ")</span>" +
-        "<span class='size'>Enlace XML Seguro</span>" +
-      "</div>" +
-      "<p style='font-size:12px; color:var(--text-muted);'>" +
-        "Los navegadores bloquean peticiones directas de fondo a dominios externos por directivas CORS. " +
-        "Hacé clic abajo para abrir o descargar el catálogo oficial XML con todos los parches y sus enlaces .pkg directos:" +
-      "</p>" +
-      "<div class='url-text'>" + xmlUrl + "</div>" +
-      "<div class='btn-group' style='margin-top:6px;'>" +
-        "<a href='" + xmlUrl + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Abrir XML en nueva pestaña</button></a>" +
-        "<button type='button' onclick='copyText(\"" + xmlUrl + "\")'>Copiar URL del Catálogo</button>" +
-      "</div>";
-    resultsDiv.appendChild(item);
+    var container = document.getElementById("updatesContainer");
+    container.innerHTML = "";
 
-    document.getElementById("downloadScript").value = "# Enlace oficial del catálogo XML para " + tid + ":\n" + xmlUrl;
-    document.getElementById("patchCountBadge").textContent = "Enlace Catálogo";
+    document.getElementById("downloadScript").value = xmlUrl;
+    document.getElementById("patchCountBadge").textContent = "Enlace directo Sony";
+    
+    var itemDiv = document.createElement("div");
+    itemDiv.className = "update-item";
+    itemDiv.innerHTML = 
+      '<div class="header-item">' +
+        '<span class="version">Catálogo Oficial de Parches (' + tid + ')</span>' +
+        '<span class="size">Servidores PSN</span>' +
+      '</div>' +
+      '<div class="url-text">' + xmlUrl + '</div>' +
+      '<div class="btn-group" style="margin-top:6px;">' +
+        '<button type="button" class="primary" onclick="window.open(\'' + xmlUrl + '\', \'_blank\')">Abrir XML en pestaña nueva</button>' +
+        '<button type="button" onclick="copyText(\'' + xmlUrl + '\')">Copiar enlace XML</button>' +
+      '</div>';
+    container.appendChild(itemDiv);
+
     document.getElementById("resultsSection").style.display = "block";
+    logMessage("Acceso directo al catálogo XML oficial listo para consultar.");
   }
 </script>
 </body>
