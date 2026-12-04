@@ -1,11 +1,11 @@
 Qué hace:
-PS3_BROWSER_RAM_SAVER es un gestor modular de consumo ultra-bajo diseñado específicamente para el navegador de internet interno de la PS3 (o desde un teléfono/PC). Su objetivo principal es evitar que el navegador Web de la PS3 se quede sin RAM y sufra cierres inesperados (OutOfMemory) o congelamientos al enviar comandos a webMAN MOD. Permite habilitar o deshabilitar módulos (Control de Temperatura/Cooler, Gestión de Discos/Juegos, Comandos de Sistema, Notificaciones OSD) de forma dinámica: el código de los módulos desactivados no permanece en la memoria del navegador, maximizando la fluidez en la consola.
+PS3_BROWSER_RAM_SAVER es un gestor modular de consumo ultra-bajo diseñado específicamente para el navegador de internet interno de la PS3 (o desde un teléfono/PC). Su objetivo principal es evitar que el navegador Web de la PS3 se quede sin RAM y sufra cierres inesperados (OutOfMemory) o congelamientos al enviar comandos a webMAN MOD. Permite habilitar o deshabilitar módulos (Control de Temperatura/Cooler, Gestión de Discos/Juegos, Comandos de Sistema, Notificaciones OSD) de forma dinámica: el código de los módulos desactivados no permanece activo en la memoria del navegador, maximizando la fluidez en la consola.
 
 Cómo se usa:
-1. Copiá la carpeta `PS3_BROWSER_RAM_SAVER` o su archivo `APP.html` dentro de tu servidor web local, almacenamiento USB o dirígete a él desde el navegador de tu PS3 / PC / Smartphone.
-2. Ingresá la dirección IP de tu consola PS3 con webMAN MOD en el campo "IP de la PS3" y hacé clic en "Guardar IP" (por defecto usará la IP actual si se ejecuta localmente o la última guardada en localStorage).
-3. Entrá al panel de "Ajustes de RAM / Módulos".
-4. Activá ÚNICAMENTE los módulos que vayas a usar en tu sesión (por ejemplo, activa solo "Control de Discos" si vas a montar juegos). Hacé clic en "Aplicar y Limpiar RAM del Navegador".
+1. Copiá la carpeta `PS3_BROWSER_RAM_SAVER` o su archivo `index.html` dentro de tu servidor web local, almacenamiento USB o dirígete a él desde el navegador de tu PS3 / PC / Smartphone.
+2. Ingresá la dirección IP de tu consola PS3 con webMAN MOD en el campo "IP PS3" y hacé clic en "Guardar IP" (por defecto usará la IP actual si se ejecuta localmente o la última guardada en localStorage). Hacé clic en "Probar Conexión" para verificar la respuesta HTTP de la consola.
+3. Entrá al panel de "Ajustes RAM".
+4. Activá ÚNICAMENTE los módulos que vayas a usar en tu sesión (por ejemplo, activá solo "Control de Discos" si vas a montar juegos). Hacé clic en "Aplicar y Limpiar RAM del Navegador".
 5. Los módulos desactivados no ocuparán RAM ni ejecutarán intervalos de fondo en el navegador.
 
 Precauciones:
