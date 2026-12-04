@@ -93,9 +93,17 @@ header p {
   width: 100%;
 }
 
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
 .search-bar input {
   width: 100%;
   padding: 0.85rem 1.25rem;
+  padding-right: 2.75rem;
   border-radius: 9999px;
   border: 1px solid var(--b);
   background: var(--card-bg);
@@ -110,6 +118,19 @@ header p {
 .search-bar input:focus {
   border-color: var(--pr);
   box-shadow: 0 0 0 3px rgba(168, 140, 215, 0.25);
+}
+
+.shortcut-badge {
+  position: absolute;
+  right: 1rem;
+  background: var(--soft);
+  border: 1px solid var(--b);
+  color: var(--m);
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  pointer-events: none;
+  font-family: inherit;
 }
 
 .search-bar button {
@@ -250,9 +271,15 @@ header p {
     gap: 0.75rem;
     margin-bottom: 1.75rem;
   }
+  .search-input-wrapper {
+    width: 100%;
+  }
   .search-bar input {
     padding: 0.9rem 1rem;
     min-height: 44px;
+  }
+  .shortcut-badge {
+    display: none;
   }
   .search-bar button {
     width: 100%;
