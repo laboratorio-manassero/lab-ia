@@ -166,12 +166,6 @@
         .badge-warning { background: rgba(250, 173, 20, 0.2); color: var(--warning); }
         .badge-danger { background: rgba(255, 77, 79, 0.2); color: var(--danger); }
 
-        .actions-bar {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -267,56 +261,60 @@
             Bitácora de Auditoría
             <button class="secondary" style="width: auto; padding: 4px 8px; font-size: 0.75rem;" onclick="clearLogs()">Borrar Todo</button>
         </h2>
-        
+
         <div class="stats-grid">
             <div class="stat-box">
                 <span>Registros</span>
                 <strong id="stat-total">0</strong>
             </div>
             <div class="stat-box">
-                <span>Prom. CELL</span>
-                <strong id="stat-cpu">0 °C</strong>
+                <span>Máx. CELL</span>
+                <strong id="stat-max-cpu">0°C</strong>
             </div>
             <div class="stat-box">
-                <span>Prom. RSX</span>
-                <strong id="stat-rsx">0 °C</strong>
+                <span>Máx. RSX</span>
+                <strong id="stat-max-rsx">0°C</strong>
             </div>
         </div>
 
-        <div class="log-list" id="log-list">
-            <div style="text-align: center; color: var(--text-muted); padding: 20px;">No hay registros guardados todavía.</div>
+        <div class="log-list" id="log-container">
+            <div style="text-align: center; color: var(--text-muted); padding: 15px; font-size: 0.85rem;">
+                No hay registros guardados todavía.
+            </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_KEY = 'ps3_session_health_logs';
-        const IP_KEY = 'ps3_last_ip';
+        const STORAGE_KEY = 'ps3_health_auditor_logs';
 
-        window.onload = function() {
-            const savedIp = localStorage.getItem(IP_KEY);
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedIp = localStorage.getItem('ps3_ip');
             if (savedIp) {
                 document.getElementById('ps3-ip').value = savedIp;
             }
             renderLogs();
-        };
+        });
 
         function testConnection() {
             const ip = document.getElementById('ps3-ip').value.trim();
-            const statusEl = document.getElementById('webman-status');
+            const statusDiv = document.getElementById('webman-status');
             if (!ip) {
-                statusEl.innerText = 'Estado: Ingresá una IP válida.';
+                statusDiv.textContent = 'Estado: Ingresa una IP válida';
+                statusDiv.style.color = 'var(--danger)';
                 return;
             }
-            localStorage.setItem(IP_KEY, ip);
-            statusEl.innerText = 'Estado: Intentando conectar con webMAN MOD...';
-            
-            // Intentar consultar endpoint de temperatura de webMAN
-            fetch(`http://${ip}/cpureport.ps3`, { mode: 'no-cors' })
+            localStorage.setItem('ps3_ip', ip);
+            statusDiv.textContent = 'Estado: Consultando...';
+            statusDiv.style.color = 'var(--warning)';
+
+            fetch(`http://${ip}/cpursx.ps3`, { mode: 'no-cors' })
                 .then(() => {
-                    statusEl.innerText = 'Estado: Conexión enviada (Verificá si webMAN responde)';
+                    statusDiv.textContent = 'Estado: Conectado correctamente a webMAN MOD';
+                    statusDiv.style.color = 'var(--success)';
                 })
                 .catch(() => {
-                    statusEl.innerText = 'Estado: Error de red o CORS bloqueado (Normal en navegador de PS3)';
+                    statusDiv.textContent = 'Estado: No se pudo contactar (revisa la IP o CORS)';
+                    statusDiv.style.color = 'var(--danger)';
                 });
         }
 
@@ -324,33 +322,35 @@
             e.preventDefault();
             const game = document.getElementById('game-name').value;
             const time = document.getElementById('session-time').value;
-            const cpu = parseInt(document.getElementById('temp-cpu').value);
-            const rsx = parseInt(document.getElementById('temp-rsx').value);
+            const cpu = document.getElementById('temp-cpu').value;
+            const rsx = document.getElementById('temp-rsx').value;
             const fan = document.getElementById('fan-speed').value;
             const stability = document.getElementById('stability').value;
 
-            const newLog = {
+            const newEntry = {
                 id: Date.now(),
                 date: new Date().toLocaleDateString() + ' ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}),
                 game,
                 time,
-                cpu,
-                rsx,
+                cpu: parseInt(cpu),
+                rsx: parseInt(rsx),
                 fan,
                 stability
             };
 
             let logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-            logs.unshift(newLog);
+            logs.unshift(newEntry);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
 
             renderLogs();
             document.getElementById('audit-form').reset();
-            document.getElementById('session-time').value = '30';
+            // Restaurar IP guardada si el form reset la borró
+            const savedIp = localStorage.getItem('ps3_ip');
+            if (savedIp) document.getElementById('ps3-ip').value = savedIp;
         }
 
         function clearLogs() {
-            if (confirm('¿Seguro querés borrar toda la bitácora de auditoría?')) {
+            if (confirm('¿Seguro que deseas borrar toda la bitácora de auditoría?')) {
                 localStorage.removeItem(STORAGE_KEY);
                 renderLogs();
             }
@@ -358,49 +358,62 @@
 
         function renderLogs() {
             const logs = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-            const container = document.getElementById('log-list');
-            
-            document.getElementById('stat-total').innerText = logs.length;
+            const container = document.getElementById('log-container');
+            const totalEl = document.getElementById('stat-total');
+            const maxCpuEl = document.getElementById('stat-max-cpu');
+            const maxRsxEl = document.getElementById('stat-max-rsx');
+
+            totalEl.textContent = logs.length;
 
             if (logs.length === 0) {
-                container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 20px;">No hay registros guardados todavía.</div>';
-                document.getElementById('stat-cpu').innerText = '0 °C';
-                document.getElementById('stat-rsx').innerText = '0 °C';
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted); padding: 15px; font-size: 0.85rem;">No hay registros guardados todavía.</div>';
+                maxCpuEl.textContent = '0°C';
+                maxRsxEl.textContent = '0°C';
                 return;
             }
 
-            let totalCpu = 0;
-            let totalRsx = 0;
+            let maxCpu = Math.max(...logs.map(l => l.cpu));
+            let maxRsx = Math.max(...logs.map(l => l.rsx));
+            maxCpuEl.textContent = maxCpu + '°C';
+            maxRsxEl.textContent = maxRsx + '°C';
 
-            container.innerHTML = logs.map(log => {
-                totalCpu += log.cpu;
-                totalRsx += log.rsx;
-
+            let html = '';
+            logs.forEach(l => {
                 let badgeClass = 'badge-normal';
                 let badgeText = 'Normal';
-                if (log.stability === 'warning') {
+                if (l.stability === 'warning') {
                     badgeClass = 'badge-warning';
-                    badgeText = 'Atención';
-                } else if (log.stability === 'danger') {
+                    badgeText = 'Tirones';
+                } else if (l.stability === 'danger') {
                     badgeClass = 'badge-danger';
                     badgeText = 'Crítico';
                 }
 
-                return `
+                html += `
                     <div class="log-item">
                         <div class="log-info">
-                            <strong>${log.game}</strong> (${log.time} min)<br>
-                            <span style="color: var(--text-muted);">${log.date} — CELL: ${log.cpu}°C | RSX: ${log.rsx}°C | Fan: ${log.fan}%</span>
+                            <strong>${escapeHtml(l.game)}</strong> (${l.time} min)<br>
+                            <span style="color: var(--text-muted); font-size: 0.75rem;">CELL: ${l.cpu}°C | RSX: ${l.rsx}°C | Fan: ${l.fan}% - ${l.date}</span>
                         </div>
                         <div>
                             <span class="badge ${badgeClass}">${badgeText}</span>
                         </div>
                     </div>
                 `;
-            }).join('');
+            });
 
-            document.getElementById('stat-cpu').innerText = Math.round(totalCpu / logs.length) + ' °C';
-            document.getElementById('stat-rsx').innerText = Math.round(totalRsx / logs.length) + ' °C';
+            container.innerHTML = html;
+        }
+
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, function(m) { return map[m]; });
         }
     </script>
 </body>
