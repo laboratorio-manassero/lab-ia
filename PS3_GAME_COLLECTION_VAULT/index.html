@@ -142,31 +142,34 @@
         function resetForm() {
             document.getElementById('editIndex').value = '-1';
             document.getElementById('gameTitle').value = '';
+            document.getElementById('gamePlatform').value = 'ps3';
             document.getElementById('gamePath').value = '';
             document.getElementById('formHeading').textContent = 'Añadir Juego a la Bóveda';
         }
 
         function saveGame() {
+            const index = parseInt(document.getElementById('editIndex').value);
             const title = document.getElementById('gameTitle').value.trim();
             const platform = document.getElementById('gamePlatform').value;
             const path = document.getElementById('gamePath').value.trim();
-            const editIndex = parseInt(document.getElementById('editIndex').value);
 
             if(!title || !path) {
-                showAlert("Completá el título y la ruta webMAN.", "error");
+                showAlert("Por favor completa el título y la ruta webMAN.", "error");
                 return;
             }
 
-            if(editIndex >= 0) {
-                games[editIndex] = { title, platform, path };
+            const gameObj = { title, platform, path };
+            if(index === -1) {
+                games.push(gameObj);
+                showAlert("Juego añadido a la bóveda.", "success");
             } else {
-                games.push({ title, platform, path });
+                games[index] = gameObj;
+                showAlert("Juego actualizado.", "success");
             }
 
             localStorage.setItem('ps3_vault_games', JSON.stringify(games));
             toggleForm();
             renderVault();
-            showAlert("Bóveda actualizada con éxito.", "success");
         }
 
         function editGame(index) {
@@ -180,7 +183,7 @@
         }
 
         function deleteGame(index) {
-            if(confirm("¿Eliminar este juego de la bóveda?")) {
+            if(confirm("¿Seguro que deseas eliminar este juego de la bóveda?")) {
                 games.splice(index, 1);
                 localStorage.setItem('ps3_vault_games', JSON.stringify(games));
                 renderVault();
@@ -191,12 +194,12 @@
         function mountGame(path) {
             const ip = document.getElementById('ps3Ip').value.trim();
             if(!ip) {
-                showAlert("Configurá primero la IP de la PS3.", "error");
+                showAlert("Configura primero la IP de tu PS3 arriba.", "error");
                 return;
             }
-            let fullUrl = path.startsWith('http') ? path : `http://${ip}${path}`;
-            document.getElementById('execFrame').src = fullUrl;
-            showAlert(`Enviando comando de montaje a PS3...`, "success");
+            const url = `http://${ip}${path}`;
+            showAlert(`Montando: ${path}...`, "success");
+            document.getElementById('execFrame').src = url;
         }
 
         function setFilter(filter, btn) {
@@ -211,38 +214,39 @@
             const search = document.getElementById('searchBox').value.toLowerCase();
             grid.innerHTML = '';
 
-            const filtered = games.map((g, idx) => ({ ...g, originalIndex: idx })).filter(g => {
+            const filtered = games.filter((g) => {
                 const matchesFilter = currentFilter === 'all' || g.platform === currentFilter;
                 const matchesSearch = g.title.toLowerCase().includes(search) || g.path.toLowerCase().includes(search);
                 return matchesFilter && matchesSearch;
             });
 
             if(filtered.length === 0) {
-                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 20px;">No se encontraron juegos en esta categoría.</div>`;
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 20px; color: var(--text-muted);">No hay juegos en esta categoría o coincidencia.</div>`;
                 return;
             }
 
-            filtered.forEach(g => {
+            filtered.forEach((g) => {
+                const realIndex = games.indexOf(g);
                 const card = document.createElement('div');
                 card.className = 'card';
                 card.innerHTML = `
                     <div class="card-header">
                         <span class="card-title">${escapeHtml(g.title)}</span>
-                        <span class="badge ${g.platform}">${g.platform}</span>
+                        <span class="badge ${g.platform}">${g.platform.toUpperCase()}</span>
                     </div>
                     <div class="card-path">${escapeHtml(g.path)}</div>
                     <div class="card-actions">
-                        <button class="success" onclick="mountGame('${g.path}')">Montar</button>
-                        <button onclick="editGame(${g.originalIndex})">Editar</button>
-                        <button class="danger" onclick="deleteGame(${g.originalIndex})">Borrar</button>
+                        <button class="success" onclick="mountGame('${g.path}')">🚀 Montar</button>
+                        <button onclick="editGame(${realIndex})">✏️</button>
+                        <button class="danger" onclick="deleteGame(${realIndex})">🗑️</button>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        function escapeHtml(text) {
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
 
         function exportJSON() {
@@ -253,6 +257,7 @@
             document.body.appendChild(dlAnchor);
             dlAnchor.click();
             dlAnchor.remove();
+            showAlert("Bóveda exportada en JSON.", "success");
         }
 
         function importJSON(event) {
@@ -266,7 +271,7 @@
                         games = imported;
                         localStorage.setItem('ps3_vault_games', JSON.stringify(games));
                         renderVault();
-                        showAlert("Bóveda importada con éxito.", "success");
+                        showAlert("Bóveda importada exitosamente.", "success");
                     } else {
                         showAlert("Formato JSON inválido.", "error");
                     }
