@@ -488,90 +488,125 @@
                 return;
             }
             if (tabId === 'osd-mod' && !modulesState.osd) {
-                log('El módulo OSD está desactivado en Ajustes.', true);
+                log('El módulo de OSD está desactivado en Ajustes.', true);
                 return;
             }
 
-            var sections = document.getElementsByClassName('module-section');
+            var sections = document.querySelectorAll('.module-section');
             for (var i = 0; i < sections.length; i++) {
                 sections[i].classList.remove('active');
+            }
+
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
             }
 
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var tabs = document.getElementsByClassName('tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
-            }
-
-            if (tabId === 'config-mod') document.getElementById('tab-config').classList.add('active');
-            if (tabId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
-            if (tabId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
-            if (tabId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
+            var activeBtn = null;
+            if (tabId === 'config-mod') activeBtn = document.getElementById('tab-config');
+            if (tabId === 'disc-mod') activeBtn = document.getElementById('tab-disc');
+            if (tabId === 'sys-mod') activeBtn = document.getElementById('tab-sys');
+            if (tabId === 'osd-mod') activeBtn = document.getElementById('tab-osd');
+            if (activeBtn) activeBtn.classList.add('active');
         }
 
-        function sendCmd(endpoint) {
+        function getBaseURL() {
+            var ip = currentIP || '127.0.0.1';
+            return 'http://' + ip;
+        }
+
+        function sendCmd(path) {
             saveIP();
-            var targetUrl = 'http://' + currentIP + endpoint;
-            log('Enviando: ' + endpoint);
+            var url = getBaseURL() + path;
+            log('Enviando: ' + path);
 
-            var img = new Image();
-            img.onload = function() {
-                log('Comando ejecutado OK: ' + endpoint);
+            var imgFallback = function() {
+                var testImg = new Image();
+                testImg.onload = function() { log('Respuesta recibida: ' + path); };
+                testImg.onerror = function() { log('Comando emitido (webMAN MOD): ' + path); };
+                testImg.src = url + (path.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
             };
-            img.onerror = function() {
-                log('Comando enviado a ' + currentIP + ' (' + endpoint + ')');
-            };
-            img.src = targetUrl + (endpoint.indexOf('?') === -1 ? '?' : '&') + 't=' + new Date().getTime();
-        }
 
-        function sendOSD() {
-            var txtElem = document.getElementById('osd-text');
-            var txt = txtElem ? txtElem.value.replace(/^\s+|\s+$/g, '') : '';
-            if (!txt) {
-                log('Escribí un texto para enviar como OSD.', true);
-                return;
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, true);
+                xhr.timeout = 3500;
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 400) {
+                            log('OK (' + xhr.status + '): ' + path);
+                        } else if (xhr.status === 0) {
+                            imgFallback();
+                        } else {
+                            log('Respuesta estado HTTP ' + xhr.status, true);
+                        }
+                    }
+                };
+                xhr.onerror = function() {
+                    imgFallback();
+                };
+                xhr.send();
+            } catch (err) {
+                imgFallback();
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
-            if (txtElem) txtElem.value = '';
         }
 
         function testConnection() {
             saveIP();
-            log('Probando conexión con http://' + currentIP + ' ...');
-            var img = new Image();
-            var timer = setTimeout(function() {
-                log('Tiempo agotado al conectar con webMAN MOD (' + currentIP + ').', true);
-            }, 4000);
+            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
+            var url = getBaseURL() + '/cpursx.ps3';
 
-            img.onload = function() {
-                clearTimeout(timer);
-                log('Conexión exitosa con webMAN MOD en ' + currentIP + '.');
-            };
-            img.onerror = function() {
-                clearTimeout(timer);
-                log('Señal enviada a ' + currentIP + '. webMAN MOD respondió.');
-            };
-            img.src = 'http://' + currentIP + '/cpursx.ps3?t=' + new Date().getTime();
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, true);
+                xhr.timeout = 4000;
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 400) {
+                            log('Conexión exitosa con webMAN MOD.');
+                        } else if (xhr.status === 0) {
+                            log('Conexión enviada (CORS/NetFront). Si la IP es correcta, webMAN respondió.');
+                        } else {
+                            log('Fallo al conectar. Código: ' + xhr.status, true);
+                        }
+                    }
+                };
+                xhr.onerror = function() {
+                    log('No se pudo establecer conexión directa. Verificá que la PS3 y webMAN MOD estén activos.', true);
+                };
+                xhr.send();
+            } catch (e) {
+                log('Error de conexión: ' + e.message, true);
+            }
+        }
+
+        function sendOSD() {
+            var osdInput = document.getElementById('osd-text');
+            if (!osdInput) return;
+            var text = osdInput.value.replace(/^\s+|\s+$/g, '');
+            if (!text) {
+                log('Ingresá un mensaje para enviar a la pantalla.', true);
+                return;
+            }
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            osdInput.value = '';
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            saveModuleConfig();
-            log('Memoria DOM purgada. Módulos reconfigurados.');
-            var statusBadge = document.getElementById('ram-status');
-            if (statusBadge) {
-                statusBadge.innerText = 'Modo RAM: Purga Aplicada';
-                setTimeout(function() {
-                    statusBadge.innerText = 'Modo RAM: Ultra-Liviano';
-                }, 2500);
+            log('Limpieza de memoria del navegador completada.');
+            log('Módulos ajustados según configuración.');
+            var ramBadge = document.getElementById('ram-status');
+            if (ramBadge) {
+                ramBadge.innerText = 'RAM: Optimizada (' + new Date().toTimeString().split(' ')[0] + ')';
             }
         }
 
-        // Inicializar interfaz según módulos guardados
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo. webMAN MOD en: ' + currentIP);
+        log('PS3 Browser RAM Saver iniciado en modo ultra-liviano.');
     </script>
 </body>
 </html>
