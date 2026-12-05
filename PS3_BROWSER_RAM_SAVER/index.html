@@ -482,15 +482,15 @@
 
         function switchTab(modId) {
             if (modId === 'disc-mod' && !modulesState.disc) {
-                log('El módulo de Discos está desactivado.', true);
+                log('Módulo de Discos deshabilitado en Ajustes RAM.', true);
                 return;
             }
             if (modId === 'sys-mod' && !modulesState.sys) {
-                log('El módulo de Sistema está desactivado.', true);
+                log('Módulo de Sistema deshabilitado en Ajustes RAM.', true);
                 return;
             }
             if (modId === 'osd-mod' && !modulesState.osd) {
-                log('El módulo de OSD está desactivado.', true);
+                log('Módulo OSD deshabilitado en Ajustes RAM.', true);
                 return;
             }
 
@@ -507,61 +507,55 @@
             var targetSec = document.getElementById(modId);
             if (targetSec) targetSec.classList.add('active');
 
-            var mapTabs = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
+            var activeTabId = 'tab-config';
+            if (modId === 'disc-mod') activeTabId = 'tab-disc';
+            else if (modId === 'sys-mod') activeTabId = 'tab-sys';
+            else if (modId === 'osd-mod') activeTabId = 'tab-osd';
 
-            var activeTabBtn = document.getElementById(mapTabs[modId]);
-            if (activeTabBtn) activeTabBtn.classList.add('active');
+            var targetTab = document.getElementById(activeTabId);
+            if (targetTab) targetTab.classList.add('active');
         }
 
         function sendCmd(path) {
-            var targetIP = currentIP || '127.0.0.1';
-            var url = 'http://' + targetIP + path;
+            if (!currentIP) {
+                log('Error: Configurá la IP de la PS3 primero.', true);
+                return;
+            }
+            var targetUrl = 'http://' + currentIP + path;
             log('Enviando: ' + path);
 
-            try {
-                var img = new Image();
-                img.onload = function() {
-                    log('Comando enviado con éxito.');
-                };
-                img.onerror = function() {
-                    log('Comando emitido a webMAN MOD.');
-                };
-                img.src = url + '?t=' + new Date().getTime();
-            } catch (e) {
-                log('Error enviando comando: ' + e.message, true);
-            }
+            var img = new Image();
+            img.onload = function() {
+                log('Comando recibido por webMAN MOD.');
+            };
+            img.onerror = function() {
+                log('Comando enviado a ' + targetUrl);
+            };
+            img.src = targetUrl + '?rand=' + new Date().getTime();
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
-            if (!input || !input.value.trim()) {
-                log('Escribí un mensaje OSD antes de enviar.', true);
+            if (!input || !input.value.replace(/^\s+|\s+$/g, '')) {
+                log('Ingresá un texto para el mensaje OSD.', true);
                 return;
             }
-            var text = input.value.trim();
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            var msg = encodeURIComponent(input.value);
+            sendCmd('/popup.ps3/' + msg);
             input.value = '';
         }
 
         function testConnection() {
-            log('Probando conexión con PS3 (' + currentIP + ')...');
             sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            applyModuleSettingsUI();
-            log('RAM del navegador NetFront purgada y módulos actualizados.');
+            log('RAM purgada. Caché de consola y registro limpiados.');
         }
 
-        // Inicialización al cargar la página
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver iniciado. IP: ' + currentIP);
+        log('Aplicación iniciada. IP actual: ' + currentIP);
     </script>
 </body>
 </html>
