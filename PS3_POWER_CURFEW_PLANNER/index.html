@@ -483,48 +483,53 @@
         return;
       }
       var diffSec = Math.floor(diffMs / 1000);
-      var h = Math.floor(diffSec / 3600);
-      var m = Math.floor((diffSec % 3600) / 60);
-      var s = diffSec % 60;
-      document.getElementById('countdownTimer').textContent = 
-        String(h).padStart(2, '0') + ':' + 
-        String(m).padStart(2, '0') + ':' + 
-        String(s).padStart(2, '0');
+      var hrs = Math.floor(diffSec / 3600);
+      var remSec = diffSec % 3600;
+      var mins = Math.floor(remSec / 60);
+      var secs = remSec % 60;
 
-      var n15 = document.getElementById('notify15').checked;
-      var n5 = document.getElementById('notify5').checked;
-      var n1 = document.getElementById('notify1').checked;
+      var display = String(hrs).padStart(2, '0') + ':' +
+                    String(mins).padStart(2, '0') + ':' +
+                    String(secs).padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = display;
 
-      if (n15 && diffSec <= 900 && diffSec > 300 && !alert15Sent) {
+      if (document.getElementById('notify15').checked && !alert15Sent && diffSec <= 900 && diffSec > 840) {
         alert15Sent = true;
-        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de sesión');
-        log('Aviso OSD enviado: 15 minutos restantes.', 'warn');
+        log('Aviso preventivo enviado (15 min restantes).', 'warn');
+        sendOsdMessage('[ATENCION] Quedan 15 minutos de sesión de juego');
       }
-      if (n5 && diffSec <= 300 && diffSec > 60 && !alert5Sent) {
+
+      if (document.getElementById('notify5').checked && !alert5Sent && diffSec <= 300 && diffSec > 240) {
         alert5Sent = true;
-        sendOsdMessage('[Toque de Queda] Guarde su juego: quedan 5 minutos');
-        log('Aviso OSD enviado: 5 minutos restantes.', 'warn');
+        log('Aviso de guardado enviado (5 min restantes).', 'warn');
+        sendOsdMessage('[ADVERTENCIA] Guardá tu partida: Quedan 5 minutos');
       }
-      if (n1 && diffSec <= 60 && !alert1Sent) {
+
+      if (document.getElementById('notify1').checked && !alert1Sent && diffSec <= 60 && diffSec > 30) {
         alert1Sent = true;
-        sendOsdMessage('[Toque de Queda] ATENCION: 1 minuto para apagar');
-        log('Aviso OSD enviado: 1 minuto restante.', 'alert');
+        log('Cuenta regresiva final (1 min restante).', 'alert');
+        sendOsdMessage('[ULTIMO AVISO] Apagado inminente en 1 minuto');
       }
     }
 
     function triggerCurfewShutdown() {
       log('Límite de tiempo alcanzado. Iniciando apagado seguro...', 'alert');
-      sendOsdMessage('[Toque de Queda] ¡Tiempo finalizado! Apagando consola...');
+      sendOsdMessage('[APAGADO] Límite de tiempo finalizado. Apagando PS3...');
 
-      var unmountChecked = document.getElementById('unmountDisc').checked;
-      if (unmountChecked) {
-        sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado preventivamente');
+      var shouldUnmount = document.getElementById('unmountDisc').checked;
+      
+      if (shouldUnmount) {
+        setTimeout(function() {
+          log('Desmontando disco virtual activo...', 'warn');
+          sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado con éxito');
+        }, 1500);
       }
 
       setTimeout(function() {
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a webMAN MOD.', 'alert');
+        log('Enviando comando de apagado (/shutdown.ps3)...', 'alert');
+        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a webMAN MOD');
         stopCurfew();
-      }, unmountChecked ? 1500 : 500);
+      }, shouldUnmount ? 3500 : 2000);
     }
   </script>
 </body>
