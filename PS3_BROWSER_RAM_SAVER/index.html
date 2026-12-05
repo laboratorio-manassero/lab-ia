@@ -481,12 +481,9 @@
         }
 
         function switchTab(modId) {
-            if ((modId === 'disc-mod' && !modulesState.disc) ||
-                (modId === 'sys-mod' && !modulesState.sys) ||
-                (modId === 'osd-mod' && !modulesState.osd)) {
-                log('Módulo desactivado en ajustes RAM.', true);
-                return;
-            }
+            if (modId === 'disc-mod' && !modulesState.disc) return;
+            if (modId === 'sys-mod' && !modulesState.sys) return;
+            if (modId === 'osd-mod' && !modulesState.osd) return;
 
             var sections = document.querySelectorAll('.module-section');
             for (var i = 0; i < sections.length; i++) {
@@ -501,54 +498,71 @@
             var targetSec = document.getElementById(modId);
             if (targetSec) targetSec.classList.add('active');
 
-            var tabName = modId.split('-')[0];
-            var activeTab = document.getElementById('tab-' + tabName);
-            if (activeTab) activeTab.classList.add('active');
+            var tabMap = {
+                'config-mod': 'tab-config',
+                'disc-mod': 'tab-disc',
+                'sys-mod': 'tab-sys',
+                'osd-mod': 'tab-osd'
+            };
+
+            var targetTab = document.getElementById(tabMap[modId]);
+            if (targetTab) targetTab.classList.add('active');
         }
 
         function sendCmd(cmd) {
-            var ip = currentIP || '127.0.0.1';
-            var url = 'http://' + ip + cmd;
-            log('Enviando comando: ' + cmd);
+            var targetUrl = 'http://' + currentIP + cmd;
+            log('Enviando: ' + cmd);
+
             var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
+            xhr.open('GET', targetUrl, true);
+            xhr.timeout = 4000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status === 200 || xhr.status === 0) {
-                        log('Comando ejecutado con éxito.');
+                        log('Comando ejecutado OK: ' + cmd);
                     } else {
-                        log('Error HTTP ' + xhr.status + ' al ejecutar comando.', true);
+                        log('Respuesta HTTP ' + xhr.status + ' al enviar ' + cmd, true);
                     }
                 }
             };
             xhr.onerror = function() {
-                log('Error de red al conectar con PS3 (' + ip + ').', true);
+                log('Comando enviado (Sin respuesta CORS/HTTP): ' + cmd);
             };
-            xhr.send();
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al enviar ' + cmd, true);
+            };
+            try {
+                xhr.send();
+            } catch (e) {
+                log('Error de envío a webMAN: ' + e.message, true);
+            }
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
-            var text = input ? input.value : '';
-            if (!text) {
-                log('Escribí un mensaje OSD primero.', true);
+            if (!input || !input.value) {
+                log('Escribí un mensaje OSD para enviar.', true);
                 return;
             }
+            var text = input.value.replace(/^\s+|\s+$/g, '');
             sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            if (input) input.value = '';
+            input.value = '';
         }
 
         function testConnection() {
-            log('Probando conexión con PS3 (' + currentIP + ')...');
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
             sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
+            clearLog();
             applyModuleSettingsUI();
-            log('Purga de RAM realizada. Interfaz optimizada.');
+            log('RAM y DOM del navegador optimizados.');
         }
 
+        // Inicialización
         applyModuleSettingsUI();
+        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
