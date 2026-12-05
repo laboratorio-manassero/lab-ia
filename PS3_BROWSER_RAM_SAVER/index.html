@@ -476,8 +476,8 @@
                 tabs[j].classList.remove('active');
             }
 
-            var activeSec = document.getElementById(tabId);
-            if (activeSec) activeSec.classList.add('active');
+            var targetSec = document.getElementById(tabId);
+            if (targetSec) targetSec.classList.add('active');
 
             var btnMap = {
                 'config-mod': 'tab-config',
@@ -485,53 +485,80 @@
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
-            var activeBtn = document.getElementById(btnMap[tabId]);
-            if (activeBtn) activeBtn.classList.add('active');
+            var targetBtnId = btnMap[tabId];
+            if (targetBtnId) {
+                var btn = document.getElementById(targetBtnId);
+                if (btn) btn.classList.add('active');
+            }
         }
 
         function sendCmd(endpoint) {
-            var targetIP = document.getElementById('ps3-ip').value.trim() || currentIP;
-            var url = 'http://' + targetIP + endpoint;
+            var url = 'http://' + currentIP + endpoint;
             log('Enviando comando: ' + endpoint);
-
+            
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
-            xhr.onload = function() {
-                if (xhr.status >= 200 && xhr.status < 400) {
-                    log('Respuesta OK de webMAN (' + xhr.status + ')');
-                } else {
-                    log('Error HTTP: ' + xhr.status, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('Comando ejecutado con éxito.');
+                    } else {
+                        log('Error HTTP: ' + xhr.status, true);
+                    }
                 }
             };
             xhr.onerror = function() {
-                log('Error de red o sin conexión a PS3 en ' + targetIP, true);
+                log('Error de red al conectar con webMAN MOD.', true);
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con PS3', true);
+                log('Tiempo de espera agotado (Timeout). Verificá la IP.', true);
             };
-            xhr.send();
-        }
-
-        function testConnection() {
-            sendCmd('/index.ps3');
+            try {
+                xhr.send();
+            } catch(e) {
+                log('Excepción al enviar petición: ' + e.message, true);
+            }
         }
 
         function sendOSD() {
-            var textInput = document.getElementById('osd-text');
-            var val = textInput.value.trim();
-            if (!val) {
-                log('Ingresá un texto para la notificación OSD', true);
+            var txt = document.getElementById('osd-text').value.trim();
+            if (!txt) {
+                log('Escribí un texto para el OSD.', true);
                 return;
             }
-            var encoded = encodeURIComponent(val);
-            sendCmd('/popup.ps3/' + encoded);
-            textInput.value = '';
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
         }
 
-        // Inicialización
+        function testConnection() {
+            log('Probando conexión con PS3 (' + currentIP + ')...');
+            var url = 'http://' + currentIP + '/cpursx.ps3';
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.timeout = 4000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        log('¡Conexión exitosa con webMAN MOD!');
+                    } else {
+                        log('Respuesta recibida pero con código: ' + xhr.status, true);
+                    }
+                }
+            };
+            xhr.onerror = function() {
+                log('No se pudo conectar. Verificá que la IP sea correcta y webMAN esté activo.', true);
+            };
+            xhr.ontimeout = function() {
+                log('Timeout: La PS3 no respondió a tiempo.', true);
+            };
+            try {
+                xhr.send();
+            } catch(e) {
+                log('Error de conexión: ' + e.message, true);
+            }
+        }
+
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
