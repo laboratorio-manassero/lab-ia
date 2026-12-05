@@ -424,6 +424,10 @@
     img.src = url + "?" + new Date().getTime();
   }
 
+  function notifyPS3UpdateQueued() {
+    notifyOSD("Lista de enlaces copiada y lista para descargar.");
+  }
+
   function openPackagesFolder() {
     var baseUrl = getPs3BaseUrl();
     if (!baseUrl) {
@@ -504,19 +508,19 @@
     } else {
       var html = "";
       var scriptLines = [];
-      for (var j = 0; j < pkgs.length; j++) {
-        var p = pkgs[j];
+      for (var i = 0; i < pkgs.length; i++) {
+        var p = pkgs[i];
+        var fSize = formatSize(p.size);
         html += '<div class="update-item">' +
           '<div class="header-item">' +
-          '<span class="version">Versión ' + (p.version || 'Actualización') + '</span>' +
-          '<span class="size">' + formatSize(p.size) + '</span>' +
+            '<span class="version">Versión ' + (p.version || ('#' + (i+1))) + '</span>' +
+            '<span class="size">' + fSize + '</span>' +
           '</div>' +
           '<div class="url-text">' + p.url + '</div>' +
-          '<div class="btn-group">' +
-          '<button type="button" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button>' +
-          '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar enlace</button>' +
+          '<div class="btn-group" style="margin-top:4px;">' +
+            '<button type="button" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button>' +
           '</div>' +
-          '</div>';
+        '</div>';
         scriptLines.push(p.url);
       }
       container.innerHTML = html;
@@ -531,35 +535,30 @@
       alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
       return;
     }
-    var targetUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando feed oficial para: " + tid + "...");
+    clearResults();
+    document.getElementById("resultsSection").style.display = "block";
+    var container = document.getElementById("updatesContainer");
+    container.innerHTML = "<div style='color:var(--accent); padding:10px;'>Consultando servidores de Sony para " + tid + "...</div>";
+    logMessage("Iniciando consulta para Title ID: " + tid);
 
-    fetch(targetUrl)
+    var targetUrl = getSonyXmlUrl(tid);
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl);
+
+    fetch(proxyUrl)
       .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP " + response.status + " - No se encontró el XML o Title ID inválido.");
-        }
+        if (!response.ok) throw new Error("Error HTTP: " + response.status);
         return response.text();
       })
-      .then(function(xmlText) {
-        var pkgs = parseXmlData(xmlText);
-        logMessage("¡Consulta exitosa! Se encontraron " + pkgs.length + " parches.");
+      .then(function(text) {
+        var pkgs = parseXmlData(text);
         renderPackages(pkgs, tid);
+        logMessage("Consulta finalizada. Se encontraron " + pkgs.length + " parches.");
+        notifyOSD("PKG Finder: " + pkgs.length + " parches hallados para " + tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: " + err.message + "\nIntentá usar 'Ver URL oficial XML' si el navegador bloquea la consulta directa por CORS.");
-        alert("No se pudo obtener el XML automáticamente debido a restricciones de seguridad del navegador (CORS). Podés usar el botón 'Ver URL oficial XML' para abrirlo directamente.");
+        logMessage("Error en proxy CORS: " + err.message + ". Abriendo enlace directo.");
+        container.innerHTML = "<div style='color:var(--warning); padding:10px;'>Consulta directa requerida. Utilizá el botón 'Ver URL oficial XML' para acceder al feed de Sony.</div>";
       });
-  }
-
-  function notifyPS3UpdateQueued() {
-    var baseUrl = getPs3BaseUrl();
-    if (!baseUrl) {
-      alert("Por favor ingresá la IP de tu PS3.");
-      return;
-    }
-    notifyOSD("PKG Update Finder: Enlaces listos para descargar.");
-    logMessage("Notificación OSD enviada a la PS3.");
   }
 </script>
 </body>
