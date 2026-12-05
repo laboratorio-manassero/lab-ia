@@ -510,86 +510,101 @@
   function renderResults(packages, tid) {
     currentFoundPkgs = packages;
     var container = document.getElementById("updatesContainer");
-    container.innerHTML = "";
-    var scriptBox = document.getElementById("downloadScript");
     var badge = document.getElementById("patchCountBadge");
-    
+    var scriptBox = document.getElementById("downloadScript");
+    var section = document.getElementById("resultsSection");
+
+    container.innerHTML = "";
+    badge.textContent = packages.length + " parche" + (packages.length === 1 ? "" : "s");
+
     if (packages.length === 0) {
-      badge.textContent = "0 parches";
-      container.innerHTML = "<p style='font-size:12px; color:var(--warning);'>No se encontraron actualizaciones para este Title ID (o el juego no requiere parches).</p>";
+      container.innerHTML = '<p style="font-size:12px; color:var(--text-muted);">No se encontraron actualizaciones oficiales para el Title ID: ' + tid + '</p>';
       scriptBox.value = "";
-      document.getElementById("resultsSection").style.display = "block";
+      section.style.display = "block";
       return;
     }
 
-    badge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
     var urlsList = [];
-
     for (var i = 0; i < packages.length; i++) {
-      var item = packages[i];
-      urlsList.push(item.url);
+      var p = packages[i];
+      urlsList.push(p.url);
 
-      var div = document.createElement("div");
-      div.className = "update-item";
-      
-      var headerDiv = document.createElement("div");
-      headerDiv.className = "header-item";
+      var item = document.createElement("div");
+      item.className = "update-item";
+
+      var header = document.createElement("div");
+      header.className = "header-item";
 
       var verSpan = document.createElement("span");
       verSpan.className = "version";
-      verSpan.textContent = "Parche v" + (item.version || "1.00") + " (" + (i + 1) + "/" + packages.length + ")";
+      verSpan.textContent = "Parche v" + p.version;
 
       var sizeSpan = document.createElement("span");
       sizeSpan.className = "size";
-      sizeSpan.textContent = "Tamaño: " + formatSize(item.size);
+      sizeSpan.textContent = formatSize(p.size);
 
-      headerDiv.appendChild(verSpan);
-      headerDiv.appendChild(sizeSpan);
+      header.appendChild(verSpan);
+      header.appendChild(sizeSpan);
 
       var urlDiv = document.createElement("div");
       urlDiv.className = "url-text";
-      urlDiv.textContent = item.url;
+      urlDiv.textContent = p.url;
 
-      var actionsDiv = document.createElement("div");
-      actionsDiv.className = "btn-group";
-      actionsDiv.style.marginTop = "4px";
-
-      var btnDownload = document.createElement("button");
-      btnDownload.className = "primary";
-      btnDownload.innerHTML = "Descargar PKG";
-      (function(downloadUrl) {
-        btnDownload.onclick = function() { window.open(downloadUrl, "_blank"); };
-      })(item.url);
+      var btnGroup = document.createElement("div");
+      btnGroup.className = "btn-group";
 
       var btnCopy = document.createElement("button");
-      btnCopy.textContent = "Copiar Enlace";
-      (function(downloadUrl) {
-        btnCopy.onclick = function() { copyText(downloadUrl); };
-      })(item.url);
+      btnCopy.type = "button";
+      btnCopy.textContent = "Copiar enlace PKG";
+      (function(linkUrl) {
+        btnCopy.onclick = function() { copyText(linkUrl); };
+      })(p.url);
 
-      actionsDiv.appendChild(btnDownload);
-      actionsDiv.appendChild(btnCopy);
+      var btnOpen = document.createElement("button");
+      btnOpen.type = "button";
+      btnOpen.className = "primary";
+      btnOpen.textContent = "Descargar PKG";
+      (function(linkUrl) {
+        btnOpen.onclick = function() { window.open(linkUrl, "_blank"); };
+      })(p.url);
 
-      div.appendChild(headerDiv);
-      div.appendChild(urlDiv);
-      div.appendChild(actionsDiv);
+      btnGroup.appendChild(btnCopy);
+      btnGroup.appendChild(btnOpen);
 
-      container.appendChild(div);
+      item.appendChild(header);
+      item.appendChild(urlDiv);
+      item.appendChild(btnGroup);
+      container.appendChild(item);
     }
 
     scriptBox.value = urlsList.join("\n");
-    document.getElementById("resultsSection").style.display = "block";
+    section.style.display = "block";
+  }
+
+  function promptManualXml() {
+    var rawXml = prompt("Pegá el contenido XML del manifiesto de actualización de PSN:");
+    if (!rawXml || !rawXml.trim()) return;
+    var tid = document.getElementById("titleId").value.trim().toUpperCase() || "MANUAL";
+    try {
+      var pkgs = parseXmlData(rawXml);
+      logMessage("XML procesado manualmente. " + pkgs.length + " paquetes encontrados.");
+      renderResults(pkgs, tid);
+    } catch (e) {
+      alert("Error al procesar el XML ingresado.");
+      logMessage("Error en parseo de XML manual: " + e.message);
+    }
   }
 
   function lookupUpdates() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+    var rawId = document.getElementById("titleId").value.trim().toUpperCase();
+    var cleanId = rawId.replace(/[^A-Z0-9]/g, "");
+    if (!cleanId || cleanId.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej: BLUS31156).");
       return;
     }
 
-    var xmlUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando servidores de PSN para " + tid + "...");
+    var xmlUrl = getSonyXmlUrl(cleanId);
+    logMessage("Consultando manifiesto PSN para: " + cleanId + "...");
 
     fetch(xmlUrl)
       .then(function(response) {
@@ -599,30 +614,17 @@
         return response.text();
       })
       .then(function(xmlText) {
-        var pkgs = parseXmlData(xmlText);
-        logMessage("Éxito: " + pkgs.length + " parches encontrados para " + tid + ".");
-        renderResults(pkgs, tid);
+        var packages = parseXmlData(xmlText);
+        logMessage("Búsqueda finalizada. " + packages.length + " paquete(s) detectado(s).");
+        renderResults(packages, cleanId);
       })
       .catch(function(err) {
-        logMessage("Aviso/Error de CORS: No se pudo consultar directamente vía JS (" + err.message + "). Podés usar 'Ver URL oficial XML' o 'Pegar XML manualmente'.");
-        if (confirm("Tu navegador bloqueó la petición directa por políticas de origen (CORS).\n\n¿Querés abrir el XML oficial en una pestaña nueva para copiar su contenido o descargarlo?")) {
+        logMessage("Aviso: No se pudo realizar la petición directa vía fetch (bloqueo CORS de navegador o sin internet).");
+        logMessage("Usá 'Ver URL oficial XML' para abrir el XML en una pestaña nueva o 'Pegar XML manualmente'.");
+        if (confirm("El navegador no pudo acceder directamente al XML por políticas CORS.\n¿Querés abrir el manifiesto XML en una pestaña nueva para copiarlo y pegarlo?")) {
           generateDirectXmlUrl();
         }
       });
-  }
-
-  function promptManualXml() {
-    var rawXml = prompt("Pegá el contenido del XML oficial (-ver.xml) que copiaste desde el navegador:");
-    if (!rawXml) return;
-    try {
-      var pkgs = parseXmlData(rawXml);
-      var tid = document.getElementById("titleId").value.trim().toUpperCase() || "MANUAL";
-      logMessage("XML procesado manualmente. " + pkgs.length + " parches interpretados.");
-      renderResults(pkgs, tid);
-    } catch (e) {
-      alert("No se pudo interpretar el XML pegado. Verificá el formato.");
-      logMessage("Error al procesar XML manual.");
-    }
   }
 </script>
 </body>
