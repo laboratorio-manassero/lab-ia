@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-05 16:20:06 UTC",
+  "actualizado_en": "2026-12-05 17:00:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
   "motor": "Llave #3 (gemini-3.6-flash)",
-  "modo": "mejora_incremental",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 24,
+  "total_apps": 25,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -72,6 +72,11 @@
       "nombre": "PS3_OSD_ANNOUNCER",
       "archivoHtml": "PS3_OSD_ANNOUNCER.html",
       "descripcion": "Qué hace:\nPS3_OSD_ANNOUNCER permite enviar notificaciones emergentes (popups en pantalla / OSD) directamente a la televisión donde se está usando la PS3 con webMAN MOD, controlado desde cualquier dispositivo con navegador (celular, tablet o PC) dentro de la misma red local.\n\nCómo se usa:\n1. Abrí `index.html` en el navegador de tu celular, tablet o "
+    },
+    {
+      "nombre": "PS3_PKG_UPDATE_FINDER",
+      "archivoHtml": "PS3_PKG_UPDATE_FINDER.html",
+      "descripcion": "Qué hace: PS3_PKG_UPDATE_FINDER es una utilidad web liviana y portable para consolas PlayStation 3 con HEN o CFW. Permite buscar, inspeccionar y descargar las actualizaciones oficiales (Title Updates en formato PKG) directas de los servidores de PlayStation Network ingresando el Title ID del juego (ej. BLUS31156, BLES01807). Además, incluye integra"
     },
     {
       "nombre": "PS3_QUICK_DISC_MANAGER",
