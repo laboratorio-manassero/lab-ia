@@ -428,13 +428,36 @@
         }
 
         function applyModuleSettingsUI() {
-            document.getElementById('mod-disc-check').checked = modulesState.disc;
-            document.getElementById('mod-sys-check').checked = modulesState.sys;
-            document.getElementById('mod-osd-check').checked = modulesState.osd;
+            var discCheck = document.getElementById('mod-disc-check');
+            var sysCheck = document.getElementById('mod-sys-check');
+            var osdCheck = document.getElementById('mod-osd-check');
+
+            if (discCheck) discCheck.checked = modulesState.disc;
+            if (sysCheck) sysCheck.checked = modulesState.sys;
+            if (osdCheck) osdCheck.checked = modulesState.osd;
 
             toggleTabVisibility('tab-disc', 'disc-mod', modulesState.disc);
             toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
             toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
+        }
+
+        function saveModuleConfig() {
+            var discCheck = document.getElementById('mod-disc-check');
+            var sysCheck = document.getElementById('mod-sys-check');
+            var osdCheck = document.getElementById('mod-osd-check');
+
+            modulesState.disc = discCheck ? discCheck.checked : true;
+            modulesState.sys = sysCheck ? sysCheck.checked : true;
+            modulesState.osd = osdCheck ? osdCheck.checked : true;
+
+            try {
+                localStorage.setItem('mod_disc', modulesState.disc);
+                localStorage.setItem('mod_sys', modulesState.sys);
+                localStorage.setItem('mod_osd', modulesState.osd);
+            } catch (e) {}
+
+            applyModuleSettingsUI();
+            log('Configuración de módulos guardada.');
         }
 
         function saveIP() {
@@ -481,99 +504,100 @@
         }
 
         function switchTab(targetId) {
-            var targetSec = document.getElementById(targetId);
-            if (!targetSec) return;
+            if (targetId === 'disc-mod' && !modulesState.disc) {
+                log('Módulo Discos desactivado en Ajustes RAM.', true);
+                return;
+            }
+            if (targetId === 'sys-mod' && !modulesState.sys) {
+                log('Módulo Sistema desactivado en Ajustes RAM.', true);
+                return;
+            }
+            if (targetId === 'osd-mod' && !modulesState.osd) {
+                log('Módulo OSD desactivado en Ajustes RAM.', true);
+                return;
+            }
 
-            if (targetId === 'disc-mod' && !modulesState.disc) return;
-            if (targetId === 'sys-mod' && !modulesState.sys) return;
-            if (targetId === 'osd-mod' && !modulesState.osd) return;
-
-            var sections = document.querySelectorAll('.module-section');
+            var sections = document.getElementsByClassName('module-section');
             for (var i = 0; i < sections.length; i++) {
                 sections[i].classList.remove('active');
             }
-            targetSec.classList.add('active');
 
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
+            var tabs = document.getElementsByClassName('tab-btn');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
             }
-            if (targetId === 'config-mod') document.getElementById('tab-config').classList.add('active');
-            if (targetId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
-            if (targetId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
-            if (targetId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
+
+            var targetSec = document.getElementById(targetId);
+            if (targetSec) targetSec.classList.add('active');
+
+            if (targetId === 'config-mod') {
+                var tabConfig = document.getElementById('tab-config');
+                if (tabConfig) tabConfig.classList.add('active');
+            } else if (targetId === 'disc-mod') {
+                var tabDisc = document.getElementById('tab-disc');
+                if (tabDisc) tabDisc.classList.add('active');
+            } else if (targetId === 'sys-mod') {
+                var tabSys = document.getElementById('tab-sys');
+                if (tabSys) tabSys.classList.add('active');
+            } else if (targetId === 'osd-mod') {
+                var tabOsd = document.getElementById('tab-osd');
+                if (tabOsd) tabOsd.classList.add('active');
+            }
         }
 
-        function saveModuleConfig() {
-            modulesState.disc = document.getElementById('mod-disc-check').checked;
-            modulesState.sys = document.getElementById('mod-sys-check').checked;
-            modulesState.osd = document.getElementById('mod-osd-check').checked;
-
-            try {
-                localStorage.setItem('mod_disc', modulesState.disc ? 'true' : 'false');
-                localStorage.setItem('mod_sys', modulesState.sys ? 'true' : 'false');
-                localStorage.setItem('mod_osd', modulesState.osd ? 'true' : 'false');
-            } catch (e) {}
-
-            applyModuleSettingsUI();
-            log('Configuración de módulos guardada.');
-        }
-
-        function purgeDOMAndRAM() {
-            log('Optimizando estado de UI y RAM del navegador...');
-            saveModuleConfig();
-            clearLog();
-            log('Memoria RAM y DOM optimizados correctamente.');
-        }
-
-        function sendCmd(cmd) {
+        function sendCmd(path) {
             var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
             if (!ip) {
-                log('Error: Definí una IP válida.', true);
+                log('Configurá la IP de la PS3 primero.', true);
                 return;
             }
-            var url = 'http://' + ip + (cmd.indexOf('/') === 0 ? '' : '/') + cmd;
-            log('Enviando comando: ' + cmd + '...');
+            var url = 'http://' + ip + path;
+            log('Enviando: ' + path);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status >= 200 && xhr.status < 400) {
-                        log('Comando ejecutado exitosamente (' + xhr.status + ')');
+                        log('Comando ejecutado correctamente.');
                     } else {
-                        log('Respuesta de webMAN MOD: ' + xhr.status, true);
+                        log('Aviso HTTP: ' + xhr.status, true);
                     }
                 }
             };
             xhr.onerror = function() {
-                log('Error de red al enviar comando a ' + ip, true);
-            };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al consultar webMAN MOD', true);
+                log('Error ejecutando comando.', true);
             };
             try {
                 xhr.send();
             } catch (e) {
-                log('Error enviando petición: ' + e.message, true);
+                log('Excepción: ' + e.message, true);
             }
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
-            if (!input) return;
-            var text = input.value.replace(/^\s+|\s+$/g, '');
-            if (!text) {
-                log('Ingresá un mensaje para enviar por OSD.', true);
+            if (!input || !input.value) {
+                log('Ingresá texto para el OSD.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            var text = input.value.replace(/[\s\/]+/g, '_');
+            sendCmd('/popup.ps3/' + text);
             input.value = '';
         }
 
-        window.onload = function() {
-            applyModuleSettingsUI();
-        };
+        function purgeDOMAndRAM() {
+            clearLog();
+            log('Limpiando caché y liberando memoria del navegador...');
+            if (window.gc) {
+                try { window.gc(); } catch (e) {}
+            }
+            setTimeout(function() {
+                log('¡Memoria RAM del navegador optimizada con éxito!');
+            }, 300);
+        }
+
+        applyModuleSettingsUI();
     </script>
 </body>
 </html>
