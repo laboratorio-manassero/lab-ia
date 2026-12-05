@@ -491,6 +491,34 @@
     logMessage("Resultados limpiados.");
   }
 
+  function lookupUpdates() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+      return;
+    }
+    clearResults();
+    logMessage("Consultando actualizaciones para " + tid + "...");
+    var sonyUrl = getSonyXmlUrl(tid);
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
+
+    fetch(proxyUrl)
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("No se pudo conectar al feed XML (Estado: " + response.status + ")");
+        }
+        return response.text();
+      })
+      .then(function(xmlText) {
+        var pkgs = parseXmlData(xmlText);
+        displayFoundPackages(pkgs);
+      })
+      .catch(function(err) {
+        logMessage("Aviso: " + err.message + ". Probá usando el botón 'Ver URL oficial XML'.");
+        alert("No se pudo recuperar automáticamente (bloqueo CORS del navegador). Podés usar el botón 'Ver URL oficial XML' para consultarlo de forma directa.");
+      });
+  }
+
   function displayFoundPackages(packages) {
     currentFoundPkgs = packages;
     var container = document.getElementById("updatesContainer");
@@ -507,10 +535,12 @@
       return;
     }
 
+    resultsSection.style.display = "block";
     var scriptLines = [];
+    
     for (var i = 0; i < packages.length; i++) {
-      var p = packages[i];
-      scriptLines.push(p.url);
+      var pkg = packages[i];
+      scriptLines.push(pkg.url);
 
       var itemDiv = document.createElement("div");
       itemDiv.className = "update-item";
@@ -520,39 +550,40 @@
       
       var verSpan = document.createElement("span");
       verSpan.className = "version";
-      verSpan.textContent = "Versión: " + (p.version || "Desconocida");
+      verSpan.textContent = "Versión " + (pkg.version || ("v1.0" + i));
       
       var sizeSpan = document.createElement("span");
       sizeSpan.className = "size";
-      sizeSpan.textContent = formatSize(p.size);
+      sizeSpan.textContent = formatSize(pkg.size);
       
       headerDiv.appendChild(verSpan);
       headerDiv.appendChild(sizeSpan);
       
       var urlDiv = document.createElement("div");
       urlDiv.className = "url-text";
-      urlDiv.textContent = p.url;
+      urlDiv.textContent = pkg.url;
       
       var btnRow = document.createElement("div");
-      btnRow.className = "btn-group";
+      btnRow.style.display = "flex";
+      btnRow.style.gap = "6px";
+      btnRow.style.marginTop = "4px";
       
-      var copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.textContent = "Copiar URL";
-      (function(urlCopy) {
-        copyBtn.onclick = function() { copyText(urlCopy); };
-      })(p.url);
+      var btnCopy = document.createElement("button");
+      btnCopy.type = "button";
+      btnCopy.textContent = "Copiar Enlace";
+      (function(u) {
+        btnCopy.onclick = function() { copyText(u); };
+      })(pkg.url);
       
-      var dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "success";
-      dlBtn.textContent = "Abrir enlace";
-      (function(urlOpen) {
-        dlBtn.onclick = function() { window.open(urlOpen, "_blank"); };
-      })(p.url);
+      var btnOpen = document.createElement("button");
+      btnOpen.type = "button";
+      btnOpen.textContent = "Descargar PKG";
+      (function(u) {
+        btnOpen.onclick = function() { window.open(u, "_blank"); };
+      })(pkg.url);
       
-      btnRow.appendChild(copyBtn);
-      btnRow.appendChild(dlBtn);
+      btnRow.appendChild(btnCopy);
+      btnRow.appendChild(btnOpen);
       
       itemDiv.appendChild(headerDiv);
       itemDiv.appendChild(urlDiv);
@@ -562,42 +593,7 @@
     }
 
     scriptBox.value = scriptLines.join("\n");
-    resultsSection.style.display = "block";
-    logMessage("Se procesaron " + packages.length + " actualizaciones con éxito.");
-  }
-
-  function lookupUpdates() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
-      return;
-    }
-    clearResults();
-    var sonyUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando feed XML oficial para " + tid + "...");
-    
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
-    
-    fetch(proxyUrl)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP error! status: " + response.status);
-        }
-        return response.text();
-      })
-      .then(function(text) {
-        if (!text || text.indexOf("<package") === -1) {
-          logMessage("El feed no devolvió paquetes o el Title ID no existe en PSN.");
-          displayFoundPackages([]);
-          return;
-        }
-        var pkgs = parseXmlData(text);
-        displayFoundPackages(pkgs);
-      })
-      .catch(function(err) {
-        logMessage("Aviso: Error CORS o red. Abriendo URL directa en nueva pestaña.");
-        generateDirectXmlUrl();
-      });
+    logMessage("Se listaron " + packages.length + " actualizaciones con éxito.");
   }
 </script>
 </body>
