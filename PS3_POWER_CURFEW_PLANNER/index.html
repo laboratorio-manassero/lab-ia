@@ -306,7 +306,6 @@
     let alert5Sent = false;
     let alert1Sent = false;
 
-    // Guardar / Cargar configuración local
     function loadSavedConfig() {
       try {
         const savedIp = localStorage.getItem('ps3_ip');
@@ -351,13 +350,11 @@
 
     function sendWebmanCommand(endpoint, successText, logType = '') {
       const url = getBaseUrl() + endpoint;
-      // webMAN MOD soporta llamadas HTTP GET directas
       fetch(url, { mode: 'no-cors' })
         .then(() => {
           if (successText) log(successText, logType);
         })
         .catch(err => {
-          // Con no-cors puede dar catch solo si la red falló por completo
           if (successText) log('Envío realizado hacia: ' + endpoint, logType);
         });
     }
@@ -393,7 +390,6 @@
         const target = new Date();
         target.setHours(hours, minutes, 0, 0);
         
-        // Si la hora ya pasó hoy, se programa para la madrugada del día siguiente
         if (target.getTime() <= now.getTime()) {
           target.setDate(target.getDate() + 1);
         }
@@ -480,47 +476,52 @@
 
     function updateTimer() {
       if (!targetTimestamp) return;
-      const now = Date.now();
-      const diffMs = targetTimestamp - now;
 
-      if (diffMs <= 0) {
-        clearInterval(timerInterval);
+      const now = Date.now();
+      const diffSec = Math.floor((targetTimestamp - now) / 1000);
+
+      if (diffSec <= 0) {
         document.getElementById('countdownTimer').textContent = '00:00:00';
         triggerCurfewShutdown();
         return;
       }
 
-      const totalSec = Math.floor(diffMs / 1000);
-      const hours = Math.floor(totalSec / 3600);
-      const mins = Math.floor((totalSec % 3600) / 60);
-      const secs = totalSec % 60;
+      const h = Math.floor(diffSec / 3600);
+      const m = Math.floor((diffSec % 3600) / 60);
+      const s = diffSec % 60;
 
-      const fmt = (v) => String(v).padStart(2, '0');
-      document.getElementById('countdownTimer').textContent = `${fmt(hours)}:${fmt(mins)}:${fmt(secs)}`;
+      const pad = n => n.toString().padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
 
-      // Comprobación escalonada de avisos OSD
-      if (document.getElementById('notify15').checked && totalSec <= 900 && totalSec > 898 && !alert15Sent) {
+      // Control de notificaciones emergentes escalonadas
+      if (diffSec <= 900 && diffSec > 890 && !alert15Sent) {
         alert15Sent = true;
-        sendOsdMessage('[Toque de Queda] Atención: Quedan 15 minutos de juego');
-        log('Aviso OSD emitido: 15 minutos restantes.', 'warn');
+        if (document.getElementById('notify15').checked) {
+          log('Aviso preventivo enviado (15 min restantes).', 'warn');
+          sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego');
+        }
       }
 
-      if (document.getElementById('notify5').checked && totalSec <= 300 && totalSec > 298 && !alert5Sent) {
+      if (diffSec <= 300 && diffSec > 290 && !alert5Sent) {
         alert5Sent = true;
-        sendOsdMessage('[Toque de Queda] ¡Atención! Guardá tu partida: Quedan 5 minutos');
-        log('Aviso OSD emitido: 5 minutos restantes (aviso de guardado).', 'warn');
+        if (document.getElementById('notify5').checked) {
+          log('Aviso de guardado enviado (5 min restantes).', 'warn');
+          sendOsdMessage('[Toque de Queda] ATENCION: Guarde su partida, 5 min restantes');
+        }
       }
 
-      if (document.getElementById('notify1').checked && totalSec <= 60 && totalSec > 58 && !alert1Sent) {
+      if (diffSec <= 60 && diffSec > 50 && !alert1Sent) {
         alert1Sent = true;
-        sendOsdMessage('[Toque de Queda] URGENTE: 1 minuto restante antes del apagado');
-        log('Aviso OSD emitido: 1 minuto restante.', 'alert');
+        if (document.getElementById('notify1').checked) {
+          log('Aviso final enviado (1 min restante).', 'alert');
+          sendOsdMessage('[Toque de Queda] ALERTA: Apagado inminente en 1 minuto');
+        }
       }
     }
 
-    window.onload = function() {
+    window.addEventListener('DOMContentLoaded', () => {
       loadSavedConfig();
-    };
+    });
   </script>
 </body>
 </html>
