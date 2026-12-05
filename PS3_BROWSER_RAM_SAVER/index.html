@@ -479,55 +479,79 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var btnMap = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
-            var targetBtn = document.getElementById(btnMap[tabId]);
+            var btnId = 'tab-config';
+            if (tabId === 'disc-mod') btnId = 'tab-disc';
+            if (tabId === 'sys-mod') btnId = 'tab-sys';
+            if (tabId === 'osd-mod') btnId = 'tab-osd';
+            
+            var targetBtn = document.getElementById(btnId);
             if (targetBtn) targetBtn.classList.add('active');
         }
 
-        function sendCmd(endpoint) {
-            var url = 'http://' + currentIP + endpoint;
-            log('Enviando comando: ' + endpoint);
+        function sendCmd(path) {
+            var ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                log('Error: Ingresá la IP de la PS3 primero.', true);
+                return;
+            }
+            var url = 'http://' + ip + path;
+            log('Enviando comando: ' + url);
+            
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
-            xhr.onload = function() {
-                if (xhr.status === 200 || xhr.status === 0) {
-                    log('Respuesta OK (' + xhr.status + ')');
-                } else {
-                    log('Error en respuesta: Status ' + xhr.status, true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('Comando enviado con éxito.');
+                    } else {
+                        log('Respuesta HTTP error: ' + xhr.status, true);
+                    }
                 }
             };
             xhr.onerror = function() {
-                log('Error de red enviando: ' + endpoint, true);
+                log('Error de red al conectar con webMAN MOD.', true);
             };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado (Timeout)', true);
+            xhr.send();
+        }
+
+        function testConnection() {
+            var ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                log('Error: Ingresá la IP de la PS3.', true);
+                return;
+            }
+            var url = 'http://' + ip + '/cpursx.ps3';
+            log('Probando conexión con: ' + url);
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.timeout = 4000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('¡Conexión exitosa con webMAN MOD!');
+                    } else {
+                        log('Conexión fallida. Código: ' + xhr.status, true);
+                    }
+                }
+            };
+            xhr.onerror = function() {
+                log('Error: No se pudo conectar a la IP indicada.', true);
             };
             xhr.send();
         }
 
         function sendOSD() {
             var txt = document.getElementById('osd-text').value.trim();
-            if (txt) {
-                sendCmd('/popup.ps3/' + encodeURIComponent(txt));
-                document.getElementById('osd-text').value = '';
-            } else {
-                log('Escribí un texto para el OSD.', true);
+            if (!txt) {
+                log('Error: Escribí un mensaje para el OSD.', true);
+                return;
             }
-        }
-
-        function testConnection() {
-            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
-            sendCmd('/cpursx.ps3');
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
         }
 
         applyModuleSettingsUI();
-        purgeDOMAndRAM();
     </script>
 </body>
 </html>
