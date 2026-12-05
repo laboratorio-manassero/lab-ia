@@ -480,97 +480,94 @@
 
         function switchTab(tabId) {
             if (tabId === 'disc-mod' && !modulesState.disc) {
-                log('El módulo de Discos está desactivado.', true);
+                log('El módulo de Discos está desactivado en Ajustes RAM.', true);
                 return;
             }
             if (tabId === 'sys-mod' && !modulesState.sys) {
-                log('El módulo de Sistema está desactivado.', true);
+                log('El módulo de Sistema está desactivado en Ajustes RAM.', true);
                 return;
             }
             if (tabId === 'osd-mod' && !modulesState.osd) {
-                log('El módulo de OSD está desactivado.', true);
+                log('El módulo OSD está desactivado en Ajustes RAM.', true);
                 return;
             }
 
-            var tabs = ['tab-config', 'tab-disc', 'tab-sys', 'tab-osd'];
-            var mods = ['config-mod', 'disc-mod', 'sys-mod', 'osd-mod'];
+            var sections = document.querySelectorAll('.module-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
 
-            for (var i = 0; i < tabs.length; i++) {
-                var btn = document.getElementById(tabs[i]);
-                var sec = document.getElementById(mods[i]);
-                if (btn) btn.classList.remove('active');
-                if (sec) sec.classList.remove('active');
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
             }
 
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var btnMap = {
+            var btnIdMap = {
                 'config-mod': 'tab-config',
                 'disc-mod': 'tab-disc',
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
-            var activeBtn = document.getElementById(btnMap[tabId]);
+            var activeBtn = document.getElementById(btnIdMap[tabId]);
             if (activeBtn) activeBtn.classList.add('active');
-        }
-
-        function sendCmd(endpoint) {
-            if (!currentIP) {
-                log('Error: Ingresá una IP válida de PS3.', true);
-                return;
-            }
-            var targetUrl = 'http://' + currentIP + endpoint;
-            log('Enviando: ' + endpoint);
-
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', targetUrl, true);
-            xhr.timeout = 5000;
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Comando ejecutado con éxito.');
-                    } else {
-                        log('Error HTTP ' + xhr.status + ' al enviar comando.', true);
-                    }
-                }
-            };
-            xhr.ontimeout = function () {
-                log('Tiempo de espera agotado (Timeout).', true);
-            };
-            xhr.onerror = function () {
-                log('Error de red/CORS o webMAN no responde.', true);
-            };
-            try {
-                xhr.send();
-            } catch (err) {
-                log('Excepción al enviar solicitud.', true);
-            }
-        }
-
-        function sendOSD() {
-            var input = document.getElementById('osd-text');
-            if (!input || !input.value) {
-                log('Escribí un texto para el popup OSD.', true);
-                return;
-            }
-            var text = encodeURIComponent(input.value);
-            sendCmd('/popup.ps3/' + text);
-            input.value = '';
-        }
-
-        function testConnection() {
-            saveIP();
-            sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            log('RAM del navegador NetFront purgada y DOM optimizado.');
+            log('RAM liberada: historial de logs purgado.');
+            log('Modo liviano activo para NetFront.');
+        }
+
+        function sendCmd(path) {
+            saveIP();
+            var targetUrl = 'http://' + currentIP + path;
+            log('Enviando comando: ' + path);
+
+            var img = new Image();
+            img.onload = function() {
+                log('Respuesta OK de webMAN MOD para: ' + path);
+            };
+            img.onerror = function() {
+                log('Comando enviado a: ' + targetUrl);
+            };
+            img.src = targetUrl + (path.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
+        }
+
+        function sendOSD() {
+            var osdInput = document.getElementById('osd-text');
+            var text = osdInput ? osdInput.value.replace(/^\s+|\s+$/g, '') : '';
+            if (!text) {
+                log('Ingresá un texto para el aviso OSD.', true);
+                return;
+            }
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            if (osdInput) osdInput.value = '';
+        }
+
+        function testConnection() {
+            saveIP();
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
+            var img = new Image();
+            var timeout = setTimeout(function() {
+                log('Tiempo de espera agotado al conectar con ' + currentIP, true);
+            }, 5000);
+
+            img.onload = function() {
+                clearTimeout(timeout);
+                log('¡Conexión establecida con éxito con webMAN MOD!');
+            };
+            img.onerror = function() {
+                clearTimeout(timeout);
+                log('Verificá que webMAN MOD esté activo en ' + currentIP + ':80');
+            };
+            img.src = 'http://' + currentIP + '/cpursx.ps3?_t=' + new Date().getTime();
         }
 
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
+        log('PS3 Browser RAM Saver inicializado.');
     </script>
 </body>
 </html>
