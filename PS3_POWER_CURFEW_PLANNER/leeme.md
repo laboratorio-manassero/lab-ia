@@ -1,0 +1,18 @@
+Qué hace:
+PS3_POWER_CURFEW_PLANNER permite establecer límites de horario ("toque de queda" o curfew) y topes máximos de tiempo por sesión de juego en PlayStation 3 con HEN / CFW y webMAN MOD. A diferencia de un simple apagador de cuenta regresiva, este planificador ejecuta una secuencia preventiva escalonada enviando notificaciones emergentes (OSD) al televisor (por ejemplo: "Atención: Quedan 15 minutos de sesión", "Atención: Guarde su partida, 2 min restantes"), desmonta el juego virtual en ejecución para proteger datos guardados y finalmente envía la orden de apagado seguro por HTTP a webMAN MOD.
+
+Cómo se usa:
+1. Asegurate de tener tu PS3 encendida con HEN activo y webMAN MOD cargado en la misma red WiFi o cableada que el dispositivo donde abrís esta app (o ejecutala directamente desde el explorador web de la PS3).
+2. Ingresá la dirección IP de tu PS3 (por ejemplo 192.168.1.45 o dejá 'localhost' si la corrés dentro de la consola).
+3. Elegí el modo de planificador:
+   - "Hora Límite Fija (Toque de Queda)": Indicás una hora exacta (ej. 23:30) tras la cual la consola debe apagarse.
+   - "Tope de Sesión Máxima": Indicás una duración en minutos u horas de juego continuas (ej. 90 minutos).
+4. Configurá las alertas OSD previas (15 min, 5 min y 1 min antes de apagar) y si deseás desmontar el juego antes de apagar para preservar el savegame.
+5. Presioná "Iniciar Planificador". La herramienta mantendrá una supervisión liviana, emitirá los mensajes OSD en la pantalla de la PS3 y cuando expire el plazo ejecutará el apagado ordenado.
+6. Podés pulsar "Modo Test" para comprobar la comunicación enviando un aviso de prueba a la pantalla sin apagar nada.
+
+Precauciones:
+- webMAN MOD debe tener activado su servidor web integrado (puerto por defecto 80).
+- La utilidad utiliza peticiones HTTP no bloqueantes mediante `fetch(..., { mode: 'no-cors' })`, lo cual asegura compatibilidad total entre distintos navegadores locales y el navegador de PS3.
+- Ningún comando modifica archivos de sistema (dev_blind o flash). Todo el ciclo se basa en los endpoints nativos de webMAN MOD (`/popup.ps3` y `/shutdown.ps3`).
+- Al abrirla directamente en el navegador de PS3, se recomienda deshabilitar el guardado de historial y cookies para maximizar la memoria RAM disponible del XMB.
