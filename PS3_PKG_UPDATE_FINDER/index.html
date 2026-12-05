@@ -472,6 +472,79 @@
     return mb.toFixed(2) + " MB";
   }
 
+  var currentFoundPkgs = [];
+
+  function clearResults() {
+    document.getElementById("resultsSection").style.display = "none";
+    document.getElementById("updatesContainer").innerHTML = "";
+    document.getElementById("downloadScript").value = "";
+    currentFoundPkgs = [];
+    logMessage("Resultados limpiados.");
+  }
+
+  function renderPackages(pkgs, tid) {
+    currentFoundPkgs = pkgs;
+    var container = document.getElementById("updatesContainer");
+    var badge = document.getElementById("patchCountBadge");
+    var scriptBox = document.getElementById("downloadScript");
+
+    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
+
+    if (pkgs.length === 0) {
+      container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
+        "No se hallaron parches oficiales para <strong>" + tid + "</strong>.<br>" +
+        "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID no tiene un XML publicado por Sony.</span>" +
+        "</div>";
+      scriptBox.value = "";
+      return;
+    }
+
+    var html = "";
+    var scriptLines = [];
+
+    for (var i = 0; i < pkgs.length; i++) {
+      var p = pkgs[i];
+      var vNum = p.version || ("Update " + (i + 1));
+      var sText = formatSize(p.size);
+      scriptLines.push(p.url);
+
+      html += "<div class='update-item'>";
+      html += "  <div class='header-item'>";
+      html += "    <span class='version'>Versión: " + vNum + "</span>";
+      html += "    <span class='size'>" + sText + "</span>";
+      html += "  </div>";
+      html += "  <div class='url-text'>" + p.url + "</div>";
+      html += "  <div class='btn-group' style='margin-top:4px;'>";
+      html += "    <a href='" + p.url + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Descargar PKG</button></a>";
+      html += "    <button type='button' onclick='copyText(\"" + p.url + "\")'>Copiar enlace</button>";
+      html += "  </div>";
+      html += "</div>";
+    }
+
+    container.innerHTML = html;
+    scriptBox.value = scriptLines.join("\n");
+  }
+
+  function copyDownloadScript() {
+    var text = document.getElementById("downloadScript").value;
+    if (!text) {
+      alert("No hay enlaces para copiar.");
+      return;
+    }
+    copyText(text);
+  }
+
+  function notifyPS3UpdateQueued() {
+    var tid = document.getElementById("titleId").value.trim().toUpperCase();
+    if (currentFoundPkgs.length === 0) {
+      alert("No hay actualizaciones listadas.");
+      return;
+    }
+    var msg = "PKG Finder: " + currentFoundPkgs.length + " parches listados para " + tid;
+    notifyOSD(msg);
+    logMessage("Aviso OSD enviado a PS3: " + msg);
+  }
+
   function lookupUpdates() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
@@ -480,116 +553,37 @@
     }
     var url = getSonyXmlUrl(tid);
     logMessage("Consultando servidor oficial para: " + tid + "...");
-    
+
     var container = document.getElementById("updatesContainer");
-    container.innerHTML = "<div style='color:var(--text-muted); text-align:center; padding:10px;'>Cargando XML de actualización...</div>";
+    container.innerHTML = "<div style='color:var(--text-muted); text-align:center; padding:10px;'>Cargando XML de actualización desde Sony...</div>";
     document.getElementById("resultsSection").style.display = "block";
 
     var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
 
     fetch(proxyUrl)
       .then(function(response) {
-        if (!response.ok) throw new Error("No se pudo conectar al feed de actualización.");
+        if (!response.ok) throw new Error("Respuesta de red no válida o no disponible.");
         return response.text();
       })
       .then(function(xmlText) {
-        var pkgs = parseXmlData(xmlText);
-        if (pkgs.length === 0) {
-          logMessage("No se encontraron parches o el Title ID no existe / no tiene actualizaciones.");
-          container.innerHTML = "<div style='color:var(--warning); padding:8px;'>No se hallaron parches oficiales para este Title ID.</div>";
-          document.getElementById("patchCountBadge").textContent = "0 parches";
-          document.getElementById("downloadScript").value = "";
-        } else {
-          logMessage("¡Se encontraron " + pkgs.length + " parches con éxito!");
-          displayResults(pkgs, tid);
+        if (!xmlText || xmlText.indexOf("<titlepatch") === -1) {
+          logMessage("El servidor no retornó parches válidos para " + tid + ".");
+          renderPackages([], tid);
+          return;
         }
+        var pkgs = parseXmlData(xmlText);
+        logMessage("¡Consulta finalizada! Se encontraron " + pkgs.length + " archivo(s) PKG.");
+        renderPackages(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: Error de red o CORS al consultar XML. Intentá usar 'Ver URL oficial XML'.");
-        container.innerHTML = "<div style='color:var(--danger); padding:8px;'>Error al obtener el feed XML. Verificá tu red o consultá la URL directa.</div>";
-        document.getElementById("patchCountBadge").textContent = "0 parches";
+        logMessage("Aviso CORS/Red: " + err.message + ". Podés abrir la URL XML directamente con el botón correspondiente.");
+        container.innerHTML = "<div style='color:var(--danger); padding:10px; background:#161b22; border-radius:6px;'>" +
+          "No se pudo consultar el feed automáticamente debido a restricciones de red o CORS.<br><br>" +
+          "<a href='" + url + "' target='_blank' style='text-decoration:none;'><button type='button' class='warning'>Abrir XML de Sony directamente</button></a>" +
+          "</div>";
       });
   }
-
-  function clearResults() {
-    document.getElementById("titleId").value = "";
-    document.getElementById("resultsSection").style.display = "none";
-    document.getElementById("updatesContainer").innerHTML = "";
-    document.getElementById("downloadScript").value = "";
-    logMessage("Resultados limpiados.");
-  }
-
-  function copyDownloadScript() {
-    var scriptVal = document.getElementById("downloadScript").value;
-    if (!scriptVal) {
-      alert("No hay enlaces para copiar.");
-      return;
-    }
-    copyText(scriptVal);
-  }
-
-  function notifyPS3UpdateQueued() {
-    notifyOSD("Actualizaciones procesadas y listas para descargar.");
-    logMessage("Notificación enviada a la PS3.");
-  }
-
-  function displayResults(pkgs, tid) {
-    var container = document.getElementById("updatesContainer");
-    var scriptTextarea = document.getElementById("downloadScript");
-    var badge = document.getElementById("patchCountBadge");
-    
-    container.innerHTML = "";
-    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
-
-    var scriptLines = [];
-
-    pkgs.forEach(function(item, index) {
-      var div = document.createElement("div");
-      div.className = "update-item";
-      
-      var headerDiv = document.createElement("div");
-      headerDiv.className = "header-item";
-      headerDiv.innerHTML = '<span class="version">Parche v' + (item.version || ('1.0' + (index + 1))) + '</span>' +
-                            '<span class="size">' + formatSize(item.size) + '</span>';
-
-      var urlDiv = document.createElement("div");
-      urlDiv.className = "url-text";
-      urlDiv.textContent = item.url;
-
-      var actionGroup = document.createElement("div");
-      actionGroup.className = "btn-group";
-      actionGroup.style.marginTop = "4px";
-
-      var btnDownload = document.createElement("button");
-      btnDownload.type = "button";
-      btnDownload.className = "primary";
-      btnDownload.textContent = "Abrir Enlace PKG";
-      (function(u) {
-        btnDownload.onclick = function() { window.open(u, "_blank"); };
-      })(item.url);
-
-      var btnCopyUrl = document.createElement("button");
-      btnCopyUrl.type = "button";
-      btnCopyUrl.textContent = "Copiar URL";
-      (function(u) {
-        btnCopyUrl.onclick = function() { copyText(u); };
-      })(item.url);
-
-      actionGroup.appendChild(btnDownload);
-      actionGroup.appendChild(btnCopyUrl);
-
-      div.appendChild(headerDiv);
-      div.appendChild(urlDiv);
-      div.appendChild(actionGroup);
-
-      container.appendChild(div);
-
-      scriptLines.push(item.url);
-    });
-
-    scriptTextarea.value = scriptLines.join("\n");
-    document.getElementById("resultsSection").style.display = "block";
-  }
 </script>
+
 </body>
 </html>
