@@ -509,91 +509,45 @@
         }
         return response.text();
       })
-      .then(function(xmlText) {
-        var pkgs = parseXmlData(xmlText);
-        displayFoundPackages(pkgs);
+      .then(function(text) {
+        var pkgs = parseXmlData(text);
+        currentFoundPkgs = pkgs;
+        if (pkgs.length === 0) {
+          logMessage("No se encontraron parches o actualizaciones para el Title ID: " + tid);
+          return;
+        }
+        logMessage("¡Se encontraron " + pkgs.length + " parche(s)!");
+        document.getElementById("resultsSection").style.display = "block";
+        document.getElementById("patchCountBadge").textContent = pkgs.length + " parches";
+        
+        var container = document.getElementById("updatesContainer");
+        container.innerHTML = "";
+        var scriptText = "";
+        
+        for (var i = 0; i < pkgs.length; i++) {
+          var p = pkgs[i];
+          var itemDiv = document.createElement("div");
+          itemDiv.className = "update-item";
+          itemDiv.innerHTML = 
+            '<div class="header-item">' +
+              '<span class="version">Versión: ' + (p.version || "Oficial") + '</span>' +
+              '<span class="size">' + formatSize(p.size) + '</span>' +
+            '</div>' +
+            '<div class="url-text">' + p.url + '</div>' +
+            '<div class="btn-group">' +
+              '<a href="' + p.url + '" target="_blank" style="text-decoration:none;"><button type="button" class="primary">Descargar PKG</button></a>' +
+              '<button type="button" onclick="copyText(\'' + p.url.replace(/'/g, "\\'") + '\')">Copiar Enlace</button>' +
+            '</div>';
+          container.appendChild(itemDiv);
+          scriptText += p.url + "\n";
+        }
+        document.getElementById("downloadScript").value = scriptText.trim();
+        logMessage("Listado procesado correctamente.");
       })
       .catch(function(err) {
-        logMessage("Aviso: " + err.message + ". Probá usando el botón 'Ver URL oficial XML'.");
-        alert("No se pudo recuperar automáticamente (bloqueo CORS del navegador). Podés usar el botón 'Ver URL oficial XML' para consultarlo de forma directa.");
+        logMessage("Error al consultar: " + err.message);
+        alert("No se pudo obtener el feed de actualizaciones. Verificá el Title ID o la conexión a internet.");
       });
-  }
-
-  function displayFoundPackages(packages) {
-    currentFoundPkgs = packages;
-    var container = document.getElementById("updatesContainer");
-    var resultsSection = document.getElementById("resultsSection");
-    var badge = document.getElementById("patchCountBadge");
-    var scriptBox = document.getElementById("downloadScript");
-
-    container.innerHTML = "";
-    badge.textContent = packages.length + " parche" + (packages.length !== 1 ? "s" : "");
-
-    if (packages.length === 0) {
-      logMessage("No se encontraron parches ni actualizaciones para este Title ID.");
-      resultsSection.style.display = "none";
-      return;
-    }
-
-    resultsSection.style.display = "block";
-    var scriptLines = [];
-    
-    for (var i = 0; i < packages.length; i++) {
-      var pkg = packages[i];
-      scriptLines.push(pkg.url);
-
-      var itemDiv = document.createElement("div");
-      itemDiv.className = "update-item";
-      
-      var headerDiv = document.createElement("div");
-      headerDiv.className = "header-item";
-      
-      var verSpan = document.createElement("span");
-      verSpan.className = "version";
-      verSpan.textContent = "Versión " + (pkg.version || ("v1.0" + i));
-      
-      var sizeSpan = document.createElement("span");
-      sizeSpan.className = "size";
-      sizeSpan.textContent = formatSize(pkg.size);
-      
-      headerDiv.appendChild(verSpan);
-      headerDiv.appendChild(sizeSpan);
-      
-      var urlDiv = document.createElement("div");
-      urlDiv.className = "url-text";
-      urlDiv.textContent = pkg.url;
-      
-      var btnRow = document.createElement("div");
-      btnRow.style.display = "flex";
-      btnRow.style.gap = "6px";
-      btnRow.style.marginTop = "4px";
-      
-      var btnCopy = document.createElement("button");
-      btnCopy.type = "button";
-      btnCopy.textContent = "Copiar Enlace";
-      (function(u) {
-        btnCopy.onclick = function() { copyText(u); };
-      })(pkg.url);
-      
-      var btnOpen = document.createElement("button");
-      btnOpen.type = "button";
-      btnOpen.textContent = "Descargar PKG";
-      (function(u) {
-        btnOpen.onclick = function() { window.open(u, "_blank"); };
-      })(pkg.url);
-      
-      btnRow.appendChild(btnCopy);
-      btnRow.appendChild(btnOpen);
-      
-      itemDiv.appendChild(headerDiv);
-      itemDiv.appendChild(urlDiv);
-      itemDiv.appendChild(btnRow);
-      
-      container.appendChild(itemDiv);
-    }
-
-    scriptBox.value = scriptLines.join("\n");
-    logMessage("Se listaron " + packages.length + " actualizaciones con éxito.");
   }
 </script>
 </body>
