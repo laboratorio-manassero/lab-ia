@@ -291,7 +291,7 @@
     <div id="updatesContainer"></div>
 
     <div style="margin-top: 14px;">
-      <label for="downloadScript">Comandos generados para gestor de descargas (curl / wget / JDownloader):</label>
+      <label for="downloadScript">Enlaces de descarga directa (compatibles con JDownloader / wget / curl):</label>
       <textarea id="downloadScript" rows="4" readonly></textarea>
       <div class="btn-group" style="margin-top:8px;">
         <button type="button" onclick="copyDownloadScript()">Copiar lista de enlaces</button>
@@ -327,6 +327,8 @@
   var storageKeyIp = "ps3_pkg_finder_ip";
   var ipInput = document.getElementById("ps3Ip");
   var savedIp = localStorage.getItem(storageKeyIp);
+  var currentFoundPkgs = [];
+
   if (savedIp) {
     ipInput.value = savedIp;
   }
@@ -496,8 +498,6 @@
     return mb.toFixed(2) + " MB";
   }
 
-  var currentFoundPkgs = [];
-
   function clearResults() {
     document.getElementById("resultsSection").style.display = "none";
     document.getElementById("updatesContainer").innerHTML = "";
@@ -513,76 +513,129 @@
     var section = document.getElementById("resultsSection");
 
     container.innerHTML = "";
-    badge.textContent = packages.length + " parche(s)";
     currentFoundPkgs = packages;
 
-    if (packages.length === 0) {
-      container.innerHTML = "<p style='color:var(--text-muted); font-size:13px;'>Este juego no tiene actualizaciones oficiales registradas en PSN o el Title ID es incorrecto.</p>";
+    if (!packages || packages.length === 0) {
+      badge.textContent = "0 parches";
       scriptBox.value = "";
       section.style.display = "block";
+      container.innerHTML = "<p style='color:var(--text-muted); font-size:12px;'>No se encontraron actualizaciones oficiales para el título " + tid + ". Es posible que el juego no tenga parches o que el Title ID pertenezca a otra región.</p>";
+      logMessage("Consulta completada: Sin parches registrados para " + tid + ".");
       return;
     }
 
-    var urlsOnly = [];
+    badge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
+    var scriptLines = [];
+
     for (var i = 0; i < packages.length; i++) {
       var item = packages[i];
-      urlsOnly.push(item.url);
+      scriptLines.push(item.url);
 
-      var itemDiv = document.createElement("div");
-      itemDiv.className = "update-item";
+      var div = document.createElement("div");
+      div.className = "update-item";
 
-      var fileName = item.url.substring(item.url.lastIndexOf("/") + 1) || ("update_" + item.version + ".pkg");
+      var header = document.createElement("div");
+      header.className = "header-item";
 
-      itemDiv.innerHTML =
-        '<div class="header-item">' +
-          '<div><span class="version">Actualización v' + (item.version || (i + 1)) + '</span> &bull; <span class="size">' + formatSize(item.size) + '</span></div>' +
-          '<div class="btn-group">' +
-            '<a href="' + item.url + '" target="_blank" rel="noopener noreferrer" style="text-decoration:none;"><button type="button" class="primary" style="padding:4px 8px; font-size:11px;">Descargar PKG</button></a>' +
-            '<button type="button" onclick="copyText(\'' + item.url + '\')" style="padding:4px 8px; font-size:11px;">Copiar URL</button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="url-text">' + item.url + '</div>';
+      var verSpan = document.createElement("span");
+      verSpan.className = "version";
+      verSpan.textContent = "Versión " + (item.version || (i + 1) + ".00");
 
-      container.appendChild(itemDiv);
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatSize(item.size);
+
+      header.appendChild(verSpan);
+      header.appendChild(sizeSpan);
+      div.appendChild(header);
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = item.url;
+      div.appendChild(urlDiv);
+
+      var btnRow = document.createElement("div");
+      btnRow.className = "btn-group";
+      btnRow.style.marginTop = "4px";
+
+      var dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "primary";
+      dlBtn.textContent = "Descargar PKG";
+      (function(targetUrl) {
+        dlBtn.onclick = function() { window.open(targetUrl, "_blank"); };
+      })(item.url);
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copiar Enlace";
+      (function(targetUrl) {
+        copyBtn.onclick = function() { copyText(targetUrl); };
+      })(item.url);
+
+      btnRow.appendChild(dlBtn);
+      btnRow.appendChild(copyBtn);
+      div.appendChild(btnRow);
+
+      container.appendChild(div);
     }
 
-    scriptBox.value = urlsOnly.join("\n");
+    scriptBox.value = scriptLines.join("\n");
     section.style.display = "block";
+    logMessage("Se encontraron " + packages.length + " parche(s) para " + tid + ".");
   }
 
   function lookupUpdates() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+    var tidInput = document.getElementById("titleId");
+    var rawTid = tidInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!rawTid || rawTid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres alfanuméricos (ej. BLUS31156).");
+      tidInput.focus();
       return;
     }
-    clearResults();
-    logMessage("Consultando actualizaciones para " + tid + "...");
-    var sonyUrl = getSonyXmlUrl(tid);
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
 
-    fetch(proxyUrl)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("No se pudo conectar al feed XML (Estado HTTP: " + response.status + ")");
-        }
-        return response.text();
-      })
-      .then(function(xmlText) {
-        if (!xmlText || xmlText.indexOf("<titlepatch") === -1) {
-          logMessage("El juego (" + tid + ") no posee parches registrados en el servidor oficial.");
-          renderResults([], tid);
-          return;
-        }
-        var pkgs = parseXmlData(xmlText);
-        logMessage("Consulta finalizada con éxito. Encontrados: " + pkgs.length + " parches.");
-        renderResults(pkgs, tid);
-      })
-      .catch(function(err) {
-        logMessage("Aviso al consultar mediante proxy: " + err.message);
-        logMessage("Intentando enlace directo al XML...");
-        renderResults([], tid);
-      });
+    logMessage("Consultando servidores oficiales para " + rawTid + "...");
+    var targetUrl = getSonyXmlUrl(rawTid);
+
+    // Intentamos consulta directa por fetch y con fallback a proxies CORS si el navegador restringe la petición
+    var proxyUrls = [
+      targetUrl,
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(targetUrl),
+      "https://corsproxy.io/?" + encodeURIComponent(targetUrl)
+    ];
+
+    function tryFetch(index) {
+      if (index >= proxyUrls.length) {
+        logMessage("No se pudo leer el XML automáticamente por políticas de CORS del navegador. Podés abrirlo directamente con el botón 'Ver URL oficial XML'.");
+        renderResults([], rawTid);
+        return;
+      }
+
+      var currentFetchUrl = proxyUrls[index];
+      fetch(currentFetchUrl)
+        .then(function(resp) {
+          if (!resp.ok) {
+            if (resp.status === 404) {
+              return "";
+            }
+            throw new Error("HTTP " + resp.status);
+          }
+          return resp.text();
+        })
+        .then(function(xmlText) {
+          if (!xmlText || xmlText.indexOf("<titlepatch") === -1) {
+            renderResults([], rawTid);
+          } else {
+            var pkgs = parseXmlData(xmlText);
+            renderResults(pkgs, rawTid);
+          }
+        })
+        .catch(function(err) {
+          tryFetch(index + 1);
+        });
+    }
+
+    tryFetch(0);
   }
 </script>
 </body>
