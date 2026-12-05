@@ -308,15 +308,19 @@
 
     // Guardar / Cargar configuración local
     function loadSavedConfig() {
-      const savedIp = localStorage.getItem('ps3_ip');
-      if (savedIp) document.getElementById('ps3Ip').value = savedIp;
-      const savedPort = localStorage.getItem('ps3_port');
-      if (savedPort) document.getElementById('ps3Port').value = savedPort;
+      try {
+        const savedIp = localStorage.getItem('ps3_ip');
+        if (savedIp) document.getElementById('ps3Ip').value = savedIp;
+        const savedPort = localStorage.getItem('ps3_port');
+        if (savedPort) document.getElementById('ps3Port').value = savedPort;
+      } catch (e) {}
     }
 
     function saveConfig() {
-      localStorage.setItem('ps3_ip', document.getElementById('ps3Ip').value.trim());
-      localStorage.setItem('ps3_port', document.getElementById('ps3Port').value.trim());
+      try {
+        localStorage.setItem('ps3_ip', document.getElementById('ps3Ip').value.trim());
+        localStorage.setItem('ps3_port', document.getElementById('ps3Port').value.trim());
+      } catch (e) {}
     }
 
     function getBaseUrl() {
@@ -346,11 +350,11 @@
       // webMAN MOD soporta llamadas HTTP GET directas
       fetch(url, { mode: 'no-cors' })
         .then(() => {
-          log(successText, logType);
+          if (successText) log(successText, logType);
         })
         .catch(err => {
           // Con no-cors puede dar catch solo si la red falló por completo
-          log('Envío realizado hacia: ' + endpoint, logType);
+          if (successText) log('Envío realizado hacia: ' + endpoint, logType);
         });
     }
 
@@ -379,7 +383,9 @@
           alert('Por favor definí una hora válida para el toque de queda.');
           return;
         }
-        const [hours, minutes] = timeVal.split(':').map(Number);
+        const parts = timeVal.split(':').map(Number);
+        const hours = parts[0];
+        const minutes = parts[1];
         const target = new Date();
         target.setHours(hours, minutes, 0, 0);
         
@@ -472,51 +478,59 @@
       const do5 = document.getElementById('notify5').checked;
       const do1 = document.getElementById('notify1').checked;
 
-      if (do15 && !alert15Sent && totalSec <= 900 && totalSec > 890) {
+      if (do15 && !alert15Sent && totalSec <= 900 && totalSec > 300) {
         alert15Sent = true;
-        log('Aviso preventivo OSD: Quedan 15 minutos.', 'warn');
-        sendOsdMessage('[AVISO] Quedan 15 minutos de sesion permitida');
+        log('Aviso preventivo emitido: Quedan 15 minutos.', 'warn');
+        sendOsdMessage('ATENCION: Quedan 15 minutos de sesion');
       }
 
-      if (do5 && !alert5Sent && totalSec <= 300 && totalSec > 290) {
+      if (do5 && !alert5Sent && totalSec <= 300 && totalSec > 60) {
         alert5Sent = true;
-        log('Aviso urgente OSD: Quedan 5 minutos. Guardar partida.', 'warn');
-        sendOsdMessage('[GUARDAR JUEGO] Quedan 5 minutos antes del apagado');
+        log('Aviso preventivo emitido: Guarde su partida (5 minutos restantes).', 'alert');
+        sendOsdMessage('ATENCION: Guarde su partida, 5 min restantes');
       }
 
-      if (do1 && !alert1Sent && totalSec <= 60 && totalSec > 50) {
+      if (do1 && !alert1Sent && totalSec <= 60) {
         alert1Sent = true;
-        log('Aviso final OSD: 1 minuto restante.', 'alert');
-        sendOsdMessage('[TOQUE DE QUEDA] 1 minuto para apagado de PS3');
+        log('Aviso crítico emitido: 1 minuto restante para el apagado.', 'alert');
+        sendOsdMessage('ATENCION: 1 minuto restante para apagado');
       }
     }
 
     function triggerCurfewShutdown() {
-      log('Límite de tiempo alcanzado. Iniciando secuencia de apagado seguro...', 'alert');
-      sendOsdMessage('[TOQUE DE QUEDA] Tiempo cumplido. Apagando PS3...');
-
+      log('Tiempo límite alcanzado. Iniciando secuencia de apagado seguro...', 'alert');
+      sendOsdMessage('[Toque de Queda] Tiempo concluido. Apagando consola...');
+      
       const unmount = document.getElementById('unmountDisc').checked;
       if (unmount) {
-        log('Desmontando juego virtual para proteger datos...');
-        sendWebmanCommand('/mount.ps3/unmount', 'Comando de desmontaje emitido');
+        log('Desmontando juego virtual para preservar savegame...', 'warn');
+        sendWebmanCommand('/mount.ps3/unmount', 'Comando de desmontaje ejecutado.');
       }
 
-      // Dar margen de 4 segundos para que se guarde cualquier búfer de disco y se muestre el OSD
       setTimeout(() => {
-        log('Enviando orden de apagado webMAN (/shutdown.ps3)...', 'alert');
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada exitosamente');
-        document.getElementById('statusLabel').textContent = 'Consola en proceso de apagado';
+        log('Enviando comando de apagado seguro a webMAN MOD...', 'alert');
+        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado seguro enviada.');
+        document.getElementById('statusLabel').textContent = 'Consola apagándose...';
         document.getElementById('statusLabel').style.color = '#ef4444';
-      }, 4000);
+        document.getElementById('btnStart').style.display = 'block';
+        document.getElementById('btnStop').style.display = 'none';
+      }, 3000);
     }
 
     function emergencyShutdown() {
-      if (!confirm('¿Deseás apagar la consola inmediatamente?')) return;
-      if (timerInterval) clearInterval(timerInterval);
-      triggerCurfewShutdown();
+      if (!confirm('¿Confirmás el apagado inmediato de la PS3?')) return;
+      log('Solicitud de apagado inmediato por el usuario.', 'alert');
+      sendOsdMessage('[Curfew Planner] Apagado inmediato solicitado');
+      const unmount = document.getElementById('unmountDisc').checked;
+      if (unmount) {
+        sendWebmanCommand('/mount.ps3/unmount', 'Desmontando juego previo a apagado.');
+      }
+      setTimeout(() => {
+        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado seguro enviada.');
+      }, 1500);
     }
 
-    // Inicialización al cargar la ventana
+    // Inicialización
     window.addEventListener('DOMContentLoaded', () => {
       loadSavedConfig();
     });
