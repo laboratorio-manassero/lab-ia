@@ -435,6 +435,38 @@
             }
         }
 
+        function testConnection() {
+            var ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                log('Por favor ingresá una IP válida.', true);
+                return;
+            }
+            log('Probando conexión con ' + ip + '...');
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'http://' + ip + '/cpursx.ps3', true);
+            xhr.timeout = 5000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status >= 200 && xhr.status < 400) {
+                        log('¡Conexión exitosa con webMAN MOD (' + ip + ')!');
+                    } else {
+                        log('Respuesta recibida, código HTTP: ' + xhr.status, true);
+                    }
+                }
+            };
+            xhr.onerror = function() {
+                log('Error de red al conectar con ' + ip, true);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al conectar con ' + ip, true);
+            };
+            try {
+                xhr.send();
+            } catch (e) {
+                log('Error: ' + e.message, true);
+            }
+        }
+
         function saveModuleConfig() {
             modulesState.disc = document.getElementById('mod-disc-check').checked;
             modulesState.sys = document.getElementById('mod-sys-check').checked;
@@ -479,65 +511,50 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var activeTabBtn = null;
-            if (tabId === 'config-mod') activeTabBtn = document.getElementById('tab-config');
-            else if (tabId === 'disc-mod') activeTabBtn = document.getElementById('tab-disc');
-            else if (tabId === 'sys-mod') activeTabBtn = document.getElementById('tab-sys');
-            else if (tabId === 'osd-mod') activeTabBtn = document.getElementById('tab-osd');
-            
-            if (activeTabBtn) activeTabBtn.classList.add('active');
+            if (tabId === 'config-mod') document.getElementById('tab-config').classList.add('active');
+            if (tabId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
+            if (tabId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
+            if (tabId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
         }
 
-        function sendCmd(path) {
-            var url = 'http://' + currentIP + path;
-            log('Enviando: ' + path);
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('OK: ' + path);
-                    } else {
-                        log('Error HTTP ' + xhr.status, true);
-                    }
-                }
-            };
-            xhr.onerror = function() {
-                log('Error de conexión con la PS3', true);
-            };
-            xhr.send();
-        }
-
-        function sendOSD() {
-            var text = document.getElementById('osd-text').value.trim();
-            if (text) {
-                sendCmd('/popup.ps3/' + encodeURIComponent(text));
-                document.getElementById('osd-text').value = '';
+        function sendCmd(cmd) {
+            var ip = document.getElementById('ps3-ip').value.trim();
+            if (!ip) {
+                log('IP no configurada.', true);
+                return;
             }
-        }
-
-        function testConnection() {
-            log('Probando conexión con IP ' + currentIP + '...');
-            var url = 'http://' + currentIP + '/cpursx.ps3';
+            var url = 'http://' + ip + cmd;
+            log('Enviando comando: ' + cmd);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
-                    if (xhr.status === 200) {
-                        log('Conexión exitosa con webMAN MOD.');
-                    } else {
-                        log('Respuesta recibida (Código: ' + xhr.status + ')', true);
+                    if (xhr.readyState === 4 && (xhr.status >= 200 && xhr.status < 400)) {
+                        log('Comando ejecutado con éxito.');
+                    } else if (xhr.readyState === 4) {
+                        log('Respuesta recibida (código ' + xhr.status + ').');
                     }
                 }
             };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado. Verificá la IP.', true);
-            };
             xhr.onerror = function() {
-                log('No se pudo conectar con la PS3.', true);
+                log('Error enviando comando a ' + ip, true);
             };
-            xhr.send();
+            try {
+                xhr.send();
+            } catch (e) {
+                log('Error: ' + e.message, true);
+            }
+        }
+
+        function sendOSD() {
+            var text = document.getElementById('osd-text').value.trim();
+            if (!text) {
+                log('Escribí un texto para el OSD.', true);
+                return;
+            }
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            document.getElementById('osd-text').value = '';
         }
 
         applyModuleSettingsUI();
