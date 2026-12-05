@@ -377,6 +377,11 @@
     document.body.removeChild(ta);
   }
 
+  function copyDownloadScript() {
+    var scriptBox = document.getElementById("downloadScript");
+    copyText(scriptBox.value);
+  }
+
   function testWebmanConnection() {
     var baseUrl = getPs3BaseUrl();
     var indicator = document.getElementById("connIndicator");
@@ -504,45 +509,26 @@
 
     for (var i = 0; i < pkgs.length; i++) {
       var p = pkgs[i];
-      var vNum = p.version || ("Update " + (i + 1));
-      var sText = formatSize(p.size);
+      var sizeFormatted = formatSize(p.size);
       scriptLines.push(p.url);
-
-      html += "<div class='update-item'>";
-      html += "  <div class='header-item'>";
-      html += "    <span class='version'>Versión: " + vNum + "</span>";
-      html += "    <span class='size'>" + sText + "</span>";
-      html += "  </div>";
-      html += "  <div class='url-text'>" + p.url + "</div>";
-      html += "  <div class='btn-group' style='margin-top:4px;'>";
-      html += "    <a href='" + p.url + "' target='_blank' style='text-decoration:none;'><button type='button' class='primary'>Descargar PKG</button></a>";
-      html += "    <button type='button' onclick='copyText(\"" + p.url + "\")'>Copiar enlace</button>";
-      html += "  </div>";
-      html += "</div>";
+      
+      html += '<div class="update-item">' +
+        '<div class="header-item">' +
+          '<span class="version">Versión ' + (p.version || "Desconocida") + '</span>' +
+          '<span class="size">' + sizeFormatted + '</span>' +
+        '</div>' +
+        '<div class="url-text">' + p.url + '</div>' +
+        '<div class="btn-group" style="margin-top:4px;">' +
+          '<button type="button" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button>' +
+          '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar enlace</button>' +
+        '</div>' +
+      '</div>';
     }
 
     container.innerHTML = html;
     scriptBox.value = scriptLines.join("\n");
-  }
-
-  function copyDownloadScript() {
-    var text = document.getElementById("downloadScript").value;
-    if (!text) {
-      alert("No hay enlaces para copiar.");
-      return;
-    }
-    copyText(text);
-  }
-
-  function notifyPS3UpdateQueued() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase();
-    if (currentFoundPkgs.length === 0) {
-      alert("No hay actualizaciones listadas.");
-      return;
-    }
-    var msg = "PKG Finder: " + currentFoundPkgs.length + " parches listados para " + tid;
-    notifyOSD(msg);
-    logMessage("Aviso OSD enviado a PS3: " + msg);
+    document.getElementById("resultsSection").style.display = "block";
+    logMessage("Se encontraron " + pkgs.length + " actualizaciones para " + tid + ".");
   }
 
   function lookupUpdates() {
@@ -551,39 +537,45 @@
       alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
       return;
     }
-    var url = getSonyXmlUrl(tid);
-    logMessage("Consultando servidor oficial para: " + tid + "...");
 
-    var container = document.getElementById("updatesContainer");
-    container.innerHTML = "<div style='color:var(--text-muted); text-align:center; padding:10px;'>Cargando XML de actualización desde Sony...</div>";
-    document.getElementById("resultsSection").style.display = "block";
-
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(url);
-
-    fetch(proxyUrl)
+    clearResults();
+    logMessage("Consultando servidor oficial para Title ID: " + tid + "...");
+    
+    var xmlUrl = getSonyXmlUrl(tid);
+    
+    fetch(xmlUrl)
       .then(function(response) {
-        if (!response.ok) throw new Error("Respuesta de red no válida o no disponible.");
+        if (!response.ok) {
+          throw new Error("HTTP error! status: " + response.status);
+        }
         return response.text();
       })
-      .then(function(xmlText) {
-        if (!xmlText || xmlText.indexOf("<titlepatch") === -1) {
-          logMessage("El servidor no retornó parches válidos para " + tid + ".");
-          renderPackages([], tid);
-          return;
-        }
-        var pkgs = parseXmlData(xmlText);
-        logMessage("¡Consulta finalizada! Se encontraron " + pkgs.length + " archivo(s) PKG.");
+      .then(function(text) {
+        var pkgs = parseXmlData(text);
         renderPackages(pkgs, tid);
       })
-      .catch(function(err) {
-        logMessage("Aviso CORS/Red: " + err.message + ". Podés abrir la URL XML directamente con el botón correspondiente.");
-        container.innerHTML = "<div style='color:var(--danger); padding:10px; background:#161b22; border-radius:6px;'>" +
-          "No se pudo consultar el feed automáticamente debido a restricciones de red o CORS.<br><br>" +
-          "<a href='" + url + "' target='_blank' style='text-decoration:none;'><button type='button' class='warning'>Abrir XML de Sony directamente</button></a>" +
+      .catch(function(error) {
+        logMessage("Aviso: Falló la consulta directa por CORS del navegador (" + error.message + "). Intentando método alternativo...");
+        var container = document.getElementById("updatesContainer");
+        document.getElementById("resultsSection").style.display = "block";
+        container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
+          "<strong>Restricción CORS del Navegador detectada.</strong><br>" +
+          "Los navegadores modernos bloquean peticiones directas a servidores externos sin cabeceras CORS.<br>" +
+          "Podés abrir el feed XML oficial directamente haciendo clic en el botón de abajo:<br><br>" +
+          "<a href='" + xmlUrl + "' target='_blank' style='color:var(--accent);'>Abrir feed XML oficial de Sony</a>" +
           "</div>";
       });
   }
-</script>
 
+  function notifyPS3UpdateQueued() {
+    var baseUrl = getPs3BaseUrl();
+    if (!baseUrl) {
+      alert("Por favor ingresá la IP de tu PS3.");
+      return;
+    }
+    notifyOSD("Lista de enlaces de PKG copiada / lista para descargar.");
+    logMessage("Notificación enviada a la PS3.");
+  }
+</script>
 </body>
 </html>
