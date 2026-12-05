@@ -50,7 +50,7 @@ h1, h2, h3, .serif-title {
 
 header {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 .emblem {
@@ -96,7 +96,7 @@ header p {
   justify-content: center;
   align-items: center;
   gap: 0.5rem;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.25rem;
   position: relative;
   max-width: 600px;
   width: 100%;
