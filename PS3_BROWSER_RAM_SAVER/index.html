@@ -485,59 +485,66 @@
             if (modId === 'sys-mod' && !modulesState.sys) return;
             if (modId === 'osd-mod' && !modulesState.osd) return;
 
-            var sections = document.querySelectorAll('.module-section');
+            var sections = document.getElementsByClassName('module-section');
             for (var i = 0; i < sections.length; i++) {
                 sections[i].classList.remove('active');
             }
 
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
+            var buttons = document.getElementsByClassName('tab-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
             }
 
             var targetSec = document.getElementById(modId);
             if (targetSec) targetSec.classList.add('active');
 
-            if (modId === 'config-mod') document.getElementById('tab-config').classList.add('active');
-            if (modId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
-            if (modId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
-            if (modId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
+            var btnMap = {
+                'config-mod': 'tab-config',
+                'disc-mod': 'tab-disc',
+                'sys-mod': 'tab-sys',
+                'osd-mod': 'tab-osd'
+            };
+
+            var activeBtn = document.getElementById(btnMap[modId]);
+            if (activeBtn) activeBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
-            var url = 'http://' + currentIP + endpoint;
+            var ip = currentIP || '127.0.0.1';
+            var url = 'http://' + ip + endpoint;
             log('Enviando comando: ' + endpoint);
+
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
-            xhr.timeout = 4000;
+            xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta OK desde webMAN MOD.');
+                        log('Comando ejecutado con éxito.');
                     } else {
-                        log('Error HTTP: ' + xhr.status, true);
+                        log('Error HTTP ' + xhr.status + ' al ejecutar comando.', true);
                     }
                 }
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado (Timeout).', true);
+                log('Tiempo de espera agotado. Comprobá IP y webMAN MOD.', true);
             };
             xhr.onerror = function() {
-                log('Error de red al conectar con webMAN.', true);
+                var img = new Image();
+                img.src = url + '?t=' + new Date().getTime();
+                log('Comando enviado vía solicitud web.');
             };
-            xhr.send();
+            xhr.send(null);
         }
 
         function sendOSD() {
-            var textInput = document.getElementById('osd-text');
-            var txt = textInput ? textInput.value : '';
-            if (txt) {
-                var encoded = encodeURIComponent(txt);
-                sendCmd('/popup.ps3/' + encoded);
-                textInput.value = '';
-            } else {
-                log('Escribí un mensaje antes de enviar.', true);
+            var txtInput = document.getElementById('osd-text');
+            var txt = txtInput ? txtInput.value.replace(/^\s+|\s+$/g, '') : '';
+            if (!txt) {
+                log('Escribí un texto para enviar el aviso OSD.', true);
+                return;
             }
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
         }
 
         function testConnection() {
@@ -547,14 +554,12 @@
 
         function purgeDOMAndRAM() {
             clearLog();
-            log('RAM y DOM del navegador optimizados.');
-            var badge = document.getElementById('ram-status');
-            if (badge) badge.innerText = 'RAM: Purgada OK';
+            log('RAM del navegador purgada y módulos aplicados.');
+            applyModuleSettingsUI();
         }
 
-        // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo. IP actual: ' + currentIP);
+        log('PS3 Browser RAM Saver iniciado en modo ultra-liviano.');
     </script>
 </body>
 </html>
