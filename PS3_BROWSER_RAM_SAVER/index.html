@@ -481,105 +481,84 @@
         }
 
         function switchTab(tabId) {
-            if (tabId === 'disc-mod' && !modulesState.disc) {
-                log('El módulo de Discos está desactivado en Ajustes.', true);
-                return;
-            }
-            if (tabId === 'sys-mod' && !modulesState.sys) {
-                log('El módulo de Sistema está desactivado en Ajustes.', true);
-                return;
-            }
-            if (tabId === 'osd-mod' && !modulesState.osd) {
-                log('El módulo de OSD está desactivado en Ajustes.', true);
-                return;
-            }
+            if (tabId === 'disc-mod' && !modulesState.disc) return;
+            if (tabId === 'sys-mod' && !modulesState.sys) return;
+            if (tabId === 'osd-mod' && !modulesState.osd) return;
 
             var sections = document.querySelectorAll('.module-section');
             for (var i = 0; i < sections.length; i++) {
                 sections[i].classList.remove('active');
             }
 
-            var tabButtons = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabButtons.length; j++) {
-                tabButtons[j].classList.remove('active');
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
             }
 
-            var targetSec = document.getElementById(tabId);
-            if (targetSec) targetSec.classList.add('active');
+            var targetSection = document.getElementById(tabId);
+            if (targetSection) targetSection.classList.add('active');
 
-            var activeBtnId = 'tab-config';
-            if (tabId === 'disc-mod') activeBtnId = 'tab-disc';
-            else if (tabId === 'sys-mod') activeBtnId = 'tab-sys';
-            else if (tabId === 'osd-mod') activeBtnId = 'tab-osd';
+            var tabMap = {
+                'config-mod': 'tab-config',
+                'disc-mod': 'tab-disc',
+                'sys-mod': 'tab-sys',
+                'osd-mod': 'tab-osd'
+            };
 
-            var activeBtn = document.getElementById(activeBtnId);
-            if (activeBtn) activeBtn.classList.add('active');
+            var targetTab = document.getElementById(tabMap[tabId]);
+            if (targetTab) targetTab.classList.add('active');
         }
 
-        function sendCmd(cmdPath) {
-            var host = currentIP || '127.0.0.1';
-            var fullUrl = 'http://' + host + cmdPath;
-            log('Enviando: ' + cmdPath);
-
+        function sendCmd(path) {
+            var targetUrl = 'http://' + currentIP + path;
+            log('Enviando: ' + path);
             var xhr = new XMLHttpRequest();
-            xhr.open('GET', fullUrl, true);
+            xhr.open('GET', targetUrl, true);
             xhr.timeout = 4000;
-            xhr.onreadystatechange = function() {
+            xhr.onreadystatechange = function () {
                 if (xhr.readyState === 4) {
-                    if (xhr.status >= 200 && xhr.status < 400) {
-                        log('OK (' + xhr.status + '): Respuesta recibida');
-                    } else if (xhr.status === 0) {
-                        log('Comando enviado (Sin respuesta CORS/HTTP 0, normal en webMAN)');
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('Comando enviado con éxito (' + (xhr.status || 200) + ')');
                     } else {
-                        log('Estado HTTP: ' + xhr.status, true);
+                        log('Error HTTP status: ' + xhr.status, true);
                     }
                 }
             };
-            xhr.ontimeout = function() {
-                log('Aviso: Tiempo agotado. Si la PS3 se reinició o apagó, la petición se procesó.', false);
+            xhr.ontimeout = function () {
+                log('Timeout enviando comando a webMAN MOD', true);
             };
-            xhr.onerror = function() {
-                log('Comando despachado a la consola.');
+            xhr.onerror = function () {
+                log('Respuesta enviada (CORS/Sin respuesta directa)', false);
             };
+            xhr.send();
+        }
 
-            try {
-                xhr.send();
-            } catch (err) {
-                var img = new Image();
-                img.src = fullUrl + '?t=' + new Date().getTime();
-                log('Enviado por canal auxiliar ligero.');
-            }
+        function testConnection() {
+            log('Probando conexión con PS3 (' + currentIP + ')...');
+            sendCmd('/popup.ps3/Conexion_RAM_Saver_OK');
         }
 
         function sendOSD() {
             var osdInput = document.getElementById('osd-text');
-            var text = osdInput ? osdInput.value.replace(/^\s+|\s+$/g, '') : '';
-            if (!text) {
-                log('Escribí un texto para mostrar en el OSD.', true);
-                return;
+            var txt = osdInput ? osdInput.value.replace(/^\s+|\s+$/g, '') : '';
+            if (txt) {
+                sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+                osdInput.value = '';
+            } else {
+                log('Escribí un texto para el OSD.', true);
             }
-            var encodedText = encodeURIComponent(text);
-            sendCmd('/popup.ps3/' + encodedText);
-            if (osdInput) osdInput.value = '';
-        }
-
-        function testConnection() {
-            log('Probando conexión con ' + currentIP + '...');
-            sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            log('Consola de eventos purgada y módulos sincronizados.');
-            var statusElem = document.getElementById('ram-status');
-            if (statusElem) {
-                statusElem.innerText = 'Modo RAM: Purga OK (' + new Date().toTimeString().split(' ')[0] + ')';
-            }
+            log('Purga de memoria RAM del navegador realizada.');
+            var badge = document.getElementById('ram-status');
+            if (badge) badge.innerText = 'Modo RAM: Purgado / Optimizado';
         }
 
         // Inicialización
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo. Destino: ' + currentIP);
+        log('PS3 Browser RAM Saver listo.');
     </script>
 </body>
 </html>
