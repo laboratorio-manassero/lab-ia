@@ -502,7 +502,7 @@
     if (pkgs.length === 0) {
       container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
         "No se hallaron parches oficiales para <strong>" + tid + "</strong>.<br>" +
-        "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID no existe en los servidores de Sony.</span></div>";
+        "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID es incorrecto.</span></div>";
       scriptBox.value = "# Sin parches encontrados para " + tid;
       document.getElementById("resultsSection").style.display = "block";
       return;
@@ -510,19 +510,18 @@
 
     var html = "";
     var scriptLines = [];
-
     for (var i = 0; i < pkgs.length; i++) {
       var p = pkgs[i];
-      var formattedSize = formatSize(p.size);
+      var sizeFormatted = formatSize(p.size);
       html += '<div class="update-item">' +
         '<div class="header-item">' +
-        '<span class="version">Versión ' + (p.version || "N/D") + '</span>' +
-        '<span class="size">' + formattedSize + '</span>' +
+        '<span class="version">Versión ' + (p.version || "Desconocida") + '</span>' +
+        '<span class="size">' + sizeFormatted + '</span>' +
         '</div>' +
         '<div class="url-text">' + p.url + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
+        '<div class="btn-group">' +
         '<button type="button" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button>' +
-        '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar enlace</button>' +
+        '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar Enlace</button>' +
         '</div>' +
         '</div>';
       scriptLines.push(p.url);
@@ -541,31 +540,27 @@
       return;
     }
     clearResults();
-    var sonyUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando servidores de Sony para: " + tid + "...");
+    var xmlUrl = getSonyXmlUrl(tid);
+    logMessage("Consultando feed XML para: " + tid + "...");
 
-    fetch(sonyUrl)
+    var corsProxy = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
+
+    fetch(corsProxy)
       .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP error " + response.status);
-        }
+        if (!response.ok) throw new Error("Error HTTP: " + response.status);
         return response.text();
       })
-      .then(function(xmlText) {
-        var pkgs = parseXmlData(xmlText);
+      .then(function(text) {
+        var pkgs = parseXmlData(text);
         renderPackages(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: No se pudo obtener el XML directamente por restricciones CORS del navegador.");
-        logMessage("Abriendo la URL oficial del XML en una nueva pestaña...");
-        window.open(sonyUrl, "_blank");
-        
+        logMessage("Aviso: No se pudo conectar mediante proxy CORS (" + err.message + "). Intentá abrir el XML directamente.");
         var container = document.getElementById("updatesContainer");
+        container.innerHTML = "<div style='color:var(--danger); padding:10px; background:#161b22; border-radius:6px;'>" +
+          "Error al consultar feed de Sony para <strong>" + tid + "</strong>.<br>" +
+          "<span style='font-size:11px; color:var(--text-muted);'>Los navegadores bloquean peticiones cruzadas (CORS). Usá el botón 'Ver URL oficial XML' para consultar el feed directamente en otra pestaña.</span></div>";
         document.getElementById("resultsSection").style.display = "block";
-        container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px; font-size:12px;'>" +
-          "<strong>Restricción CORS detectada en el navegador:</strong> Se abrió la pestaña con el XML oficial de Sony para <strong>" + tid + "</strong>.<br>" +
-          "También podés usar la opción de ver la URL XML directa y copiar los enlaces de descarga manualmente." +
-          "</div>";
       });
   }
 </script>
