@@ -479,58 +479,53 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var tabMap = {
+            var btnMap = {
                 'config-mod': 'tab-config',
                 'disc-mod': 'tab-disc',
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
-            var targetTab = document.getElementById(tabMap[tabId]);
-            if (targetTab) targetTab.classList.add('active');
+            var targetBtn = document.getElementById(btnMap[tabId]);
+            if (targetBtn) targetBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
             var url = 'http://' + currentIP + endpoint;
-            log('Enviando: ' + endpoint);
+            log('Enviando comando: ' + endpoint);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta OK (' + endpoint + ')');
-                    } else {
-                        log('Error HTTP ' + xhr.status + ' al ejecutar ' + endpoint, true);
-                    }
+            xhr.onload = function() {
+                if (xhr.status === 200 || xhr.status === 0) {
+                    log('Respuesta OK (' + xhr.status + ')');
+                } else {
+                    log('Error en respuesta: Status ' + xhr.status, true);
                 }
             };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con PS3', true);
-            };
             xhr.onerror = function() {
-                log('Error de conexión con ' + url, true);
+                log('Error de red enviando: ' + endpoint, true);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado (Timeout)', true);
             };
             xhr.send();
         }
 
         function sendOSD() {
-            var input = document.getElementById('osd-text');
-            var text = input ? input.value.trim() : '';
-            if (!text) {
-                log('Escribí un texto para enviar por OSD.', true);
-                return;
+            var txt = document.getElementById('osd-text').value.trim();
+            if (txt) {
+                sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+                document.getElementById('osd-text').value = '';
+            } else {
+                log('Escribí un texto para el OSD.', true);
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            if (input) input.value = '';
         }
 
         function testConnection() {
-            saveIP();
-            log('Probando conexión con PS3 (' + currentIP + ')...');
+            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
             sendCmd('/cpursx.ps3');
         }
 
-        // Inicializar UI al cargar
         applyModuleSettingsUI();
         purgeDOMAndRAM();
     </script>
