@@ -491,6 +491,81 @@
     logMessage("Resultados limpiados.");
   }
 
+  function displayFoundPackages(packages) {
+    currentFoundPkgs = packages;
+    var container = document.getElementById("updatesContainer");
+    var resultsSection = document.getElementById("resultsSection");
+    var badge = document.getElementById("patchCountBadge");
+    var scriptBox = document.getElementById("downloadScript");
+
+    container.innerHTML = "";
+    badge.textContent = packages.length + " parche" + (packages.length !== 1 ? "s" : "");
+
+    if (packages.length === 0) {
+      logMessage("No se encontraron parches ni actualizaciones para este Title ID (o el juego no requiere parches).");
+      resultsSection.style.display = "none";
+      return;
+    }
+
+    var scriptLines = [];
+
+    packages.forEach(function(pkg, idx) {
+      scriptLines.push(pkg.url);
+
+      var item = document.createElement("div");
+      item.className = "update-item";
+
+      var header = document.createElement("div");
+      header.className = "header-item";
+
+      var verSpan = document.createElement("span");
+      verSpan.className = "version";
+      verSpan.textContent = "Parche v" + (pkg.version || "1.00") + " [#" + (idx + 1) + "]";
+
+      var sizeSpan = document.createElement("span");
+      sizeSpan.className = "size";
+      sizeSpan.textContent = formatSize(pkg.size);
+
+      header.appendChild(verSpan);
+      header.appendChild(sizeSpan);
+
+      var urlDiv = document.createElement("div");
+      urlDiv.className = "url-text";
+      urlDiv.textContent = pkg.url;
+
+      var btnRow = document.createElement("div");
+      btnRow.className = "btn-group";
+
+      var dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "primary";
+      dlBtn.textContent = "Descargar PKG";
+      dlBtn.onclick = function() {
+        window.open(pkg.url, "_blank");
+      };
+
+      var copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.textContent = "Copiar Enlace";
+      copyBtn.onclick = function() {
+        copyText(pkg.url);
+      };
+
+      btnRow.appendChild(dlBtn);
+      btnRow.appendChild(copyBtn);
+
+      item.appendChild(header);
+      item.appendChild(urlDiv);
+      item.appendChild(btnRow);
+
+      container.appendChild(item);
+    });
+
+    scriptBox.value = scriptLines.join("\n");
+    resultsSection.style.display = "block";
+    logMessage("Se encontraron " + packages.length + " actualización(es).");
+  }
+
   function lookupUpdates() {
     var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
     if (!tid || tid.length !== 9) {
@@ -511,72 +586,16 @@
         return response.text();
       })
       .then(function(xmlText) {
-        if (!xmlText || (xmlText.indexOf("<packages") === -1 && xmlText.indexOf("<package") === -1)) {
-          throw new Error("Estructura XML vacía o no encontrada.");
-        }
-        var pkgs = parseXmlData(xmlText);
-        document.getElementById("resultsSection").style.display = "block";
-        renderPackages(pkgs, tid);
-        logMessage("¡Consulta finalizada! Se encontraron " + pkgs.length + " parches.");
-        notifyOSD("Actualizaciones encontradas para " + tid);
+        var packages = parseXmlData(xmlText);
+        displayFoundPackages(packages);
       })
       .catch(function(err) {
-        logMessage("Aviso: " + err.message + ". Probando proxy alternativo...");
-        var proxyAlt = "https://corsproxy.io/?" + encodeURIComponent(sonyUrl);
-        fetch(proxyAlt)
-          .then(function(res) { return res.text(); })
-          .then(function(xmlText2) {
-            var pkgs2 = parseXmlData(xmlText2);
-            document.getElementById("resultsSection").style.display = "block";
-            renderPackages(pkgs2, tid);
-            logMessage("¡Consulta exitosa vía proxy alternativo!");
-            notifyOSD("Actualizaciones encontradas para " + tid);
-          })
-          .catch(function(e2) {
-            logMessage("No se pudo obtener el feed XML. Verificá tu conexión o el Title ID ingresado.");
-            alert("No se pudieron cargar las actualizaciones. Probá usando el botón 'Ver URL oficial XML'.");
-          });
+        logMessage("Consulta por proxy fallida (" + err.message + "). Podés abrir la URL XML directa.");
+        var confirmDirect = confirm("No se pudo obtener el XML automáticamente mediante proxy CORS.\n¿Querés abrir el archivo XML oficial de Sony directamente en una ventana nueva?");
+        if (confirmDirect) {
+          generateDirectXmlUrl();
+        }
       });
-  }
-
-  function renderPackages(pkgs, tid) {
-    currentFoundPkgs = pkgs;
-    var container = document.getElementById("updatesContainer");
-    var badge = document.getElementById("patchCountBadge");
-    var scriptBox = document.getElementById("downloadScript");
-
-    badge.textContent = pkgs.length + (pkgs.length === 1 ? " parche" : " parches");
-
-    if (pkgs.length === 0) {
-      container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
-        "No se hallaron parches oficiales para <strong>" + tid + "</strong>.<br>" +
-        "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID es incorrecto.</span></div>";
-      scriptBox.value = "# Sin enlaces para generar";
-      return;
-    }
-
-    var html = "";
-    var scriptLines = [];
-
-    for (var i = 0; i < pkgs.length; i++) {
-      var p = pkgs[i];
-      var readableSize = formatSize(p.size);
-      html += '<div class="update-item">' +
-        '<div class="header-item">' +
-        '<span class="version">Versión ' + (p.version || "N/D") + '</span>' +
-        '<span class="size">' + readableSize + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + p.url + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
-        '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar enlace PKG</button>' +
-        '<a href="' + p.url + '" target="_blank" style="text-decoration:none;"><button type="button" class="primary">Descargar PKG</button></a>' +
-        '</div>' +
-        '</div>';
-      scriptLines.push(p.url);
-    }
-
-    container.innerHTML = html;
-    scriptBox.value = scriptLines.join("\n");
   }
 </script>
 </body>
