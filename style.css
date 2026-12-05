@@ -170,6 +170,7 @@ header p {
   transform: scale(0.98);
 }
 
+/* Vista PC: Grilla multi-columna equilibrada */
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -269,6 +270,7 @@ header p {
   }
 }
 
+/* Vista Celular: Una columna cómoda, táctil y cero desborde horizontal */
 @media (max-width: 640px) {
   body {
     padding: 1.5rem 0.85rem;
