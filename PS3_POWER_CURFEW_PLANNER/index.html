@@ -299,18 +299,18 @@
   </footer>
 
   <script>
-    let activeMode = 'curfew';
-    let timerInterval = null;
-    let targetTimestamp = null;
-    let alert15Sent = false;
-    let alert5Sent = false;
-    let alert1Sent = false;
+    var activeMode = 'curfew';
+    var timerInterval = null;
+    var targetTimestamp = null;
+    var alert15Sent = false;
+    var alert5Sent = false;
+    var alert1Sent = false;
 
     function loadSavedConfig() {
       try {
-        const savedIp = localStorage.getItem('ps3_ip');
+        var savedIp = localStorage.getItem('ps3_ip');
         if (savedIp) document.getElementById('ps3Ip').value = savedIp;
-        const savedPort = localStorage.getItem('ps3_port');
+        var savedPort = localStorage.getItem('ps3_port');
         if (savedPort) document.getElementById('ps3Port').value = savedPort;
       } catch (e) {}
     }
@@ -324,43 +324,49 @@
 
     function getBaseUrl() {
       saveConfig();
-      const ip = document.getElementById('ps3Ip').value.trim() || 'localhost';
-      const port = document.getElementById('ps3Port').value.trim() || '80';
+      var ip = document.getElementById('ps3Ip').value.trim() || 'localhost';
+      var port = document.getElementById('ps3Port').value.trim() || '80';
       return 'http://' + ip + (port !== '80' ? ':' + port : '');
     }
 
-    function log(msg, type = '') {
-      const c = document.getElementById('logConsole');
+    function log(msg, type) {
+      type = type || '';
+      var c = document.getElementById('logConsole');
       if (!c) return;
-      const time = new Date().toLocaleTimeString('es-AR', { hour12: false });
-      const line = document.createElement('div');
+      var now = new Date();
+      var h = String(now.getHours()).padStart(2, '0');
+      var m = String(now.getMinutes()).padStart(2, '0');
+      var s = String(now.getSeconds()).padStart(2, '0');
+      var time = h + ':' + m + ':' + s;
+      var line = document.createElement('div');
       line.className = 'log-line ' + type;
-      line.textContent = `[${time}] ${msg}`;
+      line.textContent = '[' + time + '] ' + msg;
       c.appendChild(line);
       c.scrollTop = c.scrollHeight;
     }
 
     function clearLog() {
-      const c = document.getElementById('logConsole');
+      var c = document.getElementById('logConsole');
       if (c) {
         c.innerHTML = '';
         log('Registro reiniciado.');
       }
     }
 
-    function sendWebmanCommand(endpoint, successText, logType = '') {
-      const url = getBaseUrl() + endpoint;
+    function sendWebmanCommand(endpoint, successText, logType) {
+      logType = logType || '';
+      var url = getBaseUrl() + endpoint;
       fetch(url, { mode: 'no-cors' })
-        .then(() => {
+        .then(function() {
           if (successText) log(successText, logType);
         })
-        .catch(() => {
+        .catch(function() {
           if (successText) log('Envío realizado hacia: ' + endpoint, logType);
         });
     }
 
     function sendOsdMessage(msg) {
-      const encoded = encodeURIComponent(msg);
+      var encoded = encodeURIComponent(msg);
       sendWebmanCommand('/popup.ps3/' + encoded, 'OSD enviado: "' + msg + '"');
     }
 
@@ -377,17 +383,17 @@
     }
 
     function startCurfew() {
-      const now = new Date();
+      var now = new Date();
       if (activeMode === 'curfew') {
-        const timeVal = document.getElementById('curfewTime').value;
+        var timeVal = document.getElementById('curfewTime').value;
         if (!timeVal) {
           alert('Por favor definí una hora válida para el toque de queda.');
           return;
         }
-        const parts = timeVal.split(':').map(Number);
-        const hours = parts[0];
-        const minutes = parts[1];
-        const target = new Date();
+        var parts = timeVal.split(':').map(Number);
+        var hours = parts[0];
+        var minutes = parts[1];
+        var target = new Date();
         target.setHours(hours, minutes, 0, 0);
         
         if (target.getTime() <= now.getTime()) {
@@ -395,7 +401,7 @@
         }
         targetTimestamp = target.getTime();
       } else {
-        const mins = parseInt(document.getElementById('durationMinutes').value, 10);
+        var mins = parseInt(document.getElementById('durationMinutes').value, 10);
         if (isNaN(mins) || mins <= 0) {
           alert('Por favor ingresá un número de minutos válido.');
           return;
@@ -412,11 +418,15 @@
       document.getElementById('statusLabel').textContent = 'Planificador ACTIVO - Supervisando';
       document.getElementById('statusLabel').style.color = '#38bdf8';
 
-      const targetDate = new Date(targetTimestamp);
-      document.getElementById('targetLabel').textContent = 'Apagado programado: ' + targetDate.toLocaleTimeString('es-AR', { hour12: false });
+      var targetDate = new Date(targetTimestamp);
+      var th = String(targetDate.getHours()).padStart(2, '0');
+      var tm = String(targetDate.getMinutes()).padStart(2, '0');
+      var ts = String(targetDate.getSeconds()).padStart(2, '0');
+      var targetFormatted = th + ':' + tm + ':' + ts;
+      document.getElementById('targetLabel').textContent = 'Apagado programado: ' + targetFormatted;
 
-      log('Planificador iniciado. Límite fijado para las ' + targetDate.toLocaleTimeString('es-AR', { hour12: false }));
-      sendOsdMessage('[Toque de Queda] Planificador activado. Límite: ' + targetDate.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false }));
+      log('Planificador iniciado. Límite fijado para las ' + targetFormatted);
+      sendOsdMessage('[Toque de Queda] Planificador activado. Límite: ' + th + ':' + tm);
 
       clearInterval(timerInterval);
       updateTimer();
@@ -442,12 +452,15 @@
         return;
       }
       targetTimestamp += (minutesToAdd * 60 * 1000);
-      const targetDate = new Date(targetTimestamp);
-      document.getElementById('targetLabel').textContent = 'Nuevo apagado: ' + targetDate.toLocaleTimeString('es-AR', { hour12: false });
-      log(`Sesión extendida en +${minutesToAdd} minutos.`, 'warn');
-      sendOsdMessage(`[Toque de Queda] +${minutesToAdd} minutos extra concedidos`);
+      var targetDate = new Date(targetTimestamp);
+      var th = String(targetDate.getHours()).padStart(2, '0');
+      var tm = String(targetDate.getMinutes()).padStart(2, '0');
+      var ts = String(targetDate.getSeconds()).padStart(2, '0');
+      document.getElementById('targetLabel').textContent = 'Nuevo apagado: ' + th + ':' + tm + ':' + ts;
+      log('Sesión extendida en +' + minutesToAdd + ' minutos.', 'warn');
+      sendOsdMessage('[Toque de Queda] +' + minutesToAdd + ' minutos extra concedidos');
       
-      const diffSec = Math.floor((targetTimestamp - Date.now()) / 1000);
+      var diffSec = Math.floor((targetTimestamp - Date.now()) / 1000);
       if (diffSec > 900) alert15Sent = false;
       if (diffSec > 300) alert5Sent = false;
       if (diffSec > 60) alert1Sent = false;
@@ -463,12 +476,12 @@
       log('Límite de tiempo alcanzado. Iniciando apagado seguro...', 'alert');
       sendOsdMessage('[Toque de Queda] ¡Tiempo finalizado! Apagando consola...');
 
-      const unmountChecked = document.getElementById('unmountDisc').checked;
+      var unmountChecked = document.getElementById('unmountDisc').checked;
       if (unmountChecked) {
         sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado para proteger savegames.', 'warn');
       }
 
-      setTimeout(() => {
+      setTimeout(function() {
         sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a webMAN MOD.', 'alert');
         stopCurfew();
       }, 3000);
@@ -477,8 +490,8 @@
     function updateTimer() {
       if (!targetTimestamp) return;
 
-      const now = Date.now();
-      const diffSec = Math.floor((targetTimestamp - now) / 1000);
+      var now = Date.now();
+      var diffSec = Math.floor((targetTimestamp - now) / 1000);
 
       if (diffSec <= 0) {
         document.getElementById('countdownTimer').textContent = '00:00:00';
@@ -486,30 +499,34 @@
         return;
       }
 
-      const h = Math.floor(diffSec / 3600);
-      const m = Math.floor((diffSec % 3600) / 60);
-      const s = diffSec % 60;
+      var h = Math.floor(diffSec / 3600);
+      var m = Math.floor((diffSec % 3600) / 60);
+      var s = diffSec % 60;
+      document.getElementById('countdownTimer').textContent =
+        String(h).padStart(2, '0') + ':' +
+        String(m).padStart(2, '0') + ':' +
+        String(s).padStart(2, '0');
 
-      const fmt = [h, m, s].map(v => String(v).padStart(2, '0')).join(':');
-      document.getElementById('countdownTimer').textContent = fmt;
+      var do15 = document.getElementById('notify15').checked;
+      var do5 = document.getElementById('notify5').checked;
+      var do1 = document.getElementById('notify1').checked;
 
-      // Alertas previas escalonadas
-      if (document.getElementById('notify15').checked && diffSec <= 900 && !alert15Sent) {
+      if (do15 && !alert15Sent && diffSec <= 900 && diffSec > 300) {
         alert15Sent = true;
-        log('Aviso 15 minutos enviado.', 'warn');
-        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de sesión.');
+        log('Aviso preventivo emitido: quedan 15 minutos.', 'warn');
+        sendOsdMessage('[Toque de Queda] Atención: Quedan 15 minutos de sesión');
       }
 
-      if (document.getElementById('notify5').checked && diffSec <= 300 && !alert5Sent) {
+      if (do5 && !alert5Sent && diffSec <= 300 && diffSec > 60) {
         alert5Sent = true;
-        log('Aviso 5 minutos enviado.', 'alert');
-        sendOsdMessage('[Toque de Queda] Atención: Guarde su partida (quedan 5 min).');
+        log('Aviso crítico emitido: quedan 5 minutos. Guardar partida.', 'warn');
+        sendOsdMessage('[Toque de Queda] Guardá tu partida: Quedan 5 minutos');
       }
 
-      if (document.getElementById('notify1').checked && diffSec <= 60 && !alert1Sent) {
+      if (do1 && !alert1Sent && diffSec <= 60) {
         alert1Sent = true;
-        log('Aviso 1 minuto enviado.', 'alert');
-        sendOsdMessage('[Toque de Queda] 1 minuto restante para el apagado.');
+        log('Aviso final emitido: 1 minuto restante para el apagado.', 'alert');
+        sendOsdMessage('[Toque de Queda] 1 MINUTO RESTANTE. Apagando en breve');
       }
     }
   </script>
