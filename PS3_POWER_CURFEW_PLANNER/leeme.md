@@ -13,6 +13,6 @@ Cómo se usa:
 
 Precauciones:
 - webMAN MOD debe tener activado su servidor web integrado (puerto por defecto 80).
-- La utilidad utiliza peticiones HTTP no bloqueantes mediante `fetch(..., { mode: 'no-cors' })`, lo cual asegura compatibilidad total entre distintos navegadores locales y el navegador de PS3.
-- Ningún comando modifica archivos de sistema (dev_blind o flash). Todo el ciclo se basa en los endpoints nativos de webMAN MOD (`/popup.ps3`, `/mount.ps3/unmount` y `/shutdown.ps3`).
+- La utilidad utiliza peticiones HTTP no bloqueantes mediante `fetch(..., { mode: 'no-cors' })`, lo cual asegura compatibilidad total entre distintos navegadores locales, celulares y el navegador de PS3.
+- Ningún comando modifica archivos de sistema (dev_blind o flash). Todo el ciclo se basa en los endpoints nativos y seguros de webMAN MOD (`/popup.ps3`, `/mount.ps3/unmount` y `/shutdown.ps3`).
 - Al abrirla directamente en el navegador de PS3, se recomienda deshabilitar el guardado de historial y cookies para maximizar la memoria RAM disponible del XMB.
