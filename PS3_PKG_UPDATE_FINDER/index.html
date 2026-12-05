@@ -501,34 +501,28 @@
         "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID no tiene un XML publicado por Sony.</span>" +
         "</div>";
       scriptBox.value = "";
-      return;
-    }
-
-    var html = "";
-    var scriptLines = [];
-
-    for (var i = 0; i < pkgs.length; i++) {
-      var p = pkgs[i];
-      var sizeFormatted = formatSize(p.size);
-      scriptLines.push(p.url);
-      
-      html += '<div class="update-item">' +
-        '<div class="header-item">' +
-          '<span class="version">Versión ' + (p.version || "Desconocida") + '</span>' +
-          '<span class="size">' + sizeFormatted + '</span>' +
-        '</div>' +
-        '<div class="url-text">' + p.url + '</div>' +
-        '<div class="btn-group" style="margin-top:4px;">' +
+    } else {
+      var html = "";
+      var scriptLines = [];
+      for (var j = 0; j < pkgs.length; j++) {
+        var p = pkgs[j];
+        html += '<div class="update-item">' +
+          '<div class="header-item">' +
+          '<span class="version">Versión ' + (p.version || 'Actualización') + '</span>' +
+          '<span class="size">' + formatSize(p.size) + '</span>' +
+          '</div>' +
+          '<div class="url-text">' + p.url + '</div>' +
+          '<div class="btn-group">' +
           '<button type="button" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button>' +
           '<button type="button" onclick="copyText(\'' + p.url + '\')">Copiar enlace</button>' +
-        '</div>' +
-      '</div>';
+          '</div>' +
+          '</div>';
+        scriptLines.push(p.url);
+      }
+      container.innerHTML = html;
+      scriptBox.value = scriptLines.join("\n");
     }
-
-    container.innerHTML = html;
-    scriptBox.value = scriptLines.join("\n");
     document.getElementById("resultsSection").style.display = "block";
-    logMessage("Se encontraron " + pkgs.length + " actualizaciones para " + tid + ".");
   }
 
   function lookupUpdates() {
@@ -537,33 +531,24 @@
       alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
       return;
     }
+    var targetUrl = getSonyXmlUrl(tid);
+    logMessage("Consultando feed oficial para: " + tid + "...");
 
-    clearResults();
-    logMessage("Consultando servidor oficial para Title ID: " + tid + "...");
-    
-    var xmlUrl = getSonyXmlUrl(tid);
-    
-    fetch(xmlUrl)
+    fetch(targetUrl)
       .then(function(response) {
         if (!response.ok) {
-          throw new Error("HTTP error! status: " + response.status);
+          throw new Error("HTTP " + response.status + " - No se encontró el XML o Title ID inválido.");
         }
         return response.text();
       })
-      .then(function(text) {
-        var pkgs = parseXmlData(text);
+      .then(function(xmlText) {
+        var pkgs = parseXmlData(xmlText);
+        logMessage("¡Consulta exitosa! Se encontraron " + pkgs.length + " parches.");
         renderPackages(pkgs, tid);
       })
-      .catch(function(error) {
-        logMessage("Aviso: Falló la consulta directa por CORS del navegador (" + error.message + "). Intentando método alternativo...");
-        var container = document.getElementById("updatesContainer");
-        document.getElementById("resultsSection").style.display = "block";
-        container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
-          "<strong>Restricción CORS del Navegador detectada.</strong><br>" +
-          "Los navegadores modernos bloquean peticiones directas a servidores externos sin cabeceras CORS.<br>" +
-          "Podés abrir el feed XML oficial directamente haciendo clic en el botón de abajo:<br><br>" +
-          "<a href='" + xmlUrl + "' target='_blank' style='color:var(--accent);'>Abrir feed XML oficial de Sony</a>" +
-          "</div>";
+      .catch(function(err) {
+        logMessage("Aviso: " + err.message + "\nIntentá usar 'Ver URL oficial XML' si el navegador bloquea la consulta directa por CORS.");
+        alert("No se pudo obtener el XML automáticamente debido a restricciones de seguridad del navegador (CORS). Podés usar el botón 'Ver URL oficial XML' para abrirlo directamente.");
       });
   }
 
@@ -573,8 +558,8 @@
       alert("Por favor ingresá la IP de tu PS3.");
       return;
     }
-    notifyOSD("Lista de enlaces de PKG copiada / lista para descargar.");
-    logMessage("Notificación enviada a la PS3.");
+    notifyOSD("PKG Update Finder: Enlaces listos para descargar.");
+    logMessage("Notificación OSD enviada a la PS3.");
   }
 </script>
 </body>
