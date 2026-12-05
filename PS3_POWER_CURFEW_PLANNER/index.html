@@ -332,6 +332,7 @@
 
     function log(msg, type = '') {
       const c = document.getElementById('logConsole');
+      if (!c) return;
       const time = new Date().toLocaleTimeString('es-AR', { hour12: false });
       const line = document.createElement('div');
       line.className = 'log-line ' + type;
@@ -341,8 +342,11 @@
     }
 
     function clearLog() {
-      document.getElementById('logConsole').innerHTML = '';
-      log('Registro reiniciado.');
+      const c = document.getElementById('logConsole');
+      if (c) {
+        c.innerHTML = '';
+        log('Registro reiniciado.');
+      }
     }
 
     function sendWebmanCommand(endpoint, successText, logType = '') {
@@ -446,7 +450,7 @@
       document.getElementById('targetLabel').textContent = 'Nuevo apagado: ' + targetDate.toLocaleTimeString('es-AR', { hour12: false });
       log(`Sesión extendida en +${minutesToAdd} minutos.`, 'warn');
       sendOsdMessage(`[Toque de Queda] +${minutesToAdd} minutos extra concedidos`);
-      // Si la alerta de 1m o 5m ya se había disparado, permitir que se vuelva a disparar si ahora queda más tiempo
+      
       const diffSec = Math.floor((targetTimestamp - Date.now()) / 1000);
       if (diffSec > 900) alert15Sent = false;
       if (diffSec > 300) alert5Sent = false;
@@ -473,67 +477,53 @@
       const fmt = (v) => String(v).padStart(2, '0');
       document.getElementById('countdownTimer').textContent = `${fmt(hours)}:${fmt(mins)}:${fmt(secs)}`;
 
-      // Comprobación de avisos preventivos
-      const do15 = document.getElementById('notify15').checked;
-      const do5 = document.getElementById('notify5').checked;
-      const do1 = document.getElementById('notify1').checked;
-
-      if (do15 && !alert15Sent && totalSec <= 900 && totalSec > 300) {
+      // Comprobación escalonada de avisos
+      if (totalSec <= 900 && !alert15Sent && document.getElementById('notify15').checked) {
         alert15Sent = true;
         log('Aviso preventivo emitido: Quedan 15 minutos.', 'warn');
-        sendOsdMessage('ATENCION: Quedan 15 minutos de sesion');
+        sendOsdMessage('[Toque de Queda] ATENCION: Quedan 15 minutos de sesion');
       }
 
-      if (do5 && !alert5Sent && totalSec <= 300 && totalSec > 60) {
+      if (totalSec <= 300 && !alert5Sent && document.getElementById('notify5').checked) {
         alert5Sent = true;
-        log('Aviso preventivo emitido: Guarde su partida (5 minutos restantes).', 'alert');
-        sendOsdMessage('ATENCION: Guarde su partida, 5 min restantes');
+        log('Aviso de guardado emitido: Quedan 5 minutos.', 'warn');
+        sendOsdMessage('[Toque de Queda] GUARDE PARTIDA: Quedan solo 5 minutos');
       }
 
-      if (do1 && !alert1Sent && totalSec <= 60) {
+      if (totalSec <= 60 && !alert1Sent && document.getElementById('notify1').checked) {
         alert1Sent = true;
-        log('Aviso crítico emitido: 1 minuto restante para el apagado.', 'alert');
-        sendOsdMessage('ATENCION: 1 minuto restante para apagado');
+        log('Aviso final emitido: Queda 1 minuto.', 'alert');
+        sendOsdMessage('[Toque de Queda] CERRANDO SESION: 1 minuto para apagar');
       }
     }
 
     function triggerCurfewShutdown() {
-      log('Tiempo límite alcanzado. Iniciando secuencia de apagado seguro...', 'alert');
-      sendOsdMessage('[Toque de Queda] Tiempo concluido. Apagando consola...');
-      
+      log('Límite cumplido. Ejecutando protocolo de apagado.', 'alert');
+      sendOsdMessage('[Toque de Queda] Limite cumplido. Apagando PS3...');
+
       const unmount = document.getElementById('unmountDisc').checked;
       if (unmount) {
-        log('Desmontando juego virtual para preservar savegame...', 'warn');
-        sendWebmanCommand('/mount.ps3/unmount', 'Comando de desmontaje ejecutado.');
+        sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado de forma segura.');
       }
 
+      // Pequeño margen para permitir que webMAN procese el desmontaje antes de apagar
       setTimeout(() => {
-        log('Enviando comando de apagado seguro a webMAN MOD...', 'alert');
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado seguro enviada.');
-        document.getElementById('statusLabel').textContent = 'Consola apagándose...';
-        document.getElementById('statusLabel').style.color = '#ef4444';
-        document.getElementById('btnStart').style.display = 'block';
-        document.getElementById('btnStop').style.display = 'none';
-      }, 3000);
+        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a webMAN MOD.');
+        stopCurfew();
+      }, 2500);
     }
 
     function emergencyShutdown() {
-      if (!confirm('¿Confirmás el apagado inmediato de la PS3?')) return;
-      log('Solicitud de apagado inmediato por el usuario.', 'alert');
-      sendOsdMessage('[Curfew Planner] Apagado inmediato solicitado');
-      const unmount = document.getElementById('unmountDisc').checked;
-      if (unmount) {
-        sendWebmanCommand('/mount.ps3/unmount', 'Desmontando juego previo a apagado.');
-      }
-      setTimeout(() => {
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado seguro enviada.');
-      }, 1500);
+      if (!confirm('¿Deseás apagar la consola inmediatamente?')) return;
+      log('Apagado inmediato solicitado.', 'alert');
+      sendOsdMessage('[Toque de Queda] Apagado manual inmediato...');
+      sendWebmanCommand('/shutdown.ps3', 'Orden de apagado inmediato enviada.');
+      if (timerInterval) stopCurfew();
     }
 
-    // Inicialización
-    window.addEventListener('DOMContentLoaded', () => {
+    window.onload = function() {
       loadSavedConfig();
-    });
+    };
   </script>
 </body>
 </html>
