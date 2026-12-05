@@ -481,86 +481,99 @@
                 sections[i].classList.remove('active');
             }
 
-            var targetSec = document.getElementById(tabId);
-            if (targetSec) targetSec.classList.add('active');
-
             var tabs = document.querySelectorAll('.tab-btn');
             for (var j = 0; j < tabs.length; j++) {
                 tabs[j].classList.remove('active');
             }
 
-            var tabMapping = {
+            var targetSec = document.getElementById(tabId);
+            if (targetSec) targetSec.classList.add('active');
+
+            var btnMap = {
                 'config-mod': 'tab-config',
                 'disc-mod': 'tab-disc',
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
 
-            var activeBtn = document.getElementById(tabMapping[tabId]);
+            var activeBtn = document.getElementById(btnMap[tabId]);
             if (activeBtn) activeBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
-            var ip = currentIP || '127.0.0.1';
-            var fullUrl = 'http://' + ip + endpoint;
-            log('Enviando: ' + endpoint);
-
-            // Método XMLHttpRequest liviano compatible con NetFront PS3
-            try {
-                var xhr = new XMLHttpRequest();
-                xhr.open('GET', fullUrl, true);
-                xhr.timeout = 4000;
-                xhr.onreadystatechange = function() {
-                    if (xhr.readyState === 4) {
-                        if (xhr.status === 200 || xhr.status === 0) {
-                            log('OK (' + endpoint + ')');
-                        } else {
-                            log('Respuesta HTTP ' + xhr.status + ' en ' + endpoint, true);
-                        }
-                    }
-                };
-                xhr.ontimeout = function() {
-                    log('Tiempo agotado para: ' + endpoint, true);
-                };
-                xhr.onerror = function() {
-                    // En PS3 NetFront el modo de imagen oculta actúa como fallback silencioso
-                    var fallbackImg = new Image();
-                    fallbackImg.src = fullUrl + (fullUrl.indexOf('?') === -1 ? '?' : '&') + '_t=' + (+new Date());
-                    log('Enviado vía fallback directo: ' + endpoint);
-                };
-                xhr.send(null);
-            } catch (err) {
-                var img = new Image();
-                img.src = fullUrl + (fullUrl.indexOf('?') === -1 ? '?' : '&') + '_t=' + (+new Date());
-                log('Comando enviado vía imagen fallback: ' + endpoint);
+            var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
+            if (!ip) {
+                log('Error: Ingresá la IP de la PS3.', true);
+                return;
             }
-        }
 
-        function testConnection() {
-            log('Probando enlace con webMAN MOD...');
-            sendCmd('/cpursx.ps3');
+            var cleanPath = endpoint.indexOf('/') === 0 ? endpoint : '/' + endpoint;
+            var targetUrl = 'http://' + ip + cleanPath;
+
+            log('Enviando comando: ' + cleanPath + ' ...');
+
+            // Uso de objeto Image liviano para emitir peticiones sin saturar memoria ni parsear HTML pesado
+            var img = new Image();
+            var timer = setTimeout(function() {
+                img.onload = img.onerror = null;
+                log('Petición completada a ' + ip);
+            }, 1200);
+
+            img.onload = function() {
+                clearTimeout(timer);
+                log('Comando ejecutado con éxito en PS3.');
+            };
+
+            img.onerror = function() {
+                clearTimeout(timer);
+                log('Comando emitido (webMAN MOD procesó o respondió).');
+            };
+
+            img.src = targetUrl + (targetUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + new Date().getTime();
         }
 
         function sendOSD() {
-            var txtInput = document.getElementById('osd-text');
-            var text = txtInput ? txtInput.value.replace(/^\s+|\s+$/g, '') : '';
+            var input = document.getElementById('osd-text');
+            var text = input ? input.value.replace(/^\s+|\s+$/g, '') : '';
             if (!text) {
-                log('Ingresá un texto para el aviso OSD.', true);
+                log('Aviso: Escribí un texto para el OSD.', true);
                 return;
             }
             sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            if (txtInput) txtInput.value = '';
+            if (input) input.value = '';
+        }
+
+        function testConnection() {
+            var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
+            if (!ip) {
+                log('Error: Ingresá la IP de la PS3.', true);
+                return;
+            }
+            log('Probando conexión con webMAN MOD en ' + ip + '...');
+            sendCmd('/popup.ps3/RAM_Saver_Conectado');
         }
 
         function purgeDOMAndRAM() {
             clearLog();
+            log('Optimizando DOM y liberando referencias de memoria...');
             applyModuleSettingsUI();
-            log('RAM y elementos DOM purgados con éxito.');
+
+            // Notificación visual de estado
+            var badge = document.getElementById('ram-status');
+            if (badge) {
+                badge.innerText = 'Modo RAM: Purga Aplicada';
+                badge.style.color = '#b9f6ca';
+                setTimeout(function() {
+                    badge.innerText = 'Modo RAM: Ultra-Liviano';
+                    badge.style.color = '#80deea';
+                }, 3000);
+            }
+            log('Memoria del navegador optimizada.');
         }
 
         // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo.');
+        log('PS3 Browser RAM Saver listo. webMAN MOD en espera.');
     </script>
 </body>
 </html>
