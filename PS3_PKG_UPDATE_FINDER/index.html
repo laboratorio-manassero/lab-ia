@@ -503,77 +503,71 @@
       container.innerHTML = "<div style='color:var(--warning); padding:10px; background:#161b22; border-radius:6px;'>" +
         "No se hallaron parches oficiales para <strong>" + tid + "</strong>.<br>" +
         "<span style='font-size:11px; color:var(--text-muted);'>Esto puede significar que el juego nunca recibió actualizaciones o que el Title ID es incorrecto.</span></div>";
-      scriptBox.value = "";
-      document.getElementById("resultsSection").style.display = "block";
-      return;
+      scriptBox.value = "# No se encontraron parches para " + tid;
+    } else {
+      var html = "";
+      var scriptUrls = [];
+      for (var i = 0; i < pkgs.length; i++) {
+        var item = pkgs[i];
+        scriptUrls.push(item.url);
+        html += '<div class="update-item">';
+        html += '  <div class="header-item">';
+        html += '    <span class="version">Versión ' + (item.version || '1.00') + ' (Parche #' + (i + 1) + ')</span>';
+        html += '    <span class="size">' + formatSize(item.size) + '</span>';
+        html += '  </div>';
+        html += '  <div class="url-text">' + item.url + '</div>';
+        html += '  <div style="display:flex; gap:6px; margin-top:4px;">';
+        html += '    <button type="button" onclick="window.open(\'' + item.url + '\', \'_blank\')">Descargar PKG</button>';
+        html += '    <button type="button" onclick="copyText(\'' + item.url + '\')">Copiar enlace</button>';
+        html += '  </div>';
+        html += '</div>';
+      }
+      container.innerHTML = html;
+      scriptBox.value = scriptUrls.join("\n");
     }
-
-    var html = "";
-    var scriptText = "";
-
-    for (var i = 0; i < pkgs.length; i++) {
-      var item = pkgs[i];
-      var formattedSize = formatSize(item.size);
-      scriptText += item.url + "\n";
-
-      html += '<div class="update-item">';
-      html += '  <div class="header-item">';
-      html += '    <span class="version">Parche v' + (item.version || ('1.0' + (i + 1))) + '</span>';
-      html += '    <span class="size">' + formattedSize + '</span>';
-      html += '  </div>';
-      html += '  <div class="url-text">' + item.url + '</div>';
-      html += '  <div class="btn-group" style="margin-top:4px;">';
-      html += '    <button type="button" onclick="window.open(\'' + item.url + '\', \'_blank\')">Descargar PKG</button>';
-      html += '    <button type="button" onclick="copyText(\'' + item.url + '\')">Copiar Enlace</button>';
-      html += '  </div>';
-      html += '</div>';
-    }
-
-    container.innerHTML = html;
-    scriptBox.value = scriptText.trim();
     document.getElementById("resultsSection").style.display = "block";
   }
 
   function lookupUpdates() {
-    var tid = document.getElementById("titleId").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
-    if (!tid || tid.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
+    var tidInput = document.getElementById("titleId").value.trim().toUpperCase();
+    var cleanId = tidInput.replace(/[^A-Z0-9]/g, "");
+
+    if (!cleanId || cleanId.length !== 9) {
+      alert("Ingresá un Title ID válido de 9 caracteres (Ej. BLUS31156, BLES01807).");
       return;
     }
 
-    var sonyUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando parches para " + tid + "...");
+    logMessage("Consultando actualizaciones para Title ID: " + cleanId + "...");
 
-    // Proxy 1: AllOrigins
-    var proxyUrl1 = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
-    // Proxy 2: Corsproxy
-    var proxyUrl2 = "https://corsproxy.io/?" + encodeURIComponent(sonyUrl);
+    var rawXmlUrl = getSonyXmlUrl(cleanId);
+    var corsProxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(rawXmlUrl);
 
-    fetch(proxyUrl1)
-      .then(function(res) {
-        if (!res.ok) throw new Error("Error en Proxy 1");
-        return res.text();
+    fetch(corsProxyUrl)
+      .then(function(response) {
+        if (!response.ok) {
+          throw new Error("HTTP error " + response.status);
+        }
+        return response.text();
       })
       .then(function(xmlText) {
         var pkgs = parseXmlData(xmlText);
-        logMessage("Feed de parches procesado correctamente.");
-        renderPackages(pkgs, tid);
+        logMessage("Éxito: Se obtuvieron " + pkgs.length + " parches desde el servidor oficial.");
+        renderPackages(pkgs, cleanId);
       })
       .catch(function(err) {
-        logMessage("Reintentando consulta con servicio secundario CORS...");
-        fetch(proxyUrl2)
-          .then(function(res2) {
-            if (!res2.ok) throw new Error("Error en Proxy 2");
-            return res2.text();
-          })
-          .then(function(xmlText2) {
-            var pkgs2 = parseXmlData(xmlText2);
-            logMessage("Feed procesado vía proxy secundario.");
-            renderPackages(pkgs2, tid);
+        logMessage("Error con el proxy CORS principal: " + err.message + ". Probando alternativa directa...");
+        var fallbackProxy = "https://corsproxy.io/?" + encodeURIComponent(rawXmlUrl);
+        fetch(fallbackProxy)
+          .then(function(res) { return res.text(); })
+          .then(function(xmlText) {
+            var pkgs = parseXmlData(xmlText);
+            logMessage("Éxito mediante proxy secundario: " + pkgs.length + " parches.");
+            renderPackages(pkgs, cleanId);
           })
           .catch(function(err2) {
-            logMessage("Error al procesar el XML de Sony. Podés verificar haciendo clic en 'Ver URL oficial XML'.");
-            alert("No se pudo obtener la lista de actualizaciones automáticamente. Usá el botón 'Ver URL oficial XML' para comprobar la disponibilidad.");
+            logMessage("No se pudo parsear el XML automáticamente por políticas CORS en el navegador.");
+            logMessage("Hacé clic en 'Ver URL oficial XML' para abrir el feed XML directamente.");
+            renderPackages([], cleanId);
           });
       });
   }
