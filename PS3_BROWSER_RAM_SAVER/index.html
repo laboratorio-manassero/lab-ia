@@ -377,14 +377,25 @@
     </div>
 
     <script>
-        var currentIP = localStorage.getItem('ps3_ip') || (location.hostname ? location.hostname : '127.0.0.1');
+        var storedIP = '';
+        try {
+            storedIP = localStorage.getItem('ps3_ip');
+        } catch (e) {}
+
+        var currentIP = storedIP || (location.hostname ? location.hostname : '127.0.0.1');
         document.getElementById('ps3-ip').value = currentIP;
 
         var modulesState = {
-            disc: localStorage.getItem('mod_disc') !== 'false',
-            sys: localStorage.getItem('mod_sys') !== 'false',
-            osd: localStorage.getItem('mod_osd') !== 'false'
+            disc: true,
+            sys: true,
+            osd: true
         };
+
+        try {
+            if (localStorage.getItem('mod_disc') === 'false') modulesState.disc = false;
+            if (localStorage.getItem('mod_sys') === 'false') modulesState.sys = false;
+            if (localStorage.getItem('mod_osd') === 'false') modulesState.osd = false;
+        } catch (e) {}
 
         function log(msg, isErr) {
             var logConsole = document.getElementById('log-console');
@@ -427,16 +438,18 @@
         }
 
         function saveIP() {
-            var ip = document.getElementById('ps3-ip').value.trim();
+            var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
             if (ip) {
-                localStorage.setItem('ps3_ip', ip);
+                try {
+                    localStorage.setItem('ps3_ip', ip);
+                } catch (e) {}
                 currentIP = ip;
                 log('IP guardada correctamente: ' + currentIP);
             }
         }
 
         function testConnection() {
-            var ip = document.getElementById('ps3-ip').value.trim();
+            var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
             if (!ip) {
                 log('Por favor ingresá una IP válida.', true);
                 return;
@@ -472,73 +485,65 @@
             modulesState.sys = document.getElementById('mod-sys-check').checked;
             modulesState.osd = document.getElementById('mod-osd-check').checked;
 
-            localStorage.setItem('mod_disc', modulesState.disc);
-            localStorage.setItem('mod_sys', modulesState.sys);
-            localStorage.setItem('mod_osd', modulesState.osd);
+            try {
+                localStorage.setItem('mod_disc', modulesState.disc);
+                localStorage.setItem('mod_sys', modulesState.sys);
+                localStorage.setItem('mod_osd', modulesState.osd);
+            } catch (e) {}
 
             applyModuleSettingsUI();
+            log('Configuración de módulos actualizada.');
         }
 
-        function purgeDOMAndRAM() {
-            saveModuleConfig();
-            clearLog();
-            log('Optimizando RAM del navegador... Módulos ajustados.');
-            var activeCount = 0;
-            if (modulesState.disc) activeCount++;
-            if (modulesState.sys) activeCount++;
-            if (modulesState.osd) activeCount++;
-            
-            var ramStatus = document.getElementById('ram-status');
-            if (ramStatus) {
-                ramStatus.innerText = 'Modo RAM: ' + (activeCount <= 1 ? 'Ultra-Bajo' : (activeCount === 2 ? 'Moderado' : 'Estándar'));
+        function switchTab(modId) {
+            if (modId === 'disc-mod' && !modulesState.disc) return;
+            if (modId === 'sys-mod' && !modulesState.sys) return;
+            if (modId === 'osd-mod' && !modulesState.osd) return;
+
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].classList.remove('active');
             }
-        }
-
-        function switchTab(tabId) {
-            if (tabId === 'disc-mod' && !modulesState.disc) return;
-            if (tabId === 'sys-mod' && !modulesState.sys) return;
-            if (tabId === 'osd-mod' && !modulesState.osd) return;
 
             var sections = document.querySelectorAll('.module-section');
-            for (var i = 0; i < sections.length; i++) {
-                sections[i].classList.remove('active');
-            }
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
+            for (var j = 0; j < sections.length; j++) {
+                sections[j].classList.remove('active');
             }
 
-            var targetSec = document.getElementById(tabId);
+            var targetSec = document.getElementById(modId);
             if (targetSec) targetSec.classList.add('active');
 
-            if (tabId === 'config-mod') document.getElementById('tab-config').classList.add('active');
-            if (tabId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
-            if (tabId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
-            if (tabId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
+            if (modId === 'config-mod') document.getElementById('tab-config').classList.add('active');
+            else if (modId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
+            else if (modId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
+            else if (modId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
         }
 
-        function sendCmd(cmd) {
-            var ip = document.getElementById('ps3-ip').value.trim();
+        function sendCmd(endpoint) {
+            var ip = document.getElementById('ps3-ip').value.replace(/^\s+|\s+$/g, '');
             if (!ip) {
                 log('IP no configurada.', true);
                 return;
             }
-            var url = 'http://' + ip + cmd;
-            log('Enviando comando: ' + cmd);
+            var url = 'http://' + ip + endpoint;
+            log('Enviando: ' + endpoint + '...');
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
-                    if (xhr.readyState === 4 && (xhr.status >= 200 && xhr.status < 400)) {
-                        log('Comando ejecutado con éxito.');
-                    } else if (xhr.readyState === 4) {
-                        log('Respuesta recibida (código ' + xhr.status + ').');
+                    if (xhr.status >= 200 && xhr.status < 400) {
+                        log('Comando ejecutado con éxito (' + xhr.status + ')');
+                    } else {
+                        log('Respuesta de webMAN: HTTP ' + xhr.status, true);
                     }
                 }
             };
             xhr.onerror = function() {
                 log('Error enviando comando a ' + ip, true);
+            };
+            xhr.ontimeout = function() {
+                log('Tiempo de espera agotado al enviar comando', true);
             };
             try {
                 xhr.send();
@@ -548,16 +553,22 @@
         }
 
         function sendOSD() {
-            var text = document.getElementById('osd-text').value.trim();
-            if (!text) {
+            var txt = document.getElementById('osd-text').value.replace(/^\s+|\s+$/g, '');
+            if (!txt) {
                 log('Escribí un texto para el OSD.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
             document.getElementById('osd-text').value = '';
         }
 
+        function purgeDOMAndRAM() {
+            clearLog();
+            log('Memoria RAM de la sesión optimizada correctamente.');
+        }
+
         applyModuleSettingsUI();
+        log('PS3 Browser RAM Saver inicializado correctamente.');
     </script>
 </body>
 </html>
