@@ -509,61 +509,28 @@
 
     var scriptLines = [];
 
-    packages.forEach(function(pkg, idx) {
-      scriptLines.push(pkg.url);
+    for (var i = 0; i < packages.length; i++) {
+      var p = packages[i];
+      scriptLines.push(p.url);
 
-      var item = document.createElement("div");
-      item.className = "update-item";
-
-      var header = document.createElement("div");
-      header.className = "header-item";
-
-      var verSpan = document.createElement("span");
-      verSpan.className = "version";
-      verSpan.textContent = "Parche v" + (pkg.version || "1.00") + " [#" + (idx + 1) + "]";
-
-      var sizeSpan = document.createElement("span");
-      sizeSpan.className = "size";
-      sizeSpan.textContent = formatSize(pkg.size);
-
-      header.appendChild(verSpan);
-      header.appendChild(sizeSpan);
-
-      var urlDiv = document.createElement("div");
-      urlDiv.className = "url-text";
-      urlDiv.textContent = pkg.url;
-
-      var btnRow = document.createElement("div");
-      btnRow.className = "btn-group";
-
-      var dlBtn = document.createElement("button");
-      dlBtn.type = "button";
-      dlBtn.className = "primary";
-      dlBtn.textContent = "Descargar PKG";
-      dlBtn.onclick = function() {
-        window.open(pkg.url, "_blank");
-      };
-
-      var copyBtn = document.createElement("button");
-      copyBtn.type = "button";
-      copyBtn.textContent = "Copiar Enlace";
-      copyBtn.onclick = function() {
-        copyText(pkg.url);
-      };
-
-      btnRow.appendChild(dlBtn);
-      btnRow.appendChild(copyBtn);
-
-      item.appendChild(header);
-      item.appendChild(urlDiv);
-      item.appendChild(btnRow);
-
-      container.appendChild(item);
-    });
+      var div = document.createElement("div");
+      div.className = "update-item";
+      div.innerHTML = 
+        '<div class="header-item">' +
+          '<span class="version">Parche v' + (p.version || (i + 1)) + '</span>' +
+          '<span class="size">' + formatSize(p.size) + '</span>' +
+        '</div>' +
+        '<div class="url-text">' + p.url + '</div>' +
+        '<div style="margin-top:4px;">' +
+          '<button type="button" style="font-size:11px; padding:3px 8px;" onclick="window.open(\'' + p.url + '\', \'_blank\')">Descargar PKG</button> ' +
+          '<button type="button" style="font-size:11px; padding:3px 8px;" onclick="copyText(\'' + p.url + '\')">Copiar Enlace</button>' +
+        '</div>';
+      container.appendChild(div);
+    }
 
     scriptBox.value = scriptLines.join("\n");
     resultsSection.style.display = "block";
-    logMessage("Se encontraron " + packages.length + " actualización(es).");
+    logMessage("¡Consulta completada! Se detectaron " + packages.length + " parche(s).");
   }
 
   function lookupUpdates() {
@@ -572,29 +539,35 @@
       alert("Por favor ingresá un Title ID válido de 9 caracteres (ej. BLUS31156).");
       return;
     }
-    clearResults();
-    var sonyUrl = getSonyXmlUrl(tid);
-    logMessage("Consultando servidores oficiales para " + tid + "...");
 
-    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(sonyUrl);
+    logMessage("Consultando actualizaciones para Title ID: " + tid + "...");
+    var xmlUrl = getSonyXmlUrl(tid);
+    
+    // Intento con proxy CORS público para navegadores estándar
+    var proxyUrl = "https://api.allorigins.win/raw?url=" + encodeURIComponent(xmlUrl);
 
     fetch(proxyUrl)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("Error HTTP: " + response.status);
-        }
-        return response.text();
+      .then(function(res) {
+        if (!res.ok) throw new Error("Error en respuesta HTTP del proxy.");
+        return res.text();
       })
       .then(function(xmlText) {
-        var packages = parseXmlData(xmlText);
-        displayFoundPackages(packages);
+        var pkgs = parseXmlData(xmlText);
+        displayFoundPackages(pkgs);
       })
       .catch(function(err) {
-        logMessage("Consulta por proxy fallida (" + err.message + "). Podés abrir la URL XML directa.");
-        var confirmDirect = confirm("No se pudo obtener el XML automáticamente mediante proxy CORS.\n¿Querés abrir el archivo XML oficial de Sony directamente en una ventana nueva?");
-        if (confirmDirect) {
-          generateDirectXmlUrl();
-        }
+        logMessage("Aviso: No se pudo cargar vía proxy (" + err.message + "). Intentando acceso directo XML...");
+        // Resguardo directo
+        fetch(xmlUrl)
+          .then(function(res) { return res.text(); })
+          .then(function(xmlText) {
+            var pkgs = parseXmlData(xmlText);
+            displayFoundPackages(pkgs);
+          })
+          .catch(function(finalErr) {
+            logMessage("Error al obtener XML de Sony. Podés abrir la URL directa en una pestaña nueva.");
+            logMessage("URL: " + xmlUrl);
+          });
       });
   }
 </script>
