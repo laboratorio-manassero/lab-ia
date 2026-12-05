@@ -406,6 +406,9 @@
             var timeStr = now.toTimeString().split(' ')[0];
             entry.innerText = '[' + timeStr + '] ' + msg;
             logConsole.appendChild(entry);
+            while (logConsole.childNodes.length > 20) {
+                logConsole.removeChild(logConsole.firstChild);
+            }
             logConsole.scrollTop = logConsole.scrollHeight;
         }
 
@@ -485,70 +488,89 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
+            var tabButtons = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabButtons.length; j++) {
+                tabButtons[j].classList.remove('active');
             }
 
-            var map = {
+            var activeBtnMap = {
                 'config-mod': 'tab-config',
                 'disc-mod': 'tab-disc',
                 'sys-mod': 'tab-sys',
                 'osd-mod': 'tab-osd'
             };
 
-            var targetTab = document.getElementById(map[tabId]);
-            if (targetTab) targetTab.classList.add('active');
-        }
-
-        function purgeDOMAndRAM() {
-            clearLog();
-            log('Limpieza DOM ejecutada. Memoria liberada.');
-            var badge = document.getElementById('ram-status');
-            if (badge) {
-                badge.innerText = 'Modo RAM: Purga Lista';
-                setTimeout(function() {
-                    badge.innerText = 'Modo RAM: Ultra-Liviano';
-                }, 2000);
-            }
+            var activeBtn = document.getElementById(activeBtnMap[tabId]);
+            if (activeBtn) activeBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
             var ip = currentIP || '127.0.0.1';
-            var url = 'http://' + ip + endpoint;
-            log('Enviando: ' + endpoint);
+            var cleanPath = endpoint.indexOf('/') === 0 ? endpoint : '/' + endpoint;
+            var targetUrl = 'http://' + ip + cleanPath;
 
-            var img = new Image();
-            img.onload = function() {
-                log('Respuesta OK de webMAN MOD.');
-            };
-            img.onerror = function() {
-                log('Comando despachado a ' + ip);
-            };
-            img.src = url + (url.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
+            log('Enviando: ' + cleanPath);
+
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', targetUrl, true);
+                xhr.timeout = 5000;
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 400) {
+                            log('Respuesta OK (' + xhr.status + ')');
+                        } else {
+                            log('Comando enviado a ' + ip);
+                        }
+                    }
+                };
+                xhr.ontimeout = function() {
+                    log('Aviso: Tiempo agotado, comando despachado.');
+                };
+                xhr.onerror = function() {
+                    log('Petición despachada vía HTTP.');
+                };
+                xhr.send();
+            } catch (err) {
+                var pingImg = new Image();
+                pingImg.src = targetUrl + (targetUrl.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
+                log('Despacho auxiliar ejecutado.');
+            }
+        }
+
+        function sendOSD() {
+            var input = document.getElementById('osd-text');
+            if (!input) return;
+            var text = input.value.replace(/^\s+|\s+$/g, '');
+            if (!text) {
+                log('Ingresá un mensaje para el OSD.', true);
+                return;
+            }
+            sendCmd('/popup.ps3/' + encodeURIComponent(text));
+            input.value = '';
         }
 
         function testConnection() {
             saveIP();
-            log('Probando enlace con webMAN MOD en ' + currentIP + '...');
+            log('Probando enlace con ' + currentIP + '...');
             sendCmd('/cpursx.ps3');
         }
 
-        function sendOSD() {
-            var osdInput = document.getElementById('osd-text');
-            if (!osdInput) return;
-            var text = osdInput.value.replace(/^\s+|\s+$/g, '');
-            if (!text) {
-                log('El mensaje OSD no puede estar vacío.', true);
-                return;
+        function purgeDOMAndRAM() {
+            clearLog();
+            saveModuleConfig();
+            var badge = document.getElementById('ram-status');
+            if (badge) {
+                badge.innerText = 'Modo RAM: Purga Realizada';
+                setTimeout(function() {
+                    badge.innerText = 'Modo RAM: Ultra-Liviano';
+                }, 3000);
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            osdInput.value = '';
+            log('Memoria DOM depurada con éxito.');
         }
 
-        // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver listo en ' + currentIP);
+        log('PS3 Browser RAM Saver iniciado.');
     </script>
 </body>
 </html>
