@@ -270,7 +270,7 @@ header p {
   }
 }
 
-/* Vista Celular: Una columna cómoda, táctil y cero desborde horizontal */
+/* Vista Celular: Una sola columna cómoda, táctil y cero desborde horizontal */
 @media (max-width: 640px) {
   body {
     padding: 1.5rem 0.85rem;
