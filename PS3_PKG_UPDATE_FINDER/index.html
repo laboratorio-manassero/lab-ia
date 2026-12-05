@@ -510,120 +510,136 @@
   function renderResults(packages, tid) {
     currentFoundPkgs = packages;
     var container = document.getElementById("updatesContainer");
-    var badge = document.getElementById("patchCountBadge");
     var scriptBox = document.getElementById("downloadScript");
-    var section = document.getElementById("resultsSection");
+    var countBadge = document.getElementById("patchCountBadge");
+    var resultsSection = document.getElementById("resultsSection");
 
     container.innerHTML = "";
-    badge.textContent = packages.length + " parche" + (packages.length === 1 ? "" : "s");
-
-    if (packages.length === 0) {
-      container.innerHTML = '<p style="font-size:12px; color:var(--text-muted);">No se encontraron actualizaciones oficiales para el Title ID: ' + tid + '</p>';
+    if (!packages || packages.length === 0) {
+      container.innerHTML = "<p style='color:var(--text-muted); padding:10px;'>No se encontraron actualizaciones oficiales para el Title ID " + tid + " (puede ser versión inicial 1.00 sin parches lanzados).</p>";
+      countBadge.textContent = "0 parches";
       scriptBox.value = "";
-      section.style.display = "block";
+      resultsSection.style.display = "block";
       return;
     }
 
-    var urlsList = [];
+    countBadge.textContent = packages.length + (packages.length === 1 ? " parche" : " parches");
+    var linksList = [];
+
     for (var i = 0; i < packages.length; i++) {
-      var p = packages[i];
-      urlsList.push(p.url);
+      var item = packages[i];
+      linksList.push(item.url);
 
-      var item = document.createElement("div");
-      item.className = "update-item";
+      var div = document.createElement("div");
+      div.className = "update-item";
 
-      var header = document.createElement("div");
-      header.className = "header-item";
+      var headerDiv = document.createElement("div");
+      headerDiv.className = "header-item";
 
       var verSpan = document.createElement("span");
       verSpan.className = "version";
-      verSpan.textContent = "Parche v" + p.version;
+      verSpan.textContent = "Actualización v" + (item.version || ("1." + (i + 1)));
 
       var sizeSpan = document.createElement("span");
       sizeSpan.className = "size";
-      sizeSpan.textContent = formatSize(p.size);
+      sizeSpan.textContent = formatSize(item.size);
 
-      header.appendChild(verSpan);
-      header.appendChild(sizeSpan);
+      headerDiv.appendChild(verSpan);
+      headerDiv.appendChild(sizeSpan);
 
       var urlDiv = document.createElement("div");
       urlDiv.className = "url-text";
-      urlDiv.textContent = p.url;
+      urlDiv.textContent = item.url;
 
-      var btnGroup = document.createElement("div");
-      btnGroup.className = "btn-group";
+      var actionsDiv = document.createElement("div");
+      actionsDiv.className = "btn-group";
+      actionsDiv.style.marginTop = "4px";
+
+      var btnDownload = document.createElement("button");
+      btnDownload.type = "button";
+      btnDownload.textContent = "Descargar PKG";
+      btnDownload.setAttribute("data-url", item.url);
+      btnDownload.onclick = function() {
+        window.open(this.getAttribute("data-url"), "_blank");
+      };
 
       var btnCopy = document.createElement("button");
       btnCopy.type = "button";
-      btnCopy.textContent = "Copiar enlace PKG";
-      (function(linkUrl) {
-        btnCopy.onclick = function() { copyText(linkUrl); };
-      })(p.url);
+      btnCopy.textContent = "Copiar Enlace";
+      btnCopy.setAttribute("data-url", item.url);
+      btnCopy.onclick = function() {
+        copyText(this.getAttribute("data-url"));
+      };
 
-      var btnOpen = document.createElement("button");
-      btnOpen.type = "button";
-      btnOpen.className = "primary";
-      btnOpen.textContent = "Descargar PKG";
-      (function(linkUrl) {
-        btnOpen.onclick = function() { window.open(linkUrl, "_blank"); };
-      })(p.url);
+      actionsDiv.appendChild(btnDownload);
+      actionsDiv.appendChild(btnCopy);
 
-      btnGroup.appendChild(btnCopy);
-      btnGroup.appendChild(btnOpen);
-
-      item.appendChild(header);
-      item.appendChild(urlDiv);
-      item.appendChild(btnGroup);
-      container.appendChild(item);
+      div.appendChild(headerDiv);
+      div.appendChild(urlDiv);
+      div.appendChild(actionsDiv);
+      container.appendChild(div);
     }
 
-    scriptBox.value = urlsList.join("\n");
-    section.style.display = "block";
+    scriptBox.value = linksList.join("\n");
+    resultsSection.style.display = "block";
+    logMessage("Se listaron exitosamente " + packages.length + " parche(s) para " + tid + ".");
   }
 
   function promptManualXml() {
-    var rawXml = prompt("Pegá el contenido XML del manifiesto de actualización de PSN:");
+    var rawXml = prompt("Pegá acá el contenido XML de actualización de Sony:");
     if (!rawXml || !rawXml.trim()) return;
-    var tid = document.getElementById("titleId").value.trim().toUpperCase() || "MANUAL";
     try {
+      var tid = document.getElementById("titleId").value.trim().toUpperCase() || "TITULO_MANUAL";
       var pkgs = parseXmlData(rawXml);
-      logMessage("XML procesado manualmente. " + pkgs.length + " paquetes encontrados.");
       renderResults(pkgs, tid);
+      logMessage("XML manual procesado correctamente (" + pkgs.length + " paquetes).");
     } catch (e) {
-      alert("Error al procesar el XML ingresado.");
-      logMessage("Error en parseo de XML manual: " + e.message);
+      alert("Error al interpretar el texto XML ingresado.");
+      logMessage("Fallo al procesar XML manual: " + e.message);
     }
   }
 
   function lookupUpdates() {
-    var rawId = document.getElementById("titleId").value.trim().toUpperCase();
-    var cleanId = rawId.replace(/[^A-Z0-9]/g, "");
-    if (!cleanId || cleanId.length !== 9) {
-      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej: BLUS31156).");
+    var tidInput = document.getElementById("titleId");
+    var tid = tidInput.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!tid || tid.length !== 9) {
+      alert("Por favor ingresá un Title ID válido de 9 caracteres (ej: BLUS31156, BLES01807, NPUB31419).");
+      tidInput.focus();
       return;
     }
+    tidInput.value = tid;
 
-    var xmlUrl = getSonyXmlUrl(cleanId);
-    logMessage("Consultando manifiesto PSN para: " + cleanId + "...");
+    var targetUrl = getSonyXmlUrl(tid);
+    logMessage("Consultando manifiesto XML de PSN para " + tid + "...");
 
-    fetch(xmlUrl)
-      .then(function(response) {
-        if (!response.ok) {
-          throw new Error("HTTP Status " + response.status);
-        }
-        return response.text();
+    // Primer intento: Fetch directo
+    fetch(targetUrl)
+      .then(function(res) {
+        if (!res.ok) throw new Error("Código HTTP: " + res.status);
+        return res.text();
       })
       .then(function(xmlText) {
-        var packages = parseXmlData(xmlText);
-        logMessage("Búsqueda finalizada. " + packages.length + " paquete(s) detectado(s).");
-        renderResults(packages, cleanId);
+        var pkgs = parseXmlData(xmlText);
+        renderResults(pkgs, tid);
       })
       .catch(function(err) {
-        logMessage("Aviso: No se pudo realizar la petición directa vía fetch (bloqueo CORS de navegador o sin internet).");
-        logMessage("Usá 'Ver URL oficial XML' para abrir el XML en una pestaña nueva o 'Pegar XML manualmente'.");
-        if (confirm("El navegador no pudo acceder directamente al XML por políticas CORS.\n¿Querés abrir el manifiesto XML en una pestaña nueva para copiarlo y pegarlo?")) {
-          generateDirectXmlUrl();
-        }
+        logMessage("Aviso: Falló la petición directa (posible bloqueo CORS del navegador). Probando vía proxy liviano...");
+        // Segundo intento: Proxy corsproxy.io
+        var proxyUrl = "https://corsproxy.io/?" + encodeURIComponent(targetUrl);
+        fetch(proxyUrl)
+          .then(function(res2) {
+            if (!res2.ok) throw new Error("Código HTTP proxy: " + res2.status);
+            return res2.text();
+          })
+          .then(function(xmlText2) {
+            var pkgs2 = parseXmlData(xmlText2);
+            renderResults(pkgs2, tid);
+          })
+          .catch(function(err2) {
+            logMessage("No se pudo obtener el XML de forma automática por restricciones de red/CORS.");
+            logMessage("Solución rápida: Hacé clic en 'Ver URL oficial XML', copiá el contenido y usá 'Pegar XML manualmente'.");
+            alert("No se pudo descargar automáticamente el archivo XML por restricciones CORS del navegador.\n\nPodés tocar en 'Ver URL oficial XML' para abrirlo directamente y pegarlo con 'Pegar XML manualmente'.");
+          });
       });
   }
 </script>
