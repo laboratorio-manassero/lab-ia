@@ -193,7 +193,7 @@
   }
 </style>
 </head>
-<body>
+<body onload="loadSavedConfig()">
 
   <header>
     <h1>PS3 POWER CURFEW PLANNER</h1>
@@ -490,38 +490,28 @@
       const m = Math.floor((diffSec % 3600) / 60);
       const s = diffSec % 60;
 
-      const pad = n => n.toString().padStart(2, '0');
+      const pad = (num) => String(num).padStart(2, '0');
       document.getElementById('countdownTimer').textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
 
       // Control de notificaciones emergentes escalonadas
-      if (diffSec <= 900 && diffSec > 890 && !alert15Sent) {
+      if (diffSec <= 900 && diffSec > 300 && !alert15Sent && document.getElementById('notify15').checked) {
         alert15Sent = true;
-        if (document.getElementById('notify15').checked) {
-          log('Aviso preventivo enviado (15 min restantes).', 'warn');
-          sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego');
-        }
+        log('Aviso preventivo de 15 minutos enviado a la PS3.', 'warn');
+        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego.');
       }
 
-      if (diffSec <= 300 && diffSec > 290 && !alert5Sent) {
+      if (diffSec <= 300 && diffSec > 60 && !alert5Sent && document.getElementById('notify5').checked) {
         alert5Sent = true;
-        if (document.getElementById('notify5').checked) {
-          log('Aviso de guardado enviado (5 min restantes).', 'warn');
-          sendOsdMessage('[Toque de Queda] ATENCION: Guarde su partida, 5 min restantes');
-        }
+        log('Aviso de 5 minutos (guardar partida) enviado a la PS3.', 'alert');
+        sendOsdMessage('[Toque de Queda] Guardá tu partida. Quedan 5 minutos.');
       }
 
-      if (diffSec <= 60 && diffSec > 50 && !alert1Sent) {
+      if (diffSec <= 60 && !alert1Sent && document.getElementById('notify1').checked) {
         alert1Sent = true;
-        if (document.getElementById('notify1').checked) {
-          log('Aviso final enviado (1 min restante).', 'alert');
-          sendOsdMessage('[Toque de Queda] ALERTA: Apagado inminente en 1 minuto');
-        }
+        log('Aviso final de 1 minuto enviado a la PS3.', 'alert');
+        sendOsdMessage('[Toque de Queda] ATENCIÓN: 1 minuto restante para el apagado.');
       }
     }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedConfig();
-    });
   </script>
 </body>
 </html>
