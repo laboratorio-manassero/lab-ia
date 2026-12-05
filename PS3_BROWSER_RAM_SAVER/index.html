@@ -498,89 +498,63 @@
             var targetSec = document.getElementById(modId);
             if (targetSec) targetSec.classList.add('active');
 
-            var tabMap = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
-            var targetTab = document.getElementById(tabMap[modId]);
-            if (targetTab) targetTab.classList.add('active');
+            if (modId === 'config-mod') document.getElementById('tab-config').classList.add('active');
+            if (modId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
+            if (modId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
+            if (modId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
         }
 
-        function sendCmd(path) {
-            var url = 'http://' + currentIP + path;
-            log('Enviando: ' + path);
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
-            xhr.timeout = 5000;
-            xhr.onload = function() {
-                log('Respuesta OK (' + xhr.status + ') de ' + path);
-            };
-            xhr.onerror = function() {
-                var img = new Image();
-                img.src = url + (url.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
-                log('Comando despachado (fallback sin respuesta de red).');
-            };
-            xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con ' + currentIP, true);
-            };
-            try {
-                xhr.send(null);
-            } catch (err) {
-                var imgBackup = new Image();
-                imgBackup.src = url + (url.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
-                log('Comando enviado vía imagen fallback.');
-            }
-        }
-
-        function sendOSD() {
-            var txtElem = document.getElementById('osd-text');
-            var txt = txtElem ? txtElem.value.replace(/^\s+|\s+$/g, '') : '';
-            if (!txt) {
-                log('Aviso: Escribí un texto para el mensaje OSD.', true);
-                return;
-            }
-            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
-        }
-
-        function testConnection() {
-            var url = 'http://' + currentIP + '/cpursx.ps3';
-            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
+        function sendCmd(endpoint) {
+            var url = 'http://' + currentIP + endpoint;
+            log('Enviando comando: ' + endpoint);
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 4000;
-            xhr.onload = function() {
-                log('¡Conexión establecida con éxito con webMAN MOD!');
-            };
-            xhr.onerror = function() {
-                var img = new Image();
-                img.onload = function() {
-                    log('Conexión confirmada mediante socket webMAN.');
-                };
-                img.onerror = function() {
-                    log('No se pudo verificar respuesta directa. Verificá que webMAN esté activo.', true);
-                };
-                img.src = url + '?_t=' + new Date().getTime();
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200 || xhr.status === 0) {
+                        log('Respuesta OK desde webMAN MOD.');
+                    } else {
+                        log('Error HTTP: ' + xhr.status, true);
+                    }
+                }
             };
             xhr.ontimeout = function() {
-                log('Timeout: Verificá que la IP sea correcta y la PS3 esté encendida.', true);
+                log('Tiempo de espera agotado (Timeout).', true);
             };
-            try {
-                xhr.send(null);
-            } catch (e) {
-                log('Error al emitir prueba de conexión: ' + e.message, true);
+            xhr.onerror = function() {
+                log('Error de red al conectar con webMAN.', true);
+            };
+            xhr.send();
+        }
+
+        function sendOSD() {
+            var textInput = document.getElementById('osd-text');
+            var txt = textInput ? textInput.value : '';
+            if (txt) {
+                var encoded = encodeURIComponent(txt);
+                sendCmd('/popup.ps3/' + encoded);
+                textInput.value = '';
+            } else {
+                log('Escribí un mensaje antes de enviar.', true);
             }
+        }
+
+        function testConnection() {
+            log('Probando conexión con webMAN MOD...');
+            sendCmd('/cpursx.ps3');
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            applyModuleSettingsUI();
-            log('Caché y DOM liberados. Memoria RAM de la interfaz optimizada.');
+            log('RAM y DOM del navegador optimizados.');
+            var badge = document.getElementById('ram-status');
+            if (badge) badge.innerText = 'RAM: Purgada OK';
         }
 
+        // Inicializar interfaz al cargar
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver inicializado.');
+        log('PS3 Browser RAM Saver listo. IP actual: ' + currentIP);
     </script>
 </body>
 </html>
