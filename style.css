@@ -129,6 +129,10 @@ header p {
   box-shadow: var(--focus-ring);
 }
 
+.search-bar input::placeholder {
+  color: #9ca3af;
+}
+
 .shortcut-badge {
   position: absolute;
   right: 1rem;
