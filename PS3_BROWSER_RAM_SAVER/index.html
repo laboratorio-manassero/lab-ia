@@ -479,86 +479,61 @@
             var targetSec = document.getElementById(tabId);
             if (targetSec) targetSec.classList.add('active');
 
-            var btnMap = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
-            var btnId = btnMap[tabId];
-            if (btnId) {
-                var btn = document.getElementById(btnId);
-                if (btn) btn.classList.add('active');
-            }
+            var tabBtnId = 'tab-' + tabId.replace('-mod', '');
+            var targetBtn = document.getElementById(tabBtnId);
+            if (targetBtn) targetBtn.classList.add('active');
         }
 
         function sendCmd(endpoint) {
+            saveIP();
             var url = 'http://' + currentIP + endpoint;
             log('Enviando comando: ' + endpoint);
-            
+
             var xhr = new XMLHttpRequest();
             xhr.open('GET', url, true);
             xhr.timeout = 5000;
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Comando ejecutado con éxito.');
+                    if (xhr.status >= 200 && xhr.status < 400) {
+                        log('Comando ejecutado correctamente: ' + endpoint);
                     } else {
-                        log('Error HTTP: ' + xhr.status, true);
+                        log('Respuesta HTTP ' + xhr.status + ' para ' + endpoint, true);
                     }
                 }
             };
             xhr.onerror = function() {
-                log('Error de red al conectar con webMAN MOD.', true);
+                log('Error de red al conectar con webMAN MOD en ' + currentIP, true);
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado (timeout).', true);
+                log('Tiempo de espera agotado al conectar con webMAN MOD', true);
             };
             try {
                 xhr.send();
-            } catch(e) {
-                log('Excepción: ' + e.message, true);
-            }
-        }
-
-        function testConnection() {
-            var url = 'http://' + currentIP + '/cpursx.ps3';
-            log('Probando conexión con PS3 en ' + currentIP + '...');
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', url, true);
-            xhr.timeout = 4000;
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('¡Conexión exitosa con webMAN MOD!');
-                    } else {
-                        log('Respuesta recibida pero con estado: ' + xhr.status, true);
-                    }
-                }
-            };
-            xhr.onerror = function() {
-                log('No se pudo conectar. Verificá la IP y que webMAN MOD esté activo.', true);
-            };
-            xhr.ontimeout = function() {
-                log('Timeout de conexión.', true);
-            };
-            try {
-                xhr.send();
-            } catch(e) {
-                log('Excepción en test: ' + e.message, true);
+            } catch (e) {
+                log('Excepción al enviar solicitud: ' + e.message, true);
             }
         }
 
         function sendOSD() {
-            var txt = document.getElementById('osd-text').value.trim();
-            if (!txt) {
-                log('Escribí un texto para el OSD.', true);
+            var input = document.getElementById('osd-text');
+            if (!input) return;
+            var msg = input.value.trim();
+            if (!msg) {
+                log('Escribí un mensaje OSD antes de enviar', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+            sendCmd('/popup.ps3/' + encodeURIComponent(msg));
+            input.value = '';
+        }
+
+        function testConnection() {
+            saveIP();
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...');
+            sendCmd('/index.ps3');
         }
 
         applyModuleSettingsUI();
+        log('Utilidad inicializada. Lista para operar.');
     </script>
 </body>
 </html>
