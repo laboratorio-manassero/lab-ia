@@ -1,4 +1,4 @@
-Qué hace: PS3_BROWSER_RAM_SAVER es un panel de control ultra-liviano y gestor modular para webMAN MOD optimizado para el navegador interno de la PS3 (NetFront) o para control remoto desde celular/PC. Permite ejecutar comandos de control de consola (desmontar discos, consultar temperaturas, reiniciar VSH, apagar y notificaciones OSD) pudiendo activar o desactivar módulos dinámicamente para reducir la carga en pantalla y evitar cuelgues por falta de memoria RAM (OutOfMemory).
+Qué hace: PS3_BROWSER_RAM_SAVER es un panel de control ultra-liviano y gestor modular para webMAN MOD optimizado para el navegador interno de la PS3 (NetFront) o para control remoto desde celular/PC. Permite ejecutar comandos de control de consola (desmontar discos, consultar temperaturas, reiniciar VSH, apagar y enviar notificaciones OSD) pudiendo activar o desactivar módulos dinámicamente para reducir la carga en pantalla y evitar cuelgues por falta de memoria RAM (OutOfMemory).
 
 Cómo se usa:
 1. Copiá la carpeta `PS3_BROWSER_RAM_SAVER` a un pendrive USB (ej. `dev_usb000`), a tu servidor web local o abrila directamente desde el navegador de la PS3, celular o PC en la misma red local.
