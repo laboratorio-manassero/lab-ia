@@ -481,52 +481,50 @@
 
     function updateTimer() {
       if (!targetTimestamp) return;
-      var remainingMs = targetTimestamp - Date.now();
+      var now = Date.now();
+      var diffSec = Math.floor((targetTimestamp - now) / 1000);
 
-      if (remainingMs <= 0) {
+      if (diffSec <= 0) {
         clearInterval(timerInterval);
         document.getElementById('countdownTimer').textContent = '00:00:00';
-        document.getElementById('statusLabel').textContent = '¡TIEMPO AGOTADO! Apagando consola...';
+        document.getElementById('statusLabel').textContent = 'LÍMITE ALCANZADO - Apagando consola';
         document.getElementById('statusLabel').style.color = '#ef4444';
-        log('¡Toque de queda cumplido! Iniciando secuencia de apagado...', 'alert');
-        sendOsdMessage('[Toque de Queda] ¡Fin de sesión! Apagando consola ahora...');
-
+        log('Tiempo límite alcanzado. Procediendo con el apagado seguro de la PS3.', 'alert');
+        sendOsdMessage('[Toque de Queda] TIEMPO AGOTADO - Guardá ahora. Apagando PS3...');
+        
         if (document.getElementById('unmountDisc').checked) {
           sendWebmanCommand('/mount.ps3/unmount');
         }
-
         setTimeout(function() {
-          sendWebmanCommand('/shutdown.ps3', 'Comando de apagado enviado.');
-        }, 1500);
+          sendWebmanCommand('/shutdown.ps3', 'Orden de apagado emitida a webMAN MOD.');
+          document.getElementById('btnStart').style.display = 'block';
+          document.getElementById('btnStop').style.display = 'none';
+        }, 4000);
         return;
       }
 
-      var totalSec = Math.floor(remainingMs / 1000);
-      var hours = Math.floor(totalSec / 3600);
-      var minutes = Math.floor((totalSec % 3600) / 60);
-      var seconds = totalSec % 60;
+      var h = Math.floor(diffSec / 3600);
+      var m = Math.floor((diffSec % 3600) / 60);
+      var s = diffSec % 60;
+      var timerStr = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = timerStr;
 
-      var hh = String(hours).padStart(2, '0');
-      var mm = String(minutes).padStart(2, '0');
-      var ss = String(seconds).padStart(2, '0');
-      document.getElementById('countdownTimer').textContent = hh + ':' + mm + ':' + ss;
-
-      if (totalSec <= 900 && totalSec > 300 && !alert15Sent && document.getElementById('notify15').checked) {
+      if (document.getElementById('notify15').checked && !alert15Sent && diffSec <= 900 && diffSec > 300) {
         alert15Sent = true;
-        log('Aviso preventivo emitido: Quedan 15 minutos.', 'warn');
-        sendOsdMessage('[Toque de Queda] Atención: Quedan 15 minutos de sesión');
+        log('Aviso preventivo enviado (quedan 15 min).', 'warn');
+        sendOsdMessage('[Toque de Queda] ATENCION: Quedan 15 minutos de juego');
       }
 
-      if (totalSec <= 300 && totalSec > 60 && !alert5Sent && document.getElementById('notify5').checked) {
+      if (document.getElementById('notify5').checked && !alert5Sent && diffSec <= 300 && diffSec > 60) {
         alert5Sent = true;
-        log('Aviso crítico emitido: Quedan 5 minutos. Guardar partida.', 'warn');
-        sendOsdMessage('[Toque de Queda] ¡Guardá tu partida! Quedan 5 minutos');
+        log('Aviso crítico enviado: GUARDAR PARTIDA (quedan 5 min).', 'warn');
+        sendOsdMessage('[Toque de Queda] URGENTE: Quedan 5 min. Guardar partida ya');
       }
 
-      if (totalSec <= 60 && !alert1Sent && document.getElementById('notify1').checked) {
+      if (document.getElementById('notify1').checked && !alert1Sent && diffSec <= 60) {
         alert1Sent = true;
-        log('Aviso inminente: 1 minuto restante para el apagado.', 'alert');
-        sendOsdMessage('[Toque de Queda] ¡Atención! Apagado inminente en 1 minuto');
+        log('Aviso final de 1 minuto emitido.', 'alert');
+        sendOsdMessage('[Toque de Queda] 1 MINUTO RESTANTE: La PS3 se apagara');
       }
     }
   </script>
