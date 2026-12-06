@@ -483,56 +483,55 @@
         return;
       }
       var diffSec = Math.floor(diffMs / 1000);
-      var h = Math.floor(diffSec / 3600);
-      var m = Math.floor((diffSec % 3600) / 60);
-      var s = diffSec % 60;
-      
-      var hStr = String(h).padStart(2, '0');
-      var mStr = String(m).padStart(2, '0');
-      var sStr = String(s).padStart(2, '0');
-      document.getElementById('countdownTimer').textContent = hStr + ':' + mStr + ':' + sStr;
+      var hrs = Math.floor(diffSec / 3600);
+      var mins = Math.floor((diffSec % 3600) / 60);
+      var secs = diffSec % 60;
+      var timeStr = String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(secs).padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = timeStr;
 
-      if (diffSec <= 900 && diffSec > 300 && !alert15Sent) {
-        if (document.getElementById('notify15').checked) {
-          sendOsdMessage('[ALERTA] Quedan 15 minutos de juego');
-          log('Aviso preventivo enviado: Quedan 15 min.', 'warn');
-        }
+      var notify15 = document.getElementById('notify15').checked;
+      var notify5 = document.getElementById('notify5').checked;
+      var notify1 = document.getElementById('notify1').checked;
+
+      if (notify15 && diffSec <= 900 && diffSec > 890 && !alert15Sent) {
         alert15Sent = true;
+        log('Aviso preventivo: Faltan 15 minutos.', 'warn');
+        sendOsdMessage('[Toque de Queda] Faltan 15 minutos para el apagado.');
       }
-
-      if (diffSec <= 300 && diffSec > 60 && !alert5Sent) {
-        if (document.getElementById('notify5').checked) {
-          sendOsdMessage('[ATENCION] Quedan 5 min! Guarda tu partida');
-          log('Aviso de guardado enviado: Quedan 5 min.', 'warn');
-        }
+      if (notify5 && diffSec <= 300 && diffSec > 290 && !alert5Sent) {
         alert5Sent = true;
+        log('Aviso de guardado: Faltan 5 minutos. ¡Guardá tu partida!', 'alert');
+        sendOsdMessage('[Toque de Queda] ¡Atención! Faltan 5 minutos. Guardá tu partida.');
       }
-
-      if (diffSec <= 60 && !alert1Sent) {
-        if (document.getElementById('notify1').checked) {
-          sendOsdMessage('[URGENTE] 1 minuto restante para el apagado');
-          log('Cuenta final enviada: Queda 1 min.', 'alert');
-        }
+      if (notify1 && diffSec <= 60 && diffSec > 50 && !alert1Sent) {
         alert1Sent = true;
+        log('Cuenta final: ¡Falta 1 minuto!', 'alert');
+        sendOsdMessage('[Toque de Queda] ¡Último minuto antes del apagado!');
       }
     }
 
     function triggerCurfewShutdown() {
-      log('Límite alcanzado. Iniciando apagado seguro...', 'alert');
+      log('¡Tiempo cumplido! Iniciando secuencia de cierre...', 'alert');
       sendOsdMessage('[Toque de Queda] Tiempo finalizado. Apagando consola...');
       
-      var doUnmount = document.getElementById('unmountDisc').checked;
-      if (doUnmount) {
-        sendWebmanCommand('/mount.ps3/unmount', 'Desmontando juego virtual...', 'warn');
+      var unmount = document.getElementById('unmountDisc').checked;
+      if (unmount) {
+        log('Desmontando juego virtual...', 'warn');
+        sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado correctamente.');
+        setTimeout(function() {
+          executeShutdownFinal();
+        }, 2000);
+      } else {
+        executeShutdownFinal();
       }
+    }
 
-      setTimeout(function() {
-        sendWebmanCommand('/shutdown.ps3', 'Comando de apagado enviado a webMAN MOD.', 'alert');
-        document.getElementById('statusLabel').textContent = 'Consola Apagada / Finalizado';
-        document.getElementById('statusLabel').style.color = '#ef4444';
-        document.getElementById('btnStart').style.display = 'block';
-        document.getElementById('btnStop').style.display = 'none';
-      }, doUnmount ? 2000 : 500);
+    function executeShutdownFinal() {
+      log('Ejecutando apagado seguro de la PS3...', 'alert');
+      sendWebmanCommand('/shutdown.ps3', 'Comando de apagado enviado.');
+      stopCurfew();
+      document.getElementById('statusLabel').textContent = 'Consola apagada / Sesión finalizada';
+      document.getElementById('statusLabel').style.color = 'var(--danger)';
     }
   </script>
 </body>
