@@ -466,6 +466,39 @@
       if (diffSec > 60) alert1Sent = false;
     }
 
+    function emergencyShutdown() {
+      if (confirm('¿Estás seguro de apagar la PS3 inmediatamente?')) {
+        log('Apagado de emergencia solicitado.', 'alert');
+        sendOsdMessage('[Toque de Queda] Apagando consola ahora...');
+        if (document.getElementById('unmountDisc').checked) {
+          sendWebmanCommand('/mount.ps3/unmount');
+        }
+        setTimeout(function() {
+          sendWebmanCommand('/shutdown.ps3', 'Comando de apagado enviado.');
+        }, 1200);
+      }
+    }
+
+    function triggerCurfewShutdown() {
+      clearInterval(timerInterval);
+      document.getElementById('countdownTimer').textContent = '00:00:00';
+      document.getElementById('statusLabel').textContent = 'TIEMPO AGOTADO - APAGANDO CONSOLA';
+      document.getElementById('statusLabel').style.color = 'var(--danger)';
+      log('Límite de tiempo alcanzado. Iniciando secuencia de apagado seguro.', 'alert');
+      sendOsdMessage('[Toque de Queda] Tiempo finalizado. Apagando PS3...');
+
+      if (document.getElementById('unmountDisc').checked) {
+        log('Desmontando juego virtual activo...');
+        sendWebmanCommand('/mount.ps3/unmount');
+      }
+
+      setTimeout(function() {
+        sendWebmanCommand('/shutdown.ps3', 'Apagado ejecutado mediante webMAN MOD.', 'alert');
+        document.getElementById('btnStart').style.display = 'block';
+        document.getElementById('btnStop').style.display = 'none';
+      }, 2500);
+    }
+
     function updateTimer() {
       if (!targetTimestamp) return;
       var remainingMs = targetTimestamp - Date.now();
@@ -485,73 +518,23 @@
 
       document.getElementById('countdownTimer').textContent = timeStr;
 
-      // Disparadores de advertencia preventiva
-      var notify15Checked = document.getElementById('notify15').checked;
-      var notify5Checked = document.getElementById('notify5').checked;
-      var notify1Checked = document.getElementById('notify1').checked;
-
-      if (notify15Checked && !alert15Sent && totalSec <= 900 && totalSec > 890) {
+      // Alertas emergentes OSD escalonadas
+      if (document.getElementById('notify15').checked && totalSec <= 900 && totalSec > 895 && !alert15Sent) {
         alert15Sent = true;
-        sendOsdMessage('[Aviso Toque de Queda] Quedan 15 minutos de juego');
-        log('Aviso preventivo enviado (15 minutos restantes).', 'warn');
+        log('Aviso preventivo enviado (15 min restantes).', 'warn');
+        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego');
       }
 
-      if (notify5Checked && !alert5Sent && totalSec <= 300 && totalSec > 290) {
+      if (document.getElementById('notify5').checked && totalSec <= 300 && totalSec > 295 && !alert5Sent) {
         alert5Sent = true;
-        sendOsdMessage('[ATENCIÓN] Quedan 5 minutos. Guardá tu partida.');
-        log('Aviso de guardado enviado (5 minutos restantes).', 'alert');
+        log('Aviso de guardado enviado (5 min restantes).', 'warn');
+        sendOsdMessage('[Toque de Queda] ATENCIÓN: Quedan 5 minutos. Guardá tu partida');
       }
 
-      if (notify1Checked && !alert1Sent && totalSec <= 60 && totalSec > 50) {
+      if (document.getElementById('notify1').checked && totalSec <= 60 && totalSec > 55 && !alert1Sent) {
         alert1Sent = true;
-        sendOsdMessage('[ÚLTIMO AVISO] La PS3 se apagará en 1 minuto.');
-        log('Aviso crítico enviado (1 minuto restante).', 'alert');
-      }
-    }
-
-    function triggerCurfewShutdown() {
-      clearInterval(timerInterval);
-      targetTimestamp = null;
-      document.getElementById('countdownTimer').textContent = '00:00:00';
-      document.getElementById('statusLabel').textContent = 'Límite alcanzado. Apagando PS3...';
-      document.getElementById('statusLabel').style.color = '#ef4444';
-      log('Límite de horario cumplido. Iniciando secuencia de apagado seguro...', 'alert');
-
-      var unmount = document.getElementById('unmountDisc').checked;
-      sendOsdMessage('[Toque de Queda] Tiempo finalizado. Apagando consola...');
-
-      if (unmount) {
-        log('Desmontando juego virtual para proteger el guardado...');
-        sendWebmanCommand('/mount.ps3/unmount', 'Comando de desmontaje enviado');
-        setTimeout(function() {
-          sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a la consola', 'alert');
-        }, 1500);
-      } else {
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a la consola', 'alert');
-      }
-
-      document.getElementById('btnStart').style.display = 'block';
-      document.getElementById('btnStop').style.display = 'none';
-    }
-
-    function emergencyShutdown() {
-      if (!confirm('¿Seguro que querés apagar la PS3 inmediatamente?')) return;
-      if (timerInterval) clearInterval(timerInterval);
-      targetTimestamp = null;
-      document.getElementById('btnStart').style.display = 'block';
-      document.getElementById('btnStop').style.display = 'none';
-      document.getElementById('statusLabel').textContent = 'Apagado manual ejecutado';
-      log('Apagado inmediato solicitado.', 'alert');
-      sendOsdMessage('[Curfew Planner] Apagado manual inmediato solicitado');
-      
-      var unmount = document.getElementById('unmountDisc').checked;
-      if (unmount) {
-        sendWebmanCommand('/mount.ps3/unmount', 'Desmontando juego...');
-        setTimeout(function() {
-          sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada', 'alert');
-        }, 1200);
-      } else {
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada', 'alert');
+        log('Aviso final de cuenta regresiva enviado (1 min restante).', 'alert');
+        sendOsdMessage('[Toque de Queda] 1 MINUTO RESTANTE. Apagado inminente');
       }
     }
   </script>
