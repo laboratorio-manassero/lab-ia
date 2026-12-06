@@ -1,0 +1,4 @@
+Responsable: worker 3
+Estado: completado
+Pendientes: ninguno
+Creada (2026-12-06 12:20:33 UTC): PS3_MOUNT_MATRIX_HUB es una utilidad web liviana, autocontenida y modular para gestionar montajes masivos y directos de imágenes ISO/carpetas por red (net0/net1/net2 - ps3netsrv) o USB/HDD interno en webMAN MOD. A diferencia de exploradores genéricos o botoneras de favoritos, esta app genera una matriz interactiva con perfiles de servidor/red, detectores de rutas URI con parámetros webMAN (`/mount.ps3`, `/mount_ps3/`, `/net0/`, `/dev_usb000/`, `/dev_hdd0/`), constructores de cadenas de montaje rápido por lotes, verificación de estado de socket y presets para consolas secundarias o entornos multi-red.
