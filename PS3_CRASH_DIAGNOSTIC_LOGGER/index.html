@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -143,6 +143,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
         }
 
         .form-group {
@@ -446,25 +448,32 @@
 
         let logs = [];
 
-        // Inicialización
-        window.addEventListener('DOMContentLoaded', () => {
-            loadIp();
-            loadLogs();
-        });
-
-        function saveIp() {
-            const ip = document.getElementById('ps3Ip').value.trim();
-            if (ip) {
-                localStorage.setItem(IP_KEY, ip);
-                alert('IP de la PS3 guardada: ' + ip);
-            }
-        }
-
-        function loadIp() {
+        function initApp() {
             const savedIp = localStorage.getItem(IP_KEY);
             if (savedIp) {
                 document.getElementById('ps3Ip').value = savedIp;
             }
+
+            const savedLogs = localStorage.getItem(STORAGE_KEY);
+            if (savedLogs) {
+                try {
+                    logs = JSON.parse(savedLogs);
+                } catch (e) {
+                    logs = [];
+                }
+            }
+
+            renderLogs();
+        }
+
+        function saveIp() {
+            const ip = document.getElementById('ps3Ip').value.trim();
+            if (!ip) {
+                alert('Por favor ingrese una IP válida.');
+                return;
+            }
+            localStorage.setItem(IP_KEY, ip);
+            alert('IP guardada correctamente: ' + ip);
         }
 
         function getIp() {
@@ -474,206 +483,192 @@
         function fetchWebmanStatus() {
             const ip = getIp();
             const statusDiv = document.getElementById('liveStatus');
-            statusDiv.innerText = "Consultando http://" + ip + "/cpursx.ps3 ...";
+            statusDiv.textContent = 'Consultando http://' + ip + '/cpursx.ps3 ...';
 
-            // Petición liviana a webMAN
-            fetch(`http://${ip}/cpursx.ps3`, { mode: 'no-cors' })
-                .then(() => {
-                    statusDiv.innerText = "Respuesta recibida desde " + ip + ". webMAN activo.";
+            fetch('http://' + ip + '/cpursx.ps3', { mode: 'cors' })
+                .then(response => response.text())
+                .then(data => {
+                    const cleanText = data.replace(/<[^>]*>?/gm, ' ').replace(/\s+/g, ' ').trim();
+                    statusDiv.textContent = 'Respuesta webMAN: ' + (cleanText.substring(0, 120) || 'OK');
                 })
                 .catch(err => {
-                    statusDiv.innerText = "No se pudo conectar directamente con " + ip + " (Verifique red / CORS).";
+                    statusDiv.textContent = 'Estado webMAN: Sin conexión a ' + ip + ' (Verifique la red o consulte la consola directamente)';
                 });
         }
 
-        function sendWebmanCmd(endpoint) {
+        function sendWebmanCmd(cmd) {
             const ip = getIp();
-            const url = `http://${ip}${endpoint}`;
+            const url = 'http://' + ip + cmd;
             const statusDiv = document.getElementById('liveStatus');
-            statusDiv.innerText = "Enviando comando: " + url;
-            
-            // Creación de elemento de imagen para bypass de CORS simple en navegadores de consola/móviles
-            const img = new Image();
-            img.src = url + '?rand=' + Math.random();
-            img.onload = img.onerror = () => {
-                statusDiv.innerText = "Comando enviado a " + url;
-            };
+            statusDiv.textContent = 'Enviando comando: ' + cmd + '...';
+
+            fetch(url, { mode: 'no-cors' })
+                .then(() => {
+                    statusDiv.textContent = 'Comando ' + cmd + ' enviado a ' + ip;
+                })
+                .catch(err => {
+                    statusDiv.textContent = 'Error al enviar comando ' + cmd + ' a ' + ip;
+                });
         }
 
         function addCrashLog(event) {
             event.preventDefault();
-
-            const gameTitle = document.getElementById('gameTitle').value.trim();
-            const crashType = document.getElementById('crashType').value;
-            const estimatedTemp = document.getElementById('estimatedTemp').value ? parseInt(document.getElementById('estimatedTemp').value) : null;
-            const sessionHours = document.getElementById('sessionHours').value ? parseFloat(document.getElementById('sessionHours').value) : 0;
+            const game = document.getElementById('gameTitle').value.trim();
+            const type = document.getElementById('crashType').value;
+            const temp = document.getElementById('estimatedTemp').value;
+            const session = document.getElementById('sessionHours').value;
             const symptom = document.getElementById('symptom').value;
             const notes = document.getElementById('notes').value.trim();
 
             const newLog = {
                 id: Date.now(),
                 timestamp: new Date().toLocaleString('es-AR'),
-                gameTitle,
-                crashType,
-                estimatedTemp,
-                sessionHours,
-                symptom,
-                notes
+                game: game || 'Desconocido',
+                type: type,
+                temp: temp ? parseInt(temp, 10) : null,
+                session: session ? parseFloat(session) : null,
+                symptom: symptom,
+                notes: notes
             };
 
             logs.unshift(newLog);
-            saveLogs();
+            saveLogsToStorage();
             renderLogs();
             document.getElementById('crashForm').reset();
         }
 
-        function saveLogs() {
+        function saveLogsToStorage() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
         }
 
-        function loadLogs() {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-                try {
-                    logs = JSON.parse(raw);
-                } catch (e) {
-                    logs = [];
-                }
-            }
+        function deleteLog(id) {
+            logs = logs.filter(item => item.id !== id);
+            saveLogsToStorage();
             renderLogs();
         }
 
-        function deleteLog(id) {
-            if (confirm('¿Desea eliminar este registro de incidente?')) {
-                logs = logs.filter(item => item.id !== id);
-                saveLogs();
-                renderLogs();
-            }
-        }
-
         function clearAllLogs() {
-            if (confirm('¿Está seguro de borrar todo el historial de diagnósticos?')) {
+            if (confirm('¿Está seguro de borrar todos los registros de incidentes?')) {
                 logs = [];
-                saveLogs();
+                saveLogsToStorage();
                 renderLogs();
             }
-        }
-
-        function getBadgeClass(type) {
-            if (type.includes('Freeze')) return 'badge-freeze';
-            if (type.includes('Blackscreen') || type.includes('Negra')) return 'badge-black';
-            if (type.includes('Apagado')) return 'badge-shutdown';
-            return 'badge-hen';
         }
 
         function renderLogs() {
             const tbody = document.getElementById('logTableBody');
             tbody.innerHTML = '';
 
-            let freezes = 0;
-            let blackscreens = 0;
-            let shutdowns = 0;
+            let countFreezes = 0;
+            let countBlack = 0;
+            let countShutdown = 0;
             let totalTemp = 0;
             let tempCount = 0;
 
-            logs.forEach(item => {
-                if (item.crashType.includes('Freeze')) freezes++;
-                if (item.crashType.includes('Blackscreen') || item.crashType.includes('Negra')) blackscreens++;
-                if (item.crashType.includes('Apagado')) shutdowns++;
-                if (item.estimatedTemp) {
-                    totalTemp += item.estimatedTemp;
+            logs.forEach(log => {
+                if (log.type.includes('Freeze')) countFreezes++;
+                else if (log.type.includes('Blackscreen') || log.type.includes('Negra')) countBlack++;
+                else if (log.type.includes('Apagado') || log.type.includes('Pitidos')) countShutdown++;
+
+                if (log.temp) {
+                    totalTemp += log.temp;
                     tempCount++;
                 }
 
+                let badgeClass = 'badge-freeze';
+                if (log.type.includes('Negra')) badgeClass = 'badge-black';
+                if (log.type.includes('Apagado')) badgeClass = 'badge-shutdown';
+                if (log.type.includes('HEN')) badgeClass = 'badge-hen';
+
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
-                    <td>${item.timestamp}</td>
-                    <td><strong>${escapeHtml(item.gameTitle)}</strong></td>
-                    <td><span class="badge ${getBadgeClass(item.crashType)}">${escapeHtml(item.crashType)}</span></td>
-                    <td>${item.estimatedTemp ? item.estimatedTemp + '°C' : 'N/A'}</td>
-                    <td>${item.sessionHours ? item.sessionHours + 'h' : 'N/A'}</td>
-                    <td>${escapeHtml(item.symptom)}</td>
-                    <td><button onclick="deleteLog(${item.id})" class="btn-danger" style="padding:2px 6px; font-size:10px;">X</button></td>
+                    <td>${log.timestamp}</td>
+                    <td><strong>${escapeHtml(log.game)}</strong></td>
+                    <td><span class="badge ${badgeClass}">${escapeHtml(log.type)}</span></td>
+                    <td>${log.temp ? log.temp + '°C' : 'N/A'}</td>
+                    <td>${log.session ? log.session + ' h' : 'N/A'}</td>
+                    <td>${escapeHtml(log.symptom)}</td>
+                    <td><button onclick="deleteLog(${log.id})" class="btn-danger" style="padding: 2px 6px; font-size: 10px;">X</button></td>
                 `;
                 tbody.appendChild(tr);
             });
 
-            // Actualizar Métricas
-            document.getElementById('metricTotal').innerText = logs.length;
-            document.getElementById('metricFreezes').innerText = freezes;
-            document.getElementById('metricBlack').innerText = blackscreens;
-            document.getElementById('metricShutdown').innerText = shutdowns;
-            document.getElementById('metricAvgTemp').innerText = tempCount > 0 ? Math.round(totalTemp / tempCount) + '°C' : 'N/A';
-        }
-
-        function escapeHtml(str) {
-            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+            document.getElementById('metricTotal').textContent = logs.length;
+            document.getElementById('metricFreezes').textContent = countFreezes;
+            document.getElementById('metricBlack').textContent = countBlack;
+            document.getElementById('metricShutdown').textContent = countShutdown;
+            
+            const avgTemp = tempCount > 0 ? Math.round(totalTemp / tempCount) + '°C' : 'N/A';
+            document.getElementById('metricAvgTemp').textContent = avgTemp;
         }
 
         function exportLogsJSON() {
             const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(logs, null, 2));
             const downloadAnchor = document.createElement('a');
             downloadAnchor.setAttribute("href", dataStr);
-            downloadAnchor.setAttribute("download", `PS3_Crash_Logs_${new Date().toISOString().slice(0,10)}.json`);
+            downloadAnchor.setAttribute("download", "ps3_crash_logs_" + new Date().toISOString().slice(0, 10) + ".json");
             document.body.appendChild(downloadAnchor);
             downloadAnchor.click();
             downloadAnchor.remove();
         }
 
         function importLogsJSON(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
+            const fileReader = new FileReader();
+            fileReader.onload = function(e) {
                 try {
                     const imported = JSON.parse(e.target.result);
                     if (Array.isArray(imported)) {
                         logs = imported;
-                        saveLogs();
+                        saveLogsToStorage();
                         renderLogs();
-                        alert('Historial de fallos importado correctamente.');
+                        alert('Registros importados con éxito.');
+                    } else {
+                        alert('El archivo no contiene un formato de registro válido.');
                     }
                 } catch (err) {
                     alert('Error al leer el archivo JSON.');
                 }
             };
-            reader.readAsText(file);
+            if (event.target.files[0]) {
+                fileReader.readAsText(event.target.files[0]);
+            }
         }
 
         function generateReport() {
             if (logs.length === 0) {
-                document.getElementById('reportOutput').value = "No hay registros disponibles para generar el informe.";
+                document.getElementById('reportOutput').value = "No hay datos registrados para generar el informe técnico.";
                 return;
             }
 
-            let report = `=====================================\n`;
-            report += `  INFORME DE DIAGNÓSTICO DE TÉCNICO PS3\n`;
-            report += `=====================================\n`;
-            report += `Fecha de Generación: ${new Date().toLocaleString('es-AR')}\n`;
-            report += `Total de Incidentes Evaluados: ${logs.length}\n\n`;
+            let text = "--- INFORME TÉCNICO DE DIAGNÓSTICO PS3 (HEN + webMAN) ---\n";
+            text += "Fecha de emisión: " + new Date().toLocaleString('es-AR') + "\n";
+            text += "IP Consola: " + getIp() + "\n";
+            text += "Total de fallos registrados: " + logs.length + "\n\n";
+            text += "RESUMEN DE SÍNTOMAS:\n";
 
-            logs.forEach((item, idx) => {
-                report += `[#${idx + 1}] - ${item.timestamp}\n`;
-                report += ` App/Juego: ${item.gameTitle}\n`;
-                report += ` Tipo: ${item.crashType}\n`;
-                report += ` Temp Estimada: ${item.estimatedTemp ? item.estimatedTemp + '°C' : 'No registrada'}\n`;
-                report += ` Tiempo de Sesión: ${item.sessionHours} hrs\n`;
-                report += ` Síntoma Previo: ${item.symptom}\n`;
-                if (item.notes) report += ` Notas: ${item.notes}\n`;
-                report += `-------------------------------------\n`;
+            logs.forEach((log, index) => {
+                text += `[#${index + 1}] ${log.timestamp} | Juego: ${log.game}\n`;
+                text += `    Fallo: ${log.type} | Temp: ${log.temp ? log.temp + '°C' : 'N/D'} | Sesión: ${log.session ? log.session + 'h' : 'N/D'}\n`;
+                text += `    Síntoma previo: ${log.symptom}\n`;
+                if (log.notes) text += `    Notas: ${log.notes}\n`;
+                text += "--------------------------------------------------------\n";
             });
 
-            const avgTemp = document.getElementById('metricAvgTemp').innerText;
-            report += `\nRECOMENDACIÓN:\n`;
-            if (parseInt(avgTemp) >= 75 || document.getElementById('metricShutdown').innerText > 0) {
-                report += `- CRÍTICO: Se sugieren mantenimiento térmico y revisión de capacitores NEC/TOKIN o módulo de energía (Est. $ 25.000,00 - $ 65.000,00 ARS).\n`;
-            } else {
-                report += `- NORMAL/MODERADO: Se recomienda verificar integridad de archivos en HDD o reinstalación limpia de HEN/webMAN MOD.\n`;
-            }
+            text += "\nESTIMACIONES DE COSTOS DE REPARACIÓN (ARS):\n";
+            text += "- Mantenimiento térmico / Limpieza general: $ 25.000,00\n";
+            text += "- Cambio HDD 500GB (Fallo de sectores/lectura): $ 45.000,00\n";
+            text += "- Reemplazo Capacitores NEC-TOKIN / Fuente: $ 65.000,00\n";
+            text += "- Reballing / Reemplazo chip RSX: $ 95.000,00\n";
 
-            document.getElementById('reportOutput').value = report;
+            document.getElementById('reportOutput').value = text;
         }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+        }
+
+        window.onload = initApp;
     </script>
 </body>
 </html>
