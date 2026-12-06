@@ -6,8 +6,8 @@ Cómo se usa:
 2. En la barra superior, configure la dirección IP de su consola PS3 con webMAN MOD activo (ej. 192.168.1.15) y presione "Guardar IP".
 3. Haga clic en "Consultar webMAN" para verificar las temperaturas de RSX/CPU o enviar comandos directos a webMAN MOD (como verificar estado, reiniciar o activar abanicos al 100%).
 4. Para registrar un cuelgue: llene el formulario indicando el juego/aplicación, tipo de incidente (Freeze, Pantalla Negra, Apagado con Pitidos, Fallo de HEN), síntomas previos (artefactos visuales, audio en bucle, etc.), horas de sesión previa y temperatura estimada o detectada.
-5. Presione "Guardar Registro". El incidente se guardará en la memoria local (localStorage) y recalculará las estadísticas de estabilidad y frecuencia de fallos.
-6. Puede exportar el registro completo en formato JSON para respaldar los datos o presionar "Generar Reporte" para copiar un informe formateado listo para enviar a un servicio técnico.
+5. Presione "+ Guardar Registro". El incidente se guardará en la memoria local (localStorage) y recalculará las estadísticas de estabilidad y frecuencia de fallos.
+6. Puede exportar el registro completo en formato JSON para respaldar los datos o presionar "Generar Diagnóstico Formateado" para copiar un informe listo para enviar a un servicio técnico.
 
 Precauciones:
 - La aplicación no modifica la memoria interna de la consola ni interactúa con dev_blind ni flash. Todo el diagnóstico se procesa localmente en el navegador.
