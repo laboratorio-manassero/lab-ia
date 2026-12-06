@@ -21,3 +21,4 @@ Precauciones:
 - Requiere tener PS3 HEN activado y el plugin webMAN MOD cargado en memoria.
 - No apagues la consola mientras se esté copiando o escribiendo contenido en el disco.
 - Esta herramienta no modifica archivos de la memoria flash (dev_blind) ni altera configuraciones del sistema operativo; únicamente despacha solicitudes HTTP convencionales a la API web de webMAN MOD.
+- Mantener las rutas de red (ps3netsrv) correctamente enlazadas desde el servidor en PC/NAS para evitar demoras en las peticiones de montaje.
