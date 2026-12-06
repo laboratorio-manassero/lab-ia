@@ -483,53 +483,55 @@
         return;
       }
       var diffSec = Math.floor(diffMs / 1000);
-      var hrs = Math.floor(diffSec / 3600);
-      var remSec = diffSec % 3600;
-      var mins = Math.floor(remSec / 60);
-      var secs = remSec % 60;
+      var hours = Math.floor(diffSec / 3600);
+      var minutes = Math.floor((diffSec % 3600) / 60);
+      var seconds = diffSec % 60;
+      var hh = String(hours).padStart(2, '0');
+      var mm = String(minutes).padStart(2, '0');
+      var ss = String(seconds).padStart(2, '0');
+      document.getElementById('countdownTimer').textContent = hh + ':' + mm + ':' + ss;
 
-      var display = String(hrs).padStart(2, '0') + ':' +
-                    String(mins).padStart(2, '0') + ':' +
-                    String(secs).padStart(2, '0');
-      document.getElementById('countdownTimer').textContent = display;
-
-      if (document.getElementById('notify15').checked && !alert15Sent && diffSec <= 900 && diffSec > 840) {
+      if (diffSec <= 900 && diffSec > 895 && !alert15Sent) {
+        if (document.getElementById('notify15').checked) {
+          sendOsdMessage('[Toque de Queda] ATENCIÓN: Quedan 15 minutos de sesión');
+          log('Aviso preventivo enviado (15 minutos restantes)', 'warn');
+        }
         alert15Sent = true;
-        log('Aviso preventivo enviado (15 min restantes).', 'warn');
-        sendOsdMessage('[ATENCION] Quedan 15 minutos de sesión de juego');
       }
 
-      if (document.getElementById('notify5').checked && !alert5Sent && diffSec <= 300 && diffSec > 240) {
+      if (diffSec <= 300 && diffSec > 295 && !alert5Sent) {
+        if (document.getElementById('notify5').checked) {
+          sendOsdMessage('[Toque de Queda] AVISO: Guarde su partida. Quedan 5 minutos');
+          log('Aviso de guardado enviado (5 minutos restantes)', 'warn');
+        }
         alert5Sent = true;
-        log('Aviso de guardado enviado (5 min restantes).', 'warn');
-        sendOsdMessage('[ADVERTENCIA] Guardá tu partida: Quedan 5 minutos');
       }
 
-      if (document.getElementById('notify1').checked && !alert1Sent && diffSec <= 60 && diffSec > 30) {
+      if (diffSec <= 60 && diffSec > 55 && !alert1Sent) {
+        if (document.getElementById('notify1').checked) {
+          sendOsdMessage('[Toque de Queda] ÚLTIMO AVISO: Apagando en 1 minuto');
+          log('Aviso crítico enviado (1 minuto restante)', 'alert');
+        }
         alert1Sent = true;
-        log('Cuenta regresiva final (1 min restante).', 'alert');
-        sendOsdMessage('[ULTIMO AVISO] Apagado inminente en 1 minuto');
       }
     }
 
     function triggerCurfewShutdown() {
-      log('Límite de tiempo alcanzado. Iniciando apagado seguro...', 'alert');
-      sendOsdMessage('[APAGADO] Límite de tiempo finalizado. Apagando PS3...');
-
-      var shouldUnmount = document.getElementById('unmountDisc').checked;
-      
-      if (shouldUnmount) {
-        setTimeout(function() {
-          log('Desmontando disco virtual activo...', 'warn');
-          sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado con éxito');
-        }, 1500);
+      log('Límite de horario alcanzado. Iniciando secuencia de apagado...', 'alert');
+      sendOsdMessage('[Toque de Queda] Tiempo cumplido. Apagando PS3...');
+      var unmount = document.getElementById('unmountDisc').checked;
+      if (unmount) {
+        log('Desmontando imagen o juego en ejecución...');
+        sendWebmanCommand('/mount.ps3/unmount', 'Comando de desmontaje ejecutado.');
       }
-
       setTimeout(function() {
-        log('Enviando comando de apagado (/shutdown.ps3)...', 'alert');
-        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a webMAN MOD');
-        stopCurfew();
-      }, shouldUnmount ? 3500 : 2000);
+        log('Enviando orden de apagado seguro por HTTP a webMAN MOD (/shutdown.ps3)...', 'alert');
+        sendWebmanCommand('/shutdown.ps3', 'Orden de apagado enviada a la PS3.');
+        document.getElementById('statusLabel').textContent = 'PS3 apagada o en proceso de apagado';
+        document.getElementById('statusLabel').style.color = 'var(--danger)';
+        document.getElementById('btnStart').style.display = 'block';
+        document.getElementById('btnStop').style.display = 'none';
+      }, 2000);
     }
   </script>
 </body>
