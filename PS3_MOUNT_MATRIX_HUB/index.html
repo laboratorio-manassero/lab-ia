@@ -428,18 +428,27 @@
         return "http://" + ip + ":" + port;
     }
 
+    function updateStatus(isOnline) {
+        var status = document.getElementById("statusIndicator");
+        if (isOnline) {
+            status.innerText = "Conectado / webMAN Activo";
+            status.className = "status-pill online";
+        } else {
+            status.innerText = "Desconectado / Sin verificar";
+            status.className = "status-pill";
+        }
+    }
+
     function sendWebmanCmd(endpoint) {
         var fullUrl = getBaseUrl() + endpoint;
         log("Enviando petición: " + endpoint);
         
-        // Petición no bloqueante compatible con navegador PS3 y navegadores estándar
         var img = new Image();
         img.onload = function() {
             log("Respuesta recibida para: " + endpoint);
             updateStatus(true);
         };
         img.onerror = function() {
-            // Muchos endpoints devuelven HTML crudo o redirigen, Image puede disparar onerror aún procesando la llamada
             log("Petición despachada: " + endpoint);
             updateStatus(true);
         };
@@ -467,126 +476,58 @@
                     log("Conexión con webMAN MOD verificada con éxito.");
                     updateStatus(true);
                 } else {
-                    log("Aviso: Respuesta de conexión HTTP estado " + xhr.status + " (Si estás en PS3 o CORS está activo, es normal).");
+                    log("Aviso: Respuesta HTTP estado " + xhr.status + " (Se despachó comando a webMAN).");
                     updateStatus(true);
                 }
             }
         };
         try {
             xhr.open("GET", url + "?_t=" + new Date().getTime(), true);
-            xhr.timeout = 4000;
-            xhr.ontimeout = function() {
-                log("Tiempo de espera agotado al conectar.");
-                updateStatus(false);
-            };
             xhr.send();
         } catch(e) {
-            log("Comando enviado por fallback simple.");
-            updateStatus(true);
-        }
-    }
-
-    function updateStatus(online) {
-        var pill = document.getElementById("statusIndicator");
-        if (online) {
-            pill.className = "status-pill online";
-            pill.innerText = "● Conectado a webMAN";
-        } else {
-            pill.className = "status-pill";
-            pill.innerText = "○ Desconectado / Sin verificar";
+            log("Disparando fallback por Image para conexión...");
+            sendWebmanCmd("/cpursx.ps3");
         }
     }
 
     function saveConfig() {
         var ip = document.getElementById("ps3Ip").value.trim();
         var port = document.getElementById("ps3Port").value.trim();
-        try {
-            localStorage.setItem("ps3_matrix_ip", ip);
-            localStorage.setItem("ps3_matrix_port", port);
-            log("Configuración guardada en almacenamiento local.");
-        } catch(e) {
-            log("Nota: localStorage no disponible en este navegador.");
+        if (window.localStorage) {
+            localStorage.setItem("ps3_ip", ip);
+            localStorage.setItem("ps3_port", port);
         }
+        log("Configuración de consola guardada (" + ip + ":" + port + ")");
     }
 
     function loadConfig() {
-        try {
-            var ip = localStorage.getItem("ps3_matrix_ip");
-            var port = localStorage.getItem("ps3_matrix_port");
-            if (ip) document.getElementById("ps3Ip").value = ip;
-            if (port) document.getElementById("ps3Port").value = port;
-
-            var storedRoutes = localStorage.getItem("ps3_matrix_routes");
-            if (storedRoutes) {
-                routes = JSON.parse(storedRoutes);
+        if (window.localStorage) {
+            var savedIp = localStorage.getItem("ps3_ip");
+            var savedPort = localStorage.getItem("ps3_port");
+            if (savedIp) document.getElementById("ps3Ip").value = savedIp;
+            if (savedPort) document.getElementById("ps3Port").value = savedPort;
+            
+            var savedRoutes = localStorage.getItem("ps3_routes");
+            if (savedRoutes) {
+                try {
+                    routes = JSON.parse(savedRoutes);
+                } catch(e) {
+                    routes = DEFAULT_ROUTES.slice();
+                }
             } else {
                 routes = DEFAULT_ROUTES.slice();
             }
-        } catch(e) {
+        } else {
             routes = DEFAULT_ROUTES.slice();
         }
-        renderTable();
+        renderRoutes();
     }
 
     function saveRoutes() {
-        try {
-            localStorage.setItem("ps3_matrix_routes", JSON.stringify(routes));
-        } catch(e) {}
-    }
-
-    function renderTable() {
-        var tbody = document.getElementById("matrixBody");
-        tbody.innerHTML = "";
-        for (var i = 0; i < routes.length; i++) {
-            var item = routes[i];
-            var tr = document.createElement("tr");
-
-            var tdType = document.createElement("td");
-            var tag = document.createElement("span");
-            if (item.type === "NET") tag.className = "tag-net";
-            else if (item.type === "USB") tag.className = "tag-usb";
-            else tag.className = "tag-hdd";
-            tag.innerText = item.type;
-            tdType.appendChild(tag);
-
-            var tdLabel = document.createElement("td");
-            tdLabel.innerText = item.label;
-
-            var tdPath = document.createElement("td");
-            tdPath.style.wordBreak = "break-all";
-            tdPath.innerText = item.path;
-
-            var tdAction = document.createElement("td");
-            tdAction.style.textAlign = "right";
-
-            var btnMount = document.createElement("button");
-            btnMount.className = "btn btn-primary btn-sm";
-            btnMount.innerText = "Montar";
-            btnMount.setAttribute("data-path", item.path);
-            btnMount.onclick = function() {
-                mountPath(this.getAttribute("data-path"));
-            };
-
-            var btnDel = document.createElement("button");
-            btnDel.className = "btn btn-danger btn-sm";
-            btnDel.style.marginLeft = "4px";
-            btnDel.innerText = "×";
-            btnDel.title = "Eliminar de la matriz";
-            btnDel.setAttribute("data-idx", i);
-            btnDel.onclick = function() {
-                removeRoute(parseInt(this.getAttribute("data-idx"), 10));
-            };
-
-            tdAction.appendChild(btnMount);
-            tdAction.appendChild(btnDel);
-
-            tr.appendChild(tdType);
-            tr.appendChild(tdLabel);
-            tr.appendChild(tdPath);
-            tr.appendChild(tdAction);
-
-            tbody.appendChild(tr);
+        if (window.localStorage) {
+            localStorage.setItem("ps3_routes", JSON.stringify(routes));
         }
+        renderRoutes();
     }
 
     function addRoute() {
@@ -595,45 +536,81 @@
         var path = document.getElementById("routePath").value.trim();
 
         if (!label || !path) {
-            alert("Por favor completá el nombre y la ruta de montaje.");
+            alert("Por favor completá el nombre y la ruta.");
             return;
         }
 
-        if (!path.startsWith("/")) {
+        if (path.indexOf("/") !== 0) {
             path = "/" + path;
         }
 
         routes.push({ label: label, type: type, path: path });
         saveRoutes();
-        renderTable();
+        
         document.getElementById("routeLabel").value = "";
         document.getElementById("routePath").value = "";
-        log("Ruta agregada: " + label + " (" + path + ")");
+        log("Nueva ruta agregada a la matriz: " + label);
     }
 
-    function removeRoute(idx) {
-        if (confirm("¿Eliminar este elemento de la matriz?")) {
-            routes.splice(idx, 1);
+    function removeRoute(index) {
+        if (confirm("¿Eliminar esta ruta de la matriz?")) {
+            routes.splice(index, 1);
             saveRoutes();
-            renderTable();
-            log("Elemento eliminado de la matriz.");
+            log("Ruta eliminada de la matriz.");
         }
     }
 
     function resetDefaultRoutes() {
-        if (confirm("¿Restaurar las rutas de montaje por defecto?")) {
+        if (confirm("¿Restaurar las rutas por defecto?")) {
             routes = DEFAULT_ROUTES.slice();
             saveRoutes();
-            renderTable();
             log("Matriz restaurada a valores por defecto.");
         }
     }
 
-    // Inicializar al cargar la página
+    function renderRoutes() {
+        var tbody = document.getElementById("matrixBody");
+        tbody.innerHTML = "";
+
+        if (routes.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">Sin rutas configuradas.</td></tr>';
+            return;
+        }
+
+        for (var i = 0; i < routes.length; i++) {
+            var item = routes[i];
+            var tr = document.createElement("tr");
+
+            var tagClass = "tag-hdd";
+            if (item.type === "NET") tagClass = "tag-net";
+            if (item.type === "USB") tagClass = "tag-usb";
+
+            tr.innerHTML = 
+                '<td><span class="' + tagClass + '">' + item.type + '</span></td>' +
+                '<td><strong>' + escapeHtml(item.label) + '</strong></td>' +
+                '<td style="font-family:monospace; font-size:0.75rem; color:var(--text-muted);">' + escapeHtml(item.path) + '</td>' +
+                '<td style="text-align:right;">' +
+                    '<div class="btn-group" style="justify-content:flex-end;">' +
+                        '<button class="btn btn-primary btn-sm" onclick="mountPath(\'' + escapeJs(item.path) + '\')">▶ Montar</button>' +
+                        '<button class="btn btn-danger btn-sm" onclick="removeRoute(' + i + ')">✕</button>' +
+                    '</div>' +
+                '</td>';
+
+            tbody.appendChild(tr);
+        }
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function escapeJs(str) {
+        return str.replace(/'/g, "\\'");
+    }
+
     window.onload = function() {
         loadConfig();
     };
 </script>
-
 </body>
 </html>
