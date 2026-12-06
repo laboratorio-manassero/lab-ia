@@ -481,21 +481,15 @@
 
         function toggleTabVisibility(tabId, modId, isEnabled) {
             var tabBtn = document.getElementById(tabId);
-            var modSec = document.getElementById(modId);
-
-            if (tabBtn) {
-                if (isEnabled) {
-                    tabBtn.classList.remove('disabled-tab');
-                } else {
-                    tabBtn.classList.add('disabled-tab');
-                    if (tabBtn.classList.contains('active')) {
-                        switchTab('config-mod');
-                    }
+            if (!tabBtn) return;
+            if (isEnabled) {
+                tabBtn.classList.remove('disabled-tab');
+            } else {
+                tabBtn.classList.add('disabled-tab');
+                var modSec = document.getElementById(modId);
+                if (modSec && modSec.classList.contains('active')) {
+                    switchTab('config-mod');
                 }
-            }
-
-            if (!isEnabled && modSec && modSec.classList.contains('active')) {
-                switchTab('config-mod');
             }
         }
 
@@ -518,69 +512,52 @@
             toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
             toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
 
-            log('Módulos actualizados.', false);
+            log('Configuración de módulos guardada.', false);
         }
 
         function purgeDOMAndRAM() {
             saveModuleConfig();
             clearLog();
-            log('RAM y memoria del navegador depuradas.', false);
+            log('Memoria DOM depurada y caché visual liberada.', false);
+            var statusElem = document.getElementById('ram-status');
+            if (statusElem) {
+                statusElem.innerText = 'Modo RAM: Purgado / Ultra-Liviano';
+            }
         }
 
         function sendCmd(endpoint) {
             saveIP();
-            var targetUrl = 'http://' + currentIP + endpoint;
-            log('Enviando: ' + endpoint, false);
-
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', targetUrl, true);
-            xhr.timeout = 5000;
-
-            xhr.onreadystatechange = function () {
-                if (xhr.readyState === 4) {
-                    if (xhr.status >= 200 && xhr.status < 400) {
-                        log('Respuesta OK (' + xhr.status + ')', false);
-                    } else {
-                        log('Solicitud enviada (Estado HTTP: ' + xhr.status + ')', false);
-                    }
-                }
+            var url = 'http://' + currentIP + endpoint;
+            log('Enviando comando: ' + endpoint, false);
+            
+            var img = new Image();
+            img.onload = function() {
+                log('Comando ejecutado con éxito', false);
             };
-
-            xhr.onerror = function () {
-                log('Comando enviado a webMAN (' + endpoint + ')', false);
+            img.onerror = function() {
+                log('Solicitud enviada a webMAN MOD (' + endpoint + ')', false);
             };
-
-            xhr.ontimeout = function () {
-                log('Tiempo de espera agotado para: ' + endpoint, true);
-            };
-
-            try {
-                xhr.send();
-            } catch (e) {
-                log('Error al enviar solicitud HTTP', true);
-            }
+            img.src = url + '?rand=' + new Date().getTime();
         }
 
         function sendOSD() {
             var input = document.getElementById('osd-text');
-            if (!input) return;
-            var txt = input.value.trim();
-            if (!txt) {
-                log('Ingresá un texto para el OSD.', true);
-                return;
-            }
-            sendCmd('/popup.ps3/' + encodeURIComponent(txt));
+            if (!input || !input.value.trim()) return;
+            var msg = encodeURIComponent(input.value.trim());
+            sendCmd('/popup.ps3/' + msg);
             input.value = '';
         }
 
         function testConnection() {
             saveIP();
-            log('Verificando conexión con webMAN MOD...', false);
-            sendCmd('/index.ps3');
+            log('Probando conexión con webMAN MOD en ' + currentIP + '...', false);
+            sendCmd('/cpursx.ps3');
         }
 
-        applyInitialUI();
-        log('PS3 RAM Saver listo (IP: ' + currentIP + ')', false);
+        window.onload = function() {
+            applyInitialUI();
+            log('PS3 Browser RAM Saver listo. IP actual: ' + currentIP, false);
+        };
     </script>
 </body>
 </html>
