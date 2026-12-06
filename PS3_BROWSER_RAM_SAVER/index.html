@@ -398,6 +398,46 @@
             if (localStorage.getItem('mod_osd') === 'false') modulesState.osd = false;
         } catch (e) {}
 
+        function updateCheckboxes() {
+            var discCheck = document.getElementById('mod-disc-check');
+            var sysCheck = document.getElementById('mod-sys-check');
+            var osdCheck = document.getElementById('mod-osd-check');
+
+            if (discCheck) discCheck.checked = modulesState.disc;
+            if (sysCheck) sysCheck.checked = modulesState.sys;
+            if (osdCheck) osdCheck.checked = modulesState.osd;
+            
+            applyModuleUI();
+        }
+
+        function applyModuleUI() {
+            var tabDisc = document.getElementById('tab-disc');
+            var tabSys = document.getElementById('tab-sys');
+            var tabOsd = document.getElementById('tab-osd');
+
+            if (tabDisc) {
+                if (modulesState.disc) {
+                    tabDisc.classList.remove('disabled-tab');
+                } else {
+                    tabDisc.classList.add('disabled-tab');
+                }
+            }
+            if (tabSys) {
+                if (modulesState.sys) {
+                    tabSys.classList.remove('disabled-tab');
+                } else {
+                    tabSys.classList.add('disabled-tab');
+                }
+            }
+            if (tabOsd) {
+                if (modulesState.osd) {
+                    tabOsd.classList.remove('disabled-tab');
+                } else {
+                    tabOsd.classList.add('disabled-tab');
+                }
+            }
+        }
+
         function log(msg, isErr) {
             var logConsole = document.getElementById('log-console');
             if (!logConsole) return;
@@ -493,37 +533,21 @@
                 sections[i].classList.remove('active');
             }
 
-            var activeSec = document.getElementById(modId);
-            if (activeSec) activeSec.classList.add('active');
-
             var buttons = document.querySelectorAll('.tab-btn');
             for (var j = 0; j < buttons.length; j++) {
                 buttons[j].classList.remove('active');
             }
 
-            var tabMapping = {
-                'config-mod': 'tab-config',
-                'disc-mod': 'tab-disc',
-                'sys-mod': 'tab-sys',
-                'osd-mod': 'tab-osd'
-            };
+            var targetSec = document.getElementById(modId);
+            if (targetSec) targetSec.classList.add('active');
 
-            var currentBtn = document.getElementById(tabMapping[modId]);
-            if (currentBtn) currentBtn.classList.add('active');
-        }
+            var btnId = 'tab-config';
+            if (modId === 'disc-mod') btnId = 'tab-disc';
+            else if (modId === 'sys-mod') btnId = 'tab-sys';
+            else if (modId === 'osd-mod') btnId = 'tab-osd';
 
-        function toggleTabVisibility(tabId, modId, isEnabled) {
-            var tabBtn = document.getElementById(tabId);
-            var modSec = document.getElementById(modId);
-            if (!tabBtn) return;
-            if (isEnabled) {
-                tabBtn.classList.remove('disabled-tab');
-            } else {
-                tabBtn.classList.add('disabled-tab');
-                if (modSec && modSec.classList.contains('active')) {
-                    switchTab('config-mod');
-                }
-            }
+            var activeBtn = document.getElementById(btnId);
+            if (activeBtn) activeBtn.classList.add('active');
         }
 
         function saveModuleConfig() {
@@ -541,33 +565,18 @@
                 localStorage.setItem('mod_osd', modulesState.osd ? 'true' : 'false');
             } catch (e) {}
 
-            applyInitialUI();
+            applyModuleUI();
             log('Configuración de módulos actualizada.', false);
         }
 
-        function applyInitialUI() {
-            var discCheck = document.getElementById('mod-disc-check');
-            var sysCheck = document.getElementById('mod-sys-check');
-            var osdCheck = document.getElementById('mod-osd-check');
-
-            if (discCheck) discCheck.checked = modulesState.disc;
-            if (sysCheck) sysCheck.checked = modulesState.sys;
-            if (osdCheck) osdCheck.checked = modulesState.osd;
-
-            toggleTabVisibility('tab-disc', 'disc-mod', modulesState.disc);
-            toggleTabVisibility('tab-sys', 'sys-mod', modulesState.sys);
-            toggleTabVisibility('tab-osd', 'osd-mod', modulesState.osd);
-        }
-
         function purgeDOMAndRAM() {
-            clearLog();
             saveModuleConfig();
-            log('RAM del navegador optimizada y registros liberados.', false);
+            clearLog();
+            log('Limpieza de RAM y DOM ejecutada.', false);
+            switchTab('config-mod');
         }
 
-        // Inicializar interfaz al cargar
-        applyInitialUI();
-        log('PS3 Browser RAM Saver listo.', false);
+        updateCheckboxes();
     </script>
 </body>
 </html>
