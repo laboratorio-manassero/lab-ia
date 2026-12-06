@@ -165,7 +165,7 @@ header p {
   background: rgba(168, 140, 215, 0.25);
 }
 
-.search-bar button:focus {
+.search-bar button:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
 }
@@ -233,7 +233,7 @@ header p {
 }
 
 .card a:hover,
-.card a:focus {
+.card a:focus-visible {
   background: var(--pd);
   color: #ffffff;
   border-color: var(--pd);
