@@ -482,58 +482,63 @@
     function updateTimer() {
       if (!targetTimestamp) return;
 
-      var now = Date.now();
-      var diffMs = targetTimestamp - now;
-      var diffSec = Math.floor(diffMs / 1000);
+      var diff = targetTimestamp - Date.now();
 
-      if (diffSec <= 0) {
+      if (diff <= 0) {
         clearInterval(timerInterval);
         document.getElementById('countdownTimer').textContent = '00:00:00';
-        document.getElementById('statusLabel').textContent = '¡TIEMPO AGOTADO! APAGANDO...';
+        document.getElementById('statusLabel').textContent = '¡TIEMPO CUMPLIDO!';
         document.getElementById('statusLabel').style.color = 'var(--danger)';
-        log('¡Tiempo límite alcanzado! Ejecutando secuencia de apagado...', 'alert');
-        sendOsdMessage('[Toque de Queda] ¡Tiempo agotado! Apagando consola...');
+        log('Tiempo límite alcanzado. Ejecutando protocolo de apagado.', 'alert');
+        sendOsdMessage('[Toque de Queda] TIEMPO AGOTADO. Apagando PS3...');
 
         if (document.getElementById('unmountDisc').checked) {
-          sendWebmanCommand('/mount.ps3/unmount');
+          sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado de forma segura.');
         }
 
         setTimeout(function() {
-          sendWebmanCommand('/shutdown.ps3', 'Comando de apagado ejecutado.');
-        }, 1500);
+          sendWebmanCommand('/shutdown.ps3', 'Comando de apagado final ejecutado.', 'alert');
+          stopCurfew();
+        }, 2000);
+
         return;
       }
 
-      var hours = Math.floor(diffSec / 3600);
-      var mins = Math.floor((diffSec % 3600) / 60);
-      var secs = diffSec % 60;
+      var totalSec = Math.floor(diff / 1000);
+      var hours = Math.floor(totalSec / 3600);
+      var minutes = Math.floor((totalSec % 3600) / 60);
+      var seconds = totalSec % 60;
 
       var formatted = String(hours).padStart(2, '0') + ':' +
-                      String(mins).padStart(2, '0') + ':' +
-                      String(secs).padStart(2, '0');
-
+                      String(minutes).padStart(2, '0') + ':' +
+                      String(seconds).padStart(2, '0');
       document.getElementById('countdownTimer').textContent = formatted;
 
-      var do15 = document.getElementById('notify15').checked;
-      var do5 = document.getElementById('notify5').checked;
-      var do1 = document.getElementById('notify1').checked;
-
-      if (do15 && diffSec <= 900 && diffSec > 300 && !alert15Sent) {
+      // Alerta 15 minutos
+      if (totalSec <= 900 && totalSec > 300 && !alert15Sent) {
+        if (document.getElementById('notify15').checked) {
+          sendOsdMessage('[Toque de Queda] Quedan 15 minutos de sesión');
+          log('Notificación de 15 minutos restante enviada a pantalla.', 'warn');
+        }
         alert15Sent = true;
-        log('Aviso preventivo (15 min) enviado a la consola.', 'warn');
-        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego');
       }
 
-      if (do5 && diffSec <= 300 && diffSec > 60 && !alert5Sent) {
+      // Alerta 5 minutos
+      if (totalSec <= 300 && totalSec > 60 && !alert5Sent) {
+        if (document.getElementById('notify5').checked) {
+          sendOsdMessage('[Toque de Queda] ¡ATENCIÓN! Quedan 5 min. Guardá tu partida');
+          log('Notificación de guardado (5 min) enviada a pantalla.', 'warn');
+        }
         alert5Sent = true;
-        log('Aviso de guardado (5 min) enviado a la consola.', 'warn');
-        sendOsdMessage('[Toque de Queda] ¡Quedan 5 min! Guardá tu partida');
       }
 
-      if (do1 && diffSec <= 60 && !alert1Sent) {
+      // Alerta 1 minuto
+      if (totalSec <= 60 && !alert1Sent) {
+        if (document.getElementById('notify1').checked) {
+          sendOsdMessage('[Toque de Queda] ¡ÚLTIMO MINUTO! La consola se apagará');
+          log('Notificación de último minuto enviada a pantalla.', 'alert');
+        }
         alert1Sent = true;
-        log('Aviso final (1 min) enviado a la consola.', 'alert');
-        sendOsdMessage('[Toque de Queda] ¡ATENCIÓN! 1 min restante antes del apagado');
       }
     }
   </script>
