@@ -476,6 +476,64 @@
             log('IP configurada: ' + val, false);
         }
 
+        function saveModuleConfig() {
+            var discCheck = document.getElementById('mod-disc-check');
+            var sysCheck = document.getElementById('mod-sys-check');
+            var osdCheck = document.getElementById('mod-osd-check');
+
+            modulesState.disc = discCheck ? discCheck.checked : true;
+            modulesState.sys = sysCheck ? sysCheck.checked : true;
+            modulesState.osd = osdCheck ? osdCheck.checked : true;
+
+            try {
+                localStorage.setItem('mod_disc', modulesState.disc);
+                localStorage.setItem('mod_sys', modulesState.sys);
+                localStorage.setItem('mod_osd', modulesState.osd);
+            } catch (e) {}
+
+            applyModuleUI();
+        }
+
+        function switchTab(tabId) {
+            if (tabId === 'disc-mod' && !modulesState.disc) {
+                log('Módulo Discos deshabilitado en Ajustes RAM', true);
+                return;
+            }
+            if (tabId === 'sys-mod' && !modulesState.sys) {
+                log('Módulo Sistema deshabilitado en Ajustes RAM', true);
+                return;
+            }
+            if (tabId === 'osd-mod' && !modulesState.osd) {
+                log('Módulo OSD deshabilitado en Ajustes RAM', true);
+                return;
+            }
+
+            var sections = document.querySelectorAll('.module-section');
+            for (var i = 0; i < sections.length; i++) {
+                sections[i].classList.remove('active');
+            }
+
+            var tabs = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.remove('active');
+            }
+
+            var targetSection = document.getElementById(tabId);
+            if (targetSection) targetSection.classList.add('active');
+
+            if (tabId === 'config-mod') document.getElementById('tab-config').classList.add('active');
+            if (tabId === 'disc-mod') document.getElementById('tab-disc').classList.add('active');
+            if (tabId === 'sys-mod') document.getElementById('tab-sys').classList.add('active');
+            if (tabId === 'osd-mod') document.getElementById('tab-osd').classList.add('active');
+        }
+
+        function purgeDOMAndRAM() {
+            saveModuleConfig();
+            clearLog();
+            switchTab('config-mod');
+            log('RAM y memoria limpia. Módulos aplicados.', false);
+        }
+
         function sendCmd(endpoint) {
             if (!currentIP) saveIP();
             var targetIP = currentIP || '127.0.0.1';
@@ -488,112 +546,34 @@
             xhr.onreadystatechange = function() {
                 if (xhr.readyState === 4) {
                     if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta recibida para ' + endpoint, false);
+                        log('Respuesta OK (' + endpoint + ')', false);
                     } else {
-                        log('HTTP Status: ' + xhr.status + ' (' + endpoint + ')', true);
+                        log('Error de respuesta HTTP: ' + xhr.status, true);
                     }
                 }
             };
             xhr.ontimeout = function() {
-                log('Tiempo de espera agotado al conectar con ' + targetIP, true);
+                log('Tiempo de espera agotado al conectar a ' + targetIP, true);
             };
             xhr.onerror = function() {
-                log('Comando enviado a ' + targetIP + ' (Sin respuesta directa por CORS o apagado)', false);
+                log('Error de red / webMAN MOD no responde', true);
             };
-            try {
-                xhr.send();
-            } catch (err) {
-                log('Error al emitir solicitud: ' + err.message, true);
-            }
+            xhr.send();
         }
 
         function testConnection() {
-            saveIP();
-            log('Probando conexión con webMAN MOD en ' + currentIP + '...', false);
-            sendCmd('/cpursx.ps3');
-        }
-
-        function switchTab(sectionId) {
-            if (sectionId === 'disc-mod' && !modulesState.disc) {
-                log('Módulo Discos deshabilitado en Ajustes RAM', true);
-                return;
-            }
-            if (sectionId === 'sys-mod' && !modulesState.sys) {
-                log('Módulo Sistema deshabilitado en Ajustes RAM', true);
-                return;
-            }
-            if (sectionId === 'osd-mod' && !modulesState.osd) {
-                log('Módulo OSD deshabilitado en Ajustes RAM', true);
-                return;
-            }
-
-            var sections = document.querySelectorAll('.module-section');
-            for (var i = 0; i < sections.length; i++) {
-                sections[i].classList.remove('active');
-            }
-
-            var activeSec = document.getElementById(sectionId);
-            if (activeSec) {
-                activeSec.classList.add('active');
-            }
-
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
-            }
-
-            var activeTab = null;
-            if (sectionId === 'config-mod') activeTab = document.getElementById('tab-config');
-            if (sectionId === 'disc-mod') activeTab = document.getElementById('tab-disc');
-            if (sectionId === 'sys-mod') activeTab = document.getElementById('tab-sys');
-            if (sectionId === 'osd-mod') activeTab = document.getElementById('tab-osd');
-
-            if (activeTab) {
-                activeTab.classList.add('active');
-            }
-        }
-
-        function saveModuleConfig() {
-            var discCheck = document.getElementById('mod-disc-check');
-            var sysCheck = document.getElementById('mod-sys-check');
-            var osdCheck = document.getElementById('mod-osd-check');
-
-            modulesState.disc = discCheck ? discCheck.checked : true;
-            modulesState.sys = sysCheck ? sysCheck.checked : true;
-            modulesState.osd = osdCheck ? osdCheck.checked : true;
-
-            try {
-                localStorage.setItem('mod_disc', modulesState.disc ? 'true' : 'false');
-                localStorage.setItem('mod_sys', modulesState.sys ? 'true' : 'false');
-                localStorage.setItem('mod_osd', modulesState.osd ? 'true' : 'false');
-            } catch (e) {}
-
-            applyModuleUI();
-        }
-
-        function purgeDOMAndRAM() {
-            saveModuleConfig();
-            clearLog();
-            log('Optimizando RAM: registros vaciados y módulos actualizados.', false);
-            var badge = document.getElementById('ram-status');
-            if (badge) {
-                badge.innerText = 'Modo RAM: Purga Lista';
-                setTimeout(function() {
-                    badge.innerText = 'Modo RAM: Ultra-Liviano';
-                }, 2000);
-            }
+            sendCmd('/index.ps3');
         }
 
         function sendOSD() {
-            var txtElem = document.getElementById('osd-text');
-            if (!txtElem) return;
-            var text = txtElem.value.trim();
+            var input = document.getElementById('osd-text');
+            if (!input) return;
+            var text = input.value.trim();
             if (!text) {
-                log('Escribí un texto para el aviso OSD', true);
+                log('Escribí un mensaje OSD primero', true);
                 return;
             }
             sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            txtElem.value = '';
         }
 
         updateCheckboxes();
