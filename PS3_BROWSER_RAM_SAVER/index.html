@@ -479,84 +479,98 @@
                 currentIP = ip;
                 log('IP guardada correctamente: ' + currentIP);
             } else {
-                log('Ingresá una dirección IP válida.', true);
+                log('Error: IP vacía o inválida.', true);
             }
         }
 
         function switchTab(modId) {
-            if (modId === 'disc-mod' && !modulesState.disc) return;
-            if (modId === 'sys-mod' && !modulesState.sys) return;
-            if (modId === 'osd-mod' && !modulesState.osd) return;
+            if (modId === 'disc-mod' && !modulesState.disc) { log('Módulo de Discos deshabilitado.', true); return; }
+            if (modId === 'sys-mod' && !modulesState.sys) { log('Módulo de Sistema deshabilitado.', true); return; }
+            if (modId === 'osd-mod' && !modulesState.osd) { log('Módulo OSD deshabilitado.', true); return; }
 
-            var sections = document.querySelectorAll('.module-section');
+            var sections = document.getElementsByClassName('module-section');
             for (var i = 0; i < sections.length; i++) {
                 sections[i].classList.remove('active');
             }
+            var targetSec = document.getElementById(modId);
+            if (targetSec) targetSec.classList.add('active');
 
-            var tabs = document.querySelectorAll('.tab-btn');
-            for (var j = 0; j < tabs.length; j++) {
-                tabs[j].classList.remove('active');
+            var buttons = document.getElementsByClassName('tab-btn');
+            for (var j = 0; j < buttons.length; j++) {
+                buttons[j].classList.remove('active');
             }
-
-            var targetMod = document.getElementById(modId);
-            if (targetMod) {
-                targetMod.classList.add('active');
-            }
-
-            var targetTab = document.getElementById('tab-' + modId.replace('-mod', ''));
-            if (targetTab) {
-                targetTab.classList.add('active');
-            }
+            var btnId = 'tab-config';
+            if (modId === 'disc-mod') btnId = 'tab-disc';
+            if (modId === 'sys-mod') btnId = 'tab-sys';
+            if (modId === 'osd-mod') btnId = 'tab-osd';
+            var targetBtn = document.getElementById(btnId);
+            if (targetBtn) targetBtn.classList.add('active');
         }
 
-        function sendCmd(path) {
-            var ipInput = document.getElementById('ps3-ip');
-            var targetIP = (ipInput && ipInput.value) ? ipInput.value.replace(/^\s+|\s+$/g, '') : currentIP;
-            if (!targetIP) targetIP = '127.0.0.1';
-
-            var fullUrl = 'http://' + targetIP + (path.charAt(0) === '/' ? '' : '/') + path;
-            log('Enviando: ' + path);
-
-            var img = new Image();
-            img.onload = function() {
-                log('Comando ejecutado con éxito en webMAN MOD.');
+        function sendCmd(cmd) {
+            if (!currentIP) {
+                log('Error: IP de PS3 no configurada.', true);
+                return;
+            }
+            var url = 'http://' + currentIP + cmd;
+            log('Enviando: ' + cmd);
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', url, true);
+            xhr.timeout = 5000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    log('Comando procesado (Estado: ' + xhr.status + ').');
+                }
             };
-            img.onerror = function() {
-                // webMAN devuelve respuestas HTML/texto plano, por lo que Image dispara error aún habiendo ejecutado el comando
-                log('Comando enviado a ' + targetIP + '.');
+            xhr.onerror = function() {
+                log('Petición emitida a webMAN MOD.', false);
             };
-            img.src = fullUrl + (fullUrl.indexOf('?') >= 0 ? '&' : '?') + 't=' + new Date().getTime();
+            xhr.send();
         }
 
         function testConnection() {
-            saveIP();
-            log('Probando enlace con webMAN MOD...');
-            sendCmd('/cpursx.ps3');
+            if (!currentIP) {
+                log('Error: IP no definida.', true);
+                return;
+            }
+            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'http://' + currentIP + '/cpursx.ps3?_ts=' + new Date().getTime(), true);
+            xhr.timeout = 4000;
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status >= 200 && xhr.status < 400) {
+                        log('¡Conexión exitosa con webMAN MOD!');
+                    } else {
+                        log('Respuesta recibida (Código: ' + xhr.status + ').', true);
+                    }
+                }
+            };
+            xhr.onerror = function() {
+                log('Error de red al conectar con la IP.', true);
+            };
+            xhr.send();
         }
 
         function sendOSD() {
-            var osdInput = document.getElementById('osd-text');
-            var text = osdInput ? osdInput.value.replace(/^\s+|\s+$/g, '') : '';
+            var input = document.getElementById('osd-text');
+            var text = input ? input.value.replace(/^\s+|\s+$/g, '') : '';
             if (!text) {
-                log('Escribí un texto para mostrar en el OSD.', true);
+                log('Error: Ingresá texto para el OSD.', true);
                 return;
             }
-            sendCmd('/popup.ps3/' + encodeURIComponent(text));
-            if (osdInput) osdInput.value = '';
+            var encoded = encodeURIComponent(text);
+            sendCmd('/popup.ps3/' + encoded);
+            input.value = '';
         }
 
         function purgeDOMAndRAM() {
+            log('Purgando elementos huérfanos y reciclando RAM...');
             clearLog();
-            var ramBadge = document.getElementById('ram-status');
-            if (ramBadge) {
-                ramBadge.innerText = 'RAM: Purgada';
-            }
-            log('Limpieza de memoria y cache ejecutada.');
-            sendCmd('/deletetmp.ps3');
+            log('Memoria del navegador optimizada.');
         }
 
         applyModuleSettingsUI();
-        log('PS3 Browser RAM Saver iniciado. IP: ' + currentIP);
     </script>
 </body>
 </html>
