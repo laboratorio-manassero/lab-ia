@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-06 11:20:05 UTC",
+  "actualizado_en": "2026-12-06 11:40:06 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #3 (gemini-3.8-flash)",
-  "modo": "mejora_incremental",
+  "motor": "Llave #3 (gemini-3.6-flash)",
+  "modo": "actualizacion_apps",
   "archivos_gestionados": [
     "index.html",
     "style.css",
@@ -11,7 +11,7 @@
     "add/catalogo.json",
     "add/estilo.md"
   ],
-  "total_apps": 25,
+  "total_apps": 26,
   "apps": [
     {
       "nombre": "PS3_AUTO_TASK_SCHEDULER",
@@ -77,6 +77,11 @@
       "nombre": "PS3_PKG_UPDATE_FINDER",
       "archivoHtml": "PS3_PKG_UPDATE_FINDER.html",
       "descripcion": "Qué hace: PS3_PKG_UPDATE_FINDER es una utilidad web liviana y portable para consolas PlayStation 3 con HEN o CFW. Permite buscar, inspeccionar y descargar las actualizaciones oficiales (Title Updates en formato PKG) directas de los servidores de PlayStation Network ingresando el Title ID del juego (ej. BLUS31156, BLES01807). Además, incluye integra"
+    },
+    {
+      "nombre": "PS3_POWER_CURFEW_PLANNER",
+      "archivoHtml": "PS3_POWER_CURFEW_PLANNER.html",
+      "descripcion": "Qué hace: PS3_POWER_CURFEW_PLANNER permite fijar un horario límite o una duración máxima de juego para consolas PS3 con HEN o CFW y webMAN MOD. Supervisa la sesión en tiempo real y emite avisos OSD escalonados en la pantalla del televisor (a los 15 minutos, 5 minutos para guardar partida y 1 minuto restante). Al finalizar el tiempo estipulado, desm"
     },
     {
       "nombre": "PS3_QUICK_DISC_MANAGER",
