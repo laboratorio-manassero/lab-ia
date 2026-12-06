@@ -1,9 +1,9 @@
 {
-  "actualizado_en": "2026-12-06 11:40:06 UTC",
+  "actualizado_en": "2026-12-06 12:00:05 UTC",
   "plataforma_objetivo": "PS3 HEN + webMAN MOD",
   "locale": "es-AR",
-  "motor": "Llave #3 (gemini-3.6-flash)",
-  "modo": "actualizacion_apps",
+  "motor": "Llave #2 (gemini-3.8-flash)",
+  "modo": "mejora_incremental",
   "archivos_gestionados": [
     "index.html",
     "style.css",
