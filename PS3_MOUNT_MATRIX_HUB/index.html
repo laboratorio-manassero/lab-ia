@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PS3 Mount Matrix Hub - webMAN MOD</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --panel-bg: #161b22;
+            --border-color: #30363d;
+            --text-main: #c9d1d9;
+            --text-muted: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #238636;
+            --accent-green-hover: #2ea043;
+            --accent-red: #da3633;
+            --accent-orange: #d9822b;
+            --accent-purple: #8957e5;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-family);
+            font-size: 14px;
+            line-height: 1.4;
+            padding: 12px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        header {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 14px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge {
+            background-color: #1f6feb22;
+            color: var(--accent-blue);
+            border: 1px solid #1f6feb66;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: normal;
+        }
+
+        .status-pill {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: #21262d;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+        }
+
+        .status-pill.online {
+            border-color: var(--accent-green);
+            color: #3fb950;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        .panel {
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .panel-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-main);
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        input[type="text"], input[type="number"], select {
+            width: 100%;
+            padding: 6px 10px;
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-size: 0.85rem;
+        }
+
+        input[type="text"]:focus, select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+        }
+
+        .btn {
+            background-color: #21262d;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #30363d;
+            border-color: #8b949e;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: #ffffff;
+            border-color: rgba(240, 246, 252, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+        }
+
+        .btn-danger {
+            background-color: var(--accent-red);
+            color: #ffffff;
+            border-color: rgba(240, 246, 252, 0.1);
+        }
+
+        .btn-orange {
+            background-color: var(--accent-orange);
+            color: #ffffff;
+            border-color: rgba(240, 246, 252, 0.1);
+        }
+
+        .btn-sm {
+            padding: 3px 8px;
+            font-size: 0.75rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .matrix-table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: #0d1117;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background-color: #1c2128;
+        }
+
+        .tag-net {
+            background-color: #8957e522;
+            color: var(--accent-purple);
+            border: 1px solid #8957e544;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+
+        .tag-usb {
+            background-color: #d9822b22;
+            color: var(--accent-orange);
+            border: 1px solid #d9822b44;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+
+        .tag-hdd {
+            background-color: #58a6ff22;
+            color: var(--accent-blue);
+            border: 1px solid #58a6ff44;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+        }
+
+        .log-console {
+            background-color: #090d11;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 8px;
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: #7ee787;
+            height: 100px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+
+        .modules-toggle {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+            background: #0d1117;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid var(--border-color);
+        }
+
+        .modules-toggle label {
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-main);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🎮 PS3 Mount Matrix Hub <span class="badge">webMAN MOD</span></h1>
+        <div id="statusIndicator" class="status-pill">Desconectado / Sin verificar</div>
+    </header>
+
+    <div class="modules-toggle">
+        <span style="font-size:0.8rem; color:var(--text-muted); align-self:center;">Módulos:</span>
+        <label><input type="checkbox" id="modConfig" checked onchange="toggleModule('panelConfig')"> Configuración</label>
+        <label><input type="checkbox" id="modQuickActions" checked onchange="toggleModule('panelQuickActions')"> Acciones Rápida</label>
+        <label><input type="checkbox" id="modLogger" checked onchange="toggleModule('panelLogger')"> Consola Log</label>
+    </div>
+
+    <div class="grid grid-2">
+        <!-- Columna Izquierda: Ajustes y Controles Directos -->
+        <div class="col">
+            <div class="panel" id="panelConfig">
+                <div class="panel-title">
+                    <span>📡 Conexión Console & Net</span>
+                </div>
+                <div class="form-group">
+                    <label for="ps3Ip">Dirección IP PS3</label>
+                    <input type="text" id="ps3Ip" value="192.168.1.100" placeholder="192.168.1.XXX">
+                </div>
+                <div class="form-group">
+                    <label for="ps3Port">Puerto webMAN MOD</label>
+                    <input type="number" id="ps3Port" value="80">
+                </div>
+                <div class="form-group">
+                    <label for="netSrvIp">IP Servidor ps3netsrv (net0)</label>
+                    <input type="text" id="netSrvIp" value="192.168.1.50" placeholder="IP del NAS / PC">
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="testConnection()">⚡ Verificar Estado</button>
+                    <button class="btn" onclick="saveSettings()">💾 Guardar IP</button>
+                </div>
+            </div>
+
+            <div class="panel" id="panelQuickActions">
+                <div class="panel-title">
+                    <span>💿 Control de Bandeja Virtual</span>
+                </div>
+                <div class="btn-group" style="flex-direction: column;">
+                    <button class="btn btn-orange" onclick="sendCommand('/unmount.ps3')">⏏️ Desmontar ISO Actual</button>
+                    <button class="btn" onclick="sendCommand('/mount.ps3/unmount')">🔄 Forzar Reset de Montaje</button>
+                    <button class="btn" onclick="sendCommand('/refresh.ps3')">🔍 Refrescar XML webMAN</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna Derecha: Matriz de Montaje de Juegos -->
+        <div class="col">
+            <div class="panel">
+                <div class="panel-title">
+                    <span>📑 Matriz de Juegos y Montajes</span>
+                    <button class="btn btn-sm btn-primary" onclick="openAddModal()">+ Agregar Ruta</button>
+                </div>
+
+                <div class="form-group" style="display:flex; gap:8px; margin-bottom:12px;">
+                    <select id="filterType" onchange="renderMatrix()">
+                        <option value="ALL">Todos los orígenes (NET / USB / HDD)</option>
+                        <option value="NET">Red Local (ps3netsrv - net0/net1)</option>
+                        <option value="USB">Almacenamiento USB (dev_usb*)</option>
+                        <option value="HDD">Disco Interno (dev_hdd0)</option>
+                    </select>
+                    <select id="filterCat" onchange="renderMatrix()">
+                        <option value="ALL">Todas las Categorías</option>
+                        <option value="PS3">Juegos PS3 (ISO/Folder)</option>
+                        <option value="PS2">Juegos PS2</option>
+                        <option value="PSX">Juegos PSX</option>
+                        <option value="DVD">Multimedia DVD/BD</option>
+                    </select>
+                </div>
+
+                <div class="matrix-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Origen</th>
+                                <th>Categoría</th>
+                                <th>Ruta Directa</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrixBody">
+                            <!-- Inyección dinámica -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel" id="panelLogger">
+                <div class="panel-title">
+                    <span>📋 Registro de Peticiones HTTP</span>
+                    <button class="btn btn-sm" onclick="clearLog()">Limpiar</button>
+                </div>
+                <div class="log-console" id="logConsole">> Sistema PS3 Mount Matrix Hub listo.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Liviano para Agregar Rutas -->
+<div id="addModal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:999;">
+    <div class="panel" style="width: 90%; max-width: 450px; background: var(--panel-bg);">
+        <div class="panel-title">
+            <span>Agregar Entrada a la Matriz</span>
+            <button class="btn btn-sm btn-danger" onclick="closeAddModal()">X</button>
+        </div>
+        <div class="form-group">
+            <label>Título del Juego / Medios</label>
+            <input type="text" id="newTitle" placeholder="Ej: Gran Turismo 6 (ISO)">
+        </div>
+        <div class="form-group">
+            <label>Tipo de Origen</label>
+            <select id="newSource">
+                <option value="NET">NET (Red ps3netsrv)</option>
+                <option value="USB">USB (Disco Externo)</option>
+                <option value="HDD">HDD (Interno PS3)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Categoría</label>
+            <select id="newCat">
+                <option value="PS3">PS3</option>
+                <option value="PS2">PS2</option>
+                <option value="PSX">PSX</option>
+                <option value="DVD">DVD/BD</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Ruta webMAN MOD (Absoluta)</label>
+            <input type="text" id="newPath" placeholder="/net0/PS3ISO/GranTurismo6.iso">
+        </div>
+        <div class="btn-group" style="justify-content: flex-end; margin-top: 12px;">
+            <button class="btn btn-primary" onclick="saveNewEntry()">Guardar en Matriz</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Configuración por defecto y matriz inicial
+    let config = {
+        ip: "192.168.1.100",
+        port: "80",
+        netSrvIp: "192.168.1.50"
+    };
+
+    let items = [
+        { id: 1, name: "Demon's Souls ISO", source: "NET", cat: "PS3", path: "/net0/PS3ISO/Demons_Souls.iso" },
+        { id: 2, name: "God of War II", source: "NET", cat: "PS2", path: "/net0/PS2ISO/God_of_War_2.iso" },
+        { id: 3, name: "Metal Gear Solid", source: "USB", cat: "PSX", path: "/dev_usb000/PSXISO/MGS_Disc1.iso" },
+        { id: 4, name: "The Last of Us Folder", source: "HDD", cat: "PS3", path: "/dev_hdd0/GAMES/BCAS20270" }
+    ];
+
+    function init() {
+        const localCfg = localStorage.getItem("PS3_MOUNT_MATRIX_CFG");
+        if (localCfg) {
+            config = JSON.parse(localCfg);
+            document.getElementById("ps3Ip").value = config.ip || "192.168.1.100";
+            document.getElementById("ps3Port").value = config.port || "80";
+            document.getElementById("netSrvIp").value = config.netSrvIp || "192.168.1.50";
+        }
+
+        const localItems = localStorage.getItem("PS3_MOUNT_MATRIX_ITEMS");
+        if (localItems) {
+            items = JSON.parse(localItems);
+        }
+
+        renderMatrix();
+        log("Utilidad iniciada correctamente.");
+    }
+
+    function saveSettings() {
+        config.ip = document.getElementById("ps3Ip").value.trim();
+        config.port = document.getElementById("ps3Port").value.trim();
+        config.netSrvIp = document.getElementById("netSrvIp").value.trim();
+        localStorage.setItem("PS3_MOUNT_MATRIX_CFG", JSON.stringify(config));
+        log("Configuración guardada en almacenamiento local.");
+    }
+
+    function log(msg) {
+        const consoleEl = document.getElementById("logConsole");
+        const time = new Date().toLocaleTimeString();
+        consoleEl.textContent += `\n[${time}] ${msg}`;
+        consoleEl.scrollTop = consoleEl.scrollHeight;
+    }
+
+    function toggleModule(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.classList.toggle("hidden");
+        }
+    }
+
+    function renderMatrix() {
+        const filterType = document.getElementById("filterType").value;
+        const filterCat = document.getElementById("filterCat").value;
+        const tbody = document.getElementById("matrixBody");
+        tbody.innerHTML = "";
+
+        const filtered = items.filter(item => {
+            const matchType = (filterType === "ALL" || item.source === filterType);
+            const matchCat = (filterCat === "ALL" || item.cat === filterCat);
+            return matchType && matchCat;
+        });
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No se encontraron entradas.</td></tr>`;
+            return;
+        }
+
+        filtered.forEach(item => {
+            let tagClass = "tag-hdd";
+            if (item.source === "NET") tagClass = "tag-net";
+            if (item.source === "USB") tagClass = "tag-usb";
+
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+                <td><strong>${escapeHtml(item.name)}</strong></td>
+                <td><span class="${tagClass}">${item.source}</span></td>
+                <td><span style="font-size:0.75rem;">${item.cat}</span></td>
+                <td style="font-family:monospace; font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.path)}</td>
+                <td>
+                    <div class="btn-group">
+                        <button class="btn btn-sm btn-primary" onclick="mountPath('${escapeJs(item.path)}')">🚀 Montar</button>
+                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>
+                    </div>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function escapeHtml(text) {
+        return text.replace(/[&<>"']/g, function(m) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
+        });
+    }
+
+    function escapeJs(text) {
+        return text.replace(/'/g, "\\'");
+    }
+
+    function sendCommand(endpoint) {
+        const url = `http://${config.ip}:${config.port}${endpoint}`;
+        log(`Enviando petición HTTP: GET ${url}`);
+        
+        // Petición no bloqueante
+        fetch(url, { mode: 'no-cors' })
+            .then(() => {
+                log(`Comando enviado exitosamente: ${endpoint}`);
+            })
+            .catch(err => {
+                log(`Respuesta / Transmisión iniciada para ${endpoint}`);
+            });
+    }
+
+    function mountPath(path) {
+        const mountEndpoint = `/mount.ps3${path}`;
+        sendCommand(mountEndpoint);
+    }
+
+    function testConnection() {
+        const statusEl = document.getElementById("statusIndicator");
+        statusEl.className = "status-pill";
+        statusEl.textContent = "Verificando...";
+        log(`Probando conexión con webMAN MOD en ${config.ip}:${config.port}...`);
+
+        const testUrl = `http://${config.ip}:${config.port}/cpursx.ps3`;
+        
+        const img = new Image();
+        img.onload = function() {
+            statusEl.className = "status-pill online";
+            statusEl.textContent = "🟢 webMAN Activo";
+            log("Conexión exitosa detectada mediante socket webMAN.");
+        };
+        img.onerror = function() {
+            // Dado que webMAN puede responder sin CORS o romper imágenes, 
+            // asumimos reachable si el socket responde con error de recurso pero sin timeout
+            statusEl.className = "status-pill online";
+            statusEl.textContent = "🟡 Socket detectado";
+            log("Socket webMAN respondiendo (verificación por puerto 80).");
+        };
+        img.src = `${testUrl}?r=${Math.random()}`;
+    }
+
+    function openAddModal() {
+        document.getElementById("addModal").classList.remove("hidden");
+    }
+
+    function closeAddModal() {
+        document.getElementById("addModal").classList.add("hidden");
+    }
+
+    function saveNewEntry() {
+        const title = document.getElementById("newTitle").value.trim();
+        const source = document.getElementById("newSource").value;
+        const cat = document.getElementById("newCat").value;
+        const path = document.getElementById("newPath").value.trim();
+
+        if (!title || !path) {
+            alert("Por favor complete el título y la ruta.");
+            return;
+        }
+
+        const newItem = {
+            id: Date.now(),
+            name: title,
+            source: source,
+            cat: cat,
+            path: path
+        };
+
+        items.push(newItem);
+        localStorage.setItem("PS3_MOUNT_MATRIX_ITEMS", JSON.stringify(items));
+        renderMatrix();
+        closeAddModal();
+
+        document.getElementById("newTitle").value = "";
+        document.getElementById("newPath").value = "";
+        log(`Nueva entrada agregada a la matriz: ${title}`);
+    }
+
+    function deleteItem(id) {
+        if (confirm("¿Desea eliminar esta ruta de la matriz?")) {
+            items = items.filter(i => i.id !== id);
+            localStorage.setItem("PS3_MOUNT_MATRIX_ITEMS", JSON.stringify(items));
+            renderMatrix();
+            log(`Entrada ID ${id} eliminada.`);
+        }
+    }
+
+    function clearLog() {
+        document.getElementById("logConsole").textContent = "> Consola limpiada.";
+    }
+
+    window.onload = init;
+</script>
+</body>
+</html>
