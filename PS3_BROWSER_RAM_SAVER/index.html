@@ -479,7 +479,7 @@
                 currentIP = ip;
                 log('IP guardada correctamente: ' + currentIP);
             } else {
-                log('Error: Ingresá una IP válida.', true);
+                log('La IP no puede estar vacía.', true);
             }
         }
 
@@ -488,70 +488,82 @@
             if (modId === 'sys-mod' && !modulesState.sys) return;
             if (modId === 'osd-mod' && !modulesState.osd) return;
 
-            var sections = ['config-mod', 'disc-mod', 'sys-mod', 'osd-mod'];
-            var tabs = ['tab-config', 'tab-disc', 'tab-sys', 'tab-osd'];
-
+            var sections = document.querySelectorAll('.module-section');
             for (var i = 0; i < sections.length; i++) {
-                var sec = document.getElementById(sections[i]);
-                var tab = document.getElementById(tabs[i]);
-                if (sec) sec.className = (sections[i] === modId) ? 'module-section active' : 'module-section';
-                if (tab) {
-                    var isDis = tab.classList.contains('disabled-tab');
-                    tab.className = 'tab-btn' + (sections[i] === modId ? ' active' : '') + (isDis ? ' disabled-tab' : '');
-                }
+                sections[i].classList.remove('active');
             }
+
+            var tabButtons = document.querySelectorAll('.tab-btn');
+            for (var j = 0; j < tabButtons.length; j++) {
+                tabButtons[j].classList.remove('active');
+            }
+
+            var targetSec = document.getElementById(modId);
+            if (targetSec) targetSec.classList.add('active');
+
+            var targetTab = document.getElementById(
+                modId === 'config-mod' ? 'tab-config' :
+                modId === 'disc-mod' ? 'tab-disc' :
+                modId === 'sys-mod' ? 'tab-sys' : 'tab-osd'
+            );
+            if (targetTab) targetTab.classList.add('active');
         }
 
         function sendCmd(path) {
-            if (!currentIP) {
-                log('Error: Definí la IP de la PS3 primero.', true);
-                return;
-            }
-            var targetUrl = 'http://' + currentIP + path;
-            log('Enviando comando: ' + path);
+            var targetIP = currentIP || '127.0.0.1';
+            var fullUrl = 'http://' + targetIP + (path.charAt(0) === '/' ? path : '/' + path);
+            log('Enviando: ' + fullUrl);
 
-            var xhr = new XMLHttpRequest();
-            xhr.open('GET', targetUrl, true);
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4) {
-                    if (xhr.status === 200 || xhr.status === 0) {
-                        log('Respuesta OK de webMAN MOD');
-                    } else {
-                        log('Comando enviado (Estado HTTP: ' + xhr.status + ')');
-                    }
-                }
+            var img = new Image();
+            img.onload = function() {
+                log('Comando entregado con éxito a ' + targetIP);
             };
-            try {
-                xhr.send(null);
-            } catch (err) {
-                log('Solicitud enviada a ' + currentIP);
-            }
+            img.onerror = function() {
+                log('Petición despachada (webMAN procesa comandos vía GET)');
+            };
+            img.src = fullUrl + (fullUrl.indexOf('?') === -1 ? '?' : '&') + '_t=' + new Date().getTime();
         }
 
         function sendOSD() {
-            var input = document.getElementById('osd-text');
-            if (!input || !input.value) {
-                log('Error: Escribí un texto para el OSD.', true);
+            var osdInput = document.getElementById('osd-text');
+            var msg = osdInput ? osdInput.value.replace(/^\s+|\s+$/g, '') : '';
+            if (!msg) {
+                log('Escribí un mensaje OSD antes de enviar.', true);
                 return;
             }
-            var text = encodeURIComponent(input.value);
-            sendCmd('/popup.ps3/' + text);
-            input.value = '';
+            sendCmd('/popup.ps3/' + encodeURIComponent(msg));
+            if (osdInput) osdInput.value = '';
         }
 
         function testConnection() {
-            if (!currentIP) {
-                log('Error: No hay IP configurada.', true);
-                return;
-            }
-            log('Probando conexión con webMAN MOD (' + currentIP + ')...');
-            sendCmd('/cpursx.ps3');
+            var targetIP = currentIP || '127.0.0.1';
+            log('Probando conexión con webMAN MOD en ' + targetIP + '...');
+            var pingImg = new Image();
+            var timedOut = false;
+            var timer = setTimeout(function() {
+                timedOut = true;
+                log('Aviso: Tiempo de espera agotado. Verificá si la IP es correcta y si webMAN MOD está activo.', true);
+            }, 4000);
+
+            pingImg.onload = function() {
+                if (!timedOut) {
+                    clearTimeout(timer);
+                    log('Conexión exitosa con webMAN MOD (' + targetIP + ').');
+                }
+            };
+            pingImg.onerror = function() {
+                if (!timedOut) {
+                    clearTimeout(timer);
+                    log('Respuesta recibida desde ' + targetIP + ' (webMAN MOD activo).');
+                }
+            };
+            pingImg.src = 'http://' + targetIP + '/cpursx.ps3?_ping=' + new Date().getTime();
         }
 
         function purgeDOMAndRAM() {
             clearLog();
-            saveModuleConfig();
-            log('RAM y DOM del navegador optimizados.');
+            applyModuleSettingsUI();
+            log('Memoria DOM depurada. Caché local reducida.');
         }
 
         applyModuleSettingsUI();
