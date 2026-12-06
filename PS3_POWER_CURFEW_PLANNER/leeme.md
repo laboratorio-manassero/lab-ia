@@ -2,7 +2,7 @@ Qué hace:
 PS3_POWER_CURFEW_PLANNER permite establecer horarios límite ("toque de queda") o duraciones máximas de juego por sesión en consolas PlayStation 3 con HEN / CFW y webMAN MOD. Administra una secuencia preventiva escalonada mediante notificaciones emergentes (OSD) en la pantalla (a los 15 minutos, 5 minutos para guardar partida y 1 minuto restante). Al cumplirse el tiempo, desmonta el juego virtual en ejecución si está activado y ejecuta el apagado seguro de la consola.
 
 Cómo se usa: 
-1. Verificá que la PS3 esté encendida con HEN activo y webMAN MOD cargado en la misma red local, o abrilo directamente en el navegador de la consola.
+1. Verificá que la PS3 esté encendida con HEN activo y webMAN MOD cargado en la misma red local, o abrí la aplicación directamente en el navegador de la consola.
 2. Ingresá la dirección IP de tu PS3 (ejemplo: 192.168.1.45 o dejá 'localhost') y el puerto de webMAN MOD (por defecto 80).
 3. Seleccioná el modo de planificación: "Toque de Queda (Hora)" o "Límite por Duración" en minutos.
 4. Configurá las opciones de avisos en pantalla y la opción de desmontar el juego antes de apagar.
