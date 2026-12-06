@@ -62,9 +62,9 @@
         }
 
         .badge {
-            background-color: #1f6feb22;
+            background-color: rgba(31, 111, 235, 0.15);
             color: var(--accent-blue);
-            border: 1px solid #1f6feb66;
+            border: 1px solid rgba(31, 111, 235, 0.4);
             font-size: 0.75rem;
             padding: 2px 8px;
             border-radius: 12px;
@@ -155,7 +155,7 @@
             align-items: center;
             justify-content: center;
             gap: 6px;
-            transition: background 0.2s, border-color 0.2s;
+            text-decoration: none;
         }
 
         .btn:hover {
@@ -223,27 +223,27 @@
         }
 
         .tag-net {
-            background-color: #8957e522;
+            background-color: rgba(137, 87, 229, 0.15);
             color: var(--accent-purple);
-            border: 1px solid #8957e544;
+            border: 1px solid rgba(137, 87, 229, 0.4);
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.7rem;
         }
 
         .tag-usb {
-            background-color: #d9822b22;
+            background-color: rgba(217, 130, 43, 0.15);
             color: var(--accent-orange);
-            border: 1px solid #d9822b44;
+            border: 1px solid rgba(217, 130, 43, 0.4);
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.7rem;
         }
 
         .tag-hdd {
-            background-color: #58a6ff22;
+            background-color: rgba(88, 166, 255, 0.15);
             color: var(--accent-blue);
-            border: 1px solid #58a6ff44;
+            border: 1px solid rgba(88, 166, 255, 0.4);
             padding: 2px 6px;
             border-radius: 4px;
             font-size: 0.7rem;
@@ -257,7 +257,7 @@
             font-family: monospace;
             font-size: 0.75rem;
             color: #7ee787;
-            height: 100px;
+            height: 90px;
             overflow-y: auto;
             white-space: pre-wrap;
         }
@@ -270,6 +270,7 @@
             padding: 8px;
             border-radius: 4px;
             border: 1px solid var(--border-color);
+            flex-wrap: wrap;
         }
 
         .modules-toggle label {
@@ -297,336 +298,342 @@
     <div class="modules-toggle">
         <span style="font-size:0.8rem; color:var(--text-muted); align-self:center;">Módulos:</span>
         <label><input type="checkbox" id="modConfig" checked onchange="toggleModule('panelConfig')"> Configuración</label>
-        <label><input type="checkbox" id="modQuickActions" checked onchange="toggleModule('panelQuickActions')"> Acciones Rápida</label>
-        <label><input type="checkbox" id="modLogger" checked onchange="toggleModule('panelLogger')"> Consola Log</label>
+        <label><input type="checkbox" id="modQuickActions" checked onchange="toggleModule('panelQuickActions')"> Acciones Rápidas</label>
+        <label><input type="checkbox" id="modAddRoute" checked onchange="toggleModule('panelAddRoute')"> Agregar Rutas</label>
+        <label><input type="checkbox" id="modLogs" checked onchange="toggleModule('panelLogs')"> Registro</label>
+    </div>
+
+    <!-- PANEL ACCIONES RÁPIDAS -->
+    <div id="panelQuickActions" class="panel">
+        <div class="panel-title">Comandos de Control webMAN</div>
+        <div class="btn-group">
+            <button class="btn btn-danger btn-sm" onclick="sendWebmanCmd('/mount.ps3/unmount')">⏹ Desmontar Actual</button>
+            <button class="btn btn-sm" onclick="sendWebmanCmd('/refresh.ps3')">🔄 Actualizar Juegos (XML)</button>
+            <button class="btn btn-sm" onclick="sendWebmanCmd('/cpursx.ps3')">🌡 Ver Temperaturas</button>
+            <button class="btn btn-orange btn-sm" onclick="confirmCmd('/restart.ps3', '¿Reiniciar la consola PS3?')">🔁 Reiniciar PS3</button>
+            <button class="btn btn-danger btn-sm" onclick="confirmCmd('/shutdown.ps3', '¿Apagar la consola PS3?')">⏻ Apagar</button>
+        </div>
     </div>
 
     <div class="grid grid-2">
-        <!-- Columna Izquierda: Ajustes y Controles Directos -->
-        <div class="col">
-            <div class="panel" id="panelConfig">
-                <div class="panel-title">
-                    <span>📡 Conexión Console & Net</span>
+        <!-- COLUMNA IZQUIERDA -->
+        <div>
+            <!-- CONFIGURACIÓN DE CONSOLA -->
+            <div id="panelConfig" class="panel">
+                <div class="panel-title">Configuración de Consola</div>
+                <div class="form-group">
+                    <label for="ps3Ip">Dirección IP de la PS3:</label>
+                    <input type="text" id="ps3Ip" value="127.0.0.1" placeholder="Ej: 192.168.1.50 o 127.0.0.1">
                 </div>
                 <div class="form-group">
-                    <label for="ps3Ip">Dirección IP PS3</label>
-                    <input type="text" id="ps3Ip" value="192.168.1.100" placeholder="192.168.1.XXX">
-                </div>
-                <div class="form-group">
-                    <label for="ps3Port">Puerto webMAN MOD</label>
+                    <label for="ps3Port">Puerto webMAN (por defecto 80):</label>
                     <input type="number" id="ps3Port" value="80">
                 </div>
-                <div class="form-group">
-                    <label for="netSrvIp">IP Servidor ps3netsrv (net0)</label>
-                    <input type="text" id="netSrvIp" value="192.168.1.50" placeholder="IP del NAS / PC">
-                </div>
                 <div class="btn-group">
-                    <button class="btn btn-primary" onclick="testConnection()">⚡ Verificar Estado</button>
-                    <button class="btn" onclick="saveSettings()">💾 Guardar IP</button>
+                    <button class="btn btn-primary btn-sm" onclick="saveConfig()">💾 Guardar IP</button>
+                    <button class="btn btn-sm" onclick="testConnection()">📡 Probar Conexión</button>
                 </div>
             </div>
 
-            <div class="panel" id="panelQuickActions">
-                <div class="panel-title">
-                    <span>💿 Control de Bandeja Virtual</span>
+            <!-- AGREGAR RUTA A LA MATRIZ -->
+            <div id="panelAddRoute" class="panel">
+                <div class="panel-title">Agregar a la Matriz</div>
+                <div class="form-group">
+                    <label for="routeLabel">Nombre o Etiqueta:</label>
+                    <input type="text" id="routeLabel" placeholder="Ej: Gran Turismo 6 (Red)">
                 </div>
-                <div class="btn-group" style="flex-direction: column;">
-                    <button class="btn btn-orange" onclick="sendCommand('/unmount.ps3')">⏏️ Desmontar ISO Actual</button>
-                    <button class="btn" onclick="sendCommand('/mount.ps3/unmount')">🔄 Forzar Reset de Montaje</button>
-                    <button class="btn" onclick="sendCommand('/refresh.ps3')">🔍 Refrescar XML webMAN</button>
+                <div class="form-group">
+                    <label for="routeType">Origen / Dispositivo:</label>
+                    <select id="routeType">
+                        <option value="NET">Red (net0 / net1 / net2)</option>
+                        <option value="HDD">HDD Interno (dev_hdd0)</option>
+                        <option value="USB">USB Externo (dev_usb000)</option>
+                    </select>
                 </div>
+                <div class="form-group">
+                    <label for="routePath">Ruta webMAN:</label>
+                    <input type="text" id="routePath" placeholder="Ej: /net0/PS3ISO/juego.iso">
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="addRoute()">➕ Agregar a la Matriz</button>
             </div>
         </div>
 
-        <!-- Columna Derecha: Matriz de Montaje de Juegos -->
-        <div class="col">
+        <!-- COLUMNA DERECHA: MATRIZ DE MONTAJES -->
+        <div>
             <div class="panel">
                 <div class="panel-title">
-                    <span>📑 Matriz de Juegos y Montajes</span>
-                    <button class="btn btn-sm btn-primary" onclick="openAddModal()">+ Agregar Ruta</button>
+                    <span>Matriz de Montajes Rápidos</span>
+                    <button class="btn btn-sm" onclick="resetDefaultRoutes()">↺ Restaurar Defectos</button>
                 </div>
-
-                <div class="form-group" style="display:flex; gap:8px; margin-bottom:12px;">
-                    <select id="filterType" onchange="renderMatrix()">
-                        <option value="ALL">Todos los orígenes (NET / USB / HDD)</option>
-                        <option value="NET">Red Local (ps3netsrv - net0/net1)</option>
-                        <option value="USB">Almacenamiento USB (dev_usb*)</option>
-                        <option value="HDD">Disco Interno (dev_hdd0)</option>
-                    </select>
-                    <select id="filterCat" onchange="renderMatrix()">
-                        <option value="ALL">Todas las Categorías</option>
-                        <option value="PS3">Juegos PS3 (ISO/Folder)</option>
-                        <option value="PS2">Juegos PS2</option>
-                        <option value="PSX">Juegos PSX</option>
-                        <option value="DVD">Multimedia DVD/BD</option>
-                    </select>
-                </div>
-
                 <div class="matrix-table-wrapper">
-                    <table>
+                    <table id="matrixTable">
                         <thead>
                             <tr>
+                                <th>Tipo</th>
                                 <th>Nombre</th>
-                                <th>Origen</th>
-                                <th>Categoría</th>
-                                <th>Ruta Directa</th>
-                                <th>Acción</th>
+                                <th>Ruta</th>
+                                <th style="text-align:right;">Acción</th>
                             </tr>
                         </thead>
                         <tbody id="matrixBody">
-                            <!-- Inyección dinámica -->
+                            <!-- Filas dinámicas -->
                         </tbody>
                     </table>
                 </div>
             </div>
 
-            <div class="panel" id="panelLogger">
+            <!-- REGISTRO LIVIANO -->
+            <div id="panelLogs" class="panel">
                 <div class="panel-title">
-                    <span>📋 Registro de Peticiones HTTP</span>
-                    <button class="btn btn-sm" onclick="clearLog()">Limpiar</button>
+                    <span>Consola de Salida</span>
+                    <button class="btn btn-sm" onclick="clearLogs()">Limpiar</button>
                 </div>
-                <div class="log-console" id="logConsole">> Sistema PS3 Mount Matrix Hub listo.</div>
+                <div id="logConsole" class="log-console">[Listo] Esperando acciones de montaje...</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal Liviano para Agregar Rutas -->
-<div id="addModal" class="hidden" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); display:flex; justify-content:center; align-items:center; z-index:999;">
-    <div class="panel" style="width: 90%; max-width: 450px; background: var(--panel-bg);">
-        <div class="panel-title">
-            <span>Agregar Entrada a la Matriz</span>
-            <button class="btn btn-sm btn-danger" onclick="closeAddModal()">X</button>
-        </div>
-        <div class="form-group">
-            <label>Título del Juego / Medios</label>
-            <input type="text" id="newTitle" placeholder="Ej: Gran Turismo 6 (ISO)">
-        </div>
-        <div class="form-group">
-            <label>Tipo de Origen</label>
-            <select id="newSource">
-                <option value="NET">NET (Red ps3netsrv)</option>
-                <option value="USB">USB (Disco Externo)</option>
-                <option value="HDD">HDD (Interno PS3)</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Categoría</label>
-            <select id="newCat">
-                <option value="PS3">PS3</option>
-                <option value="PS2">PS2</option>
-                <option value="PSX">PSX</option>
-                <option value="DVD">DVD/BD</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label>Ruta webMAN MOD (Absoluta)</label>
-            <input type="text" id="newPath" placeholder="/net0/PS3ISO/GranTurismo6.iso">
-        </div>
-        <div class="btn-group" style="justify-content: flex-end; margin-top: 12px;">
-            <button class="btn btn-primary" onclick="saveNewEntry()">Guardar en Matriz</button>
-        </div>
-    </div>
-</div>
-
 <script>
-    // Configuración por defecto y matriz inicial
-    let config = {
-        ip: "192.168.1.100",
-        port: "80",
-        netSrvIp: "192.168.1.50"
-    };
-
-    let items = [
-        { id: 1, name: "Demon's Souls ISO", source: "NET", cat: "PS3", path: "/net0/PS3ISO/Demons_Souls.iso" },
-        { id: 2, name: "God of War II", source: "NET", cat: "PS2", path: "/net0/PS2ISO/God_of_War_2.iso" },
-        { id: 3, name: "Metal Gear Solid", source: "USB", cat: "PSX", path: "/dev_usb000/PSXISO/MGS_Disc1.iso" },
-        { id: 4, name: "The Last of Us Folder", source: "HDD", cat: "PS3", path: "/dev_hdd0/GAMES/BCAS20270" }
+    var DEFAULT_ROUTES = [
+        { label: "Servidor Red 0 - PS3ISO", type: "NET", path: "/net0/PS3ISO" },
+        { label: "Servidor Red 0 - PSXISO", type: "NET", path: "/net0/PSXISO" },
+        { label: "Servidor Red 1 - PS3ISO", type: "NET", path: "/net1/PS3ISO" },
+        { label: "Disco Interno - PS3ISO", type: "HDD", path: "/dev_hdd0/PS3ISO" },
+        { label: "Disco Interno - Carpeta GAMES", type: "HDD", path: "/dev_hdd0/GAMES" },
+        { label: "USB 000 - PS3ISO", type: "USB", path: "/dev_usb000/PS3ISO" },
+        { label: "USB 001 - PS3ISO", type: "USB", path: "/dev_usb001/PS3ISO" }
     ];
 
-    function init() {
-        const localCfg = localStorage.getItem("PS3_MOUNT_MATRIX_CFG");
-        if (localCfg) {
-            config = JSON.parse(localCfg);
-            document.getElementById("ps3Ip").value = config.ip || "192.168.1.100";
-            document.getElementById("ps3Port").value = config.port || "80";
-            document.getElementById("netSrvIp").value = config.netSrvIp || "192.168.1.50";
-        }
-
-        const localItems = localStorage.getItem("PS3_MOUNT_MATRIX_ITEMS");
-        if (localItems) {
-            items = JSON.parse(localItems);
-        }
-
-        renderMatrix();
-        log("Utilidad iniciada correctamente.");
-    }
-
-    function saveSettings() {
-        config.ip = document.getElementById("ps3Ip").value.trim();
-        config.port = document.getElementById("ps3Port").value.trim();
-        config.netSrvIp = document.getElementById("netSrvIp").value.trim();
-        localStorage.setItem("PS3_MOUNT_MATRIX_CFG", JSON.stringify(config));
-        log("Configuración guardada en almacenamiento local.");
-    }
+    var routes = [];
 
     function log(msg) {
-        const consoleEl = document.getElementById("logConsole");
-        const time = new Date().toLocaleTimeString();
-        consoleEl.textContent += `\n[${time}] ${msg}`;
-        consoleEl.scrollTop = consoleEl.scrollHeight;
+        var el = document.getElementById("logConsole");
+        var time = new Date().toTimeString().split(' ')[0];
+        el.innerText = "[" + time + "] " + msg + "\n" + el.innerText.slice(0, 1500);
+    }
+
+    function clearLogs() {
+        document.getElementById("logConsole").innerText = "[Listo] Consola limpia.";
     }
 
     function toggleModule(id) {
-        const el = document.getElementById(id);
-        if (el) {
-            el.classList.toggle("hidden");
-        }
+        var el = document.getElementById(id);
+        if (el) el.classList.toggle("hidden");
     }
 
-    function renderMatrix() {
-        const filterType = document.getElementById("filterType").value;
-        const filterCat = document.getElementById("filterCat").value;
-        const tbody = document.getElementById("matrixBody");
-        tbody.innerHTML = "";
-
-        const filtered = items.filter(item => {
-            const matchType = (filterType === "ALL" || item.source === filterType);
-            const matchCat = (filterCat === "ALL" || item.cat === filterCat);
-            return matchType && matchCat;
-        });
-
-        if (filtered.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--text-muted);">No se encontraron entradas.</td></tr>`;
-            return;
-        }
-
-        filtered.forEach(item => {
-            let tagClass = "tag-hdd";
-            if (item.source === "NET") tagClass = "tag-net";
-            if (item.source === "USB") tagClass = "tag-usb";
-
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td><strong>${escapeHtml(item.name)}</strong></td>
-                <td><span class="${tagClass}">${item.source}</span></td>
-                <td><span style="font-size:0.75rem;">${item.cat}</span></td>
-                <td style="font-family:monospace; font-size:0.75rem; color:var(--text-muted);">${escapeHtml(item.path)}</td>
-                <td>
-                    <div class="btn-group">
-                        <button class="btn btn-sm btn-primary" onclick="mountPath('${escapeJs(item.path)}')">🚀 Montar</button>
-                        <button class="btn btn-sm btn-danger" onclick="deleteItem(${item.id})">🗑️</button>
-                    </div>
-                </td>
-            `;
-            tbody.appendChild(tr);
-        });
+    function getBaseUrl() {
+        var ip = document.getElementById("ps3Ip").value.trim() || "127.0.0.1";
+        var port = document.getElementById("ps3Port").value.trim() || "80";
+        return "http://" + ip + ":" + port;
     }
 
-    function escapeHtml(text) {
-        return text.replace(/[&<>"']/g, function(m) {
-            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[m];
-        });
-    }
-
-    function escapeJs(text) {
-        return text.replace(/'/g, "\\'");
-    }
-
-    function sendCommand(endpoint) {
-        const url = `http://${config.ip}:${config.port}${endpoint}`;
-        log(`Enviando petición HTTP: GET ${url}`);
+    function sendWebmanCmd(endpoint) {
+        var fullUrl = getBaseUrl() + endpoint;
+        log("Enviando petición: " + endpoint);
         
-        // Petición no bloqueante
-        fetch(url, { mode: 'no-cors' })
-            .then(() => {
-                log(`Comando enviado exitosamente: ${endpoint}`);
-            })
-            .catch(err => {
-                log(`Respuesta / Transmisión iniciada para ${endpoint}`);
-            });
+        // Petición no bloqueante compatible con navegador PS3 y navegadores estándar
+        var img = new Image();
+        img.onload = function() {
+            log("Respuesta recibida para: " + endpoint);
+            updateStatus(true);
+        };
+        img.onerror = function() {
+            // Muchos endpoints devuelven HTML crudo o redirigen, Image puede disparar onerror aún procesando la llamada
+            log("Petición despachada: " + endpoint);
+            updateStatus(true);
+        };
+        img.src = fullUrl + (endpoint.indexOf('?') >= 0 ? '&' : '?') + "_t=" + new Date().getTime();
+    }
+
+    function confirmCmd(endpoint, msg) {
+        if (confirm(msg)) {
+            sendWebmanCmd(endpoint);
+        }
     }
 
     function mountPath(path) {
-        const mountEndpoint = `/mount.ps3${path}`;
-        sendCommand(mountEndpoint);
+        var encoded = encodeURI(path);
+        sendWebmanCmd("/mount.ps3" + encoded);
     }
 
     function testConnection() {
-        const statusEl = document.getElementById("statusIndicator");
-        statusEl.className = "status-pill";
-        statusEl.textContent = "Verificando...";
-        log(`Probando conexión con webMAN MOD en ${config.ip}:${config.port}...`);
-
-        const testUrl = `http://${config.ip}:${config.port}/cpursx.ps3`;
-        
-        const img = new Image();
-        img.onload = function() {
-            statusEl.className = "status-pill online";
-            statusEl.textContent = "🟢 webMAN Activo";
-            log("Conexión exitosa detectada mediante socket webMAN.");
+        var url = getBaseUrl() + "/cpursx.ps3";
+        log("Probando conexión hacia " + url + "...");
+        var xhr = new XMLHttpRequest();
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === 4) {
+                if (xhr.status >= 200 && xhr.status < 400) {
+                    log("Conexión con webMAN MOD verificada con éxito.");
+                    updateStatus(true);
+                } else {
+                    log("Aviso: Respuesta de conexión HTTP estado " + xhr.status + " (Si estás en PS3 o CORS está activo, es normal).");
+                    updateStatus(true);
+                }
+            }
         };
-        img.onerror = function() {
-            // Dado que webMAN puede responder sin CORS o romper imágenes, 
-            // asumimos reachable si el socket responde con error de recurso pero sin timeout
-            statusEl.className = "status-pill online";
-            statusEl.textContent = "🟡 Socket detectado";
-            log("Socket webMAN respondiendo (verificación por puerto 80).");
-        };
-        img.src = `${testUrl}?r=${Math.random()}`;
+        try {
+            xhr.open("GET", url + "?_t=" + new Date().getTime(), true);
+            xhr.timeout = 4000;
+            xhr.ontimeout = function() {
+                log("Tiempo de espera agotado al conectar.");
+                updateStatus(false);
+            };
+            xhr.send();
+        } catch(e) {
+            log("Comando enviado por fallback simple.");
+            updateStatus(true);
+        }
     }
 
-    function openAddModal() {
-        document.getElementById("addModal").classList.remove("hidden");
+    function updateStatus(online) {
+        var pill = document.getElementById("statusIndicator");
+        if (online) {
+            pill.className = "status-pill online";
+            pill.innerText = "● Conectado a webMAN";
+        } else {
+            pill.className = "status-pill";
+            pill.innerText = "○ Desconectado / Sin verificar";
+        }
     }
 
-    function closeAddModal() {
-        document.getElementById("addModal").classList.add("hidden");
+    function saveConfig() {
+        var ip = document.getElementById("ps3Ip").value.trim();
+        var port = document.getElementById("ps3Port").value.trim();
+        try {
+            localStorage.setItem("ps3_matrix_ip", ip);
+            localStorage.setItem("ps3_matrix_port", port);
+            log("Configuración guardada en almacenamiento local.");
+        } catch(e) {
+            log("Nota: localStorage no disponible en este navegador.");
+        }
     }
 
-    function saveNewEntry() {
-        const title = document.getElementById("newTitle").value.trim();
-        const source = document.getElementById("newSource").value;
-        const cat = document.getElementById("newCat").value;
-        const path = document.getElementById("newPath").value.trim();
+    function loadConfig() {
+        try {
+            var ip = localStorage.getItem("ps3_matrix_ip");
+            var port = localStorage.getItem("ps3_matrix_port");
+            if (ip) document.getElementById("ps3Ip").value = ip;
+            if (port) document.getElementById("ps3Port").value = port;
 
-        if (!title || !path) {
-            alert("Por favor complete el título y la ruta.");
+            var storedRoutes = localStorage.getItem("ps3_matrix_routes");
+            if (storedRoutes) {
+                routes = JSON.parse(storedRoutes);
+            } else {
+                routes = DEFAULT_ROUTES.slice();
+            }
+        } catch(e) {
+            routes = DEFAULT_ROUTES.slice();
+        }
+        renderTable();
+    }
+
+    function saveRoutes() {
+        try {
+            localStorage.setItem("ps3_matrix_routes", JSON.stringify(routes));
+        } catch(e) {}
+    }
+
+    function renderTable() {
+        var tbody = document.getElementById("matrixBody");
+        tbody.innerHTML = "";
+        for (var i = 0; i < routes.length; i++) {
+            var item = routes[i];
+            var tr = document.createElement("tr");
+
+            var tdType = document.createElement("td");
+            var tag = document.createElement("span");
+            if (item.type === "NET") tag.className = "tag-net";
+            else if (item.type === "USB") tag.className = "tag-usb";
+            else tag.className = "tag-hdd";
+            tag.innerText = item.type;
+            tdType.appendChild(tag);
+
+            var tdLabel = document.createElement("td");
+            tdLabel.innerText = item.label;
+
+            var tdPath = document.createElement("td");
+            tdPath.style.wordBreak = "break-all";
+            tdPath.innerText = item.path;
+
+            var tdAction = document.createElement("td");
+            tdAction.style.textAlign = "right";
+
+            var btnMount = document.createElement("button");
+            btnMount.className = "btn btn-primary btn-sm";
+            btnMount.innerText = "Montar";
+            btnMount.setAttribute("data-path", item.path);
+            btnMount.onclick = function() {
+                mountPath(this.getAttribute("data-path"));
+            };
+
+            var btnDel = document.createElement("button");
+            btnDel.className = "btn btn-danger btn-sm";
+            btnDel.style.marginLeft = "4px";
+            btnDel.innerText = "×";
+            btnDel.title = "Eliminar de la matriz";
+            btnDel.setAttribute("data-idx", i);
+            btnDel.onclick = function() {
+                removeRoute(parseInt(this.getAttribute("data-idx"), 10));
+            };
+
+            tdAction.appendChild(btnMount);
+            tdAction.appendChild(btnDel);
+
+            tr.appendChild(tdType);
+            tr.appendChild(tdLabel);
+            tr.appendChild(tdPath);
+            tr.appendChild(tdAction);
+
+            tbody.appendChild(tr);
+        }
+    }
+
+    function addRoute() {
+        var label = document.getElementById("routeLabel").value.trim();
+        var type = document.getElementById("routeType").value;
+        var path = document.getElementById("routePath").value.trim();
+
+        if (!label || !path) {
+            alert("Por favor completá el nombre y la ruta de montaje.");
             return;
         }
 
-        const newItem = {
-            id: Date.now(),
-            name: title,
-            source: source,
-            cat: cat,
-            path: path
-        };
+        if (!path.startsWith("/")) {
+            path = "/" + path;
+        }
 
-        items.push(newItem);
-        localStorage.setItem("PS3_MOUNT_MATRIX_ITEMS", JSON.stringify(items));
-        renderMatrix();
-        closeAddModal();
-
-        document.getElementById("newTitle").value = "";
-        document.getElementById("newPath").value = "";
-        log(`Nueva entrada agregada a la matriz: ${title}`);
+        routes.push({ label: label, type: type, path: path });
+        saveRoutes();
+        renderTable();
+        document.getElementById("routeLabel").value = "";
+        document.getElementById("routePath").value = "";
+        log("Ruta agregada: " + label + " (" + path + ")");
     }
 
-    function deleteItem(id) {
-        if (confirm("¿Desea eliminar esta ruta de la matriz?")) {
-            items = items.filter(i => i.id !== id);
-            localStorage.setItem("PS3_MOUNT_MATRIX_ITEMS", JSON.stringify(items));
-            renderMatrix();
-            log(`Entrada ID ${id} eliminada.`);
+    function removeRoute(idx) {
+        if (confirm("¿Eliminar este elemento de la matriz?")) {
+            routes.splice(idx, 1);
+            saveRoutes();
+            renderTable();
+            log("Elemento eliminado de la matriz.");
         }
     }
 
-    function clearLog() {
-        document.getElementById("logConsole").textContent = "> Consola limpiada.";
+    function resetDefaultRoutes() {
+        if (confirm("¿Restaurar las rutas de montaje por defecto?")) {
+            routes = DEFAULT_ROUTES.slice();
+            saveRoutes();
+            renderTable();
+            log("Matriz restaurada a valores por defecto.");
+        }
     }
 
-    window.onload = init;
+    // Inicializar al cargar la página
+    window.onload = function() {
+        loadConfig();
+    };
 </script>
+
 </body>
 </html>
