@@ -481,60 +481,60 @@
 
     function triggerCurfewShutdown() {
       clearInterval(timerInterval);
-      document.getElementById('countdownTimer').textContent = '00:00:00';
-      document.getElementById('statusLabel').textContent = 'TIEMPO AGOTADO - APAGANDO CONSOLA';
-      document.getElementById('statusLabel').style.color = 'var(--danger)';
-      log('Límite de tiempo alcanzado. Iniciando secuencia de apagado seguro.', 'alert');
-      sendOsdMessage('[Toque de Queda] Tiempo finalizado. Apagando PS3...');
-
+      log('Tiempo cumplido. Iniciando apagado programado.', 'alert');
+      sendOsdMessage('[Toque de Queda] Tiempo cumplido. Apagando consola...');
+      
       if (document.getElementById('unmountDisc').checked) {
-        log('Desmontando juego virtual activo...');
-        sendWebmanCommand('/mount.ps3/unmount');
+        sendWebmanCommand('/mount.ps3/unmount', 'Juego desmontado para proteger guardado.');
       }
-
+      
       setTimeout(function() {
-        sendWebmanCommand('/shutdown.ps3', 'Apagado ejecutado mediante webMAN MOD.', 'alert');
-        document.getElementById('btnStart').style.display = 'block';
-        document.getElementById('btnStop').style.display = 'none';
-      }, 2500);
+        sendWebmanCommand('/shutdown.ps3', 'Comando de apagado ejecutado.');
+      }, 1500);
+      
+      document.getElementById('btnStart').style.display = 'block';
+      document.getElementById('btnStop').style.display = 'none';
+      document.getElementById('statusLabel').textContent = 'Planificador Finalizado (Apagado)';
+      document.getElementById('statusLabel').style.color = 'var(--danger)';
+      document.getElementById('countdownTimer').textContent = '00:00:00';
     }
 
     function updateTimer() {
       if (!targetTimestamp) return;
-      var remainingMs = targetTimestamp - Date.now();
-      if (remainingMs <= 0) {
+      var now = Date.now();
+      var diffSec = Math.floor((targetTimestamp - now) / 1000);
+
+      if (diffSec <= 0) {
+        document.getElementById('countdownTimer').textContent = '00:00:00';
         triggerCurfewShutdown();
         return;
       }
 
-      var totalSec = Math.floor(remainingMs / 1000);
-      var hrs = Math.floor(totalSec / 3600);
-      var mins = Math.floor((totalSec % 3600) / 60);
-      var secs = totalSec % 60;
-
-      var timeStr = String(hrs).padStart(2, '0') + ':' +
-                    String(mins).padStart(2, '0') + ':' +
-                    String(secs).padStart(2, '0');
-
+      var h = Math.floor(diffSec / 3600);
+      var m = Math.floor((diffSec % 3600) / 60);
+      var s = diffSec % 60;
+      
+      var timeStr = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
       document.getElementById('countdownTimer').textContent = timeStr;
 
-      // Alertas emergentes OSD escalonadas
-      if (document.getElementById('notify15').checked && totalSec <= 900 && totalSec > 895 && !alert15Sent) {
+      var notify15 = document.getElementById('notify15').checked;
+      var notify5 = document.getElementById('notify5').checked;
+      var notify1 = document.getElementById('notify1').checked;
+
+      if (notify15 && diffSec <= 900 && diffSec > 895 && !alert15Sent) {
         alert15Sent = true;
-        log('Aviso preventivo enviado (15 min restantes).', 'warn');
-        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de juego');
+        log('Aviso 15 minutos restante enviado.', 'warn');
+        sendOsdMessage('[Toque de Queda] Quedan 15 minutos de sesión.');
       }
-
-      if (document.getElementById('notify5').checked && totalSec <= 300 && totalSec > 295 && !alert5Sent) {
+      if (notify5 && diffSec <= 300 && diffSec > 295 && !alert5Sent) {
         alert5Sent = true;
-        log('Aviso de guardado enviado (5 min restantes).', 'warn');
-        sendOsdMessage('[Toque de Queda] ATENCIÓN: Quedan 5 minutos. Guardá tu partida');
+        log('Aviso 5 minutos (guardar partida) enviado.', 'warn');
+        sendOsdMessage('[Toque de Queda] ¡Atención! Guardá tu partida, quedan 5 minutos.');
       }
-
-      if (document.getElementById('notify1').checked && totalSec <= 60 && totalSec > 55 && !alert1Sent) {
+      if (notify1 && diffSec <= 60 && diffSec > 55 && !alert1Sent) {
         alert1Sent = true;
-        log('Aviso final de cuenta regresiva enviado (1 min restante).', 'alert');
-        sendOsdMessage('[Toque de Queda] 1 MINUTO RESTANTE. Apagado inminente');
+        log('Aviso 1 minuto restante enviado.', 'alert');
+        sendOsdMessage('[Toque de Queda] ¡1 minuto restante! Apagado inminente.');
       }
     }
   </script>
